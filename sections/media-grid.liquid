@@ -12,22 +12,54 @@
             <div class="media-grid__viewport">
               <div class="media-grid media-grid-{{ section.id }}">
                 {% for block in section.blocks %}
-                  {% assign grid_columns = section.settings.grid_columns | plus: 0 %}
-                  {% assign column_span = block.settings.column_span | at_most: grid_columns %}
-                  <div class="media-grid__item media-grid__item-{{ block.id }} media-grid__item--{{ block.settings.media_type }}{% if block.settings.media_type == 'text' and block.settings.content != blank %} media-grid__item--testimonial{% endif %}" {{ block.shopify_attributes }}>
-                    {% if block.settings.link != blank and block.settings.media_type != "text" %}
+                  {%- liquid
+                    assign grid_columns = section.settings.grid_columns | plus: 0
+                    assign column_span = block.settings.column_span | at_most: grid_columns
+                    assign flip_title = block.settings.flip_title | default: block.settings.title
+                    assign flip_subtitle = block.settings.flip_subtitle
+                    assign flip_content = block.settings.flip_content | default: block.settings.content
+                    assign is_flippable = false
+                    if block.settings.media_type == 'image' and flip_title != blank
+                      assign is_flippable = true
+                    endif
+                  -%}
+                  <div class="media-grid__item media-grid__item-{{ block.id }} media-grid__item--{{ block.settings.media_type }}{% if block.settings.media_type == 'text' and block.settings.content != blank %} media-grid__item--testimonial{% endif %}{% if is_flippable %} media-grid__item--flippable{% endif %}"{% if is_flippable %} data-media-grid-flip{% endif %} {{ block.shopify_attributes }}>
+                    {% if block.settings.link != blank and block.settings.media_type != "text" and is_flippable == false %}
                       <a class="media-grid__link" href="{{ block.settings.link }}" aria-label="{{ block.settings.title | default: shop.name | escape }}">
                     {% endif %}
 
                     {% if block.settings.media_type == "image" %}
-                      {% if block.settings.image != blank %}
-                        {% render "image-element", pc_img: block.settings.image, pad_img: block.settings.image_pad, m_img: block.settings.image_mb, alt: block.settings.image.alt, class: "media-grid__image" %}
-                      {% else %}
-                        <div class="media-grid__placeholder"></div>
-                      {% endif %}
-                      <span class="media-grid__zoom" aria-hidden="true">
-                        {% render 'icon' with 'search', width: 28, height: 28 %}
-                      </span>
+                      <div class="media-grid__flip-inner">
+                        <div class="media-grid__flip-face media-grid__flip-front">
+                          {% if block.settings.image != blank %}
+                            {% render "image-element", pc_img: block.settings.image, pad_img: block.settings.image_pad, m_img: block.settings.image_mb, alt: block.settings.image.alt, class: "media-grid__image" %}
+                          {% else %}
+                            <div class="media-grid__placeholder"></div>
+                          {% endif %}
+                          {% if is_flippable %}
+                            <button class="media-grid__flip-trigger" type="button" aria-label="View {{ flip_title | strip_html | escape }} story" aria-expanded="false">
+                              <span class="media-grid__zoom" aria-hidden="true">
+                                {% render 'icon' with 'search', width: 28, height: 28 %}
+                              </span>
+                            </button>
+                          {% else %}
+                            <span class="media-grid__zoom" aria-hidden="true">
+                              {% render 'icon' with 'search', width: 28, height: 28 %}
+                            </span>
+                          {% endif %}
+                        </div>
+                        {% if is_flippable %}
+                          <div class="media-grid__flip-face media-grid__flip-back" aria-hidden="true">
+                            <div class="media-grid__flip-copy">
+                              <h3>{{ flip_title }}</h3>
+                              {% if flip_subtitle != blank %}<div class="media-grid__flip-subtitle">{{ flip_subtitle }}</div>{% endif %}
+                              {% if flip_content != blank %}<div class="media-grid__flip-content">{{ flip_content }}</div>{% endif %}
+                              {% if block.settings.link != blank %}<a class="media-grid__flip-link" href="{{ block.settings.link }}">View story</a>{% endif %}
+                            </div>
+                            <button class="media-grid__flip-close" type="button" aria-label="Close {{ flip_title | strip_html | escape }} story"><span aria-hidden="true"></span></button>
+                          </div>
+                        {% endif %}
+                      </div>
                     {% elsif block.settings.media_type == "video" %}
                       {% if block.settings.video_url != blank %}
                         <video class="media-grid__video" muted playsinline autoplay loop>
@@ -57,13 +89,13 @@
                           {% if block.settings.link != blank %}
                             <a class="media-grid__card-btn" href="{{ block.settings.link }}">{{ block.settings.button_label }}</a>
                           {% else %}
-                            <span class="media-grid__card-btn">{{ block.settings.button_label }}</span>
+                            <button class="media-grid__card-btn" type="button" data-media-grid-form-open>{{ block.settings.button_label }}</button>
                           {% endif %}
                         {% endif %}
                       </div>
                     {% endif %}
 
-                    {% if block.settings.link != blank and block.settings.media_type != "text" %}
+                    {% if block.settings.link != blank and block.settings.media_type != "text" and is_flippable == false %}
                       </a>
                     {% endif %}
                   </div>
@@ -94,6 +126,34 @@
     </div>
   </div>
 </section>
+
+<div class="media-grid-modal" data-media-grid-modal="{{ section.id }}" hidden aria-hidden="true">
+  <button class="media-grid-modal__backdrop" type="button" data-media-grid-form-close aria-label="Close story form"></button>
+  <div class="media-grid-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="MediaGridFormTitle-{{ section.id }}" tabindex="-1">
+    <button class="media-grid-modal__close" type="button" data-media-grid-form-close aria-label="Close story form"><span aria-hidden="true"></span></button>
+    <h2 id="MediaGridFormTitle-{{ section.id }}">{{ section.settings.form_title | default: 'Tell your story' }}</h2>
+    <div class="media-grid-modal__intro">{{ section.settings.form_intro | default: '<p>Share your GlideZone story with us. Selected stories may be featured on our website and social channels.</p>' }}</div>
+
+    {% assign media_grid_form_id = 'MediaGridStoryForm-' | append: section.id %}
+    {% form 'contact', id: media_grid_form_id %}
+      {% if form.posted_successfully? %}
+        <div class="media-grid-form__success" role="status" data-media-grid-form-success>{{ section.settings.form_success | default: 'Thank you! Your story has been submitted.' }}</div>
+      {% else %}
+        {{ form.errors | default_errors }}
+        <input type="hidden" name="contact[subject]" value="GlideZone rider story submission">
+        <div class="media-grid-form__row">
+          <label>Name<input type="text" name="contact[name]" value="{{ form.name | escape }}" autocomplete="name" required></label>
+          <label>Email<input type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" required></label>
+        </div>
+        <label>Social profile<input type="url" name="contact[Social profile]" placeholder="https://instagram.com/yourname"></label>
+        <label>Photo or video link<input type="url" name="contact[Media link]" placeholder="Google Drive, Dropbox or social post URL"></label>
+        <label>Your story<textarea name="contact[body]" rows="5" required>{{ form.body }}</textarea></label>
+        <label class="media-grid-form__consent"><input type="checkbox" name="contact[Permission to publish]" value="Yes" required><span>I allow GlideZone to review and publish this submission.</span></label>
+        <button class="media-grid-form__submit new-button-black" type="submit">{{ section.settings.form_submit | default: 'Submit story' }}</button>
+      {% endif %}
+    {% endform %}
+  </div>
+</div>
 
 <style>
   .common-section-container-{{ section.id }} {
@@ -134,6 +194,128 @@
     background: var(--item-bg-color);
     color: var(--item-text-color);
   }
+
+  .common-section-container-{{ section.id }} .media-grid__item--flippable {
+    overflow: visible;
+    perspective: 1200px;
+    background: transparent;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--media-grid-radius);
+    transform-style: preserve-3d;
+    transition: transform .65s cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__item--flippable.is-flipped .media-grid__flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .common-section-container-{{ section.id }} .media-grid__item--flippable:hover .media-grid__flip-inner {
+      transform: rotateY(180deg);
+    }
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--media-grid-radius);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-front {
+    background: var(--item-bg-color);
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-back {
+    display: flex;
+    padding: 28px;
+    background: #f5f3fb;
+    color: #111;
+    transform: rotateY(180deg);
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-copy h3 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-subtitle {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-content {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-content p {
+    margin: 0;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-link {
+    margin-top: auto;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-close {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-close::before,
+  .common-section-container-{{ section.id }} .media-grid__flip-close::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .common-section-container-{{ section.id }} .media-grid__flip-close::before { transform: rotate(45deg); }
+  .common-section-container-{{ section.id }} .media-grid__flip-close::after { transform: rotate(-45deg); }
 
   .common-section-container-{{ section.id }} .media-grid__link,
   .common-section-container-{{ section.id }} .media-grid__item .feature-row__image-wrapper,
@@ -229,6 +411,160 @@
     cursor: pointer;
   }
 
+  .media-grid-modal[hidden] {
+    display: none;
+  }
+
+  .media-grid-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .media-grid-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, .58);
+    cursor: pointer;
+  }
+
+  .media-grid-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(620px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 42px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+  }
+
+  .media-grid-modal__dialog h2 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .media-grid-modal__intro {
+    margin: 12px 0 24px;
+    color: #535862;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .media-grid-modal__intro p { margin: 0; }
+
+  .media-grid-modal__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .media-grid-modal__close::before,
+  .media-grid-modal__close::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 3px;
+    width: 26px;
+    height: 2px;
+    background: #111;
+  }
+
+  .media-grid-modal__close::before { transform: rotate(45deg); }
+  .media-grid-modal__close::after { transform: rotate(-45deg); }
+
+  .media-grid-modal form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .media-grid-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .media-grid-modal form > label,
+  .media-grid-form__row label {
+    display: grid;
+    gap: 7px;
+    color: #181d27;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .media-grid-modal input:not([type="checkbox"]),
+  .media-grid-modal textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5d7da;
+    border-radius: 8px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  .media-grid-modal textarea {
+    min-height: 128px;
+    resize: vertical;
+  }
+
+  .media-grid-modal input:focus,
+  .media-grid-modal textarea:focus {
+    border-color: #111;
+    outline: 2px solid rgba(0, 0, 0, .12);
+    outline-offset: 1px;
+  }
+
+  .media-grid-form__consent {
+    display: flex !important;
+    grid-template-columns: none !important;
+    align-items: flex-start;
+    gap: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
+  }
+
+  .media-grid-form__consent input {
+    flex: 0 0 auto;
+    margin-top: 3px;
+  }
+
+  .media-grid-form__submit {
+    min-height: 50px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .media-grid-form__success {
+    padding: 20px;
+    border-radius: 10px;
+    background: #f5f3fb;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  body.media-grid-modal-open {
+    overflow: hidden;
+  }
+
   .common-section-container-{{ section.id }}.media-grid-expanded .media-grid__more {
     display: none;
   }
@@ -272,7 +608,7 @@
   @media screen and (max-width: 767px) {
     .common-section-container-{{ section.id }} {
       --media-grid-columns: 2;
-      --media-grid-gap: 10px;
+      --media-grid-gap: {{ section.settings.grid_gap_mb }}px;
       --media-grid-row-height: 14px;
     }
 
@@ -283,6 +619,14 @@
 
     .common-section-container-{{ section.id }} .common-header {
       margin-bottom: 30px !important;
+      padding-top: var(--header-height, 56px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .common-section-container-{{ section.id }} .common-title {
+      margin: 0;
+      overflow: visible;
     }
 
     .common-section-container-{{ section.id }} .media-grid__viewport {
@@ -295,12 +639,13 @@
     }
 
     .common-section-container-{{ section.id }} .media-grid__text-card {
-      padding: 30px 14px 14px;
+      padding: 40px 18px 20px;
     }
 
     .common-section-container-{{ section.id }} .media-grid__text-card h3 {
-      font-size: 24px;
-      line-height: .9;
+      font-size: 30px;
+      line-height: .98;
+      font-weight: 600;
       text-align: center;
     }
 
@@ -313,12 +658,13 @@
 
     .common-section-container-{{ section.id }} .media-grid__card-btn {
       align-self: center;
-      min-height: 30px;
-      padding: 6px 16px;
+      min-height: 48px;
+      padding: 10px 30px;
       border: 2px solid currentColor;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .common-section-container-{{ section.id }} .media-grid__zoom {
@@ -344,20 +690,21 @@
 
     .common-section-container-{{ section.id }} .media-grid__item--testimonial .media-grid__text-card {
       justify-content: flex-start;
-      padding: 30px 20px 18px;
+      padding: 36px 22px 22px;
     }
 
     .common-section-container-{{ section.id }} .media-grid__item--testimonial .media-grid__text-card h3 {
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1.2;
+      font-weight: 600;
       text-align: left;
       text-transform: none;
     }
 
     .common-section-container-{{ section.id }} .media-grid__item--testimonial .media-grid__content {
       margin-top: 2px;
-      font-size: 14px;
-      line-height: 1.25;
+      font-size: 16px;
+      line-height: 1.3;
       text-align: left;
     }
 
@@ -366,22 +713,22 @@
     }
 
     .common-section-container-{{ section.id }} .media-grid__item--testimonial .media-grid__content p + p {
-      margin-top: 12px;
-      font-size: 16px;
-      line-height: 1.25;
+      margin-top: 18px;
+      font-size: 18px;
+      line-height: 1.35;
     }
 
     .common-section-container-{{ section.id }} .media-grid__socials {
       display: flex;
       align-items: center;
-      gap: 24px;
-      margin-top: 14px;
+      gap: 36px;
+      margin-top: 20px;
     }
 
     .common-section-container-{{ section.id }} .media-grid__socials span {
       display: inline-flex;
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
     }
 
     .common-section-container-{{ section.id }} .media-grid__social-icon {
@@ -392,20 +739,20 @@
 
     .common-section-container-{{ section.id }} .media-grid__close {
       position: absolute;
-      right: 18px;
-      bottom: 18px;
+      right: 22px;
+      bottom: 22px;
       display: block;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
     }
 
     .common-section-container-{{ section.id }} .media-grid__close::before,
     .common-section-container-{{ section.id }} .media-grid__close::after {
       content: "";
       position: absolute;
-      top: 10px;
+      top: 11px;
       left: 0;
-      width: 22px;
+      width: 24px;
       height: 2px;
       background: currentColor;
     }
@@ -418,6 +765,39 @@
       transform: rotate(-45deg);
     }
 
+    .common-section-container-{{ section.id }} .media-grid__flip-back {
+      padding: 24px 20px;
+    }
+
+    .common-section-container-{{ section.id }} .media-grid__flip-copy h3 {
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .common-section-container-{{ section.id }} .media-grid__flip-subtitle {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .common-section-container-{{ section.id }} .media-grid__flip-content {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .common-section-container-{{ section.id }} .media-grid__flip-close {
+      right: 18px;
+      bottom: 18px;
+      width: 24px;
+      height: 24px;
+    }
+
+    .common-section-container-{{ section.id }} .media-grid__flip-close::before,
+    .common-section-container-{{ section.id }} .media-grid__flip-close::after {
+      top: 11px;
+      width: 24px;
+    }
+
     .common-section-container-{{ section.id }} .media-grid__more {
       margin-top: -67px;
     }
@@ -427,6 +807,32 @@
       padding: 12px 32px;
       font-size: 18px;
     }
+
+    .media-grid-modal {
+      align-items: end;
+      padding: 12px;
+    }
+
+    .media-grid-modal__dialog {
+      width: 100%;
+      max-height: calc(100vh - 24px);
+      padding: 34px 20px 24px;
+      border-radius: 14px;
+    }
+
+    .media-grid-modal__dialog h2 {
+      padding-right: 36px;
+      font-size: 28px;
+    }
+
+    .media-grid-modal__close {
+      top: 16px;
+      right: 16px;
+    }
+
+    .media-grid-form__row {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
@@ -435,12 +841,79 @@
     var section = document.querySelector('.common-section-container-{{ section.id }}');
     if (!section) return;
 
-    var button = section.querySelector('[data-media-grid-more]');
-    if (!button) return;
+    var moreButton = section.querySelector('[data-media-grid-more]');
+    if (moreButton) {
+      moreButton.addEventListener('click', function () {
+        section.classList.add('media-grid-expanded');
+      });
+    }
 
-    button.addEventListener('click', function () {
-      section.classList.add('media-grid-expanded');
+    function setCardFlipped(card, shouldFlip) {
+      if (!card) return;
+      card.classList.toggle('is-flipped', shouldFlip);
+      var trigger = card.querySelector('.media-grid__flip-trigger');
+      var back = card.querySelector('.media-grid__flip-back');
+      if (trigger) trigger.setAttribute('aria-expanded', shouldFlip ? 'true' : 'false');
+      if (back) back.setAttribute('aria-hidden', shouldFlip ? 'false' : 'true');
+    }
+
+    section.addEventListener('click', function (event) {
+      var trigger = event.target.closest('.media-grid__flip-trigger');
+      if (trigger) {
+        var card = trigger.closest('[data-media-grid-flip]');
+        setCardFlipped(card, !card.classList.contains('is-flipped'));
+        return;
+      }
+
+      var close = event.target.closest('.media-grid__flip-close');
+      if (close) {
+        var closeCard = close.closest('[data-media-grid-flip]');
+        setCardFlipped(closeCard, false);
+        var frontTrigger = closeCard.querySelector('.media-grid__flip-trigger');
+        if (frontTrigger) frontTrigger.focus({ preventScroll: true });
+      }
     });
+
+    var modal = document.querySelector('.media-grid-modal[data-media-grid-modal="{{ section.id }}"]');
+    if (!modal) return;
+
+    var dialog = modal.querySelector('.media-grid-modal__dialog');
+    var lastOpener = null;
+
+    function openForm(opener) {
+      lastOpener = opener || null;
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('media-grid-modal-open');
+      window.requestAnimationFrame(function () {
+        var firstField = modal.querySelector('input:not([type="hidden"]), textarea, button');
+        (firstField || dialog).focus({ preventScroll: true });
+      });
+    }
+
+    function closeForm() {
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('media-grid-modal-open');
+      if (lastOpener) lastOpener.focus({ preventScroll: true });
+    }
+
+    section.querySelectorAll('[data-media-grid-form-open]').forEach(function (opener) {
+      opener.addEventListener('click', function () { openForm(opener); });
+    });
+
+    modal.querySelectorAll('[data-media-grid-form-close]').forEach(function (closer) {
+      closer.addEventListener('click', closeForm);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var flippedCard = section.querySelector('[data-media-grid-flip].is-flipped');
+      if (flippedCard) setCardFlipped(flippedCard, false);
+      if (!modal.hidden) closeForm();
+    });
+
+    if (modal.querySelector('[data-media-grid-form-success]')) openForm();
   })();
 </script>
 
@@ -680,6 +1153,30 @@
       "label": "View more link"
     },
     {
+      "type": "text",
+      "id": "form_title",
+      "label": "Story form title",
+      "default": "Tell your story"
+    },
+    {
+      "type": "richtext",
+      "id": "form_intro",
+      "label": "Story form introduction",
+      "default": "<p>Share your GlideZone story with us. Selected stories may be featured on our website and social channels.</p>"
+    },
+    {
+      "type": "text",
+      "id": "form_submit",
+      "label": "Story form submit label",
+      "default": "Submit story"
+    },
+    {
+      "type": "text",
+      "id": "form_success",
+      "label": "Story form success message",
+      "default": "Thank you! Your story has been submitted."
+    },
+    {
       "type": "color",
       "id": "view_more_bg",
       "label": "View more bg",
@@ -779,6 +1276,21 @@
           "type": "richtext",
           "id": "content",
           "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "flip_title",
+          "label": "Image back title"
+        },
+        {
+          "type": "text",
+          "id": "flip_subtitle",
+          "label": "Image back subtitle"
+        },
+        {
+          "type": "richtext",
+          "id": "flip_content",
+          "label": "Image back story"
         },
         {
           "type": "text",

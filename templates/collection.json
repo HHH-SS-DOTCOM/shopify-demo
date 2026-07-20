@@ -301,7 +301,7 @@
         "type_filters": "facets",
         "layout_filters": "sider",
         "layout": "t4s-container-wrap",
-        "cl_bg": "#ffffff",
+        "cl_bg": "#f8f8f8",
         "cl_bg_gradient": "",
         "mg": "80px,0,80px,0",
         "pd": "",

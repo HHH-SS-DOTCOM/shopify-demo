@@ -363,11 +363,15 @@ background-color:var(--color-active)!important
 .new-button {
   color: #000;
   background-color: #fff;
+  transition: all 0.2s linear;
 }
 .new-button:hover {
     color: #fff !important;
   background-color: red !important; 
-   
+}
+.new-button.terrain-product-card__button {
+  /* 过渡动画写在默认状态，控制hover变化平滑 */
+  transition: background-color 0.3s ease, color 0.3s ease !important;
 }
 .new-button-black {
   color: #fff;

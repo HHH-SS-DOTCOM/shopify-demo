@@ -101,16 +101,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0;
-      min-height: 38px;
-      margin: 0 0 32px;
+      gap: 16px;
+      min-height: 34px;
+      margin: 0 0 24px;
       padding: 0;
       border: 0;
       background: transparent;
     }
 
     .t4s_nt_se_{{ section.id }} .t4s-btn-filter-wrapper {
-      flex: 0 0 116px;
+      flex: 0 0 auto;
     }
 
     .t4s_nt_se_{{ section.id }} .t4s-dropdown__sortby {
@@ -118,38 +118,31 @@
       margin-left: auto;
     }
 
-    .t4s_nt_se_{{ section.id }} .t4s-btn-filter {
-      display: flex;
+    .t4s_nt_se_{{ section.id }} button.t4s-btn-filter {
+      display: inline-flex !important;
       align-items: center;
-      justify-content: flex-start;
-      width: 116px;
+      justify-content: center;
+      width: auto !important;
       min-width: 0 !important;
-      height: 38px;
-      min-height: 38px;
-      padding: 0 0 0 20px;
-     
-      background: transparent;
+      height: 34px;
+      min-height: 34px;
+      padding: 0 14px !important;
+      border: 1px solid rgba(0, 0, 0, 0.5) !important;
+      border-radius: 9999px !important;
+      background: #fff;
       color: #111;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 18px;
-      gap: 10px;
-      display: inline-flex;
-    padding: 10px 20px;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid;
-    border-radius: 9999px !important;
-    border: 1px solid rgba(0, 0, 0, 0.50) !important;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      gap: 6px;
     }
 
     .t4s_nt_se_{{ section.id }} .t4s-btn-filter .icon-box,
     .t4s_nt_se_{{ section.id }} .t4s-btn-filter .icon-box svg {
       display: block;
-      width: 18px !important;
-      height: 18px !important;
-      min-width: 18px;
+      width: 14px !important;
+      height: 14px !important;
+      min-width: 14px;
     }
 
     .t4s_nt_se_{{ section.id }} .t4s-dropdown-sortby-inner-box {
@@ -343,8 +336,10 @@
               {%- if show_filter %}
                 <button data-btn-as-a class="t4s_title__span t4s-btn-filter" data-drawer-delay data-drawer-options='{ "id":"{{ id_se }}#t4s-filter-hidden" }' aria-label="Show filters" >
                 
-                  <div class="icon-box">  
-                         {%- render 'icon' with 'filter', width: 16, height: 16, stroke_width: 1 -%}
+                  <div class="icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" role="presentation" focusable="false">
+                      <path d="M2.75 4.25h14.5l-5.7 6.42v4.08l-3.1 1.55v-5.63L2.75 4.25Z" fill="currentColor"/>
+                    </svg>
                   </div>
                       {{ 'collections.general.filter_button' | t }}</button>
               {% endif -%}

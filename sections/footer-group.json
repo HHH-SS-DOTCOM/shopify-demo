@@ -20,7 +20,7 @@
         "section_css": "",
         "show_border_top": true,
         "show_border_bottom": true,
-        "bg_color": "#f4f4f4",
+        "bg_color": "#f8f8f8",
         "section_height": "auto;auto;auto",
         "padding_top": "80;60;48",
         "padding_bottom": "80;60;48",
@@ -136,7 +136,7 @@
 "footer_socials": {
   "type": "html",
   "settings": {
-    "html_content": "<div style=\"margin-top:68px;\">\n<div style=\"font-weight:600;color:#000;margin-bottom:20px;\">Follow Us</div>\n<div style=\"display:flex;gap:32px;align-items:center;color:#000;justify-content:center;margin-bottom:16px;\">\n<a aria-label=\"Facebook\" href=\"https://www.facebook.com/\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M14 8.5h2V5h-2.6C10.5 5 9 6.7 9 9.5V12H7v3.5h2V22h4v-6.5h2.7l.5-3.5H13V9.8c0-.9.3-1.3 1-1.3Z\"></path></svg></a><a aria-label=\"Instagram\" href=\"https://www.instagram.com/\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"currentColor\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"#f7f7f7\"></circle><circle cx=\"17\" cy=\"7\" r=\"1.3\" fill=\"#f7f7f7\"></circle></svg></a><a aria-label=\"TikTok\" href=\"https://www.tiktok.com/\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M15.5 3c.4 2.4 1.8 3.8 4 4.1v3.5c-1.5 0-2.8-.4-4-1.2v6.1c0 3.5-2.2 5.5-5.3 5.5-2.8 0-5-2-5-4.8 0-3 2.3-5 5.4-5 .4 0 .7 0 1 .1V15c-.3-.1-.7-.2-1.1-.2-1.2 0-2 .7-2 1.7 0 .9.7 1.6 1.7 1.6 1.2 0 1.9-.7 1.9-2.2V3h3.4Z\"></path></svg></a>\n</div>\n<div style=\"display:flex;align-items:center;color:#000;justify-content:center;\">\n<a aria-label=\"Payment\" href=\"#\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z\"></path></svg></a>\n</div>\n</div>"
+    "html_content": "<div style=\"margin-top:68px;\">\n<div style=\"font-weight:600;color:#000;margin-bottom:20px;text-align:left;\">Follow Us</div>\n<div style=\"display:flex;gap:32px;align-items:center;color:#000;justify-content:flex-start;margin-bottom:16px;\">\n<a aria-label=\"Facebook\" href=\"https://www.facebook.com/\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M14 8.5h2V5h-2.6C10.5 5 9 6.7 9 9.5V12H7v3.5h2V22h4v-6.5h2.7l.5-3.5H13V9.8c0-.9.3-1.3 1-1.3Z\"></path></svg></a><a aria-label=\"Instagram\" href=\"https://www.instagram.com/\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"currentColor\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"#f7f7f7\"></circle><circle cx=\"17\" cy=\"7\" r=\"1.3\" fill=\"#f7f7f7\"></circle></svg></a><a aria-label=\"TikTok\" href=\"https://www.tiktok.com/\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M15.5 3c.4 2.4 1.8 3.8 4 4.1v3.5c-1.5 0-2.8-.4-4-1.2v6.1c0 3.5-2.2 5.5-5.3 5.5-2.8 0-5-2-5-4.8 0-3 2.3-5 5.4-5 .4 0 .7 0 1 .1V15c-.3-.1-.7-.2-1.1-.2-1.2 0-2 .7-2 1.7 0 .9.7 1.6 1.7 1.6 1.2 0 1.9-.7 1.9-2.2V3h3.4Z\"></path></svg></a>\n</div>\n<div style=\"font-weight:600;color:#000;margin-bottom:12px;text-align:left;\">Payment</div>\n<div style=\"display:flex;align-items:center;color:#000;justify-content:flex-start;\">\n<a aria-label=\"Payment\" href=\"#\" style=\"color:currentColor;line-height:0;\"><svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z\"></path></svg></a>\n</div>\n</div>"
   }
 },
         "footer_payments": {
@@ -189,7 +189,7 @@
         "link_active_cl": "#000000",
         "border_cl": "#e6e6e6",
         "layout": "t4s-container-wrap",
-        "cl_bg": "#f7f7f7",
+        "cl_bg": "#f8f8f8",
         "cl_bg_gradient": "",
         "mg": "",
         "pd": "82px,,80px,",

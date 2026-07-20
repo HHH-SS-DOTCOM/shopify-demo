@@ -93,7 +93,6 @@
   font-size: 16px;
   color: var(--t4s-dark-color);
   font-weight: 600;
-  text-transform: uppercase;
 }
 button.t4s-drawer__close {
   padding: 0;

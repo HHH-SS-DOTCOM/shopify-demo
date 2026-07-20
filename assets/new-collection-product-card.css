@@ -672,16 +672,23 @@ overflow: hidden;
 }
 
 .new-collection-product-card-2 .new-product-card-title {
-  display: -webkit-box;
-  min-height: 47px;
-  margin: 0 0 12px;
+  display: block;
+  min-height: 26px;
+  margin: 0 0 16px;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #000;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.3;
+}
+
+.new-collection-product-card-2 .new-product-card-title a {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .new-collection-product-card-2 .product-media-introduce {
@@ -820,9 +827,13 @@ overflow: hidden;
   }
 
   .t4s-main-collection-page .new-collection-product-card-2 .new-product-card-title {
-    min-height: 47px;
-    margin: 0 0 21px;
-    font-size: 18px;
+    display: block;
+    min-height: 26px;
+    margin: 0 0 16px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 20px;
     font-weight: 500;
     line-height: 1.3;
   }
@@ -1103,8 +1114,8 @@ overflow: hidden;
 
   .new-collection-product-card .new-product-card-title {
     margin-bottom: 14px;
-    font-size: 18px;
-    line-height: 23px;
+    font-size: 20px;
+    line-height: 26px;
   }
 
   .new-collection-product-card .product-media-introduce {
