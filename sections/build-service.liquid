@@ -1,0 +1,344 @@
+ 
+<section class="common-section-container common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+
+ 
+  <div class="common-service-container aos-animate common-service-container-{{section.id}}">
+
+  <div class="common-section-container-inner">
+
+    {%unless section.settings.full_width%}
+    <div class="page-width common-wrapper"> 
+    {%endunless%}
+ 
+<div class="common-service-outer">
+ 
+  {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+
+    <div class="common-header {%if section.settings.header_margin_bottom contains '-' %} has_low {%endif%} text-{{section.settings.header_text_align}} small--text-{{section.settings.header_mb_text_align}}">   
+      {%if section.settings.title!=blank%}
+      <h2 class="section-title common-title">
+          {{section.settings.title}}
+      </h2>
+     {%endif%}
+     {%if section.settings.subtitle!=blank%}
+     <div class="section-subtitle common-subtitle ">
+    {{section.settings.subtitle}}
+     </div>
+     {%endif%}
+     
+     </div>
+     {%endif%}
+  <div class="common-service-box">
+    
+  
+   {% for block in section.blocks %}
+
+   
+  <div class="    common-service-item common-service-item-{{block.id}}">
+    <div class="pfi-inner">  
+     {% if block.settings.url != blank %}
+      <a aria-label="{{shop.name}}" href="{{block.settings.url}}" class="common-service-item-link"></a>
+      {% endif %}
+    <div class="image-box">  
+      {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                     
+    
+</div>
+    <div class="text-box">
+
+    {%if block.settings.title!=blank%}
+    <h2 class="title-box  ">{{block.settings.title}}</h2>
+    {%endif%}
+   {%if block.settings.subtitle!=blank%}
+   <div class="subtitle-box  ">{{block.settings.subtitle}}</div>
+   {%endif%}
+  
+  </div>
+  
+  </div>
+  
+</div>
+
+  {% endfor %}
+ 
+</div>
+ 
+</div>
+
+{%unless section.settings.full_width%}
+</div> 
+{%endunless%}
+</div>
+<style>
+ .common-section-container-{{section.id}} .common-service-box .pfi-inner{
+  position: relative;
+  }
+  .common-section-container-{{section.id}}  .common-service-item-link{
+position: absolute;
+top: 0px;
+left: 0px;
+width: 100%;
+height: 100%;
+z-index: 1;
+}
+.common-section-container-{{section.id}}  .common-service-box{
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    color: {{section.settings.text_color}};
+  }
+  .common-section-container-{{section.id}} .common-service-box h4{
+  margin-bottom: 0px;
+ }
+ .common-section-container-{{section.id}} .common-service-box .pfi-inner{
+display:flex;
+justify-content: center;
+align-items:center;
+  }
+  .common-section-container-{{section.id}}  .common-service-item{
+    max-width: 25%;
+    flex: 1;
+    text-align: left;
+    padding: 0 15px;
+  }
+  .common-section-container-{{section.id}}  .common-service-item .image-box{
+  width: 44px;
+   margin-right:10px;
+  flex-shrink:0; 
+  }
+ 
+  .common-section-container-{{section.id}} .common-service-item .image-box img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }   
+  .common-section-container-{{section.id}} .common-service-item .text-box{
+  text-align: left;
+  }
+  .common-section-container-{{section.id}}  .common-service-item .title-box{
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .common-section-container-{{section.id}} .common-service-item .subtitle-box{
+   font-size:14px;
+   margin-top:4px;
+  }
+  @media screen and (max-width:767px){
+    .common-section-container-{{section.id}}{
+      --bg-color: transparent;
+    }
+    .common-section-container-{{section.id}}  .common-service-box{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .common-section-container-{{section.id}}  .common-service-item {
+      max-width: 100%!important;
+      width: 100%;
+      flex: unset;
+      padding: 0 5px;
+      background-color:#F6F9ED;
+      border-radius: 10px;
+      padding: 10px;
+  } 
+  .common-section-container-{{section.id}}  .common-service-item .text-box {
+    text-align: center;
+}
+.common-section-container-{{section.id}} .common-service-item .title-box {
+ min-height:28.8px;
+    font-size: 12px;
+}
+.common-section-container-{{section.id}} .common-service-item .subtitle-box {
+  font-size: 12px;
+}
+.common-section-container-{{section.id}}  .common-service-box .pfi-inner {
+    flex-direction: column;
+}
+.common-section-container-{{section.id}} .common-service-item .image-box{
+  width: 22px;
+  margin-bottom: 5px;
+  margin-right: 0px;
+}
+
+  }
+</style>
+
+</div>
+</section> 
+ 
+{% schema %}
+  {
+    "name": "Build service",
+    "class":"build-service-container",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          { 
+            "type": "color",
+            "id": "bg_color_mb",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } 
+      
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image" 
+        },
+      
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Url"
+    }
+        ]
+      }
+    ], 
+    "presets": [
+      {
+        "name": "Build service" 
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,518 @@
+<div class="common-section-container sustainability-big-image-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="sustainability-big-image-swiper-{{ section.id }} common-header-layout-{{ section.settings.header_layout }}">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+<div class="common-box-box">
+        <div class="sustainability-big-image-container-box ">
+              {%- for block in section.blocks -%}
+                <div class="sustainability-big-image-item">
+                  {% if   block.settings.subtitle != blank %}
+                    <div class="text-box">
+                   
+                      {% if block.settings.topsubtitle != blank %}
+                        <div class="topsubtitle-box">
+                          {{ block.settings.topsubtitle }}
+                        </div>
+                      {% endif %} 
+                       <div class="bottom-box">
+                        {% if block.settings.title != blank %}
+                          <div class="title-box">
+                            {{ block.settings.title }}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.subtitle != blank %}
+                          <div class="subtitle-box">
+                            {{ block.settings.subtitle }}
+                          </div>
+                        {% endif %}
+                      
+                        
+                     
+                    </div>
+                    </div>
+                  {% endif %}
+                  <div class="sustainability-big-image-meta">
+                    <div class="image-box">
+                   
+                        {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                    
+                    </div>
+                   
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+            </div>      
+</div>
+    </div>
+  </div>
+  <style>
+   
+    
+      .sustainability-big-image-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .sustainability-big-image-swiper-button-box{
+      margin-bottom:50px;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        } 
+       
+       
+        .common-section-container-{{section.id}} .common-header .sustainability-big-image-swiper-button{
+        position:relative;
+        left:unset;
+        right:unset;
+        top:unset;
+        right:unset;
+        transform:unset;
+    transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+        line-height: 0;
+        cursor:pointer;
+        width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 50px;
+    display: flex ;
+    color:#000;
+    justify-content: center;
+    align-items: center;
+}
+.common-section-container-{{section.id}} .common-header .sustainability-big-image-swiper-button.swiper-button-disabled{
+opacity:0.5;
+}
+.common-section-container-{{section.id}} .common-header .sustainability-big-image-swiper-button svg{
+transition: all 0.3s ease;
+}
+ 
+        .common-section-container-{{section.id}} .common-header .sustainability-big-image-swiper-button:not(.swiper-button-disabled):hover{
+        color:var(--color-black);
+        }
+       
+.common-section-container-{{section.id}} .common-header .sustainability-big-image-swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box{
+        width: 50%;
+        max-width: 762px;
+        display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+      }
+      .sustainability-big-image-swiper-container .text-inner-box{
+      max-width:560px;
+      margin:0px auto;
+      width:100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .topsubtitle-box{
+        font-size: 28px;
+        font-weight: 400;
+    }
+    .sustainability-big-image-swiper-container .sustainability-big-image-item .topsubtitle-box .tips{
+      color: #303031;
+      margin-top: 20px;
+      font-weight: 300;
+      font-size: 16px;
+    }
+    .sustainability-big-image-swiper-container .sustainability-big-image-item .bottom-box{
+      max-width: 530px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-line);
+    }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .title-box{
+        font-size: 40px;
+        color: #000;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item{
+        display: flex;
+        justify-content: space-between;
+      
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .title-box p{
+      margin-bottom:0px;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .top-subtitle{
+        color: #6B6969;
+        font-size: 16px;
+        margin-bottom: -5px;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .subtitle-box{
+        font-size: 14px;
+        color: #303031;
+        line-height: 1.4;
+        font-weight:400;
+        
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .btn{
+        font-size: 14px;
+        text-transform: uppercase;
+        color:#000;
+        margin-top: 67px;
+        transition: all 0.3s ease;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+    
+      .sustainability-big-image-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-meta{
+        width: 56%;
+        flex-shrink: 0;
+        max-width: 800px;
+      }
+     
+      @media (max-width: 767px) {
+        .sustainability-big-image-swiper-container .sustainability-big-image-meta .image-box{
+          width: 100%;
+        }
+        .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box {
+          line-height: 1.5;
+          width:100%;
+          margin-top: 0px;
+          margin-right: 0px;
+          aspect-ratio: unset;
+          border-radius: 0;
+          background: transparent;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .sustainability-big-image-meta{
+      margin-top:20px;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .bottom-box{
+      margin-top:20px;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .topsubtitle-box {
+        font-size: 15px;
+    }
+    .sustainability-big-image-swiper-container .sustainability-big-image-item .topsubtitle-box .tips {
+      font-size: 13px;
+  }
+        .sustainability-big-image-swiper-container .sustainability-big-image-meta{
+          flex-direction: column;
+          gap: 30px;
+        }
+        .common-section-container-{{section.id}} .common-header .sustainability-big-image-swiper-button{
+        color:#4d4d4f;
+      }
+ 
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+        gap:8px;
+        }
+        .sustainability-big-image-swiper-container .common-header{
+          margin-bottom: 23px!important;
+      }
+        .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .title-box {
+          font-size: 20px;
+          font-weight:600;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item{
+      background-color:#F6F9ED;
+      border-radius: 0px 0px 120px 0px;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .subtitle-box{
+        font-weight: 400;
+       font-size:13px;
+        min-height: 37px;
+        margin-top:0px;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .top-subtitle {
+        font-size: 13px;
+    }
+      .sustainability-big-image-swiper-container .text-inner-box{
+        padding: 40px 24px;
+      
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-meta{
+      width:100%;
+      }
+      .sustainability-big-image-swiper-container .sustainability-big-image-item .text-box .btn{
+        margin-top: 0px;
+      }
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+ 
+  .sustainability-big-image-swiper-container .sustainability-big-image-item{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+      }
+  </style>
+ <script>
+  $(document).ready(function(){
+  if($(window).width()<767){
+    $(".sustainability-big-image-swiper-container .sustainability-big-image-item .bottom-box").before($(".sustainability-big-image-meta"));
+  
+  }
+  })
+ </script>
+</div>
+
+{% schema %}
+  {
+    "name": "Sustainability big image",
+    "max_blocks":1,
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type":"select",
+            "id":"header_layout",
+            "label":"Button layout",
+            "default":"1",
+            "options":[
+                {
+                    "label":"Layout 1",
+                    "value":"1"
+                },
+                {
+                    "label":"Layout 2",
+                    "value":"2"
+                }
+            ]
+        },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "richtext",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+        {
+          "type": "html",
+          "id": "topsubtitle",
+          "label": "Topsubtitle"
+        },
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "html",
+          "id": "subtitle",
+          "label": "Subtitle"
+        } 
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Sustainability big image"
+      }
+    ]
+  }
+{% endschema %}

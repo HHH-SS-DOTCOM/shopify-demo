@@ -1,0 +1,383 @@
+<div class="common-section-container patents-of-pecron-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="patents-of-pecron-swiper-{{ section.id }}">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+<div class="common-box-box">
+  <div class="patents-of-pecron-container-box">
+  
+    {%- for block in section.blocks -%}
+ 
+  
+      <div class="patents-of-pecron-item ">
+        
+        <div class="patents-of-pecron-meta">
+       
+          <div class="text-box">      
+            {% if block.settings.title != blank %}
+              <div class="title-box">
+                {{ block.settings.title }}
+              </div>
+            {% endif %}
+            {% if block.settings.subtitle != blank %}
+              <div class="subtitle-box">
+                {{ block.settings.subtitle }}
+              </div>
+            {% endif %}
+       
+          
+          </div>
+          
+        </div>
+        
+      </div>
+  
+     
+  
+    {%- endfor -%}
+ 
+  </div>
+  
+            </div>
+          </div>        
+</div>
+    </div>
+    <style>
+    .patents-of-pecron-container-box{
+      display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 176px;
+    }
+    .patents-of-pecron-container-box .subtitle-box p{
+      margin-bottom:0px;
+    }
+    .patents-of-pecron-container-box .title-box{
+      font-size: 98px;
+      font-weight: 600;
+      color: var(--color-active);
+    }
+    .patents-of-pecron-meta .text-box{
+      display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap:15px;
+          text-align: center;
+    }
+    .patents-of-pecron-item{
+      position: relative;
+    }
+    .patents-of-pecron-item:not(:last-child)::after{
+      content: "";
+      width: 1px;
+      height: 100%;
+      background-color: var(--color-line);
+      position: absolute; 
+      right: -88px;
+      top:0px;
+    }
+    .patents-of-pecron-container-box .subtitle-box{
+      font-size:20px;
+    }
+
+    @media screen and  (max-width:1024px){
+    .patents-of-pecron-swiper-container .common-header .common-subtitle{
+    margin-top:32px;
+    }
+    .patents-of-pecron-swiper-container .common-header{
+    margin-bottom:55px;
+    }
+    .patents-of-pecron-container-box{
+    gap:95px;
+    }
+    .patents-of-pecron-container-box .title-box{
+    font-size:60px;
+    }
+    .patents-of-pecron-container-box .subtitle-box{
+    font-size:18px;
+    }
+    .patents-of-pecron-item:not(:last-child)::after{
+      right: -48px;
+    }
+    .patents-of-pecron-meta .text-box{
+    gap:0px;
+    }
+    }
+    @media screen and  (max-width:767px){
+    .patents-of-pecron-container-box{
+    gap: 30px;
+    }
+    .patents-of-pecron-container-box .title-box{
+    font-size:44px;
+    }
+    .patents-of-pecron-container-box .subtitle-box{
+    font-size:14px;
+    }
+    .patents-of-pecron-item:not(:last-child)::after {
+      right: -15px;
+  }
+    }
+     </style>
+     <script src="{{ 'countUp.min.js' | asset_url }}" defer></script>
+     <script>
+     
+       $(document).ready(function(){
+      
+     
+     
+       function setNumber() {
+         $(`.patents-of-pecron-container-box .title-box span`).each(function () {
+           var $el = $(this);
+           var endVal = parseFloat($el.data("target") || $el.text());
+     
+           // 使用 animateNumber 插件直接在 $el 上调用 animateNumber
+           $el.animateNumber(
+             {
+               number: endVal,
+               numberStep: function (now, tween) {
+                 $(tween.elem).text(Number.isInteger(now) ? now : now.toFixed(0));
+               }
+             },
+            1000 // 动画持续时间（ms）
+           );
+         });
+       }
+     
+       
+       $(window).scroll(function() {
+         var sectionTop = $(".common-section-container-{{section.id}}").offset().top-100;
+         var windowTop = $(window).scrollTop();
+         
+         if (windowTop >= sectionTop) {
+           if (!window.getAnExecuted) {
+            setNumber();
+             window.getAnExecuted = true;
+           }
+           $(window).off('scroll');
+         }
+       });
+     })
+     </script>
+  </div>
+ 
+ 
+ 
+{% schema %}
+  {
+    "name": "Patents of ecron",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "unit": "pre",
+          "default": 4
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+ 
+ 
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Subtitle"
+        } 
+        
+        ]
+      }
+    ],
+    "presets": [
+      { 
+            "name": "Patents of ecron"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,532 @@
+
+<div class="common-section-container common-say-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}" >
+    <div class="common-section-container-inner">
+       
+        <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+   
+    {%render "common-style",item:section,id:section.id%}
+   
+  
+  <div class="common-say-swiper-{{ section.id }} ">
+   
+    {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+    <div class="common-header {%if section.settings.header_margin_bottom contains '-' %} has_low {%endif%} text-{{section.settings.header_text_align}} small--text-{{section.settings.header_mb_text_align}}">   
+     <div class="common-header-left-box">
+      {%if section.settings.title!=blank%}
+        <h2 class="section-title common-title  do">
+            <span>
+              {{section.settings.title}}
+            </span>
+          
+        </h2>
+       {%endif%}
+       {%if section.settings.subtitle!=blank%}
+       <div class="section-subtitle common-subtitle "> 
+    {{section.settings.subtitle}}
+       </div>
+       {%endif%}
+     </div>
+     <div class="common-header-right-box">
+      <div class="common-say-swiper-button-prev-{{section.id}}   common-say-swiper-button   common-say-swiper-button-prev">
+        {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div> 
+        <div class="common-say-swiper-button-next-{{section.id}}    common-say-swiper-button   common-say-swiper-button-next">
+          {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div>
+     </div>
+     </div>
+     {%endif%}
+
+    
+     
+     
+  <div class="  common-say-swiper-swiper-container common-say-swiper-section-swiper-container  d0-1">
+   
+    <div class="common-say-swiper-button-box">
+      <div class="common-wrapper narrow">
+       
+      </div> 
+    </div>
+    
+    <div class="swiper-container swiper common-say-swiper-swiper-container common-say-swiper-swiper-container-{{section.id}}">
+      <div class="swiper-wrapper">
+          {%- for block in section.blocks -%}
+          <div   
+          class="common-say-item swiper-slide "
+         >
+          <div class="common-say-meta">
+         
+          <div class="text-box">
+          <div class="author-box">
+            {%- if block.settings.author_cover != blank -%}
+              <div class="author-cover-box">
+                {% render "image-element" ,pc_img:block.settings.author_cover,m_img:"",alt:block.settings.image.alt%}     
+              </div>
+              {%- endif -%}
+             
+            {%- if block.settings.author_name != blank -%}
+              <div class="author-info-box">      
+               <div class="author-name-box">{{ block.settings.author_name }}</div> 
+              
+   <div class="icon-box">
+     {%- render 'icon' with 'dui', width:15, height: 15, stroke_width: 1 -%}
+   </div>
+               </div>
+             {%- endif -%}
+             {%- if block.settings.age != blank -%}
+              <div class="age-box">{{ block.settings.age }}</div>
+              {%- endif -%}
+            </div>
+      
+            {%- if block.settings.content != blank -%}
+            <div class="content-box">{{ block.settings.content }}</div>
+            {%- endif -%}
+          </div>
+          
+       
+        
+          </div>
+          
+        </div>
+          {%- endfor -%}
+        </div>
+        
+        
+        
+       
+      </div>
+     
+      
+     
+  </div>
+   
+  </div>
+   
+  </div>
+     
+  </div>
+  <style>
+    .common-say-swiper-button-box-inner{
+      display: flex;
+          justify-content: flex-end;
+          gap: 20px;
+    }
+    .common-say-swiper-button-box{
+    margin-bottom:50px; 
+    }
+    .common-section-container-{{section.id}}{
+      --section-color:#541597;
+      }
+    .common-say-swiper-container .swiper-button-prev,
+      .common-say-swiper-container .swiper-button-next{
+        transition: transform 0.3s ease;
+        color:#ffffff;
+      }
+   
+      .common-say-swiper-container .swiper-button-prev:after,
+      .common-say-swiper-container  .swiper-container-rtl .swiper-button-next:after,
+      .common-say-swiper-container .swiper-button-next:after,
+      .common-say-swiper-container  .swiper-container-rtl .swiper-button-prev:after{
+      display:none;
+      }
+    
+        .common-say-swiper-button-prev svg{
+        transform:rotate(180deg);
+        }
+    .common-say-swiper-swiper-container{
+    position:relative;
+    }
+    .common-section-container-{{section.id}}{
+      --section-color:#541597;
+      }
+      .common-section-container-{{section.id}} .common-say-meta{
+     border-radius: 6px;
+     overflow: hidden;
+     background-color: #f9f9f9;
+    }
+    .common-section-container-{{section.id}} .common-say-meta .author-box{ 
+    
+   margin-bottom: 20px;
+    }
+    .common-section-container-{{section.id}} .common-say-meta .author-cover-box{ 
+    width:105px;
+    height:105px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 44px;
+    color: #000;
+    }
+    .common-section-container-{{section.id}} .common-header{
+      display: flex;
+          justify-content: space-between;
+          align-items: center;
+    }
+    .common-section-container-{{section.id}} .common-header .common-header-right-box{
+      display: flex;
+          justify-content: center;
+          align-items: center;
+    }
+    .common-section-container-{{section.id}} .common-header .common-say-swiper-button{
+    position:relative;
+    left:unset;
+    right:unset;
+    top:unset;
+    right:unset;
+    transform:unset;
+transition:all 0.3s ease;
+    line-height: 0;
+    cursor:pointer;
+    }
+    .common-section-container-{{section.id}} .common-header .common-say-swiper-button:hover{
+    color:var(--color-active);
+    }
+    .common-section-container-{{section.id}} .common-header .common-say-swiper-button-next{
+      margin-top: -3px;
+      margin-left: 18.5px;
+    }
+    .common-section-container-{{section.id}} .common-say-meta .text-box{
+      padding: 48px;
+      padding-bottom:71px;
+    }
+    .common-section-container-{{section.id}} .age-box{
+      line-height: 1.5;
+      margin-top: 18px;
+    }
+    .common-section-container-{{section.id}} .common-say-meta .stars-box{
+      color:#FDB021;
+    }
+    .common-section-container-{{section.id}} .common-say-meta .content-box{
+      font-size: 14px;
+      color: #7A7A7A;
+      margin-top: 201px;
+      line-height: 1.428;
+      min-height: 143px;
+      max-width: 92%;
+    }
+    .common-section-container-{{section.id}} .common-say-meta .content-box p{
+    margin-bottom:0px;
+    }
+    .common-section-container-{{section.id}} .author-info-box{
+      display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 500;
+    color:#000000;
+    }
+    
+    .swiper-button-prev:after, .swiper-container-rtl .swiper-button-next:after,
+    .swiper-button-next:after, .swiper-container-rtl .swiper-button-prev:after{
+    display:none;
+    }
+    .common-say-swiper-container .swiper-pagination-bullet{
+      width: 10px;
+      height: 10px;
+      background: #161616;
+      opacity: 0.5;
+      }
+      .common-say-swiper-container .swiper-pagination-bullet-active{
+        opacity: 1;
+      }
+      .common-say-swiper-container .swiper-scrollbar,
+      .common-say-swiper-container .swiper-scrollbar-drag{
+      display:block;
+      }
+      .common-say-swiper-container .swiper-scrollbar{
+        height: 2px;
+        background: #E9E9E9;
+        margin-top:25px;
+      }
+      .common-say-swiper-container .swiper-scrollbar-drag{
+      background: rgb(var(--color-button));
+      
+      }
+    @media screen and (max-width: 589px) {
+      .common-section-container-{{section.id}}  .common-say-meta{
+      background-color: #fff;
+      }
+      .common-section-container-{{section.id}} .common-section-container-inner{
+      padding:0px 18px;
+      }
+      .common-say-swiper-button-prev svg{
+        transform:rotate(180deg);
+        }
+      .common-say-swiper-button-prev{
+        left: 0 !important;
+        }
+        .common-say-swiper-button-next{
+        right: 0 !important;
+        }
+       
+          .common-section-container-{{section.id}} .common-say-meta .author-name-box{
+          font-size:18px;
+          }
+          .common-section-container-{{section.id}} .common-say-meta .content-box {
+          font-size:14px;
+  color:#161616;
+  min-height:112px;
+        }
+          .common-section-container-{{section.id}} .common-say-meta .content-box p{
+          margin:0px;
+  
+          }
+          .common-say-swiper-container .common-say-swiper-button {
+            width: 37px;
+            height: 37px;
+            background:rgba(0,0,0,0.3)
+          }
+          .common-say-swiper-container .common-say-swiper-button  svg{
+          width:16px;
+          }
+          .common-say-swiper-button-prev {
+            left: 0px !important;
+        }
+        .common-say-swiper-button-next {
+          right: 0px !important;
+      }
+          .common-say-swiper-button-box{
+            margin-bottom: 0px;
+            position: absolute;
+            transform: translateY(-50%);
+            top: 50%;
+            z-index: 2222;
+            width: 100%;
+          }
+          .common-say-swiper-swiper-container{
+            position: relative;
+          }
+          .common-say-swiper-swiper-container .common-wrapper{
+          padding:0px 10px;
+          }
+          .common-say-swiper-button-box-inner{
+            justify-content: space-between;
+          }
+    }
+  </style>
+   
+  <script>
+$(document).ready(function(){
+  
+    var newSaySwiper = new Swiper(".common-say-swiper-swiper-container-{{section.id}}", {
+      observer: true,
+      observeParents: true,
+      observeSlideChildren: true,
+      autoHeight: true,
+      slidesPerView: 3,
+      spaceBetween: 14,
+ 
+      navigation: {
+        nextEl: '.common-say-swiper-button-next-{{section.id}}',
+        prevEl: '.common-say-swiper-button-prev-{{section.id}}',
+      }, 
+       
+     loop: true,
+      breakpoints: {
+        320: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        589: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        999: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+        1200: {
+          slidesPerView: 3,
+          spaceBetween: 14,
+        }
+      },
+    });
+
+
+    setTimeout(function(){
+      newSaySwiper.update();
+    },1000)
+  })
+  </script>
+  
+  
+  </div>
+  
+  {% schema %}
+    {
+      "name": "Common say swiper",
+      "settings": [
+   
+        {
+          "type": "checkbox",
+          "id": "full_width",
+          "label": "Full page width",
+          "default": false
+        },
+           {
+              "type": "text",
+              "id": "section_css",
+              "label": "Section css"
+            },
+  { 
+              "type": "color",
+              "id": "bg_color",
+              "label": "Bg color"
+            },
+            {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+              "label": "Padding top",
+              "default":"50;40;20",
+              "info":"Unit:px    PC;Pad;Mb",
+            },
+            {
+              "type": "text",
+              "id": "padding_bottom",
+              "label": "Padding bottom",
+              "default":"50;40;20",
+              "info":"Unit:px    PC;Pad;Mb",
+            },
+            {
+              "type": "select",
+              "id": "header_text_align",
+              "label": "Header text alignment(pc)",
+              "default": "center",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                }
+              ]
+            },
+            {
+              "type": "select",
+              "id": "header_mb_text_align",
+              "label": "Header text alignment(mb)",
+              "default": "center",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "left"
+                },
+                {
+                  "value": "center",
+                  "label": "Center"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "header_margin_bottom",
+              "label": "Header margin bottom",
+              "default":"80",
+              "info":"unit:px"
+            }, 
+           
+            {
+              "type": "html",
+              "id": "title",
+              "label": "Title"
+            },
+            {
+              "type": "text",
+              "id": "title_size",
+              "label": "Title size",
+              "default":"36;30;24",
+             "info":"Unit:px    PC;Pad;Mb",
+            },
+      
+            { 
+              "type": "color",
+              "id": "title_color",
+              "label": "Title color",
+              "default": "#000"
+            },
+            {
+              "type": "html",
+              "id": "subtitle",
+              "label": "Subtitle"
+            },
+            {
+              "type": "text",
+              "id": "subtitle_size",
+              "label": "Subtitle size",
+              "default":"36;30;24",
+             "info":"Unit:px    PC;Pad;Mb",
+            }, 
+            { 
+              "type": "color",
+              "id": "subtitle_color",
+              "label": "Subtitle color",
+              "default": "#000"
+            } ,
+    
+      
+      {
+        "type": "text",
+        "id": "btn_label",
+        "label": "Button label",
+        "default":"Learn More"
+      },
+      {
+        "type": "url",
+        "id": "btn_link",
+        "label": "Button link"
+      }
+      ],
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Item",
+          "settings": [
+           
+          
+            {
+              "type": "image_picker",
+              "id": "author_cover",
+              "label": "Author Cover"
+            },
+            {
+              "type": "text",
+              "id": "author_name",
+              "label": "Author Name"
+            },
+            {
+              "type": "text",
+              "id": "age",
+              "label": "Age"
+            } ,
+            {
+              "type": "richtext",
+              "id": "content",
+              "label": "Content"
+            } 
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "Common say swiper" 
+        }
+      ]
+    }
+  {% endschema %}
+  

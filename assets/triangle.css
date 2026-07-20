@@ -1,0 +1,24 @@
+/* 倒等边三角形伪元素样式 */
+.triangle-down {
+    position: relative;
+}
+
+.triangle-down::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #000; /* 可以修改颜色 */
+}
+
+/* 使用示例 */
+/*
+<div class="triangle-down">
+    你的内容
+</div>
+*/

@@ -1,0 +1,258 @@
+
+{% if section.settings.show_section %}
+<section class="common-section-container common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {% if section.settings.show_sidebar %}
+  <div class="sidebar-popup-outer">
+  <div class="sidebar-popup">
+    <div class="sidebar-close-btn">
+      {%- render 'icon' with 'close', width: 9, height: 15, stroke_width: 1 -%}
+    </div>
+    <div class="sidebar-popup-inner">
+   {{ section.settings.sidebar_text }}
+    </div>
+  </div>
+</div>
+{% endif %}
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+        <div class="common-box-outer">
+          <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+            {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                </div>     
+         
+          <div class="common-box-box">
+      <div class="email-popup-box">
+        <div class="email-popup-inner-box">
+        
+        {{section.settings.code }} 
+        <div class="drawer-close-btn">
+          {%- render 'icon' with 'close', width: 20, height: 20, stroke_width: 1 -%}
+      </div>
+      </div>
+    </div>
+          </div>
+        </div>
+        <style>
+            
+        </style>
+        <script>
+           
+        </script>
+      </div>
+    </div>
+
+
+  
+
+  </div>
+  <style>
+    .sidebar-popup-outer{
+    
+      position: fixed;
+      right: 0px;
+      top: 50%;
+      transform: rotate(-90deg) translate(-50%, 140%);
+      padding: 5px 10px;
+      background: var(--color-primary);
+    color: #fff;
+    cursor: pointer;
+    z-index: 80;
+    }
+    .sidebar-close-btn{
+      position: absolute;
+      right: -9px;
+      top: -9px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    background: #000;
+    }
+    .common-box-container-common-email-popup{
+      display:none;
+ 
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000b3;
+      opacity: 1 !important;
+      animation: none !important;
+      cursor: pointer;
+      z-index: 4566;
+    }
+    .email-popup-box .klaviyo-form:empty+.drawer-close-btn{
+    display:none;
+    }
+    body:not(.template-index) .common-box-container-common-email-popup{
+    display:none!important;
+    }
+     .email-popup-box{
+      max-width:800px;
+      width:100%;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0px -2px 7px 1px rgba(0, 0, 0, 0.3);
+    }
+    .email-popup-inner-box{
+    position:relative;
+    }
+    .email-popup-inner-box form.klaviyo-form{
+      height: 600px;
+    }
+    .email-popup-box .drawer-close-btn{
+      position: absolute;
+    top: 22px;
+    right: 20px;
+    z-index: 2;
+      width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  }
+  .drawer-close-btn svg{
+  width:12px;
+  height:12px;
+  }
+ 
+  </style>
+  <script>
+    $(document).ready(function(){
+       
+      function setCookie(name, value, hours) {
+        var d = new Date();
+        d.setTime(d.getTime() + (hours*60*60*1000));
+        var expires = "expires="+ d.toUTCString();
+        document.cookie = name + "=" + value + ";" + expires + ";path=/";
+      }
+    
+      function getCookie(name) {
+        var cname = name + "=";
+        var decodedCookie = decodeURIComponent(document.cookie);
+        var ca = decodedCookie.split(';');
+        for(var i = 0; i <ca.length; i++) {
+          var c = ca[i];
+          while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+          }
+          if (c.indexOf(cname) == 0) {
+            return c.substring(cname.length, c.length);
+          }
+        }
+        return "";
+      }
+    
+ 
+        // 如果 cookie 不存在
+        if(getCookie('discount_popup_closed') != 'true'){
+          
+          let checkTime = 0;
+          let interval = 500; // 检测间隔 ms
+          let maxTime = 30000; // 最大检测时间 ms
+      
+          let timer = setInterval(function(){
+            checkTime += interval;
+      
+            if($('.common-box-container-common-email-popup .klaviyo-form').length > 0){
+              clearInterval(timer);
+      
+              // 显示 popup
+              $('.sidebar-popup-outer').fadeOut();
+              $('.common-box-container-common-email-popup').fadeIn();
+      
+             
+            }
+      
+            // 超过 30s 停止循环
+            if(checkTime >= maxTime){
+              clearInterval(timer);
+            }
+      
+          }, interval);
+      
+        }
+         // 关闭按钮绑定
+         $('.email-popup-box .drawer-close-btn').click(function(){
+          $('.common-box-container-common-email-popup').fadeOut();
+          $('.sidebar-popup-outer').fadeIn();
+          setCookie('discount_popup_closed','true', {{ section.settings.hide_hours }});
+        });
+
+        $(".sidebar-close-btn").click(function(){
+          $('.sidebar-popup-outer').fadeOut();
+        })
+        $(".sidebar-popup-inner").click(function(){
+          $('.sidebar-popup-outer').fadeOut();
+          $('.common-box-container-common-email-popup').fadeIn();
+        })
+      });
+      
+    
+  </script>
+</section>
+{%endif %}
+{% schema %}
+  {
+    "name": "Common email popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_section",
+        "label": "Show section?",
+         "default":true
+      },
+      {
+        "type": "textarea",
+        "id": "code",
+        "label": "Code" ,
+        "info":"仅在首页显示"
+      } ,
+      
+      {
+        "type": "range",
+        "id": "hide_hours",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "label": "Cookie time",
+        "info": "关闭后隔多久再显示，如果设置为零，则刷新页面后再显示",
+        "unit": "h",
+        "default": 0
+    },
+    {
+      "content": "Sidebar settings",
+      "type": "header" 
+    } ,
+    {
+      "type": "checkbox",
+      "id": "show_sidebar",
+      "label": "Show sidebar?",
+       "default":true
+    },
+    {
+      "type": "text",
+      "id": "sidebar_text",
+      "label": "Sidebar text"  
+    } 
+    ],
+    
+    "presets": [
+      {
+      "name": "Common email popup"
+      }
+    ]
+  }
+{% endschema %}

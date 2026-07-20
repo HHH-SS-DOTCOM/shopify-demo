@@ -1,0 +1,702 @@
+<section class="common-section-container tabbar-content common-container-support common-section-container-{{ section.id }} {% if section.settings.section_css contains "type-" %}lifestyle-type type-{{ section.settings.section_css | split:"type-" | last | handle }}{% else %}{{ section.settings.section_css }}{% endif %}">
+  {% render "common-style", item: section, id: section.id %}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+
+        <style>
+
+            .video-list-box ul{
+                padding-left: 0;
+
+            }
+            .video-list-box .tool-tip-trigger__content:before{
+                background-color: rgba(16, 16, 16, 0.28);
+            }
+            .video-list-box .tool-tip__close{
+                top:8vh;
+                right: 10vw;
+                background-color: rgba(217, 217, 217, 0.1);
+                border-radius: 50%;
+                width: 36px;
+                height: 36px;
+                padding: 0px;
+                box-sizing: border-box;
+            } 
+            .video-list-box .tool-tip__close svg{
+                width: 26px;
+                height: 26px;
+            }
+            .video-list-title{
+               display: flex; 
+               align-items: center;
+               justify-content: space-evenly;
+               font-size: 24px;
+               font-weight: 600;
+               color: var(--heading-color);
+               font-size: 16px;
+               margin-bottom: 0;
+               white-space: nowrap;
+        
+            }
+            .video-list-title li{
+                border-bottom: 2px solid transparent;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 16px;
+                line-height: 1.5;
+                padding-bottom: 20px;
+                flex: 1;
+                text-align: center;
+                white-space: nowrap;
+            }
+            .video-list-title li:hover{
+                color: var(--accent-color);
+                border-bottom: 2px solid var(--accent-color);
+            }
+            .video-list-title li.active{
+                color: var(--accent-color);
+                border-bottom: 2px solid var(--accent-color);
+            }
+            .video-list-content-box{
+                /* width: 100%; */
+
+            }
+            .video-list-content-box .search-box{
+                margin: 96px 0;
+                width: 548px;
+                height: 48px;
+                border-radius: 24px;
+                border: 1px solid #C5C8CA;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-right: 4px;
+            } 
+            .video-list-content-box .search-box input{
+                flex: 1;
+                height: 48px;
+                border: 1px solid transparent;
+                background: transparent !important;
+                font-size: 16px;
+                padding: 8px;
+                padding-left: 32px;
+            }
+            .video-list-content-box input:not([type=submit]):not([type=checkbox]):focus{
+                outline: none;
+                border-color: transparent !important;
+            }
+
+            .video-list-content-box .search-box .search-video-btn{
+                width: 166px;
+                height: 40px;
+                border-radius: 24px;
+                background-color: var(--accent-color);
+                color: #fff;
+                font-size: 16px;
+                font-weight: 500;
+            }
+            .video-list-item-content-box{
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            } 
+            .video-list-item-content-box.active{
+                display: flex;
+            }
+            
+            /* 内容 */
+            .video-list-content{
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                align-items: flex-start;
+                grid-gap: 24px;
+                width: 100%;
+            }
+            .video-list-content .video-list-item{
+                border-radius: 12px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+  
+            .video-show-more-btn{
+                display: none;
+                align-items: center;
+                justify-content: center;
+                gap: 17px;
+                color: var(--accent-color);
+                margin-top: 48px;
+                background: transparent;
+            }
+            .video-show-more-btn:hover{
+                background: transparent;
+                color: var(--accent-color);
+            }
+
+            .video-show-more-btn svg{
+                line-height: 0;
+                transition: all 0.3s ease-in-out;
+            }
+            .video-show-more-btn.active svg{
+                transform: rotate(180deg);
+            }
+
+            /* 视频 */
+            .video-list-content  .video-grid-meta{
+                border-radius:6px;
+                overflow:hidden;
+            
+            }
+           
+            .video-list-content .video-grid-meta .text-box{
+                padding: 24px 0;
+            }
+            .video-list-content .video-grid-meta .title-box{
+                color: var(--heading-color);
+                font-size:16px;
+                margin-top: 0px;
+                margin-bottom: 0px;
+                font-weight: 600;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                line-clamp: 3;
+            }
+            .video-list-content  .video-grid-meta .subtitle-box{
+                color: var(--heading-color);
+                font-size:14px;
+                margin-top:5px;
+            }
+            .video-list-content  .video-grid-meta .image-box{
+                cursor:pointer;
+                position: relative;
+            }
+            .video-list-content  .play-btn{
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 5;
+                width:106px;
+                height:106px;
+                display: flex;
+                background: #D9D9D9BF;
+                border-radius: 50px;
+                justify-content: center;
+                align-items: center;
+                color: var(--color-black);
+            }
+            
+            /* 点击后视频播放大小 */
+            .video-list-content .video-list-item .video-box{
+                width: 80vw;
+            }
+
+            .video-list-content .video-list-item .image-box img{
+                border-radius: 12px;
+            }
+     
+            /* ipad */
+            @media (max-width: 1024px) {
+                .video-list-box .tool-tip__close{
+                    top: 25vh;
+                }
+                .video-list-title{
+                    gap: 52px;
+                    overflow-x: scroll;
+                    -ms-overflow-style: none; /* IE 和 Edge */
+                    scrollbar-width: none; /* Firefox */
+                    border-bottom: 1px solid #F2F4F9;
+                }
+                .video-list-title::-webkit-scrollbar {
+                    display: none; /* Chrome, Safari 和 Opera */
+                }
+                .video-list-title li{
+                    font-size: 20px;
+                    font-weight: 500;
+                    line-height: 30px;
+                }
+                .video-list-content{
+                    grid-template-columns: repeat(2, 1fr);
+                    grid-gap: 12px;
+                }
+            
+
+                .video-list-content-box .search-box{
+                    margin: 45px 0;
+                    width: 480px;
+                }
+
+                .video-show-more-btn{
+                    color: #6E6E73;
+                    margin-top: 24px;
+                }
+                .video-show-more-btn svg{
+                    transform: rotate(-90deg);
+                }
+
+                .video-list-content  .video-grid-meta .title-box{
+                    font-size: 20px;
+                    font-weight: 400;
+                }
+                .video-list-content .video-grid-meta .text-box{
+                    padding: 24px 16px;
+                    background: #F8F8F8;
+                    border-radius: 0 0 12px 12px;
+                }
+
+                .video-list-content  .play-btn{
+                    width: 88px;
+                    height: 88px; 
+                }
+                .video-list-content  .play-btn svg{
+                    width:26px;
+                }
+                .video-list-content .video-list-item .image-box img{
+                    border-radius: 12px 12px 0 0;
+                }
+            }
+
+            /* mobile */
+            @media (max-width: 450px) {
+                .video-list-box .tool-tip__close{
+                    top: 30vh;
+                }
+                .video-list-title{
+                    gap: 16px;
+                }
+                .video-list-title li{
+                    font-size: 14px;
+                    font-weight: 600;
+                    line-height: 22px;
+                }
+                .video-list-content{
+                    grid-template-columns: repeat(1, 1fr);
+                    grid-gap: 11px;
+                }
+                .video-list-content-box .search-box{
+                    margin: 32px 0;
+                    width: 343px;
+                    height: 40px;
+                    padding-right: 2px;
+                }
+     
+                .video-list-content-box .search-box .search-video-btn{
+                    width: 97px;
+                    height: 36px;
+                    line-height: 1;
+                }
+                 .video-list-content  .video-grid-meta .title-box{
+                    font-size: 16px;
+                    font-weight: 500;
+                }
+                .video-list-content .video-grid-meta .text-box{
+                    padding: 16px;
+                    background: transparent;
+                }
+            }   
+            
+            .video-item-hide-box,
+            .video-item-hide{
+                display: none !important;
+            }
+            .show-more-btn{
+                display: flex;
+            }
+
+            /* 这个是item-content li的样式 */
+            .jingva-video-list-item-box{
+                display: none;
+            }
+        </style>
+
+        <div class="common-box-outer">
+          <div class="{% if section.settings.full_width %}common-wrapper{% endif %}">
+            {% render "common-header", 
+              title: section.settings.title, 
+              subtitle: section.settings.subtitle,
+              header_text_align: section.settings.header_text_align,
+              header_mb_text_align: section.settings.header_mb_text_align,
+              header_margin_bottom: section.settings.header_margin_bottom
+            %}
+          </div>     
+          <div class="common-box-box">
+             <!-- 代码写这里 -->
+            <div class="video-list-box">
+                <ul class="video-list-title">
+                    {% for block in section.blocks %}
+                        <li class="{% if forloop.first %}active {% endif %}">
+                            {{ block.settings.title }}
+                        </li >
+                    {% endfor %}
+                </ul>
+                
+                {% comment %} 文件列表 {% endcomment %}
+                <ul class="video-list-content-box">
+                    {% for block in section.blocks %}
+                    <li id="video-{{ block.settings.title | handle }}" class="video-list-item-content-box {% if forloop.first %}active {% endif %} ">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search Product Model">
+                            <button type="submit" class="search-video-btn">
+                                Search
+                            </button>
+                        </div>
+                        <ul class="video-list-content 2222 video-grid-item--{{ block.id }}">
+                            {% comment %} <li class="video-list-item">
+                                <img src="https://cdn.shopify.com/s/videos/1/0509/5263/4556/videos/Group_222.svg?v=1758177966" alt="video-icon">
+                                <p>F3000LFP<br>User Manual</p>
+                                <a href="#" class="download-btn">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20.2582 17.1581C21.9015 16.0025 22.6061 13.9151 21.9993 12C21.3926 10.0849 19.5345 9.0357 17.5256 9.03725H16.3651C15.6065 6.08065 13.1034 3.89786 10.071 3.5486C7.03862 3.19934 4.10487 4.7559 2.69392 7.46265C1.28297 10.1694 1.68699 13.4659 3.70984 15.7518" stroke="CurrentColor" stroke-width="2"/>
+                                        <path d="M12.0042 20.5L12 11.5" stroke="CurrentColor" stroke-width="2"/>
+                                        <path d="M15.1824 17.3181L12.0004 20.5001L8.81836 17.3181" stroke="CurrentColor" stroke-width="2"/>
+                                    </svg>
+                                    <span>Download</span>
+                                </a>
+                            </li>  {% endcomment %}
+                        </ul>
+                        <button type="button" class="video-show-more-btn">
+                           <span>VIEW MORE</span>
+                            <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 0.916748L6 5.91675L1 0.916748" stroke="CurrentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </li>
+                    {% endfor %}
+                </ul>
+                
+
+            </div>
+          </div>
+        </div>
+
+        <script>
+            // 加载完成后执行
+            document.addEventListener('DOMContentLoaded', () => {
+                
+                // 找到所有的jingva-video-list-item-box
+                const videoListItemsBox = document.querySelectorAll('.jingva-video-list-item-box');
+                // 遍历每个videoListItemsBox
+                videoListItemsBox.forEach((box) => {
+                    // 找到当前box对应的video-list-item-content-box
+                    let currentContentBox = document.querySelector(`#${box.getAttribute('aria-label')}`);
+                    let currentContentBoxUl = currentContentBox.querySelector('ul');
+
+                    // 显示当前box
+                    box.style.display = 'block';
+                    // 显示当前content-box并将box下的所有li添加到currentContentBox
+                    const boxLis = box.querySelectorAll('li');
+                    boxLis.forEach(li => {
+                        currentContentBoxUl.appendChild(li);
+                    });
+                });
+
+
+
+                const videoListTitle = document.querySelector('.video-list-title');
+                const videoListItems = document.querySelectorAll('.video-list-item');
+                const videoShowMoreBtn = document.querySelectorAll('.video-show-more-btn');
+                const videoListContentBox = document.querySelector('.video-list-content-box');
+                let currentShowvideoBox = videoListContentBox.querySelector('.active');
+                let currentShowNum = 8;
+                if (window.innerWidth > 1024) {
+                    currentShowNum = 8;
+                } else if (window.innerWidth <= 1024 && window.innerWidth > 450) {
+                    currentShowNum = 9;
+                } else {
+                    currentShowNum = 6;
+                }
+                
+                // 监听标题点击事件
+                videoListTitle.addEventListener('click', (e,index) => {
+                    if (e.target.tagName === 'LI') {
+                        // 找到点击的标题项的索引
+                        let index = Array.from(e.target.parentNode.children).indexOf(e.target);
+                        
+                        videoListTitle.querySelector('.active').classList.remove('active');
+                        e.target.classList.add('active');
+
+                        currentShowvideoBox.classList.remove('active');
+                        currentShowvideoBox = videoListContentBox.querySelectorAll(".video-list-item-content-box")[index];
+                        currentShowvideoBox.classList.add('active');
+                        
+                    }
+                })
+                // 监听更多按钮点击事件
+                videoShowMoreBtn.forEach((btn, index) => {
+                    btn.addEventListener('click', (e) => {
+                        // 只掉父级的active类
+                        let parent = btn.parentNode;
+                        let ul = parent.querySelector('ul');
+                        let videoItems = ul.querySelectorAll('.video-list-item');
+                        if (btn.classList.contains('active')) {
+                            btn.classList.remove('active');
+                            // toggle label to VIEW MORE when collapsing
+                            const label = btn.querySelector('span');
+                            if (label) label.textContent = 'VIEW MORE';
+                            // 根据当前显示数量隐藏多余的文件项
+                            videoItems.forEach((item, index) => {
+                                if (index < currentShowNum) {
+                                    item.classList.remove('video-item-hide');
+                                } else {
+                                    item.classList.add('video-item-hide');
+                                }
+                            });
+                        } else {
+                            btn.classList.add('active');
+                            // toggle label to VIEW LESS when expanding
+                            const label = btn.querySelector('span');
+                            if (label) label.textContent = 'VIEW LESS';
+                            ul.querySelectorAll('.video-item-hide').forEach(item => {
+                                item.classList.remove('video-item-hide');
+                            })
+                        }
+        
+                    })
+                })
+
+            
+                // 默认执行一次
+                function initShowNum() {
+                    const allvideoItemsBOx = videoListContentBox.querySelectorAll('.video-list-item-content-box');
+                    // 判斷allvideoItemsBOx是否超过currentShowNum 超过才显示按钮
+                    videoShowMoreBtn.forEach(btn => {
+                        let parent = btn.parentNode;
+                        let ul = parent.querySelector('ul');
+                        let videoItems = ul.querySelectorAll('.video-list-item');
+                        if (videoItems.length > currentShowNum) {
+                            btn.classList.add('show-more-btn');
+                        } else {
+                            btn.classList.remove('show-more-btn');
+                        }
+                        // reset toggle state and label to default collapsed
+                        btn.classList.remove('active');
+                        const label = btn.querySelector('span');
+                        if (label) label.textContent = 'VIEW MORE';
+                    })
+                    allvideoItemsBOx.forEach((item, index) => {
+                        item.querySelectorAll('.video-list-item').forEach((item, index) => {
+                            if (index < currentShowNum) {
+                                item.classList.remove('video-item-hide');
+                            } else {
+                                item.classList.add('video-item-hide');
+                            }
+                        })
+                    });
+                }
+                initShowNum();
+
+                // 搜索按钮
+                const searchvideoBtn = document.querySelectorAll('.search-video-btn');
+                searchvideoBtn.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        let searchText = btn.parentNode.querySelector('input').value.trim().toLowerCase();
+                        if (searchText !== '') {
+                            let showNum = 0;
+                            currentShowvideoBox.querySelectorAll('.video-list-item').forEach(item => {
+                                let videoName = item.querySelector('.text-box h2').textContent.toLowerCase();
+                                if (videoName.includes(searchText)) {
+                                    item.classList.remove('video-item-hide');
+                                    showNum++;
+                                } else {
+                                    item.classList.add('video-item-hide');
+                                }
+                            })
+                            
+                            // 判斷allvideoItemsBOx是否超过currentShowNum 超过才显示按钮
+                            if (showNum > currentShowNum) {
+                                currentShowvideoBox.querySelector('.show-more-btn').classList.add('show-more-btn');
+                            } else {
+                                currentShowvideoBox.querySelector('.show-more-btn').classList.remove('show-more-btn');
+                            }
+                            
+                        } else {
+                           initShowNum();
+                        }
+                    })
+                })
+
+                // 监听尺寸变化
+                window.addEventListener('resize', () => {
+                    // 根据窗口宽度设置当前显示数量并初始化显示
+                    if (window.innerWidth > 1024) {
+                        currentShowNum = 8;
+                        initShowNum();
+                    } else if (window.innerWidth <= 1024 && window.innerWidth > 450) {
+                        currentShowNum = 9;
+                        initShowNum();
+                    } else {
+                        currentShowNum = 6;
+                        initShowNum();
+                    }
+
+                })
+
+
+            })
+
+
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Jingva video list",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "50;40;20",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "50;40;20",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "80",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Jingva video list"
+    }
+  ]
+}
+{% endschema %}

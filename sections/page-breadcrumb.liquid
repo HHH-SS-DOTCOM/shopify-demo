@@ -1,0 +1,98 @@
+{{ 'breadcrumbs.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign se_stts = section.settings
+  assign ck_next_pr = false
+  if se_stts.back_next_pr and collection != blank 
+  assign ck_next_pr = true 
+  endif -%} 
+  <div class="breadcrumb_pr_wrap" style="--cl_bg:{{ se_stts.cl_bg }};--cl_link:{{ se_stts.cl_link }}">
+    <div class="t4s-container">
+      <div class="t4s-row t4s-align-items-center">
+        <div class="t4s-col t4s-col-item">
+          <nav class="t4s-pr-breadcrumb">
+            <a aria-label="{{shop.name}}" href="{{ routes.root_url }}" class="t4s-dib">{{ 'products.breadcrumb.home' | t }}</a>
+     
+            {% if section.settings.title !=blank%}
+               {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                <a aria-label="{{shop.name}}" href="{{ section.settings.url }}" class="t4s-dib">{{ section.settings.title }}</a>
+            {% endif %}
+             {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              <span>{{ page.title }}</span>
+   
+          </nav>
+        </div>
+  
+      
+      </div>
+    </div>
+    <style>
+      .t4s-pr-breadcrumb{
+        display: flex;
+            align-items: center;
+      }
+      .t4s-pr-breadcrumb svg{
+      top:0px;
+      margin: 0 8px;
+      }
+      @media screen and (max-width:1400px){
+        .t4s-pr-breadcrumb{
+        font-size:14px;
+        }
+      }
+    </style>
+  </div>
+  
+{%- schema -%}
+  {
+    "name": "Page breadcrumb",
+    "class": "t4s-section t4s-pr_breadcrumbs",
+    "settings": [
+      {
+        "type": "header", 
+        "content": "+ Breadcrumb"
+      },
+      {
+        "type": "checkbox",
+        "id": "back_next_pr",
+        "label": "Show prev\/next product button",
+        "default": true
+      },
+	  {
+        "type": "color",
+        "id": "cl_bg",
+        "label": "Background color",
+		"default":"#f6f6f6"
+      },
+	  {
+        "type": "color",
+        "id": "cl_link",
+        "label": "Breadcrumb color",
+        "default": "#222"
+      },
+      {
+        "type": "header", 
+        "content": "+ Settings"
+      },
+      {
+        "type": "url",
+        "id": "url",
+        "label": "Url" 
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title" 
+      }
+    ],
+    "presets": [
+      {
+      "name": "Page breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "#f6f6f6",
+        "cl_link": "#222"
+      }
+    }
+    ]
+  }
+{%- endschema -%}

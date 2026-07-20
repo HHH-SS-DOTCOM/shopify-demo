@@ -1,0 +1,96 @@
+{%- comment -%}
+Reusable optimized picture snippet
+Params:
+- pc_img: required, main desktop image object
+- m_img: optional, mobile image object
+- alt: optional, alt text
+- class: optional, extra wrapper class
+- loading: optional, default "lazy"
+- fetchpriority: optional, default "auto"
+{%- endcomment -%}
+{%- assign img_loading = loading | default: 'lazy' -%}
+{%- assign img_priority = fetchpriority | default: 'auto' -%}
+{%- assign aspect_ratio_set = 1 | divided_by: pc_img.aspect_ratio | times: 100 -%}
+{%- if pad_img != blank -%}
+  {%- assign aspect_ratio_set_pad = 1 | divided_by: pad_img.aspect_ratio | times: 100 -%}
+{%- endif -%}
+{%- if m_img != blank -%}
+  {%- assign aspect_ratio_set_mb = 1 | divided_by: m_img.aspect_ratio | times: 100 -%}
+  {% if aspect_ratio_mb != blank %}  
+{%- assign aspect_ratio_set_mb = aspect_ratio_mb -%}
+{% endif %}
+{%- endif -%}
+{% if aspect_ratio_pc != blank %}  
+{%- assign aspect_ratio_set = aspect_ratio_pc -%}
+
+{%- if pad_img != blank -%}
+{% if aspect_ratio_pad != blank %}  
+{%- assign aspect_ratio_set_pad = aspect_ratio_pad -%}
+{% else %}
+  {%- assign aspect_ratio_set_pad = aspect_ratio_pc -%}
+{% endif %}
+{% endif %}
+
+
+{% endif %}
+
+{%- assign img_name = pc_img | img_url: 'master'|append:id -%}
+{%- assign img_handle = img_name | handle -%}
+
+<div class="feature-row__image-wrapper feature-row__image-wrapper-{{ img_handle  }} {{ class }}">
+  {% style %}
+    .feature-row__image-wrapper-{{ img_handle }} {
+      --aspect-ratio: {{ aspect_ratio_set }}%;
+    }
+     {% if pad_img != blank %}
+    @media (min-width: 768px) and (max-width: 1024px)  { 
+      .feature-row__image-wrapper-{{ img_handle }} {
+        --aspect-ratio: {{ aspect_ratio_set_pad }}%;
+      }
+    }
+       {% endif %}
+    {% if m_img != blank %}
+    @media (max-width: 767px) { 
+      .feature-row__image-wrapper-{{ img_handle }} {
+        --aspect-ratio: {{ aspect_ratio_set_mb }}%;
+      }
+    }
+    {% endif %}
+    .feature-row__image-wrapper div[data-image-loading-animation] {
+      padding-top: var(--aspect-ratio);
+    }
+  {% endstyle %}
+
+  <div data-image-loading-animation>
+    <div class="feature-row__image">
+      <picture>
+        {% if m_img != blank %}
+          <source
+            srcset="{{ m_img | image_url: width: 420 }}"
+            media="(max-width: 420px)">
+          <source
+            srcset="{{ m_img | image_url: width: 750 }}"
+            media="(max-width: 767px)">
+        {% endif %}
+        {% if pad_img != blank %}
+        <source
+          srcset="{{ pad_img | image_url: width: 1160 }}"
+          media="(max-width: 1024px)">
+        {% endif %}
+        <img
+          src="{{ pc_img | image_url: width: 2400 }}"
+          srcset="
+            {{ pc_img | image_url: width: 800 }} 800w,
+            {{ pc_img | image_url: width: 1200 }} 1200w,
+            {{ pc_img | image_url: width: 1600 }} 1600w,
+            {{ pc_img | image_url: width: 2400 }} 2400w"
+          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 1000px, 1335px"
+          width="{{ pc_img.width }}"
+          height="{{ pc_img.height }}"
+          alt="{{ alt | escape }}"
+          loading="{{ img_loading }}"
+          fetchpriority="{{ img_priority }}">
+      </picture>
+    </div>
+  </div>
+</div>

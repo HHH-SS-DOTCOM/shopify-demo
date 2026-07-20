@@ -1,0 +1,521 @@
+
+<section class="common-section-container about-us-video-container common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+        <div class="common-box-outer">
+          <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+            {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                </div>     
+          <div class="common-box-box">
+            <div class="about-us-video-box">
+              <!-- 视频/YouTube 播放器容器 -->
+              <div class="plyr__video-embed about-us-video-player" id="about-us-video-{{ section.id }}">
+                {% if section.settings.use_cover %}
+                  <!-- 封面层 -->
+                  <div class="video-cover" id="video-cover-{{ section.id }}">
+                   <div class="image-box">
+                    {% render "image-element" ,id:section.id,pc_img:section.settings.image,pad_img:section.settings.image_pad,m_img:section.settings.image_mb ,alt:section.settings.image.alt%}     
+                   </div>
+                    <button class="video-play-btn" aria-label="Play video">
+                      {%- render 'icon' with 'play-video', width: 32, height: 32, stroke_width: 1 -%}
+                    </button>
+                  </div>
+                {% endif %}
+
+                {% comment %} 
+                问题分析：
+                1. 你的视频有两种类型：YouTube 和本地 video。
+                2. 你的视频容器（plyr-container）在 use_cover 为 true 时是隐藏的，只有点击封面才显示。
+                3. 你点击的是 .video-play-btn 按钮，但 JS 只监听了 $cover 的 click，没有监听按钮。
+                4. Plyr 初始化时只对本地 video 有效，对 YouTube 需要用 iframe API，不能直接 play()。
+                5. 你的视频容器 plyr__video-embed 里 YouTube 的 iframe 没有 id="plyr-{{ section.id }}"，导致 Plyr 初始化找不到元素。
+
+                解决方案：
+                - 让按钮和封面都能触发播放。
+                - Plyr 初始化时，YouTube 用 document.getElementById('player-{{section.id}}')，本地 video 用 $('#plyr-{{ section.id }}')。
+                - YouTube 不能直接 play()，只能显示容器，自动播放靠 allow="autoplay" 和 URL 参数。
+                - 本地 video 可以直接 play()。
+                - plyr-container 默认 style="display:none"（有封面时），否则 display:block。
+
+                {% endcomment %}
+                <!-- Plyr 容器 -->
+                <div class="plyr-container plyr-container-{{section.id}}" style="{% if section.settings.use_cover %}display:none{% else %}display:block{% endif %}">
+                  {% case section.settings.media_type %}
+                    {% when 'youtube_video' %}
+                      {% assign youtube_id = section.settings.youtube.id %}
+                      <div class="plyr__video-embed" id="player-{{section.id}}" {% if section.settings.image != blank %}
+                        style="background-image: url('{{ section.settings.image | img_url: 'master' }}'); background-size: cover;"
+                      {% endif %}>
+                        <iframe
+                          id="plyr-{{ section.id }}"
+                          src="https://www.youtube.com/embed/{{youtube_id}}?origin=https://plyr.io&iv_load_policy=3&modestbranding=1&playsinline=1&showinfo=0&rel=0&enablejsapi=1{% if section.settings.image != blank %}&controls=0{% endif %}&autoplay=0"
+                          allowfullscreen
+                          allowtransparency
+                          allow="autoplay"
+                        ></iframe>
+                      </div>
+                    {% when 'video' %}
+                      <video id="plyr-{{ section.id }}" playsinline controls poster="{% if section.settings.image %}{{ section.settings.image | image_url: width:768 }}{% endif %}">
+                        <source src="{{ section.settings.video_url }}" type="video/mp4">
+                        {% if section.settings.video_url_mb %}
+                          <source src="{{ section.settings.video_url_mb }}" media="(max-width:767px)" type="video/mp4">
+                        {% endif %}
+                        您的浏览器不支持视频播放。
+                      </video>
+                  {% endcase %}
+                </div>
+              </div>
+
+              <script>
+                // 说明：YouTube 播放器的 log_event 报错是因为广告拦截器阻止了 YouTube 的统计请求，这不是代码 bug，不影响视频播放。
+                // 但为避免误会，这里加注释说明，并确保点击播放逻辑无误。
+                $(function() {
+                  var sectionId = 'about-us-video-{{ section.id }}';
+                  var coverId = 'video-cover-{{ section.id }}';
+                  var plyrClass = 'plyr-container-{{section.id}}';
+                  var $cover = $('#' + coverId);
+                  var $plyrContainer = $('.' + plyrClass);
+                  var $container = $('#' + sectionId);
+                  var $playBtn = $cover.find('.video-play-btn');
+                  if ($container.length === 0) return;
+
+                  var mediaType = '{{ section.settings.media_type }}';
+
+                  // Plyr 初始化
+                  var player;
+                  try {
+                    if (mediaType === 'video') {
+                      var videoEl = $("#plyr-{{ section.id }}")[0];
+                      if (videoEl) {
+                        player = new Plyr(videoEl, {
+                          controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],
+                          hideControls: false,
+                          clickToPlay: true,
+                          resetOnEnd: true
+                        });
+                      }
+                    } else if (mediaType === 'youtube_video') {
+                      var playerEl = document.getElementById('player-{{section.id}}');
+                      if (playerEl) {
+                        player = new Plyr(playerEl, {
+                          controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],
+                          hideControls: false,
+                          clickToPlay: true,
+                          resetOnEnd: true,
+                          youtube: { noCookie: true }, // 可选，用于使用 youtube-nocookie.com
+                        });
+                      }
+                    }
+                  } catch (e) {
+                    console.log('Plyr initialization error:', e);
+                  }
+
+                  // 点击封面或按钮播放
+                  function showAndPlay() {
+                    $cover.addClass("playing-box");
+                    $plyrContainer.show();
+                    
+                    if (!player) {
+                      console.log('Player not initialized');
+                      return;
+                    }
+
+                    if (mediaType === 'video') {
+                      // 本地视频直接播放
+                      try {
+                        var playPromise = player.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                          playPromise.catch(function(error) {
+                            console.log('Video play error:', error);
+                          });
+                        }
+                      } catch (e) {
+                        console.log('Video play exception:', e);
+                      }
+                    } else if (mediaType === 'youtube_video') {
+                      // YouTube 视频需要等待 iframe 加载完成
+                      setTimeout(function() {
+                        try {
+                          var playPromise = player.play();
+                          if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(function(error) {
+                              console.log('YouTube play error:', error);
+                            });
+                          }
+                        } catch (e) {
+                          console.log('YouTube play exception:', e);
+                        }
+                      }, 500);
+                    }
+                  }
+
+                  if ($cover.length) {
+                    // 监听整个封面的点击
+                    $cover.on('click', function(e) {
+                      showAndPlay();
+                    });
+                    // 单独监听按钮的点击（确保点击按钮内的任何元素都能触发）
+                    $playBtn.on('click', function(e) {
+                      e.stopPropagation();
+                      showAndPlay();
+                    });
+                  }
+                });
+              </script>
+ 
+            </div>
+          </div>
+        </div>
+        <style>
+            /* 播放器外层 */
+            .about-us-video-player {
+              position: relative;
+              width: 100%;
+              max-width: {% if section.settings.large %}1920px{% else %}1200px{% endif %};
+              margin: 0 auto;
+              border-radius: 12px;
+              overflow: hidden;
+              background: #000;
+              aspect-ratio: unset;
+            }
+            .about-us-video-player .image-box{
+             width:100%;
+             height:100%;   
+              transform: scale(1.02);
+            }
+            /* 封面层 */
+            .common-section-container-{{section.id}}  .video-cover {
+ 
+              inset: 0;
+              cursor: pointer;
+              z-index: 2;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: rgba(0,0,0,0.15);
+              transition: opacity 0.3s, background 0.3s;
+            }
+            .common-section-container-{{section.id}}  .video-cover.playing-box {
+              opacity: 0;
+              pointer-events: none;
+            }
+            .common-section-container-{{section.id}}  .video-cover:hover {
+              background: rgba(0,0,0,0.25);
+            }
+            .common-section-container-{{section.id}}  .video-cover picture,
+            .common-section-container-{{section.id}}  .video-cover img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
+            }
+            /* 播放按钮 */
+            .common-section-container-{{section.id}} .video-play-btn {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              background: rgba(255, 255, 255, 0.5);
+              border: none;
+              border-radius: 50%;
+              padding: 0;
+              cursor: pointer;
+              transition: transform .3s, background .3s;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 100px;
+              height: 100px;
+            }
+           .common-section-container-{{section.id}} .video-play-btn:hover {
+              background: rgba(255, 255, 255, 1);
+              }
+              .common-section-container-{{section.id}} .video-play-btn svg {
+              width: 32px;
+              height: 32px;
+              display: block;
+              color:#000;
+              transform: translateX(3px);
+            }
+            /* Plyr 容器 */
+            .common-section-container-{{section.id}} .plyr-container {
+              display: none;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+            }
+            .common-section-container-{{section.id}} .plyr-container .plyr--video{
+              height: 100%;
+              width: 100%;
+            }
+            
+            .about-us-video-container .common-header .common-subtitle{
+              max-width: 840px;
+              margin: 32px auto 0;
+              line-height: 1.7;
+            }
+            .about-us-video-container .common-header{
+            position:relative;
+            z-index:1;
+            }
+            .about-us-video-container .common-header::before{
+              width: 136px;
+              height: 93px;
+              position: absolute;
+              top: 50px;
+              left: 0px;
+            content:"";
+            background-image:url(https://cdn.shopify.com/s/files/1/0509/5263/4556/files/Group_2.svg?v=1759976267) ;
+            }
+            .about-us-video-container .common-header::after{
+              width: 136px;
+              height: 93px;
+              position: absolute;
+              bottom: -50px;
+              right: 0px;
+              content:"";
+              background-image:url(https://cdn.shopify.com/s/files/1/0509/5263/4556/files/Group_3.svg?v=1759976268) ;
+              }
+
+              @media screen and (max-width: 1024px) {
+                .about-us-video-container .common-header .common-subtitle{
+                  margin: 22px auto 0;
+                }
+                .about-us-video-container .common-header::before,
+                .about-us-video-container .common-header::after{
+                display:none;
+                }
+                .about-us-video-container .common-header{
+                margin-bottom:48px!important;
+                }
+                .common-section-container-{{section.id}} .video-play-btn{
+                width:73px;
+                height:73px;
+                }
+                .common-section-container-{{section.id}} .video-play-btn svg {
+                  width: 25px;
+                  height: 25px;
+                }
+              }
+              @media screen and (max-width: 767px) {
+                .about-us-video-container .common-header{
+                  margin-bottom:36px!important;
+                  }
+              }
+        </style>
+        <script>
+           
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+       "name": "About us video" ,
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+  {
+            "type": "header",
+            "content": "Media settings"
+        },
+            {
+          "type":"checkbox",
+          "id":"use_cover",
+          "label":"Enable cover",
+          "default":true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cover",
+          "info": "Size: 1920px*980px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_pad",
+          "label": "Cover for pad",
+          "info": "Size: 1200px*980px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Cover for mb",
+          "info": "Size: 768**980px"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media type",
+          "default": "youtube_video",
+          "options": [
+            {
+              "value": "video",
+              "label": "Video"
+            },
+            {
+              "value": "youtube_video",
+              "label": "Youtube Video"
+            }
+          ]
+        },
+        
+        {
+          "type": "video",
+          "id": "video_url",
+          "label": "Upload file",
+          "info": "File video link from uploaded files. File size is smaller 4 mb recommended"
+        },
+        {
+          "type": "video",
+          "id": "video_url_mb",
+          "label": "Upload file for mb",
+          "info": "File video link from uploaded files. File size is smaller 4 mb recommended"
+        },
+        {
+          "id": "youtube",
+          "type": "video_url",
+          "label": "Youtube url",
+          "accept": ["youtube","vimeo"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+      }
+   
+
+    ],
+
+    "presets": [
+      {
+        "name": "About us video" 
+      }
+    ]
+  }
+{% endschema %}

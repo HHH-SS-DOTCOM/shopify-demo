@@ -1,0 +1,324 @@
+<div class="common-section-container  common-section-container-{{section.id}} {{section.settings.section_css}}" >
+ <style>
+      .user-manual-box .image-box{
+  width:48px;
+  }
+ .user-manual-box .item-left-box{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:16px;
+  }
+  .user-manual-box .new-button{
+  font-size: 16px;
+    padding: 8px 16px;
+    color: #fff;
+    border-radius: 50px;
+    gap: 5px;
+  }
+    .user-manual-box .item{
+        display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+      .user-manual-box .item+.item{
+      margin-top:24px;
+      }
+           .user-manual-box .item-right-box{
+      flex-shrink: 0;
+      }
+
+         @media (max-width: 1024px) {
+      
+       
+        .user-manual-box .new-button span{
+        display:none;
+        }
+        .user-manual-box .image-box {
+           width: 60px;
+    flex-shrink: 0;
+}
+.user-manual-box .item-left-box {
+    gap: 12px;
+    font-size: 20px;
+        padding-right: 10px;
+}
+.user-manual-box{
+margin-top:24px;
+}
+        .user-manual-box .item-right-box{
+        line-height:0;
+        }
+            .user-manual-box .new-button{
+            padding: 0px;
+    color: var(--color-active);
+    border-radius: unset;
+    background: transparent;
+    gap: 0px;
+        }
+      }
+      @media (max-width:767px) {
+      
+       
+        .user-manual-box .new-button span{
+        display:none;
+        }
+        .user-manual-box .image-box {
+    width: 40px;
+    flex-shrink: 0;
+}
+.user-manual-box .item-left-box {
+    gap: 12px;
+    font-size: 14px;
+        padding-right: 10px;
+}
+.user-manual-box{
+margin-top:24px;
+}
+        .user-manual-box .item-right-box{
+        line-height:0;
+        }
+            .user-manual-box .new-button{
+            padding: 0px;
+    color: var(--color-active);
+    border-radius: unset;
+    background: transparent;
+    gap: 0px;
+        }
+      }
+ </style>
+  <div class="common-section-container-inner ">
+        <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.narrow%}narrow{%endif%} ">
+    {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+  <div class="user-manual-container user-manual-container-{{section.id}}">
+  <div class="common-section-container-inner">
+<div class="user-manual-outer">
+ {% render "common-header",class:"bg-common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+  <div class="user-manual-box">
+<div class="item-box">   
+    {%for block in section.blocks%}
+    <div class="item ">
+       <div class="item-left-box">
+<div class="image-box">
+      {% render "image-element",pc_img:block.settings.image ,alt:block.settings.alt%}
+</div>
+<div class="title-box">
+  {{block.settings.title}}
+</div>
+       </div>
+  <div class="item-right-box">
+<a href="{{block.settings.url}}" class="new-button" target="_blank">
+     {%- render 'icon' with 'download', width: 24, height: 24, stroke_width: 1 -%}
+  <span>  
+    {{block.settings.link_title}}
+  </span>
+</a>
+  </div>
+    </div>
+    {%endfor%}
+</div>
+
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+</div>
+{% schema %}
+{
+  "name": "User manual",
+  "settings": [
+    
+    { 
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "css_name",
+      "label": "Css name"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default":"50;40;20",
+      "info":"Unit:px    PC;Pad;Mb",
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default":"50;40;20",
+      "info":"Unit:px    PC;Pad;Mb",
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default":"80",
+      "info":"unit:px"
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+{
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          }, 
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text color"
+          },           
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+       
+         
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+        "type": "header",
+        "content": "+ Content Options"
+      },
+       {
+            "type": "text",
+            "id": "content_title",
+            "label": "Content title"
+          },
+           {
+            "type": "image_picker",
+            "id": "content_image",
+            "label": "Content image"
+          }
+        
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+{
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+},
+{
+  "type": "text",
+  "id": "title",
+  "label": "Title"
+},
+{
+  "type": "url",
+  "id": "url", 
+  "label": "Link URL"
+},
+{
+  "type": "text",
+  "id": "link_title",
+  "label": "Link text"
+}
+      ]
+    }
+  ], 
+  "presets": [
+    {
+      "name": "User manual" 
+    }
+  ]
+}
+{% endschema %}

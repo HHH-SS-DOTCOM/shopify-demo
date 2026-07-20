@@ -1,0 +1,162 @@
+{%- comment -%}
+  Account Address Form
+  Shared form for both adding and editing addresses
+  This snippet should be rendered INSIDE a {%- form 'customer_address' -%} tag
+  Parameters:
+    - form_id: Form ID suffix ("New" for new address, form.id for edit)
+    - is_new: Boolean indicating if this is a new address
+    - is_default: Boolean indicating if this is the default address (for edit mode)
+    - address: The address object (for fallback values when form is empty)
+{%- endcomment -%}
+{%- liquid
+  assign form_id_suffix = form_id | default: 'New'
+  assign is_new_address = is_new | default: false
+  
+  if is_new_address
+    assign country_tags = all_country_option_tags
+  else
+    assign country_tags = country_option_tags
+  endif
+  
+  # Use form values if available (for validation errors), otherwise use address values
+  assign first_name_value = form.first_name | default: address.first_name
+  assign last_name_value = form.last_name | default: address.last_name
+  assign company_value = form.company | default: address.company
+  assign phone_value = form.phone | default: address.phone
+  assign address1_value = form.address1 | default: address.address1
+  assign address2_value = form.address2 | default: address.address2
+  assign city_value = form.city | default: address.city
+  assign zip_value = form.zip | default: address.zip
+  assign country_value = form.country | default: address.country
+  assign province_value = form.province | default: address.province
+-%}
+
+{%- comment -%} Scrollable content area {%- endcomment -%}
+<div class="account-address-form-scrollable">
+  <p class="account-address-form-description">Please fill in the informations belows:</p>
+
+  <div class="account-address-form-fields">
+    {%- comment -%} Row 1: First name & Last name (two columns) {%- endcomment -%}
+    <div class="account-address-form-row">
+      <div class="account-address-form-field">
+        <input 
+          type="text" 
+          id="AddressFirstName_{{ form_id_suffix }}" 
+          name="address[first_name]" 
+          value="{{ first_name_value }}" 
+          autocomplete="given-name"
+          placeholder="{{ 'customer.addresses.first_name' | t }}">
+      </div>
+      <div class="account-address-form-field">
+        <input 
+          type="text" 
+          id="AddressLastName_{{ form_id_suffix }}" 
+          name="address[last_name]" 
+          value="{{ last_name_value }}" 
+          autocomplete="family-name"
+          placeholder="{{ 'customer.addresses.last_name' | t }}">
+      </div>
+    </div>
+
+    {%- comment -%} Row 2: Company {%- endcomment -%}
+    <div class="account-address-form-field">
+      <input 
+        type="text" 
+        id="AddressCompany_{{ form_id_suffix }}" 
+        name="address[company]" 
+        value="{{ company_value }}" 
+        autocomplete="organization"
+        placeholder="{{ 'customer.addresses.company' | t }}">
+    </div>
+
+    {%- comment -%} Row 3: Phone number {%- endcomment -%}
+    <div class="account-address-form-field">
+      <input 
+        type="tel" 
+        id="AddressPhone_{{ form_id_suffix }}" 
+        name="address[phone]" 
+        value="{{ phone_value }}" 
+        autocomplete="tel"
+        placeholder="{{ 'customer.addresses.phone' | t }}">
+    </div>
+
+    {%- comment -%} Row 4: Address 1 {%- endcomment -%}
+    <div class="account-address-form-field">
+      <input 
+        type="text" 
+        id="AddressAddress1_{{ form_id_suffix }}" 
+        name="address[address1]" 
+        value="{{ address1_value }}" 
+        autocomplete="address-line1"
+        placeholder="{{ 'customer.addresses.address1' | t }}">
+    </div>
+
+    {%- comment -%} Row 5: Address 2 {%- endcomment -%}
+    <div class="account-address-form-field">
+      <input 
+        type="text" 
+        id="AddressAddress2_{{ form_id_suffix }}" 
+        name="address[address2]" 
+        value="{{ address2_value }}" 
+        autocomplete="address-line2"
+        placeholder="{{ 'customer.addresses.address2' | t }}">
+    </div>
+
+    {%- comment -%} Row 6: City & Zip code (two columns) {%- endcomment -%}
+    <div class="account-address-form-row">
+      <div class="account-address-form-field">
+        <input 
+          type="text" 
+          id="AddressCity_{{ form_id_suffix }}" 
+          name="address[city]" 
+          value="{{ city_value }}" 
+          autocomplete="address-level2"
+          placeholder="{{ 'customer.addresses.city' | t }}">
+      </div>
+      <div class="account-address-form-field">
+        <input 
+          type="text" 
+          id="AddressZip_{{ form_id_suffix }}" 
+          name="address[zip]" 
+          value="{{ zip_value }}" 
+          autocomplete="postal-code"
+          placeholder="{{ 'customer.addresses.zip' | t }}">
+      </div>
+    </div>
+
+    {%- comment -%} Row 7: Country {%- endcomment -%}
+    <div class="account-address-form-field">
+      <label class="account-address-form-label" for="AddressCountry_{{ form_id_suffix }}">{{ 'customer.addresses.country' | t }}</label>
+      <select 
+        id="AddressCountry_{{ form_id_suffix }}" 
+        name="address[country]" 
+        data-default="{{ country_value }}"
+        autocomplete="country">
+        {{ country_tags }}
+      </select>
+    </div>
+
+    {%- comment -%} Row 8: Province (hidden by default) {%- endcomment -%}
+    <div class="account-address-form-field" id="AddressProvinceContainer_{{ form_id_suffix }}" style="display: none;">
+      <label class="account-address-form-label" for="AddressProvince_{{ form_id_suffix }}">{{ 'customer.addresses.province' | t }}</label>
+      <select 
+        id="AddressProvince_{{ form_id_suffix }}" 
+        name="address[province]" 
+        data-default="{{ province_value }}"
+        autocomplete="address-level1">
+      </select>
+    </div>
+    <div class="account-address-form-checkbox">
+        <input 
+          type="checkbox" 
+          id="address_default_address_{{ address.id }}" 
+          name="address[default]" 
+          value="1"
+         
+          {% if address == customer.default_address %}checked{% endif %}>
+        <label for="address_default_address_{{ address.id }}">
+          <span>{{ 'customer.addresses.set_default' | t }}</span>
+        </label>
+      </div>
+  </div>
+</div>

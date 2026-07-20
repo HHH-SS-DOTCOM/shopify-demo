@@ -1,0 +1,409 @@
+<div class="common-section-container image-text-cloumn-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="image-text-cloumn-{{ section.id }} ">
+        {% render "common-header",topsubtitle:section.settings.topsubtitle,title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+  
+<div class="common-box-box">
+
+    
+              {%- for block in section.blocks -%}
+                <div class="image-text-cloumn-item image-hover">
+                  {%if  block.settings.btn_link != blank%}
+                    <a aria-label="{{shop.name}}" href="{{block.settings.btn_link}}" class="full-link"> 
+                    {% endif %}
+                  <div class="image-text-cloumn-meta">
+                    
+                        {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                         
+                    {% if block.settings.title != blank or  block.settings.subtitle != blank or block.settings.btn_link !=blank%}
+                    <div class="text-box">
+                       
+                        {% if block.settings.title != blank %}
+                          <div class="title-box">
+                            {{ block.settings.title }}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.subtitle != blank %}
+                          <div class="subtitle-box">
+                            {{ block.settings.subtitle }}
+                          </div>
+                        {% endif %}
+                   
+                        {% if block.settings.btn_link !=blank %}
+                        <div class="link-box new-link btn">
+                          <span>
+                            {{ block.settings.btn_label }}
+                        </span>
+                     
+                      </div>
+                       
+                      {% endif %}
+                   
+                    </div>
+                  {% endif %}
+                  </div>
+                  {%if  block.settings.btn_link != blank%}
+                </a> 
+                    {% endif %}
+                </div>
+              {%- endfor -%}
+           
+          </div>
+           
+            
+</div>
+    </div>
+  </div>
+  <style>
+   
+      .common-section-container-{{section.id}} .common-box-box{
+        display: grid;
+        grid-template-columns: repeat({{ section.settings.pre_show }}, 1fr);
+        gap: {{ section.settings.gap }}px;
+      }
+      .image-text-cloumn-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .image-text-cloumn-button-box{
+      margin-bottom:50px;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+        .image-text-cloumn-container .image-text-cloumn-item{
+          border-radius: 24px;
+          overflow: hidden;
+          position: relative;
+        }
+        .image-text-cloumn-container .text-box{
+          
+          position: absolute;
+          padding: 50px;
+          bottom: 0px;
+          left: 0px;
+          width: 100%;
+          background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%);
+        }
+     
+       
+ 
+      .image-text-cloumn-container .image-text-cloumn-item .text-box .title-box{
+        font-size: 36px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.4;
+         
+      }
+      .image-text-cloumn-container .image-text-cloumn-item .text-box .subtitle-box{
+        font-size: 16px;
+        color: #fff;
+        margin-top: 10px;
+        line-height: 1.4;
+        font-weight:400;
+      }
+      .image-text-cloumn-container .image-text-cloumn-item .text-box .btn{
+        font-size: 12px;
+        color: #fff;
+        margin-top: 10px;
+      }
+      .image-text-cloumn-container .image-text-cloumn-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+    
+      .image-text-cloumn-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+     
+      @media (max-width: 767px) {
+        .common-section-container-{{section.id}} .common-header .image-text-cloumn-button{
+        color:#4d4d4f;
+      }
+      .image-text-cloumn-container .image-text-cloumn-item {
+        border-radius: 16px;
+      }
+      .image-text-cloumn-container .text-box{
+      padding:24px;
+      }
+        .image-text-cloumn-container .common-header{
+          margin-bottom: 23px!important;
+      }
+        .image-text-cloumn-container .image-text-cloumn-item .text-box .title-box {
+          font-size: 16px;
+          font-weight:600;
+      }
+      .image-text-cloumn-container .image-text-cloumn-item .text-box .subtitle-box{
+        font-weight: 400;
+       font-size:12px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+  .common-section-container-{{section.id}} .common-box-box{
+    grid-template-columns: repeat(1, 1fr);
+    gap:24px;
+  }
+
+      }
+  </style>
+  
+</div>
+
+{% schema %}
+  {
+    "name": "Image text column",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+        {
+          "type": "header",
+          "content": "Swiper settings"
+      },
+      { 
+        "type": "checkbox",
+        "id": "show_arrow_btn",
+        "label": "Show arrow btn?",
+        "default": true
+      } ,
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        }
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Image text column"
+      }
+    ]
+  }
+{% endschema %}

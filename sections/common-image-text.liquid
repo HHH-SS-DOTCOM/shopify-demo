@@ -1,0 +1,718 @@
+ 
+<section class="common-section-container common-image_with_text-container {%if section.settings.pin%}pin{%endif%} common-section-container-{{section.id}} {{section.settings.section_css}}">
+ 
+  {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+<style> 
+  .common-iwt-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .common-iwt-content .video-box{
+    padding-top: 65%;
+      height: 0px;
+      position: relative;
+  }
+  .common-iwt-content .video-box video,
+  .common-iwt-content .video-box .plyr{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .common-iwt-image-box{
+    width: 50%;
+max-width:664px;
+  }
+  .common-iwt-image-box .image-box {
+    height:100%;
+  }
+  .common-iwt-text-box {
+    width: 50%;
+flex:1;
+  }
+  .common-iwt-text-box .text-box .top-box{
+    max-width: 510px;
+  }
+  .common-iwt-text-box .text-box p{
+    margin-bottom: 0px;
+  }
+  .common-iwt-image-box .image-box{
+  border-radius: 12px;
+  overflow: hidden;
+  }
+  .common-iwt-text-box .text-box .subtitle img{
+    max-width: 119px;
+    border-radius: 10px;
+  }
+  .common-iwt-text-box .text-box .topsubtitle-box{
+    font-size: 24px;
+    margin-bottom:8px;
+  }
+  .common-iwt-text-box .text-box .title-box{
+    font-size: 40px;
+    font-weight: 600;
+ 
+    line-height:90%;
+  }
+  .common-iwt-text-box .text-box .subtitle-box{
+    font-size: 18px;
+  
+ color:#666666;
+    line-height:1.4;
+  }
+  .common-iwt-text-box .text-box .title-box+.subtitle-box{
+  margin-top:30px;
+  }
+  .common-iwt-text-box-right{
+  padding-right:98px;
+  }
+  .common-iwt-text-box-left{ 
+  padding-left:98px;
+  }
+ .common-section-container-{{section.id}} .commin-iwt-item+.commin-iwt-item{
+  margin-top:{{section.settings.padding_top|split:";"|first}}px;
+  }
+  @media screen and (min-width: 1000px) {
+    .common-iwt-text-box .text-box .subtitle img{
+     margin-top: 20px;
+    }
+  }
+  .common-iwt-text-box .common-btn{
+   margin-top: 70px;
+  }
+  @media screen and (max-width:1024px) {
+    
+    .common-section-container-{{section.id}} .commin-iwt-item+.commin-iwt-item{
+      margin-top:{{section.settings.padding_top|split:";"|last}}px;
+      }
+    .common-iwt-text-box .text-box .top-box{
+ 
+    max-width:100%;
+    }
+    .common-iwt-content{
+      gap: 30px;
+    }
+    .common-iwt-content-left{
+      flex-direction: column-reverse;
+      padding-left:0px;
+    }
+    .common-iwt-content-right{
+      flex-direction: column;
+    }
+    .common-iwt-content-right{
+      padding-right:0px;
+    }
+    .common-iwt-image-box {
+      width: 100%;
+      max-width: 100%;
+  }
+  .common-iwt-text-box {
+    width: 100%;
+      max-width: 100%;
+ padding-left:0px;
+ padding-right:0px;
+}
+.common-iwt-text-box-left {
+  padding-left: 0px;
+}
+.common-iwt-text-box-right {
+  padding-right: 0px;
+}
+.common-iwt-text-box .text-box .topsubtitle-box{
+font-size:18px;
+}
+.common-iwt-text-box .text-box .title-box{
+font-size:24px;
+ 
+}
+.common-iwt-text-box .text-box .subtitle-box{
+font-size:16px;
+}
+.common-iwt-text-box .text-box .content-box{
+font-size:16px;
+}
+  }
+  
+</style>
+<div class=" common-image_with_text   common-image_with_text-{{section.id}}">
+  <div class="common-section-container-inner">
+    <div class=" common-wrapper ">
+    {%style%}
+  {{section.settings.section_css_html}}
+ 
+  {%endstyle%}
+   {% render "common-header",topsubtitle:section.settings.topsubtitle,title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+</div>
+  {%for block in section.blocks%}
+  <div class="commin-iwt-item commin-iwt-item-{{block.id}}">
+    
+
+    {%style%}
+    
+    @media screen and (min-width:590px)  {
+      .commin-iwt-item-{{block.id}} .text-box{
+        justify-content: {{block.settings.vertical_align}};
+      }
+    }
+    
+    {% comment %} Block topsubtitle, title and subtitle font size and color settings {% endcomment %}
+    {% assign block_topsubtitle_size = block.settings.topsubtitle_size | default: section.settings.topsubtitle_size | split: ';' %}
+    {% assign block_topsubtitle_size_pc = block_topsubtitle_size[0] | default: '24' | times: 1 %}
+    {% assign block_topsubtitle_size_pad = block_topsubtitle_size[1] | default: '18' | times: 1 %}
+    {% assign block_topsubtitle_size_mb = block_topsubtitle_size[2] | default: '18' | times: 1 %}
+    {% assign block_topsubtitle_color = block.settings.topsubtitle_color | default: section.settings.topsubtitle_color | default: '#1e1e1e' %}
+    
+    {% assign block_title_size = block.settings.title_size | default: section.settings.title_size | split: ';' %}
+    {% assign block_title_size_pc = block_title_size[0] | default: '40' | times: 1 %}
+    {% assign block_title_size_pad = block_title_size[1] | default: '30' | times: 1 %}
+    {% assign block_title_size_mb = block_title_size[2] | default: '24' | times: 1 %}
+    {% assign block_title_color = block.settings.title_color | default: section.settings.title_color | default: '#000' %}
+    
+    {% assign block_subtitle_size = block.settings.subtitle_size | default: section.settings.subtitle_size | split: ';' %}
+    {% assign block_subtitle_size_pc = block_subtitle_size[0] | default: '18' | times: 1 %}
+    {% assign block_subtitle_size_pad = block_subtitle_size[1] | default: '16' | times: 1 %}
+    {% assign block_subtitle_size_mb = block_subtitle_size[2] | default: '16' | times: 1 %}
+    {% assign block_subtitle_color = block.settings.subtitle_color | default: section.settings.subtitle_color | default: '#666666' %}
+    
+    {% comment %} PC styles {% endcomment %}
+    .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .topsubtitle-box {
+      font-size: {{ block_topsubtitle_size_pc }}px !important;
+      color: {{ block_topsubtitle_color }} !important;
+    }
+    .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .title-box {
+      font-size: {{ block_title_size_pc }}px !important;
+      color: {{ block_title_color }} !important;
+    }
+    .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .subtitle-box {
+      font-size: {{ block_subtitle_size_pc }}px !important;
+      color: {{ block_subtitle_color }} !important;
+    }
+    
+    {% comment %} Responsive styles for large screens {% endcomment %}
+    @media (min-width: 991px) and (max-width: 1700px) {
+     
+        .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .topsubtitle-box {
+          font-size: {{ block_topsubtitle_size_pc }}px !important;
+        }
+     
+      
+      
+        .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .title-box {
+          font-size: {{ block_title_size_pc }}px !important;
+        }
+      
+      
+      
+        .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .subtitle-box {
+          font-size: {{ block_subtitle_size_pc }}px !important;
+        }
+       
+    }
+    
+    {% comment %} Pad styles {% endcomment %}
+    @media screen and (min-width: 767px) and (max-width: 1024px) {
+      .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .topsubtitle-box {
+        font-size: {{ block_topsubtitle_size_pad }}px !important;
+        color: {{ block_topsubtitle_color }} !important;
+      }
+      .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .title-box {
+        font-size: {{ block_title_size_pad }}px !important;
+        color: {{ block_title_color }} !important;
+      }
+      .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .subtitle-box {
+        font-size: {{ block_subtitle_size_pad }}px !important;
+        color: {{ block_subtitle_color }} !important;
+      }
+    }
+    
+    {% comment %} Mobile styles {% endcomment %}
+    @media screen and (max-width: 1024px) {
+      .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .topsubtitle-box {
+        font-size: {{ block_topsubtitle_size_mb }}px !important;
+        color: {{ block_topsubtitle_color }} !important;
+      }
+      .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .title-box {
+        font-size: {{ block_title_size_mb }}px !important;
+        color: {{ block_title_color }} !important;
+      }
+      .commin-iwt-item-{{block.id}} .common-iwt-text-box .text-box .subtitle-box {
+        font-size: {{ block_subtitle_size_mb }}px !important;
+        color: {{ block_subtitle_color }} !important;
+      }
+    }
+    {%endstyle%}
+  <div class="{%if block.settings.full_width%}full-width{%else%}common-wrapper{%endif%}">
+ 
+  {% capture media_layout %}
+    <div class="common-iwt-image-box  common-tips-image-box common-iwt-image-box-mb-{%if block.settings.layout_mb=='top'%}top{%else%}bottom{%endif%} common-iwt-image-box-{%if block.settings.layout=='left'%}right{%else%}left{%endif%} {{block.settings.media_type}} ">
+      {%if block.settings.media_type=="image"%}
+      <div class="image-box">  
+        {% render "image-element" ,id:block.id,pc_img:block.settings.image,pad_img:block.settings.image_pad,m_img:block.settings.image_mb ,alt:block.settings.image.alt %}       
+    </div>
+    {%else%}
+    <div class="video-box">
+        {%if block.settings.media_type=="video"%}
+        <div class="{% if block.settings.video_url_mb != blank %}common-small--hide{% endif %}">
+          <video class="video-{{block.id}} video-element" onclick="this.paused?this.play():this.pause()" muted="" playsinline="" data-video-element="" data-html5-video="" autoplay="autoplay" loop="loop" draggable="true"> <source src="{{block.settings.video_url}}" type="video/mp4"></video>
+        </div>
+        {%if block.settings.video_url_mb!=blank%}
+        <div class="common-pc--hide">
+          <video class="video-{{block.id}} video-element" onclick="this.paused?this.play():this.pause()" muted="" playsinline="" data-video-element="" data-html5-video="" autoplay="autoplay" loop="loop" draggable="true"> <source src="{{block.settings.video_url_mb}}" type="video/mp4"></video>
+        </div>
+        {%endif%}
+          {%elsif block.settings.media_type=="youtube_video"%}
+        
+          {%- assign bg_video_id = block.settings.youtube_video-%}
+          <div id="player-{{block.id|replace:'-','_'}}" data-plyr-provider="youtube" data-plyr-embed-id="{{bg_video_id }}"></div>
+    
+          <script>
+            // This is the bare minimum JavaScript. You can opt to pass no arguments to setup.
+      const bg_player_{{block.id|replace:'-','_'}} = new Plyr('#player-{{block.id|replace:'-','_'}}',{
+          autoplay: true,
+          loop: {
+            active: true
+          },
+          
+          tooltips:{
+            controls: true, seek: false
+          },
+          muted: true,
+          ratio:"16:9",
+          quality: 
+            { default: 1080, options: [4320, 2880, 2160, 1440, 1080, 720, 576, 480, 360, 240] }
+      });
+      
+      // Expose
+      window.bg_player_{{block.id|replace:'-','_'}} = bg_player_{{block.id|replace:'-','_'}};
+    
+            </script>
+          {%endif%}
+    </div>
+    {%endif%}
+                
+    </div>
+  {% endcapture %}
+
+  <div class="common-iwt-content-item  {{block.settings.block_css}} common-iwt-content-item-{{block.id}}">
+    <style>
+       
+      .common-section-container-{{section.id}} .common-iwt-content-item-{{block.id}} .common-tips{
+      {%if block.settings.addition_content_alignment == 'center'%}
+      justify-content:center;
+      {%endif%}
+      color:{{block.settings.addition_content_color}};
+      }
+      {%if block.settings.addition_content_alignment == 'center'%}
+      .common-section-container-{{section.id}} .common-iwt-content-item-{{block.id}}  .common-tips::before{
+        display:contents;
+      }
+      @media screen and (max-width:850px){
+        .common-section-container-{{section.id}} .common-iwt-content-item-{{block.id}}  .common-tips{       
+      color:{{block.settings.addition_content_color_mb}};
+      }
+      }
+      {%endif%}
+      
+               </style>
+ <style>
+  {{block.settings.custom_html_css}}
+  </style>
+ 
+   
+  <div class="common-iwt-content common-iwt-content-{{block.id}} common-iwt-content-{{ block.settings.layout }} common-iwt-content-mb-{%if block.settings.layout_mb=='top'%}top{%else%}bottom{%endif%}">
+    {% if block.settings.layout == 'left' %}
+      {{ media_layout }}
+    {% endif %}
+    <div  class="common-iwt-text-box animate-js d0-{% increment my_counter %} common-iwt-text-box-{{ block.settings.layout }} common-iwt-text-box-mb-{%if block.settings.layout_mb=='top'%}top{%else%}bottom{%endif%}">
+   <div class="text-box"> 
+   <div class="top-box">
+    {% if block.settings.topsubtitle != blank %}
+    <div class="topsubtitle-box ">{{ block.settings.topsubtitle }}</div>
+  {% endif %}
+      {% if block.settings.title != blank %}
+        <h2 class="title-box ">{{ block.settings.title }}</h2>
+      {% endif %}
+      {% if block.settings.subtitle != blank %}
+        <div class=" subtitle-box ">{{ block.settings.subtitle }}</div>
+      {% endif %}
+    
+        
+   </div>
+      <div class="bottom-box">
+        {% if block.settings.content != blank %}
+          <div class=" content-box ">{{ block.settings.content }}</div>
+        {% endif %}
+        {%if block.settings.section_btn!=blank and block.settings.link!=blank%}
+        <a class="common-btn new-button btn " href="{{block.settings.link}}">{{block.settings.section_btn}}</a>
+        {%endif%}
+      </div>
+    </div>
+     
+  </div>
+    {% if block.settings.layout == 'right' %}
+      {{ media_layout }}
+    {% endif %}
+
+  </div>
+  
+  </div>
+
+</div>
+      
+</div>
+  {%endfor%}
+
+
+
+</div>
+
+</div>
+</section>
+
+
+
+{% schema %}
+{
+"name":"Common image with text" ,
+"settings": [
+  {
+    "type": "checkbox",
+    "id": "full_width",
+    "label": "Full page width",
+    "default": false
+  },{
+    "type": "checkbox",
+    "id": "large",
+    "label": "Large page width",
+    "default": false
+  },
+     {
+        "type": "text",
+        "id": "section_css",
+        "label": "Section css"
+      },
+{ 
+        "type": "color",
+        "id": "bg_color",
+        "label": "Bg color"
+      },
+      {
+        "type": "text",
+        "id": "padding_top",
+        "label": "Padding top",
+        "default":"50;40;20",
+        "info":"Unit:px    PC;Pad;Mb",
+      },
+      {
+        "type": "text",
+        "id": "padding_bottom",
+        "label": "Padding bottom",
+        "default":"50;40;20",
+        "info":"Unit:px    PC;Pad;Mb",
+      },
+      {
+        "type": "select",
+        "id": "header_text_align",
+        "label": "Header text alignment(pc)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "header_mb_text_align",
+        "label": "Header text alignment(mb)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "header_margin_bottom",
+        "label": "Header margin bottom",
+        "default":"80",
+        "info":"unit:px"
+      }, 
+      {
+        "type": "html",
+        "id": "topsubtitle",
+        "label": "Top subtitle"
+      },
+      {
+        "type": "text",
+        "id": "topsubtitle_size",
+        "label": "Top subtitle size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      },
+      { 
+        "type": "color",
+        "id": "topsubtitle_color",
+        "label": "Top subtitle color",
+        "default": "#1e1e1e"
+      },
+      {
+        "type": "html",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "title_size",
+        "label": "Title size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      },
+
+      { 
+        "type": "color",
+        "id": "title_color",
+        "label": "Title color",
+        "default": "#000"
+      },
+      {
+        "type": "html",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_size",
+        "label": "Subtitle size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      }, 
+      { 
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle color",
+        "default": "#000"
+      } 
+
+],
+"blocks": [  
+{
+  "type": "block",
+  "name": "block",
+  "settings": [
+  
+  {
+    "type": "select",
+    "id": "layout",
+    "label":"Layout",
+    "default": "left",
+    "options": [
+      {
+        "value": "left",
+        "label": "Left"
+      },
+      {
+        "value": "right",
+        "label": "Right"
+      }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "layout_mb",
+    "label":"Layout for mb",
+    "default": "top",
+    "options": [
+      {
+        "value": "top",
+        "label": "Top"
+      },
+      {
+        "value": "bottom",
+        "label": "Bottom"
+      }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "vertical_align",
+    "label":"Vertical align",
+    "default": "space-between",
+    "options": [
+      {
+        "value": "space-between",
+        "label": "Top"
+      },
+      {
+        "value": "center",
+        "label": "Middle"
+      },
+      {
+        "value": "flex-end",
+        "label": "Bottom"
+      }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "media_type",
+    "label": "Media type",
+    "default": "image",
+    "options": [
+      {
+        "value": "video",
+        "label": "Video"
+      },
+      {
+        "value": "youtube_video",
+        "label": "Youtube Video"
+      },
+      {
+        "value": "image",
+        "label": "Image"
+      }
+    ]
+  },
+
+  {
+    "type": "image_picker",
+    "id": "image",
+    "label": "Image"
+  }, 
+  {
+    "type": "image_picker",
+    "id": "image_pad",
+    "label": "Image(pad)"
+  },
+
+  {
+    "type": "image_picker",
+    "id": "image_mb",
+    "label": "Image(mb)"
+  },
+  {
+    "type": "textarea",
+    "id": "video_url",
+    "label": "Video url"
+  },
+  {
+    "type": "textarea",
+    "id": "video_url_mb",
+    "label": "Video url for mb"
+  },
+  {
+    "type": "text",
+    "id": "youtube_video",
+    "label": "YouTube video URL" 
+  },
+  {
+    "type": "html",
+    "id": "topsubtitle",
+    "label": "Topsubtitle"
+  },
+  {
+    "type": "text",
+    "id": "topsubtitle_size",
+    "label": "Topsubtitle size",
+    "default": "24;18;18",
+    "info": "Unit:px    PC;Pad;Mb"
+  },
+  { 
+    "type": "color",
+    "id": "topsubtitle_color",
+    "label": "Topsubtitle color",
+    "default": "#1e1e1e"
+  },
+  {
+    "type": "html",
+    "id": "title",
+    "label": "Title"
+  },
+  {
+    "type": "text",
+    "id": "title_size",
+    "label": "Title size",
+    "default": "40;30;24",
+    "info": "Unit:px    PC;Pad;Mb"
+  },
+  { 
+    "type": "color",
+    "id": "title_color",
+    "label": "Title color",
+    "default": "#000"
+  },
+  {
+    "type": "richtext",
+    "id": "subtitle",
+    "label": "Subtitle"
+  },
+  {
+    "type": "text",
+    "id": "subtitle_size",
+    "label": "Subtitle size",
+    "default": "18;16;16",
+    "info": "Unit:px    PC;Pad;Mb"
+  },
+  { 
+    "type": "color",
+    "id": "subtitle_color",
+    "label": "Subtitle color",
+    "default": "#666666"
+  },
+  {
+    "type": "liquid",
+    "id": "content",
+    "label": "Content"
+  },
+  {
+    "type": "text",
+    "id": "section_btn",
+    "label": "Section Button",
+    "default": "Shop all"
+  },
+{
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    } , 
+    {
+      "type": "header",
+      "content": "Animate setting",
+      "info":"Background color:#ffffff and radius :20px"
+    } ,
+    {
+      "type": "checkbox",
+      "id": "set_animate",
+      "label": "Set animate?",
+       "default":true 
+    }
+]}
+],
+"presets": [{
+"name":"Common image with text" 
+}
+]
+}
+{% endschema %}

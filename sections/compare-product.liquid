@@ -1,0 +1,648 @@
+
+<section class="common-section-container  common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+        <div class="common-box-outer">
+          <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+            {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                </div>     
+         
+          <div class="common-box-box">
+             <!-- 代码写这里 -->
+             <div class="compare-product-container-box">
+              <div class="compare-product-tabbar-box">
+               {% for block in section.blocks %}
+                
+               <div class="compare-product-tabbar-item {%if forloop.first%}active{%endif%}" data-id="{{block.id}}">
+                 {{ block.settings.title }}
+               </div>
+               {% endfor %}
+              </div>
+              <div class="compare-product-content-box">  
+               {% for block in section.blocks %}
+               <div class="compare-product-content-item compare-product-content-item-{{block.id}} {%if forloop.first%}active{%endif%}">
+                <div class="common-small--hide common-pad--hide">
+                <div class="common-swiper-button-box"> 
+      <div class=" "> 
+        <div class="common-swiper-button-inner-box"> 
+           <div class="  swiper-button-prev common-swiper-button swiper-button-prev-{{block.id}} common-swiper-button-prev">
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div> 
+              <div class=" swiper-button-next  common-swiper-button swiper-button-next-{{block.id}} common-swiper-button-next">
+           {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div>   
+               </div>
+      </div>
+      </div>
+    </div>        
+                <div class="compare-product-content-item-inner">
+                <div class="cpci-label-box">
+                  <div class="cpci-label-item cpci-label-item-empty table-th table-th-0">
+                    
+                  </div>
+                  {% assign label_list=block.settings.label|split:"||"%}
+                  {% for label in label_list %}
+                  <div class="cpci-label-item table-th table-th-{{forloop.index}}">
+                    {{ label }}
+                  </div>
+                  {% endfor %}
+                   
+                </div>
+               
+                <div class="cpci-content-box">
+                <div class="swiper-container swiper  swiper-container-{{block.id}}">
+                  <div class="swiper-wrapper">
+                    {% if block.settings.product_1 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:1,product:block.settings.product_1,value:block.settings.value_1 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_2 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:2,product:block.settings.product_2,value:block.settings.value_2 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_3 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:3,product:block.settings.product_3,value:block.settings.value_3 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_4 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:4,product:block.settings.product_4,value:block.settings.value_4 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_5 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:5,product:block.settings.product_5,value:block.settings.value_5 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_6 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:6,product:block.settings.product_6,value:block.settings.value_6 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_7 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:7,product:block.settings.product_7,value:block.settings.value_7 %}
+                   </div>
+                   {% endif %}
+                   {% if block.settings.product_8 != blank %}
+                   <div class="swiper-slide">
+                    {% render "compare-product-card",index:8,product:block.settings.product_8,value:block.settings.value_8 %}
+                   </div>
+                   {% endif %}
+                  </div>
+                </div>
+                </div>
+               </div>
+                <script>
+                    $(document).ready(function(){
+                        var swiper_{{block.id|replace:"-","_"}} = new Swiper(".swiper-container-{{block.id}}", {
+                            observer:true,
+                            observeParents:true,
+                            observeSlideChildren:true,
+                            slidesPerView: 3,
+                            spaceBetween: 0,
+                            touchReleaseOnEdges: true,
+                            resistanceRatio: 0,
+                            navigation: {
+                                nextEl: '.swiper-button-next-{{block.id}}',
+                                prevEl: '.swiper-button-prev-{{block.id}}',
+                            },
+                            breakpoints: {
+                                320: {
+                                    slidesPerView: 1.8,
+                                    spaceBetween: 0,
+                                },
+                                767: {
+                                  slidesPerView: 2.5,
+                                  spaceBetween: 0,
+                              },
+                              1024: {
+                                slidesPerView: 3,
+                                spaceBetween: 0,
+                            },
+                            },
+                        });
+                    });
+                </script>
+               </div>
+               {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <style>
+            .compare-product-tabbar-box{
+              display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  gap:24px;
+                  margin-bottom: 68px;
+            }
+            .compare-product-tabbar-item{
+              cursor: pointer;
+              font-size: 16px;
+              color: #595959;
+              padding:8px 23px;
+              border-radius:50px;
+              border:1px solid #E0E0E0;
+              transition: all 0.3s ease;
+            }
+            .compare-product-tabbar-item.active{
+              color: #fff;
+              border:1px solid var(--color-active);
+              background-color: var(--color-active);
+            }
+            .common-section-container-{{section.id}} .table-th{
+            border:1px solid #D9D9D9;
+            font-size: 16px;
+            padding: 5px;
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            }
+            .compare-product-card-inner .table-th{
+            border-left: none;
+            }
+            .cpci-label-box{
+            background-color: #F8F8F8;
+            }
+            .table-th+.table-th{
+            border-top: none;
+            }
+            .compare-product-content-item-inner{
+            display: flex;
+            }
+            .cpci-label-box{
+            width:25%;
+            }
+            .cpci-content-box{
+              width:75%;
+              }
+              .compare-product-content-item:not(.active){
+              display: none;
+              }
+              .compare-product-card .table-th-image{
+                flex-direction: column;
+                gap: 12px;
+                padding:23px 10px;
+              }
+              .compare-product-card-image{
+                width: 100%;
+                max-width: 220px;
+                margin: 0 auto;
+              }
+              .compare-product-card-title{
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 1;
+                overflow: hidden;
+                font-size: 24px;
+                font-weight: 600;
+              }
+              .cpci-label-item-empty{
+                min-height: 314px;
+              }
+              .common-swiper-button-box{
+                pointer-events: none;
+                  position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 100%;
+            left:0px;
+        
+              } 
+                .common-section-container-{{section.id}} .swiper-button-next:hover,
+        .common-section-container-{{section.id}} .swiper-button-prev:hover{
+        background-color:var(--color-primary);
+        }
+                 .common-swiper-button-inner-box{
+                  display: flex;
+            justify-content: space-between;
+            align-items: center;
+              }
+            .common-section-container-{{section.id}} .common-swiper-button{
+                    pointer-events: all;
+                background: #D9D9D9BF;
+                border-radius:50%;
+                width:56px;
+                height:56px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                z-index:2;
+               position: static;
+               color:#fff;
+        transition: all 0.3s ease;
+                }
+            .common-section-container-{{section.id}} .swiper-button-prev{
+                  margin-left:-68px;
+                  }
+        .common-section-container-{{section.id}} .swiper-button-next{
+                  margin-right:-68px;
+                  }
+                  .common-section-container-{{section.id}} .common-swiper-button:hover svg{
+                    color:#fff;
+                  }
+                    .common-swiper-button-prev svg{
+                transform:rotate(180deg);
+                }
+                .compare-product-content-item{
+                position: relative;
+                }
+.compare-product-content-box .common-swiper-button.swiper-button-disabled{
+display:none;
+}
+                @media screen and (max-width: 1024px) {
+                  .compare-product-tabbar-box{
+                    overflow-x: auto;
+                    display: flex;
+                    padding-bottom: 0px;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+                    white-space: nowrap;
+                    justify-content: flex-start;
+                    margin-bottom:24px;
+                  }
+                  .cpci-label-box{
+                  width:20%;
+                  }
+                  .cpci-content-box {
+                    width: 80%;
+                }
+                  .compare-product-tabbar-item{
+                    font-size: 20px;
+                    padding: 9px 19px;
+                  }
+                 .common-section-container-{{section.id}} .common-header{
+                    margin-bottom: 24px!important;
+                  }
+                  .common-section-container-{{section.id}} .common-box-box{
+                  margin-right:calc(0px - var(--common-padding))
+                  }
+                  .compare-product-card .table-th-image{
+                    padding: 10px 10px;
+                  }
+                  .compare-product-card-image{
+                    max-width: 110px;
+                  }
+                  .compare-product-card-title{
+                    font-size: 16px;
+                  }
+                }
+                @media screen and (max-width:767px){
+                  .cpci-content-box {
+                    width: 75%;
+                }
+                  .compare-product-tabbar-item {
+                    font-size: 14px;
+                }
+                .compare-product-tabbar-box{
+                gap:10px;
+                margin-bottom:24px;
+                }
+                .common-section-container-{{section.id}} .table-th{
+                  font-size: 12px;
+                }
+                .cpci-label-box {
+                  width: 25%;
+                  flex-shrink: 0;
+              }
+                }
+        </style>
+       <script>
+      
+       // 使用jQuery实现：为所有同编号的table-th-*分组，设置同组中最高的高度
+       $(document).ready(function() {
+         // 找出所有table-th-N的编号
+         var thGroups = {};
+         $('[class*="table-th-"]').each(function() {
+           var classes = $(this).attr('class').split(/\s+/);
+           classes.forEach(function(cls) {
+             var match = cls.match(/^table-th-(\d+)$/);
+             if (match) {
+               var idx = match[1];
+               if (!thGroups[idx]) thGroups[idx] = $();
+               thGroups[idx] = thGroups[idx].add($(this));
+             }
+           }, this);
+         });
+         // 对每组设置最大高度的项的高度为基准，所有同组元素高度同步为该项高度
+         $.each(thGroups, function(idx, $group) {
+           $group.css('height', ''); // 先重置
+           var maxHeight = 0;
+           var $maxItem = null;
+           $group.each(function() {
+             var h = $(this).outerHeight();
+             if (h > maxHeight) {
+               maxHeight = h;
+               $maxItem = $(this);
+             }
+           });
+           if ($maxItem) {
+             var syncHeight = $maxItem.outerHeight();
+             $group.css('height', syncHeight + 'px');
+           }
+         });
+       });
+     
+
+       $(document).ready(function(){
+        $('.compare-product-tabbar-item').click(function(){
+          var id = $(this).data('id');
+          $('.compare-product-tabbar-item').removeClass('active');
+          $(this).addClass('active');
+          $('.compare-product-content-item').removeClass('active');
+          $('.compare-product-content-item-'+id).addClass('active');
+        });
+       });
+       </script>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "Compare product",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } 
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+  
+      {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "label",
+      "label": "Label"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "textarea",
+      "id": "value_1",
+      "label": "Value 1"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "textarea",
+      "id": "value_2",
+      "label": "Value 2"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product 3"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "textarea",
+      "id": "value_3",
+      "label": "Value 3"
+    },  
+    {
+      "type": "paragraph",
+      "content": "Product 4"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product 4"
+    },
+    {
+      "type": "textarea",
+      "id": "value_4",
+      "label": "Value 4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product 5"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product 5"
+    },
+    {
+      "type": "textarea",
+      "id": "value_5",
+      "label": "Value 5"
+    },
+
+
+    {
+      "type": "paragraph",
+      "content": "Product 6"
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product 6"
+    },
+    {
+      "type": "textarea",
+      "id": "value_6",
+      "label": "Value 6"
+    },
+ {
+      "type": "paragraph",
+      "content": "Product 7"
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Product 7"
+    },
+    {
+      "type": "textarea",
+      "id": "value_7",
+      "label": "Value 7"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product 8"
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Product 8"
+    },
+    {
+        "type": "textarea",
+      "id": "value_8",
+      "label": "Value 8"
+    } 
+        ]
+      } 
+    ], 
+    "presets": [
+      {
+        "name": "Compare product"
+      }
+    ]
+  }
+{% endschema %}

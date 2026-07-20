@@ -1,0 +1,546 @@
+<div class="common-section-container image-text-row-swiper-container common-section-container-{{section.id}} {{section.settings.section_css}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="image-text-row-swiper-{{ section.id }}">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+ 
+        {% if section.blocks.size > 0  %}
+        <div class="common-box-box">
+  <div class="image-text-row-container-box">
+
+    {%- for block in section.blocks -%}
+      {%- assign index = forloop.index -%}
+ 
+      {%- if index == 1 -%}
+        <div class="row"> <!-- 第一行 -->
+      {%- endif -%}
+  
+      {%- if index == 3 -%}
+        </div><div class="row"> <!-- 第二行 -->
+      {%- endif -%}
+  
+      {%- if index == 6 -%}
+        </div><div class="row"> <!-- 第三行 -->
+      {%- endif -%}
+  
+      <div class="image-text-row-item image-text-row-item-{{ index }}">
+        {%  if block.settings.btn_link != blank and block.settings.btn_label == blank %}
+          <a aria-label="{{ shop.name }}" class="full-link" href="{{ block.settings.btn_link }}"></a>
+          {% endif %}
+        <div class="image-text-row-meta">
+          <div class="image-box ">
+            <div class="mask-box">
+
+            </div>
+           
+           
+                {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt %}
+         
+          </div>
+  
+          <div class="text-box">      
+            {% if block.settings.title != blank %}
+              <div class="title-box">
+                {{ block.settings.title }}
+              </div>
+            {% endif %}
+            {% if block.settings.subtitle != blank %}
+              <div class="subtitle-box">
+                {{ block.settings.subtitle }}
+              </div>
+            {% endif %}
+       
+            {% if block.settings.btn_link != blank  %}
+              <div class="common-pc--hide">
+  <a aria-label="{{ shop.name }}" href="{{ block.settings.btn_link }}" class="link-box new-link btn">   
+                {%- render 'icon' with 'btnArrow', width: 8, height: 12, stroke_width: 1 -%}
+              </a>
+              </div>
+            
+            {% endif %}
+          </div>
+          
+        </div>
+        
+      </div>
+  
+      {%- if forloop.last -%}
+        </div> <!-- 结束最后一行 -->
+      {%- endif -%}
+  
+    {%- endfor -%}
+  </div>
+  
+            </div>
+          {% endif %}
+          </div>        
+</div>
+    </div>
+ 
+  <style>
+   .image-text-row-meta{
+    position: relative;
+  }
+    .image-text-row-container-box {
+      display: flex;
+      flex-direction: column;
+      gap: 24px; /* 行间距 */
+    }
+    
+    .row {
+      display: flex;
+      gap: 24px; /* 列间距 */
+    }
+    
+    .image-text-row-item {
+      background: #f7f7f7;
+      overflow: hidden;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      flex: 1;
+      position:relative;
+    }
+        .image-text-row-item .full-link{
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 4;
+        }
+    /* 第一行特殊布局：左 1 右 2 */
+    .image-text-row-item-1 {
+      flex: 0 66.1%;
+    }
+    .image-text-row-item-2 {
+      flex: 1;
+    }
+    .image-text-row-item-4,
+    .image-text-row-item-5,
+    .image-text-row-item-6,
+    .image-text-row-item-7{
+      max-width: 500px; 
+    }
+      .image-text-row-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .image-text-row-swiper-button-box{
+      margin-bottom:50px;
+      }
+     .image-text-row-item .image-box {
+      position: relative;
+      }
+      /* 遮罩层基础样式 */
+      .image-text-row-item .mask-box{
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 2;
+          background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60.91%, rgba(0, 0, 0, 0.9) 100%);
+          /* 移除无效的transition,因为background-image/gradient不支持过渡效果 */
+      }
+
+      /* 使用opacity来实现渐变效果 */
+      .image-text-row-item .mask-box::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(231, 142, 21, 0) 60.91%, rgba(231, 142, 21, 0.9) 100%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+      }
+
+      .image-text-row-item:hover .mask-box::after {
+          opacity: 1;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+      
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+          display: flex;
+              justify-content: center;
+              align-items: center;
+       gap:18.5px;
+        }
+        .common-section-container-{{section.id}} .common-header .image-text-row-swiper-button{
+        position:relative;
+        left:unset;
+        right:unset;
+        top:unset;
+        right:unset;
+        transform:unset;
+    transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+        line-height: 0;
+        cursor:pointer;
+        width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 50px;
+    display: flex 
+; 
+    justify-content: center;
+    align-items: center;
+}
+ 
+.common-section-container-{{section.id}} .common-header .image-text-row-swiper-button.swiper-button-disabled{
+opacity:0.5;
+}
+.common-section-container-{{section.id}} .common-header .image-text-row-swiper-button svg{
+transition: all 0.3s ease;
+}
+ 
+        .common-section-container-{{section.id}} .common-header .image-text-row-swiper-button:not(.swiper-button-disabled):hover{
+        color:var(--color-black);
+        }
+       
+.common-section-container-{{section.id}} .common-header .image-text-row-swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+      .image-text-row-swiper-container .image-text-row-item .text-box{
+top: unset;
+    transform: unset;
+    padding:35px;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    max-width: unset;
+        position: absolute;
+        z-index: 3;
+      }
+      
+      .image-text-row-swiper-container .image-text-row-item .text-box .title-box{
+           font-size: 24px;
+    font-weight: 500;
+    color: #fff;
+        {% if section.settings.title_bold %}
+          font-weight: 600;
+        {%endif %}
+      }
+      .image-text-row-swiper-container .image-text-row-item .text-box .subtitle-box{
+        font-size: 16px;
+        color: var(--color-second);
+        margin-top: 0px;
+        line-height: 1.4;
+        font-weight:400;
+       margin-top: 10px;
+      }
+      .image-text-row-swiper-container .image-text-row-item .text-box .btn{
+        font-size: 16px;
+        font-weight: 600;
+        gap: 10px;
+        align-items: center;
+        margin-top: 22px;
+        color:#fff;
+      }
+       .image-text-row-swiper-container .image-text-row-item .text-box .btn:hover{
+          color:#fff !important;
+          opacity:0.9;
+      }
+      .image-text-row-swiper-container .swiper-wrapper{
+      padding-bottom:7px;
+      }
+      .image-text-row-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+       @media screen and (min-width: 767px) and (max-width: 1024px) {
+       .image-text-row-container-box {
+        gap: 12px;
+        grid-template-columns: repeat(1, 1fr);
+      }
+      .image-text-row-item-1{
+    flex: 0 1 70%;
+      }
+        .image-text-row-item-2{
+          flex: 0 1 34%;
+      }
+         .image-text-row-container-box .row{
+            
+            gap:12px;
+        }
+      .image-text-row-swiper-container .image-text-row-item .text-box {
+      padding:13px 20px;
+      display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+        gap:8px;
+        }
+        .image-text-row-swiper-container .common-header{
+          margin-bottom: 22.5px;
+      }
+        .image-text-row-swiper-container .image-text-row-item .text-box .title-box {
+          font-size: 15px;
+          font-weight:400;
+     
+      }
+      .image-text-row-swiper-container .image-text-row-item .text-box .btn {
+        margin-top: 0px;
+    }
+      .image-text-row-swiper-container .image-text-row-item .text-box .subtitle-box{
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 37px;
+        margin-top:10px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+
+      }
+      @media (max-width: 767px) {
+       .image-text-row-container-box {
+        gap: 12px;
+        grid-template-columns: repeat(1, 1fr);
+      }
+      .image-text-row-item-1{
+          flex: 1;
+      }
+         .image-text-row-container-box .row{
+            flex-direction: column;
+            gap:12px;
+        }
+      .image-text-row-swiper-container .image-text-row-item .text-box {
+      padding:16px 24px;
+      display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+        gap:8px;
+        }
+        .image-text-row-swiper-container .common-header{
+          margin-bottom: 22.5px;
+      }
+        .image-text-row-swiper-container .image-text-row-item .text-box .title-box {
+          font-size: 15px;
+          font-weight:400;
+     
+      }
+      .image-text-row-swiper-container .image-text-row-item .text-box .btn {
+        margin-top: 0px;
+    }
+      .image-text-row-swiper-container .image-text-row-item .text-box .subtitle-box{
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 37px;
+        margin-top:10px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+      }
+  </style>
+ 
+</div>
+
+{% schema %}
+  {
+    "name": "Image text row",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+       
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        }
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Image text row"
+      }
+    ]
+  }
+{% endschema %}

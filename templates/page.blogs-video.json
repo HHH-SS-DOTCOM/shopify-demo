@@ -1,0 +1,619 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "18952756-58af-4afa-a0cc-b1b54300fb8b": {
+          "type": "1",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "fontf": "inherit",
+            "text_cl": "#ffffff",
+            "text_fs": 20,
+            "text_lh": 20,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 15,
+            "hidden_mobile": false,
+            "text_fs_mb": 20,
+            "text_lh_mb": 20,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 10
+          }
+        }
+      },
+      "block_order": [
+        "18952756-58af-4afa-a0cc-b1b54300fb8b"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": true,
+        "image": "shopify://shop_images/Rectangle_364_f3b3f130-a91e-4c14-8e0c-6171c9877b20.png",
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#000000",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "disabled": true,
+      "settings": {
+        "enable_drawer": true,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "new_slideshow_dD4AfH": {
+      "type": "new-slideshow",
+      "blocks": {
+        "slide_CqtW7a": {
+          "type": "slide",
+          "settings": {
+            "full_width": false,
+            "section_css": "",
+            "bg_color": "",
+            "css_name": "",
+            "css_html": "",
+            "media_type": "image",
+            "image": "shopify://shop_images/Blogger_s_video_Blog_Center_ed4b7482-9c0e-40db-9892-2ace1b4b9595.jpg",
+            "image_pad": "shopify://shop_images/Blogger_s_video_Blog_Center_cb37eeb0-8cae-4225-b283-b7865d47bfbb.jpg",
+            "image_mb": "shopify://shop_images/Blogger_s_video_Blog_Center_55be516d-acda-408a-8621-cf62620d8fbd.jpg",
+            "video_url": "",
+            "youtube_video": "",
+            "text_width": 100,
+            "show_text_shadow": false,
+            "title": "Blogger's video",
+            "title_size": "64;36;28",
+            "title_color": "#ffffff",
+            "subtitle": "",
+            "subtitle_size": "36;30;24",
+            "subtitle_color": "#000000",
+            "link_click_type": "link_btn",
+            "button_label": "Button label",
+            "link": "",
+            "button_style_secondary": false,
+            "btn_color": "#000000",
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "box_align_mb": "middle-center",
+            "text_alignment_pad": "center",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_CqtW7a"
+      ],
+      "name": "New slideshow",
+      "settings": {
+        "css_name": "",
+        "padding_top": "0;0;0",
+        "padding_bottom": "0;0;0",
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "arrow_btn_color": "",
+        "show_controls": false,
+        "show_arrow": false,
+        "pagination_position": "center",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "show_text_below": false,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "page_breadcrumb_cfbB3k": {
+      "type": "page-breadcrumb",
+      "custom_css": [
+        "@media screen and (max-width: 1024px) {.t4s-pr_breadcrumbs {display: none; }}"
+      ],
+      "name": "Page breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "rgba(0,0,0,0)",
+        "cl_link": "#ffffff",
+        "url": "",
+        "title": ""
+      }
+    },
+    "jingva_video_list_blog_xzUEN7": {
+      "type": "jingva-video-list-blog",
+      "blocks": {
+        "block_zbpDXL": {
+          "type": "block",
+          "settings": {
+            "title": "Authoritative Reviews"
+          }
+        },
+        "block_fq9XXE": {
+          "type": "block",
+          "settings": {
+            "title": "Repair Video"
+          }
+        },
+        "block_CACzkm": {
+          "type": "block",
+          "settings": {
+            "title": "Products Video"
+          }
+        }
+      },
+      "block_order": [
+        "block_zbpDXL",
+        "block_fq9XXE",
+        "block_CACzkm"
+      ],
+      "name": "Video list - FULL",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "video_list_num": "9;6;4"
+      }
+    },
+    "jingva_video_list_item_blog_RU8DM7": {
+      "type": "jingva-video-list-item-blog",
+      "blocks": {
+        "block_exLEdG": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "video_url": "https://www.youtube.com/watch?v=ECNvmhUDaWI",
+            "youtube_url": "https://www.youtube.com/watch?v=ECNvmhUDaWI",
+            "title": "They Undercut EVERYONE With This Model - Pecron F5000LFP Review",
+            "subtitle": "",
+            "author": "Video from Jasonoid...",
+            "time": ""
+          }
+        },
+        "block_q4kCdt": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "video_url": "https://www.youtube.com/watch?v=2f6Nxzt7M54",
+            "youtube_url": "https://www.youtube.com/watch?v=2f6Nxzt7M54",
+            "title": "Pecron E3600LFP: King of Home Solar Generators?",
+            "subtitle": "",
+            "author": "Video from City Prepping",
+            "time": ""
+          }
+        },
+        "block_jhk8rB": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/E1000LFP_a2fc4af8-5a92-47da-a1d5-e1d04b7ce7a9.jpg",
+            "video_url": "https://www.youtube.com/watch?v=XHdiBNqnnAo",
+            "youtube_url": "https://www.youtube.com/watch?v=XHdiBNqnnAo",
+            "title": "BRUTALLY Honest Comparison: Pioneer Na vs. Pecron E1000LFP (Sodium vs. Heated Battery)",
+            "subtitle": "",
+            "author": "Video from Adventure Gear TV",
+            "time": ""
+          }
+        },
+        "block_qNPXQR": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/E3600LFP_HOBOTECH_VIDEO.jpg",
+            "video_url": "https://www.youtube.com/watch?v=pqBOqU1IIpk",
+            "youtube_url": "https://www.youtube.com/watch?v=pqBOqU1IIpk",
+            "title": "Pecron E3600LFP 3600w BUDGET Power Station Solar Generator",
+            "subtitle": "",
+            "author": "Video from HOBOTECH",
+            "time": ""
+          }
+        },
+        "block_eybTG3": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/F3000LFP_INFLUENCER_VIDEO.jpg",
+            "video_url": "https://www.youtube.com/watch?v=EtrkotyqcmQ",
+            "youtube_url": "https://www.youtube.com/watch?v=EtrkotyqcmQ",
+            "title": "Dirt Cheap Pecron F3000 - Here’s What You Get",
+            "subtitle": "",
+            "author": "Video from The Solar Lab",
+            "time": ""
+          }
+        },
+        "block_pfcFKM": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "video_url": "https://www.youtube.com/watch?v=L-V7YIyMr9Q",
+            "youtube_url": "https://www.youtube.com/watch?v=L-V7YIyMr9Q",
+            "title": "Best BUDGET Option for 2025?! It's The Pecron E1000LFP!",
+            "subtitle": "",
+            "author": "Video from Jasonoid",
+            "time": ""
+          }
+        },
+        "block_nx6JwP": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "video_url": "https://www.youtube.com/watch?v=mDnSQMlvN9Q",
+            "youtube_url": "https://www.youtube.com/watch?v=mDnSQMlvN9Q",
+            "title": "The BEST DEAL on a 3600W Power Station: Pecron F3000LFP",
+            "subtitle": "",
+            "author": "Video from ReeWray Outdoors",
+            "time": ""
+          }
+        },
+        "block_MMLaeH": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/reewray.jpg",
+            "video_url": "https://www.youtube.com/watch?v=7gpny45c73c",
+            "youtube_url": "https://www.youtube.com/watch?v=7gpny45c73c",
+            "title": "NEW E1500LFP from PECRON: Should the competition be worried? (Yes...)",
+            "subtitle": "",
+            "author": "Video from ReeWray Outdoors",
+            "time": ""
+          }
+        },
+        "block_4CNwJn": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "video_url": "https://www.youtube.com/watch?v=NqnYaqMwktE",
+            "youtube_url": "https://www.youtube.com/watch?v=NqnYaqMwktE",
+            "title": "Plug-N-Play 500w Fast Car Charger for Power Stations! Pecron DC1242-500 Smart Car Charger",
+            "subtitle": "",
+            "author": "Video from Jasonoid",
+            "time": ""
+          }
+        },
+        "block_Jbi8zm": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "video_url": "https://www.youtube.com/watch?v=WWhEuiTHdAM",
+            "youtube_url": "https://www.youtube.com/watch?v=WWhEuiTHdAM",
+            "title": "Pecron E2400LFP: All-Around Performer at a BUDGET Price!",
+            "subtitle": "",
+            "author": "Video from ReeWray Outdoors",
+            "time": ""
+          }
+        },
+        "block_qjcjxy": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/e1d917f384ad40eb8686f16cf86b6fd9e70bb243.png",
+            "video_url": "",
+            "youtube_url": "https://www.youtube.com/watch?v=2f6Nxzt7M54&list=TLGGWfjl4wPH1UoxMDEwMjAyNQ&t=7s",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": "",
+            "author": "Pecron.official",
+            "time": "Aug 29, 2024"
+          }
+        }
+      },
+      "block_order": [
+        "block_exLEdG",
+        "block_q4kCdt",
+        "block_jhk8rB",
+        "block_qNPXQR",
+        "block_eybTG3",
+        "block_pfcFKM",
+        "block_nx6JwP",
+        "block_MMLaeH",
+        "block_4CNwJn",
+        "block_Jbi8zm",
+        "block_qjcjxy"
+      ],
+      "name": "Authoritative Review Video",
+      "settings": {
+        "item_name": "Authoritative Reviews"
+      }
+    },
+    "jingva_video_list_item_blog_neUc4q": {
+      "type": "jingva-video-list-item-blog",
+      "blocks": {
+        "block_tLUMEY": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "video_url": "https://www.youtube.com/watch?v=pEA_Rsz8cEw",
+            "youtube_url": "https://www.youtube.com/watch?v=pEA_Rsz8cEw",
+            "title": "Step-by-Step Guide: Fix the F3000LFP Control Board",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_rJkbTw": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/e1d917f384ad40eb8686f16cf86b6fd9e70bb243.png",
+            "video_url": "https://www.youtube.com/playlist?list=PL5SouSCNZVQhQX8dgNeHKwY16ciA28YMD",
+            "youtube_url": "",
+            "title": "More repair videos are coming soon, so stay tuned!",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_tLUMEY",
+        "block_rJkbTw"
+      ],
+      "name": "Repair Video",
+      "settings": {
+        "item_name": "Repair Video"
+      }
+    },
+    "jingva_video_list_item_blog_YNM8hY": {
+      "type": "jingva-video-list-item-blog",
+      "blocks": {
+        "block_QKnNUt": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "video_url": "https://www.youtube.com/watch?v=R_YApQ2sK_Y",
+            "youtube_url": "https://www.youtube.com/watch?v=R_YApQ2sK_Y",
+            "title": "PECRON F1000LFP Portable Power Station 1500W 960Wh Product Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_4jFNQy": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/F3000LFP.png",
+            "video_url": "",
+            "youtube_url": "https://www.youtube.com/watch?v=13KiBjZl3u0",
+            "title": "PECRON F3000LFP Solar Generator 3600W 3072Wh Product Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_4eQDmP": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "video_url": "https://www.youtube.com/watch?v=AwbmYxkYq48",
+            "youtube_url": "https://www.youtube.com/watch?v=AwbmYxkYq48",
+            "title": "PECRON E1000LFP Portable Power Station 1800W 1042Wh Product Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_gYJKgF": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/e15_960bc56a-3234-4e77-a66f-4f7700808393.png",
+            "video_url": "",
+            "youtube_url": "https://www.youtube.com/watch?v=Fh0_XK6y0zk",
+            "title": "PECRON E1500LFP Portable Power Station 2200W 1536Wh Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_nzcPGT": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "video_url": "https://www.youtube.com/watch?v=MO5khs7XA6w",
+            "youtube_url": "https://www.youtube.com/watch?v=MO5khs7XA6w",
+            "title": "PECRON E3800LFP Portable Power Station Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_4ffMxf": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/E1000LFP_write_video.jpg",
+            "video_url": "",
+            "youtube_url": "https://www.youtube.com/watch?v=rjoi8ZRBKJU",
+            "title": "PECRON E1000LFP Protable Power Station 1800W 1024Wh Product introduction video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_LNcx9n": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify://shop_images/E36_V.jpg",
+            "video_url": "https://www.youtube.com/watch?v=qblRNuZtYYc",
+            "youtube_url": "https://www.youtube.com/watch?v=qblRNuZtYYc",
+            "title": "PECRON E3600LFP Portable Power Station 3600W 3072Wh introduction Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        },
+        "block_V3tmHH": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "video_url": "https://www.youtube.com/watch?v=tNprV_u_kUs",
+            "youtube_url": "https://www.youtube.com/watch?v=tNprV_u_kUs",
+            "title": "PECRON E300LFP Portable Power Station 600W 288Wh introduction Video",
+            "subtitle": "",
+            "author": "",
+            "time": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_QKnNUt",
+        "block_4jFNQy",
+        "block_4eQDmP",
+        "block_gYJKgF",
+        "block_nzcPGT",
+        "block_4ffMxf",
+        "block_LNcx9n",
+        "block_V3tmHH"
+      ],
+      "name": "Products Videos",
+      "settings": {
+        "item_name": "Products Video"
+      }
+    },
+    "video_get_swiper_kL4Lf4": {
+      "type": "video-get-swiper",
+      "blocks": {
+        "block_WBRJwx": {
+          "type": "block",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/F3.png",
+            "image_mb": "shopify://shop_images/F3.png",
+            "youtube_url": "https://www.youtube.com/watch?v=13KiBjZl3u0",
+            "title": "Pecron F3000LFP Portable Power Station",
+            "subtitle": "",
+            "btn_label": "",
+            "btn_link": "shopify://pages/wishlist"
+          }
+        },
+        "block_C3H44m": {
+          "type": "block",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/Rectangle_28.png",
+            "youtube_url": "",
+            "title": "Best Power Station for Camping",
+            "subtitle": "",
+            "btn_label": "",
+            "btn_link": "shopify://pages/wishlist"
+          }
+        },
+        "block_EJCPzf": {
+          "type": "block",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/e15_960bc56a-3234-4e77-a66f-4f7700808393.png",
+            "youtube_url": "https://www.youtube.com/watch?v=Fh0_XK6y0zk",
+            "title": "2200W Solar Generator",
+            "subtitle": "",
+            "btn_label": "",
+            "btn_link": "shopify://pages/wishlist"
+          }
+        },
+        "block_pp9EH6": {
+          "type": "block",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/E1000LFP.png",
+            "youtube_url": "https://www.youtube.com/watch?v=AwbmYxkYq48",
+            "title": "E1000LFP Power Station for Camping",
+            "subtitle": "",
+            "btn_label": "",
+            "btn_link": "shopify://pages/wishlist"
+          }
+        }
+      },
+      "block_order": [
+        "block_WBRJwx",
+        "block_C3H44m",
+        "block_EJCPzf",
+        "block_pp9EH6"
+      ],
+      "disabled": true,
+      "name": "Video get swiper",
+      "settings": {
+        "full_width": true,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;40;22",
+        "padding_bottom": "50;40;22",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "Product video",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "52;30;24",
+        "subtitle_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "new_slideshow_dD4AfH",
+    "page_breadcrumb_cfbB3k",
+    "jingva_video_list_blog_xzUEN7",
+    "jingva_video_list_item_blog_RU8DM7",
+    "jingva_video_list_item_blog_neUc4q",
+    "jingva_video_list_item_blog_YNM8hY",
+    "video_get_swiper_kL4Lf4"
+  ]
+}

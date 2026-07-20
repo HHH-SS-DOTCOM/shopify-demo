@@ -1,0 +1,28 @@
+{%- comment -%}
+  Account Content Area - Orders Overview
+  Based on Figma design: 个人中心-空概览
+{%- endcomment -%}
+
+<div class="account-content">
+  <div class="account-content-header">
+    <h2 class="account-content-title">Recent Orders</h2>
+      <a  class="account-view-all" href="{{ routes.account_url }}?view=orders" >
+        <span>View All</span>
+        {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+      </a>
+
+  </div>
+  
+  <div class="account-orders-container">
+ 
+    {%- if customer.orders.size > 0 -%}
+      {%- comment -%} Orders list will be rendered here {%- endcomment -%}
+      <div class="account-orders-list-container">
+       {% render "account-order-list", limit: 3, active_filter: 'all' %}
+      </div>
+    {%- else -%}
+    {% render "account-empty-order-content" %}
+    {%- endif -%} 
+  </div>
+</div>
+ 

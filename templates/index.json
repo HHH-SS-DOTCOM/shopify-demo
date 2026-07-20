@@ -1,0 +1,919 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "jingva_slideshow_iDKNfG": {
+      "type": "jingva-slideshow",
+      "blocks": {
+        "slide_BcRq4G": {
+          "type": "slide",
+          "settings": {
+            "type": "image",
+            "image": "shopify:\/\/shop_images\/Rectangle_2.png",
+            "image_mb": "shopify:\/\/shop_images\/Cozy_Rooftop_Tent_Camping.png",
+            "video_link": "",
+            "video_link_mb": "",
+            "content_layout": "1",
+            "content_position": "flex-end left",
+            "top_range": 0,
+            "left_range": 0,
+            "content_position_mb": "flex-end center",
+            "top_range_mb": 0,
+            "left_range_mb": 0,
+            "max_width": 100,
+            "topsubtitle": "",
+            "topsubtitle_size": "16px;14px;12px",
+            "topsubtitle_color": "#ffffff",
+            "topsubtitle_color_mb": "",
+            "title": "Serious Power.<br>Serious Control.",
+            "title_size": "72px;36px;36px",
+            "title_color": "#ffffff",
+            "title_color_mb": "",
+            "subtitle": "JunLing JL86 Pro - a high-performance dual-motorelectric scooter built for riders who demand power,stability, and control on any terrain.",
+            "subtitle_size": "16px;14px;14px",
+            "subtitle_color": "#ffffff",
+            "subtitle_color_mb": "",
+            "btn_text": "Shop All",
+            "link_type": "1",
+            "btn_link": "shopify:\/\/products\/pecron-f5000lfp-portable-power-station",
+            "btn_text_2": "Shop JL86 Pro",
+            "btn_link_2": "",
+            "btn_layout": "1",
+            "btn_top_range": 50,
+            "btn_left_range": 50,
+            "btn_top_range_mb": 80,
+            "btn_left_range_mb": 50,
+            "btn_text_color": "#ffffff",
+            "btn_text_color_mb": "",
+            "btn_bg_color": "#000",
+            "btn_bg_color_mb": "",
+            "show_overlay": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0.3
+          }
+        }
+      },
+      "block_order": [
+        "slide_BcRq4G"
+      ],
+      "name": "幻灯片 主页banner",
+      "settings": {
+        "section_type": "slideshow",
+        "width_type": "full_width",
+        "slide_height": "adapt_image",
+        "slide_height_mb": "580",
+        "autoplay": false,
+        "default_duration": 5,
+        "show_arrows": true,
+        "show_dots": true,
+        "dot_align": "center",
+        "dot_style": "3",
+        "full_width": true,
+        "color": "",
+        "color_mb": "",
+        "margin_top": "0px;0px;0px",
+        "margin_bottom": "0px;0px;0px",
+        "section_height": "785px;auto;auto",
+        "padding_top": "0px;0px;0px",
+        "padding_bottom": "0px;0px;0px",
+        "use_custom_css": true,
+        "css": ".jingva-slide-title {\nfont-weight: 700;\nline-height: 90%; \nletter-spacing: -2.88px;\n   font-family: \"Exo 2\";\n    background: linear-gradient(259deg, #FFF 12.53%, rgba(255, 255, 255, 0.50) 134.19%);\n    background-clip: text;\n    -webkit-background-clip: text;\n    -webkit-text-fill-color: transparent;\n}\n.jingva-slide-subtitle{\nmax-width:377px;\n}"
+      }
+    },
+    "featured_service_PPw4VM": {
+      "type": "featured-service",
+      "blocks": {
+        "block_JDpUPp": {
+          "type": "block",
+          "settings": {
+            "title": "24\/7",
+            "subtitle": "Customer Support",
+            "title_gradient": "linear-gradient(180deg, rgba(21, 164, 95, 1), rgba(82, 224, 196, 1) 100%)",
+            "background_gradient": "",
+            "url": ""
+          }
+        },
+        "block_wJwXyG": {
+          "type": "block",
+          "settings": {
+            "title": "FAST",
+            "subtitle": "Shipping",
+            "title_gradient": "linear-gradient(180deg, rgba(21, 112, 239, 1), rgba(244, 247, 251, 1) 100%)",
+            "background_gradient": "",
+            "url": ""
+          }
+        },
+        "block_ty6Vkx": {
+          "type": "block",
+          "settings": {
+            "title": "1-YEAR",
+            "subtitle": "Customer Support",
+            "title_gradient": "linear-gradient(180deg, rgba(221, 37, 144, 1), rgba(255, 194, 230, 1) 100%)",
+            "background_gradient": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_JDpUPp",
+        "block_wJwXyG",
+        "block_ty6Vkx"
+      ],
+      "name": "Featured service",
+      "settings": {
+        "full_width": true,
+        "large": false,
+        "css_name": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "section_height": "auto;auto;auto",
+        "padding_top": "96;64;48",
+        "padding_bottom": "78;56;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "36",
+        "background_gradient": "",
+        "bg_image": "shopify:\/\/shop_images\/Social_proof_section_f5f964e3-4e3b-49f4-ac62-4e7da962f6b9.png",
+        "bg_image_mb": "shopify:\/\/shop_images\/Rectangle_7.png",
+        "title_gradient": "radial-gradient(144.98% 58.21% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.00) 59.5%), radial-gradient(138.88% 100% at 50% 0%, rgba(155, 51, 135, 0.20) 0%, rgba(155, 51, 135, 0.00) 41.76%), #0F020C",
+        "section_css": "",
+        "bg_color": "#12010d",
+        "text_color": "#d8d2d8",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#ffffff",
+        "subtitle": "Engineered for performance. Trusted by riders worldwide.<br>Built to conquer every terrain with confidence.",
+        "subtitle_size": "16;15;14",
+        "subtitle_color": "#d8d2d8"
+      }
+    },
+    "new_collection_swiper_tXL36U": {
+      "type": "new-collection-swiper",
+      "blocks": {
+        "product_card_BBJef7": {
+          "type": "product_card",
+          "settings": {
+            "product": "glidezone-gd82-master-electric-scooters",
+            "background_image": "shopify:\/\/shop_images\/Rectangle_21.png",
+            "bike_image": "shopify:\/\/shop_images\/a_sa_s_da_s_d_4_1.png",
+            "title": "JL86 Pro",
+            "power": "10000W",
+            "subtitle": "Performance Without Limits"
+          }
+        },
+        "product_card_FhpRi6": {
+          "type": "product_card",
+          "settings": {
+            "product": "glidezone-gd82-master-electric-scooters",
+            "background_image": "shopify:\/\/shop_images\/Rectangle_19.png",
+            "bike_image": "shopify:\/\/shop_images\/xxx.png",
+            "title": "RD2",
+            "power": "5000W",
+            "subtitle": "Your Everyday Ride"
+          }
+        },
+        "product_card_EHhFcQ": {
+          "type": "product_card",
+          "settings": {
+            "product": "glidezone-gd82-master-electric-scooters",
+            "background_image": "shopify:\/\/shop_images\/Rectangle_20.png",
+            "bike_image": "shopify:\/\/shop_images\/a_sa_s_da_s_x_d_4_1.png",
+            "title": "GD82 Master",
+            "power": "7000w",
+            "subtitle": "Adventure Starts Here"
+          }
+        },
+        "product_card_XNdFnr": {
+          "type": "product_card",
+          "settings": {
+            "product": "glidezone-gd82-master-electric-scooters",
+            "background_image": "shopify:\/\/shop_images\/Rectangle_20.png",
+            "bike_image": "shopify:\/\/shop_images\/a_sa_s_da_s_x_d_4_1.png",
+            "title": "GD82 Master",
+            "power": "7000w",
+            "subtitle": "Adventure Starts Here"
+          }
+        },
+        "swiper_js_Jk3Pqq": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 3,
+            "pc_space_between": 14,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1,
+            "mb_space_between": 0,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "pc",
+            "show_pagination": true,
+            "show_pagination_on": "mobile",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "product_card_BBJef7",
+        "product_card_FhpRi6",
+        "product_card_EHhFcQ",
+        "product_card_XNdFnr",
+        "swiper_js_Jk3Pqq"
+      ],
+      "name": "New collection swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "background_gradient": "linear-gradient(180deg, rgba(17, 16, 53, 1), rgba(49, 34, 83, 1) 55%, rgba(2, 3, 10, 1) 100%)",
+        "section_height": "auto;auto;auto",
+        "padding_top": "74;54;63",
+        "padding_bottom": "74;54;68",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "64",
+        "title": "Conquer Every Terrain",
+        "title_size": "48;36;32",
+        "title_color": "#ffffff",
+        "subtitle": "",
+        "subtitle_size": "16;14;12",
+        "subtitle_color": "#ffffff",
+        "button_label": "Shop Now",
+        "custom_css": ""
+      }
+    },
+    "common_media_featured_d6Ez3V": {
+      "type": "common-media-featured",
+      "blocks": {
+        "feature_pPzBCR": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Thunderbolt.svg",
+            "title": "Powerful for Commuting",
+            "text": "Easily handle a 22-mile round trip with plenty of power and reliable range"
+          }
+        },
+        "feature_aULqqA": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Compass.svg",
+            "title": "Explore with Freedom",
+            "text": "Go wherever you want and discover new places with friends or your partner"
+          }
+        },
+        "feature_rRpDit": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Rocket.svg",
+            "title": "Ride on a Whim",
+            "text": "Easy for beginners to pick up and ride right away"
+          }
+        },
+        "feature_GQaCwp": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/RadarChart.svg",
+            "title": "A Celebration of Color",
+            "text": "Dynamic RGB lights add excitement to every ride"
+          }
+        },
+        "swiper_js_HgTw9F": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 4,
+            "pc_slides_per_view": 4,
+            "pc_space_between": 15,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1.2,
+            "mb_space_between": 15,
+            "mb_padding": 0,
+            "show_navigation": false,
+            "show_navigation_on": "pc",
+            "show_pagination": true,
+            "show_pagination_on": "mobile",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "feature_pPzBCR",
+        "feature_aULqqA",
+        "feature_rRpDit",
+        "feature_GQaCwp",
+        "swiper_js_HgTw9F"
+      ],
+      "name": "Common media featured",
+      "settings": {
+        "show_section": true,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "section_height": "795px;720px;662px",
+        "padding_top": "18;40;0",
+        "padding_bottom": "80;40;0",
+        "image": "shopify:\/\/shop_images\/20260608-153927_1_fe5ad023-b9e5-4173-b5ff-ea698fe34953.png",
+        "image_mb": "shopify:\/\/shop_images\/20260608-153927_2.png",
+        "text_color": "#ffffff",
+        "topsubtitle": "",
+        "topsubtitle_size": "18;18;18",
+        "topsubtitle_color": "#ffffff",
+        "title": "Glidezone",
+        "title_size": "42;38;34",
+        "title_color": "#ffffff",
+        "subtitle": "Glidezone is an electric scooter brand designed for young and middle-aged professionals who live in the suburbs and commute to the city every day.",
+        "subtitle_size": "16;16;15",
+        "subtitle_color": "#ffffff",
+        "btn_label": "View Our Story",
+        "link": "shopify:\/\/pages\/jl86-pro-electric-scooter-size",
+        "custom_css": ""
+      }
+    },
+    "image_text_grid_z3zUMm": {
+      "type": "image-text-grid",
+      "blocks": {
+        "grid_item_4gRVDA": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_6.png",
+            "title": "Premium Suspension",
+            "content": "<p>Smooth control, even when the road isn't.<\/p>",
+            "btn_label": "Learn More >",
+            "btn_link": "shopify:\/\/pages\/data-sharing-opt-out",
+            "bottom_title": "Rider Tested",
+            "bottom_content": "<p>Proven by real riders in real conditions.<\/p>",
+            "bottom_btn_label": "Learn More >",
+            "bottom_btn_link": "shopify:\/\/collections\/ruitoo-series"
+          }
+        },
+        "grid_item_KHe7d9": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Pricing_tier_card.png",
+            "title": "High Performance Motors",
+            "content": "<p>Power that responds instantly, on every terrain.<\/p>",
+            "btn_label": "Learn More >",
+            "btn_link": "shopify:\/\/pages\/data-sharing-opt-out",
+            "bottom_title": "Long Battery Life",
+            "bottom_content": "<p>Go farther with fewer stops to recharge.<\/p>",
+            "bottom_btn_label": "Learn More >",
+            "bottom_btn_link": "shopify:\/\/pages\/data-sharing-opt-out"
+          }
+        },
+        "swiper_js_QgKX8B": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 2,
+            "pc_slides_per_view": 2,
+            "pc_space_between": 14,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1,
+            "mb_space_between": 16,
+            "mb_padding": 0,
+            "show_navigation": false,
+            "show_navigation_on": "pc",
+            "show_pagination": true,
+            "show_pagination_on": "mobile",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "grid_item_4gRVDA",
+        "grid_item_KHe7d9",
+        "swiper_js_QgKX8B"
+      ],
+      "name": "Image text grid",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "background_gradient": "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 55.46%)",
+        "bg_image": "shopify:\/\/shop_images\/Frame_38.png",
+        "section_height": "795px;795px;795px",
+        "padding_top": "80;40;32",
+        "padding_bottom": "40;20;16",
+        "header_text_align": "left",
+        "header_mb_text_align": "left",
+        "header_margin_bottom": "64",
+        "title": "",
+        "title_size": "48;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000"
+      }
+    },
+    "media_grid_jgKiBy": {
+      "type": "media-grid",
+      "blocks": {
+        "media_Ji8zdK": {
+          "type": "media",
+          "settings": {
+            "media_type": "text",
+            "image": "shopify:\/\/shop_images\/Team_member_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 3,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#ffffff",
+            "text_color": "#000000"
+          }
+        },
+        "media_NNJRdk": {
+          "type": "media",
+          "settings": {
+            "media_type": "text",
+            "video_url": "",
+            "title": "Lily-Rose Chedjou",
+            "content": "<p>Frontend Developer<\/p><p>&ldquo;A great scooter isn&rsquo;t judged by specs&mdash;it&rsquo;s judged by every ride.&rdquo;<\/p>",
+            "button_label": "",
+            "link": "",
+            "column_span": 3,
+            "row_span": 4,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 11,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_mngHE9": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Team_member_wrap_2.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 4,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 11,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_DQqPLi": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Team_mxxxember_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 3,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_TDzArJ": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/e8455ebad94dd0ed64e646f8197efcf38999ff97.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "media_xKkarH": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/e8455ebad94dd0ed64e646f8197efcf38999ff97.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "media_tyNU7B": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Team_mxxxember_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 3,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_xAUPHG": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/ddd_member_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_7e9Nhq": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/ddd_member_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_TczqAL": {
+          "type": "media",
+          "settings": {
+            "media_type": "text",
+            "image": "shopify:\/\/shop_images\/Team_member_wrap_2.png",
+            "video_url": "",
+            "title": "Lily-Rose Chedjou",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 4,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 11,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "media_Ji8zdK",
+        "media_NNJRdk",
+        "media_mngHE9",
+        "media_DQqPLi",
+        "media_TDzArJ",
+        "media_xKkarH",
+        "media_tyNU7B",
+        "media_xAUPHG",
+        "media_7e9Nhq",
+        "media_TczqAL"
+      ],
+      "name": "Media grid",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#ffffff",
+        "section_height": "785px;auto;auto",
+        "padding_top": "40;20;16",
+        "padding_bottom": "80;60;40",
+        "header_text_align": "left",
+        "header_mb_text_align": "left",
+        "header_margin_bottom": "64",
+        "title": "REAL RIDERS. REAL<br>STORIES.",
+        "title_size": "48;36;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "18;18;16",
+        "subtitle_color": "#000000",
+        "grid_columns": "12",
+        "grid_gap": 16,
+        "grid_gap_pad": 16,
+        "grid_gap_mb": 16,
+        "row_height": 98,
+        "row_height_pad": 88,
+        "row_height_mb": 92,
+        "card_radius": 8,
+        "show_view_more": true,
+        "view_more_label": "View More",
+        "view_more_link": "",
+        "view_more_bg": "#000000",
+        "view_more_color": "#ffffff",
+        "view_more_margin_top": 24,
+        "bottom_fade": true,
+        "fade_color": "#ffffff",
+        "view_more_overlap": 72
+      }
+    },
+    "new_customer_review_swiper_r7iYpR": {
+      "type": "new-customer-review-swiper",
+      "blocks": {
+        "item_EMyknE": {
+          "type": "item",
+          "settings": {
+            "tag": "Junling",
+            "product": "electric-scooters-can-be-purchased-with-accessories-as-needed-separate-versions",
+            "image": "shopify:\/\/shop_images\/5fc4bfbec53f959ed35e8e24e006a8e34c5dd853.jpg",
+            "review_content": "<p>“We’ve really sped up our workflow using Untitled.”<\/p>",
+            "name": "Alisa Hester",
+            "title": "PM",
+            "profession": "Web Design Agency",
+            "product_name": "JL86 Pro 10000W",
+            "product_subtitle": "Performance Without Limits"
+          }
+        },
+        "item_NWFbLx": {
+          "type": "item",
+          "settings": {
+            "tag": "Junling",
+            "product": "electric-scooters-can-be-purchased-with-accessories-as-needed-separate-versions",
+            "image": "shopify:\/\/shop_images\/5fc4bfbec53f959ed35e8e24e006a8e34c5dd853.jpg",
+            "review_content": "<p>“We’ve really sped up our workflow using Untitled.”<\/p>",
+            "name": "Alisa Hester",
+            "title": "PM",
+            "profession": "Web Design Agency",
+            "product_name": "JL86 Pro 10000W",
+            "product_subtitle": "Performance Without Limits"
+          }
+        },
+        "item_GBdwBH": {
+          "type": "item",
+          "settings": {
+            "tag": "Ruitoo",
+            "product": "electric-scooters-can-be-purchased-with-accessories-as-needed-separate-versions",
+            "image": "shopify:\/\/shop_images\/5fc4bfbec53f959ed35e8e24e006a8e34c5dd853.jpg",
+            "review_content": "<p>“We’ve really sped up our workflow using Untitled.”<\/p>",
+            "name": "Alisa Hester",
+            "title": "PM",
+            "profession": "Web Design Agency",
+            "product_name": "JL86 Pro 10000W",
+            "product_subtitle": "Performance Without Limits"
+          }
+        },
+        "item_MqzFDC": {
+          "type": "item",
+          "settings": {
+            "tag": "Work",
+            "product": "electric-scooters-can-be-purchased-with-accessories-as-needed-separate-versions",
+            "image": "shopify:\/\/shop_images\/5fc4bfbec53f959ed35e8e24e006a8e34c5dd853.jpg",
+            "review_content": "<p>“We’ve really sped up our workflow using Untitled.”<\/p>",
+            "name": "Alisa Hester",
+            "title": "PM",
+            "profession": "Web Design Agency",
+            "product_name": "JL86 Pro 10000W",
+            "product_subtitle": "Performance Without Limits"
+          }
+        },
+        "item_VmdaaT": {
+          "type": "item",
+          "settings": {
+            "tag": "Outdoor",
+            "product": "electric-scooters-can-be-purchased-with-accessories-as-needed-separate-versions",
+            "image": "shopify:\/\/shop_images\/5fc4bfbec53f959ed35e8e24e006a8e34c5dd853.jpg",
+            "review_content": "<p>“We’ve really sped up our workflow using Untitled.”<\/p>",
+            "name": "Alisa Hester",
+            "title": "PM",
+            "profession": "Web Design Agency",
+            "product_name": "JL86 Pro 10000W",
+            "product_subtitle": "Performance Without Limits"
+          }
+        }
+      },
+      "block_order": [
+        "item_EMyknE",
+        "item_NWFbLx",
+        "item_GBdwBH",
+        "item_MqzFDC",
+        "item_VmdaaT"
+      ],
+      "name": "New customer review",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "show_border_top": true,
+        "show_border_bottom": false,
+        "bg_color": "",
+        "section_height": "785px;auto;auto",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "User Reviews",
+        "title_size": "48;36;32",
+        "title_color": "#000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000",
+        "btn_label": "Learn More",
+        "btn_link": ""
+      }
+    },
+    "new_tab_product_swiper_JWr6Yf": {
+      "type": "new-tab-product-swiper",
+      "blocks": {
+        "collection_KP9fEB": {
+          "type": "collection",
+          "settings": {
+            "collection": "glidezone-electric-scooter-series",
+            "title": ""
+          }
+        },
+        "collection_U3KBqr": {
+          "type": "collection",
+          "settings": {
+            "collection": "kick-scooters",
+            "title": ""
+          }
+        },
+        "swiper_js_JjbQt7": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 3,
+            "pc_space_between": 8,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1.1,
+            "mb_space_between": 12,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "all",
+            "show_pagination": false,
+            "show_pagination_on": "all",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "collection_KP9fEB",
+        "collection_U3KBqr",
+        "swiper_js_JjbQt7"
+      ],
+      "name": "New tab product swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "show_border_top": true,
+        "show_border_bottom": false,
+        "bg_color": "#f7f7f7",
+        "background_gradient": "",
+        "section_height": "785px;auto;auto",
+        "padding_top": "90;70;50",
+        "padding_bottom": "72;60;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "20",
+        "title": "PRODUCTS",
+        "title_size": "42;34;28",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "16;14;12",
+        "subtitle_color": "#000000",
+        "button_label": "Shop Now",
+        "products_limit": 12,
+        "custom_css": ""
+      }
+    },
+    "blog_grid_swiper_A6c9f9": {
+      "type": "blog-grid-swiper",
+      "blocks": {
+        "swiper_js_HYcQfx": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 3,
+            "pc_space_between": 16,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1.1,
+            "mb_space_between": 12,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "pc",
+            "show_pagination": false,
+            "show_pagination_on": "all",
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "swiper_js_HYcQfx"
+      ],
+      "name": "Blog grid swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "show_border_top": true,
+        "show_border_bottom": false,
+        "bg_color": "#f8f8f8",
+        "section_height": "785px;auto;auto",
+        "padding_top": "80;56;40",
+        "padding_bottom": "80;56;40",
+        "header_layout": "1",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "Blogs",
+        "title_size": "48;40;34",
+        "title_color": "#000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000",
+        "source_type": "blog",
+        "blog": "news",
+        "article_limit": 12,
+        "title_bold": false
+      }
+    }
+  },
+  "order": [
+    "jingva_slideshow_iDKNfG",
+    "featured_service_PPw4VM",
+    "new_collection_swiper_tXL36U",
+    "common_media_featured_d6Ez3V",
+    "image_text_grid_z3zUMm",
+    "media_grid_jgKiBy",
+    "new_customer_review_swiper_r7iYpR",
+    "new_tab_product_swiper_JWr6Yf",
+    "blog_grid_swiper_A6c9f9"
+  ]
+}

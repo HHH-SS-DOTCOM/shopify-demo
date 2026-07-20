@@ -1,0 +1,821 @@
+
+<section class="common-section-container common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+        <div class="common-box-outer">
+          <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+            {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                </div>     
+         
+          <div class="common-box-box animate">
+          
+              <div class="globo-formbuilder" data-id="{{ section.settings.code }}"></div>
+            
+            {% assign input_list="Name*;Email*;Service Type*;Your ordering channel*;Message*" |split:";"%}
+            {% assign placehold_list="Samatha;help@jingva.com;After-sales;jingva.com;Type your message here..." |split:";"%}
+            {% comment %} <form action="" id="contact-form">
+           <div class="form-big-item">
+            <div class="form-item-input-box">
+              <div class="form-wrapper form-wrapper-two">
+            {%for i in (0..1) %}
+              {% assign val=input_list[i] %}
+              {% assign placehold=placehold_list[i] %}
+                <div class="form-item-cell">
+                  <label for="input-{{ val|handle }}">{{ val |remove:"*"}}{% if val contains "*" %}<sup>*</sup>{%endif %}</label>
+                  <input type="text" name="{{ val  |remove:"*"}}" placeholder="{{ placehold  |remove:"*"}}" class="form-item-cell-input {% if val contains "*" %}form-item-cell-input-required{% endif %}" {% if val contains "*" %}required {% endif %} id="input-{{ val|handle }}">
+               
+                </div>
+              {% endfor%}
+              </div>
+              <div class="form-wrapper form-wrapper-two">
+            {%for i in (2..3) %}
+              {%if i == 2 %}
+                {% assign select_list = "Order & Shipping;InquiryProduct Information;After-Sales Support;Installation & Setup Help;Account & Registration;Payment & Invoice;Bulk Purchase/B2B Inquiry;Marketing & Partnership;Website Feedback & Technical lssue;Others /General inquiry" | split: ';' %}
+ {%else %}
+  {% assign select_list = "jingva.com;Amazon;eBay" | split: ';' %}
+  {%endif %}
+              {% assign val=input_list[i] %}
+              {% assign placehold=placehold_list[i] %}
+              <div class="form-item-cell prrsi-model-select">
+                <label for="input-{{ val | handle }}">
+                  <span>
+                    {{ val |remove:"*" }}
+                    {% if val contains "*" %}<sup>*</sup>{% endif %}
+                    </span> 
+  
+                   
+                  </label>
+                <div class="default-option">
+                 
+    
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.5 6.75L9 11.25L4.5 6.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                   
+                <input type="text" name="{{ val |remove:"*"}}" placeholder="{{ val|remove:"*" }}" class="form-item-cell-input {% if val contains "*" %}form-item-cell-input-required{% endif %}" {% if val contains "*" %}required {% endif %} id="input-{{ val|handle }}">
+              
+              </div>
+                  <div class="options"> 
+                    {% for j in select_list %}
+                      <div class="option" data-index="{{ forloop.index0 }}">{{ j }}</div>
+                    {% endfor %}
+                  </div>
+              </div>
+              {% endfor%}
+              </div>
+              <div class="form-wrapper">
+                  {% assign val=input_list[4] %}
+                  {% assign placehold=placehold_list[4] %}
+                    <div class="form-item-cell">
+                      <label for="input-{{ val|handle }}">{{ val |remove:"*" }}{% if val contains "*" %}<sup>*</sup>{%endif %}</label>
+                      <textarea row="4" name="{{ val |remove:"*"}}"   class="form-item-cell-input {% if val contains "*" %}form-item-cell-input-required{% endif %}" {% if val contains "*" %}required {% endif %} placehold="{{ placehold |remove:"*"}}" id="input-{{ val|handle }}"></textarea>
+                    </div> 
+                  </div>
+            </div>
+           </div> 
+
+ 
+     
+
+<div class="submit-option-box"> 
+
+<button type="submit" class="submit-btn new-button">Send Now</button>
+<div class="submit-success-box" style="display:none;">
+  Send success
+</div>
+</div>
+            </form> {% endcomment %}
+          </div>
+        </div>
+        <style>
+            
+        </style>
+        <script>
+           
+        </script>
+      </div>
+    </div>
+  </div>
+  <style>
+    .common-section-container-{{section.id}} .globo-form-app{
+      width: 100%;
+      max-width: 960px;
+    }
+   .common-section-container-{{section.id}} .globo-label{
+    margin-bottom:12px;
+    }
+    .common-section-container-{{section.id}}  .flat-input{
+      border: 1px solid var(--color-line);
+    width: 100%;
+    padding: 17px 16px;
+    color: #000 !important;
+    border-radius: 8px;
+    font-size: 14px;
+    background: transparent;
+    min-height: 54px;
+    }
+    .common-section-container-{{section.id}} .globo-form-control{
+      padding: 0px 10px;
+      margin-bottom: 30px;
+    }
+    .common-section-container-{{section.id}} .flat-button{
+      font-size: 16px;
+      border-radius: 50px;
+      padding: 15px 50px;
+      position: static;
+      text-align: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .prrsi-model-select {
+      position: relative;
+    
+    }
+    .prrsi-model-select input{
+      pointer-events: none;
+    }
+    .prrsi-model-select label{
+      display: flex;
+          width: 93%;
+          justify-content: space-between;
+          align-items: center;
+    }
+    .product-recommend-roll-size-box{
+    position:relative;
+    }
+    .prrsi-model-select .default-option {
+      cursor: pointer;
+      display: flex;
+      position:relative;
+    }
+    .prrsi-model-select.active .default-option svg{
+      transform: translateY(-50%) rotate(-180deg);
+    }
+    .prrsi-model-select .default-option svg{
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      transition: all 0.3s ease;
+    }
+    .prrsi-model-select .default-option .selected-model{
+    margin-right:4px;
+    }
+    .prrsi-model-select .default-option .icon-box{
+      width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+    .prrsi-model-select .options {
+      display: none;
+      position: absolute;
+      background: #fff;
+      width: 100%;
+      right: 0px;
+      left: unset;
+      z-index: 2;
+      margin-top: 20px;
+      box-shadow: -6px 2px 9.8px 0px #0000000D;
+      border-radius: 20px;
+      overflow: hidden;
+      padding:5px;
+      padding-bottom:33px;
+    }
+    
+    .prrsi-model-select.active .options {
+      display: block;
+    
+    }
+    .prrsi-model-select .option {
+      color:#808080;
+      cursor: pointer;
+      font-size:14px;
+      text-align:center;
+      margin-top:15px;
+      transition: all 0.3s ease;
+    }
+    .prrsi-model-select .option.active,
+    .prrsi-model-select .option:hover {
+     color:#000;
+    }
+    .common-section-container-{{section.id}} .other-form-wrapper{
+      margin-top:47px;
+      display:none;
+      }
+ 
+    .common-section-container-{{section.id}} .form-big-title{
+      font-size: 24px;
+ 
+    }
+    .common-section-container-{{section.id}} .form-item-input-box{
+      margin-top: 49px;
+    }
+   
+    .common-section-container-{{section.id}} .form-wrapper-two{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+    }
+    .common-section-container-{{section.id}} .form-item-cell{
+    position:relative;
+    }
+    .common-section-container-{{section.id}} .form-item-cell-input{
+      border: 1px solid var(--color-line);
+      width: 100%;
+     padding:17px 16px;
+      color:#000!important;
+    border-radius:8px;
+    font-size:14px;
+    }
+    .common-section-container-{{section.id}} .form-item-cell-input::placeholder{
+    color:#999;
+    }
+    .common-section-container-{{section.id}} .form-item-cell label{
+     
+      font-size: 14px;
+      left: 0px;
+      top: 0px;
+      color:var(--color-black);
+ 
+      margin-bottom: 12px;
+      display: block;
+    
+    }
+    .common-section-container-{{section.id}} .form-item-cell label sup{
+    color:var(--color-black);
+    }
+    .common-section-container-{{section.id}} .form-wrapper+.form-wrapper{
+    margin-top:30px;
+    }
+    .common-section-container-{{section.id}} .form-item-cell input.error-input,
+    .common-section-container-{{section.id}} .form-item-cell input:focus{
+    border-bottom:1px solid var(--color-black);
+    }
+    .common-section-container-{{section.id}} .form-item-cell input:focus+label{
+      color:#000;
+    }
+ 
+ 
+  .common-section-container-{{section.id}} .form-big-item+.form-big-item{
+margin-top:95px;
+}
+.common-section-container-{{section.id}} .form-big-subtitle{
+  font-size: 14px;
+  color: var(--color-text);
+  margin-top:13px;
+}
+sup,
+.common-section-container-{{section.id}} .form-big-subtitle sup{
+color:var(--color-black);
+}
+.common-section-container-{{section.id}} .form-checkbox-box{
+margin-top:53px;
+}
+.common-section-container-{{section.id}} .checkbox-cell{
+  cursor: pointer;
+display:flex;
+  color:var(--color-text);
+  line-height:1.435;
+}
+.common-section-container-{{section.id}} .checkbox-cell.checkbox-cell{
+margin-top:15px;
+
+}
+.common-section-container-{{section.id}} .checkbox-cell input{
+display:none;
+}
+.common-section-container-{{section.id}} .checkbox-cell i{
+  position:relative;
+  display:inline-block;
+  margin-right: 9px;
+  width: 17px;
+  height: 17px;
+  border:1px solid #CDCDCD;
+  transform: translateY(2px);
+  transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+  flex-shrink: 0;
+}
+
+.common-section-container-{{section.id}} .checkbox-cell i::after{
+  opacity:0;
+  pointer-events: none;
+  content:"";
+  position: absolute;
+  width: 9px;
+  height: 7px;
+  background-size: contain;
+  top: 50%;
+  transform: translateY(-50%);
+  transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+  left: 3px;
+  background-image:url("https://cdn.shopify.com/s/files/1/0705/9570/7048/files/1.svg?v=1748277616");
+}
+.common-section-container-{{section.id}} .checkbox-cell input:checked+i{
+border-color:#000;
+}
+.common-section-container-{{section.id}} .checkbox-cell input:checked+i::after{
+  opacity:1;
+  } 
+  .common-section-container-{{section.id}} .submit-option-box{
+    display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 30px;
+  }
+
+  .common-section-container-{{section.id}} .submit-btn{
+     font-size: 16px;
+    border-radius: 50px;
+    padding: 15px 50px;
+    position: static;
+    text-align: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+ 
+    
+.common-section-container-{{section.id}} textarea.form-item-cell-input{
+height:109px;
+}
+.common-section-container-{{section.id}} textarea.form-item-cell-input::placeholder{
+opacity:1;
+font-size:14px;
+visibility: visible;
+color:#999;
+  }
+    @media screen and (max-width:768px){
+      .common-section-container-{{section.id}} .globo-form-app .panel{
+        margin: 0px -10px!important;
+        width: auto!important;
+      }
+      .common-section-container-{{section.id}} .globo-form-control label {
+        font-size: 14px!important;
+    }
+      .common-section-container-{{section.id}} .common-box-outer{
+        display: block;
+      }
+      .common-section-container-{{section.id}} .common-title{
+  margin-bottom:22.8px;
+      }
+      .common-section-container-{{section.id}} .common-box-box{
+        width: 100%;
+      }
+      .common-section-container-{{section.id}} .form-big-title {
+        font-size: 19.2px;
+    }
+    .common-section-container-{{section.id}} .form-item-input-box {
+      margin-top: 21.6px;
+  }
+  .common-section-container-{{section.id}}  .form-wrapper-two {
+    display: block;
+ 
+}
+
+.common-section-container-{{section.id}} .form-item-cell{
+margin-bottom:20px;
+}
+ 
+ 
+.common-section-container-{{section.id}} .form-item-cell input.error-input,
+.common-section-container-{{section.id}} .form-item-cell input:focus{
+border:1px solid var(--color-black);
+}
+.common-section-container-{{section.id}} .form-wrapper+.form-wrapper {
+  margin-top: 0;
+}
+.common-section-container-{{section.id}}  .form-big-item+.form-big-item {
+  margin-top: 33.2px;
+}
+.common-section-container-{{section.id}} .form-big-subtitle {
+  font-size: 12px;
+  margin-top: 13px;
+  line-height:1.456;
+}
+.common-section-container-{{section.id}} .form-checkbox-box {
+  margin-top: 28.452px;
+}
+.common-section-container-{{section.id}} .checkbox-cell{
+font-size:12px;
+}
+.common-section-container-{{section.id}} .checkbox-cell i {
+  margin-right: 4.4px;
+  width: 14.848px;
+  height: 14.848px;
+}
+
+.common-section-container-{{section.id}} .checkbox-cell i::after{
+  left: 2px;
+  background-image:url(https://cdn.shopify.com/s/files/1/0705/9570/7048/files/1_d04df195-bba3-43ee-b6c2-b0bc4f8e6c67.svg?v=1748364457);
+}
+.common-section-container-{{section.id}} .checkbox-cell input:checked+i {
+  border-color: var(--color-black);
+}
+.common-section-container-{{section.id}} .checkbox-cell i {
+  transform: translateY(0px);
+}
+.common-section-container-{{section.id}} .submit-btn{
+  margin-top: 0px;
+  width: 100%;
+  font-size: 16px;
+  /* line-height: 1.747; */
+  height: 44px;
+}
+.common-section-container-{{section.id}} .checkbox-form-big-item+.checkbox-form-big-item{
+  margin-top: 58px;
+}
+.common-section-container-{{section.id}} .common-box-outer{
+  padding-bottom: 0px;
+  border-bottom: unset;
+}
+    }
+</style>
+<script>
+  $(document).ready(function () {
+    const $form = $('#contact-form');
+    const $requiredInputs = $form.find('[required]');
+    const $submitBtn = $form.find('.submit-btn');
+    const redirectAfterSuccess = false;
+    const redirectURL = '/thank-you';
+  
+    let globoReady = false;
+  
+    // 保存原始 placeholder
+    $requiredInputs.each(function () {
+      const $input = $(this);
+      $input.data('original-placeholder', $input.attr('placeholder') || '');
+    });
+  
+    // 输入时恢复错误状态
+    $requiredInputs.on('input', function () {
+      const $input = $(this);
+      $input.removeClass('error-input');
+      $input.siblings('.error-tips-box').remove(); // 移除提示
+    });
+  
+    // 限制手机号只能输入数字
+    $requiredInputs.filter('[name*="phone"]').on('input', function () {
+      this.value = this.value.replace(/\D/g, '');
+    });
+  
+    function showError($input, message) {
+      $input.addClass('error-input');
+      $input.prev('.error-tips-box').remove(); // ✅ 清除前一个错误提示（只移除前面的）
+      $('<div class="error-tips-box" style="color: var(--color-black); font-size: 13px; margin-bottom: 4px;"></div>')
+        .text(message)
+        .insertBefore($input); // ✅ 插入到 input 前面 
+    }
+    
+  
+    function syncToGloboAndSubmit(formData) {
+      for (var key in formData) {
+        $('.globo-formbuilder input[placeholder="' + key + '"], .globo-formbuilder textarea[placeholder="' + key + '"]').each(function () {
+          $(this).val(formData[key]).trigger('change');
+        });
+      }
+  
+      observeSuccessMessage();
+  
+      setTimeout(function () {
+        const globoSubmitBtn = document.querySelector('.globo-formbuilder .wizard__submit');
+        if (globoSubmitBtn) {
+          globoSubmitBtn.click();
+        } else {
+          alert("Submission failed: Submit button not found.");
+          $submitBtn.prop("disabled", false).text("Submit");
+        }
+      }, 300);
+    }
+  
+    function waitForGloboForm(callback) {
+      const observer = new MutationObserver(function () {
+        const $wizardSubmit = $('.globo-formbuilder .wizard__submit');
+        if ($wizardSubmit.length > 0) {
+          globoReady = true;
+          observer.disconnect();
+          callback();
+        }
+      });
+  
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+  
+      setTimeout(() => {
+        if (!globoReady) {
+          alert("Error: Globo form failed to load.");
+          $submitBtn.prop("disabled", false).text("Submit");
+        }
+      }, 5000);
+    }
+  
+    function observeSuccessMessage() {
+      const target = document.querySelector('.globo-form-app');
+      if (!target) return;
+  
+      const observer = new MutationObserver(() => {
+        const $successMessage = $('.globo-form-app .message.success');
+        if ($successMessage.length && $successMessage.css('display') === 'block') {
+          $submitBtn.prop("disabled", true).text("Submit success");
+  
+          setTimeout(function () {
+            if (redirectAfterSuccess) {
+              window.location.href = redirectURL;
+            } else {
+              $form[0].reset();
+              $requiredInputs.removeClass('error-input');
+              $requiredInputs.siblings('.error-tips-box').remove();
+              $submitBtn.prop("disabled", false).text("Submit");
+            }
+          }, 1500);
+  
+          observer.disconnect();
+        }
+      });
+  
+      observer.observe(target, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'class']
+      });
+    }
+  
+    $form.on('submit', function (e) {
+      e.preventDefault();
+      let isValid = true;
+      let firstErrorField = null;
+  
+      $requiredInputs.each(function () {
+        const $input = $(this);
+        $input.removeClass('error-input');
+        $input.siblings('.error-tips-box').remove();
+        const value = $input.val().trim();
+        const name = $input.attr('name').toLowerCase();
+  
+        if (!value) {
+          showError($input, 'This field is required');
+          if (!firstErrorField) firstErrorField = $input;
+          isValid = false;
+          return;
+        }
+  
+        // Email 校验
+        if (name.includes('email')) {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(value)) {
+            showError($input, 'Please enter a valid email address');
+            if (!firstErrorField) firstErrorField = $input;
+            isValid = false;
+          }
+        }
+  
+        // Phone 校验
+        if (name.includes('phone')) {
+          const phoneRegex = /^\d{6,15}$/;
+          if (!phoneRegex.test(value)) {
+            showError($input, 'Please enter a valid phone number (6-15 digits)');
+            if (!firstErrorField) firstErrorField = $input;
+            isValid = false;
+          }
+        }
+      });
+  
+      if (!isValid) {
+        if (firstErrorField) firstErrorField.focus();
+        return;
+      }
+  
+      const formData = {};
+      $form.serializeArray().forEach(function (item) {
+        formData[item.name] = item.value; 
+      });
+  
+      $submitBtn.prop("disabled", true).text("Sending...");
+  
+      if (globoReady || $('.globo-formbuilder .wizard__submit').length > 0) {
+        syncToGloboAndSubmit(formData);
+      } else {
+        waitForGloboForm(() => {
+          syncToGloboAndSubmit(formData);
+        });
+      }
+    });
+  
+    // 其他字段处理（例如 “Sales Channels” 的联动）
+    $("input[name='Sales Channels']").change(function () {
+      let val = $(this).val();
+      if (val == "Other") {
+        $(".common-section-container-{{section.id}} .other-form-wrapper").show();
+      } else {
+        $(".common-section-container-{{section.id}} .other-form-wrapper").hide();
+      }
+    });
+  });
+  
+  $(document).ready(function() {
+    // 选择所有下拉选择器
+    $('.prrsi-model-select').each(function() {
+        var $select = $(this);
+        
+        // 点击默认选项时切换激活状态
+        $select.on('click', '.default-option', function(e) {
+            e.stopPropagation();
+            $select.toggleClass('active');
+        });
+        
+        // 点击选项时更新选择
+        $select.on('click', '.option', function(e) {
+            e.stopPropagation();
+            var text = $(this).text();
+            $select.find('.default-option label span').text(text);
+            $select.removeClass('active');
+            
+            // 更新选项的激活状态
+            $(this).addClass("active").siblings().removeClass("active");
+            
+            // 更新隐藏输入框的值
+            $select.find('.default-option input').val(text);
+        });
+    });
+    
+    // 点击页面其他区域关闭所有下拉选择器
+    $(document).on('click', function() {
+        $('.prrsi-model-select').removeClass('active');
+    });
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+</section>
+{% schema %}
+  {
+   "name": "Contact form",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          { 
+            "type": "text",
+            "id": "code",
+            "label": "Form code" 
+          } 
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+  
+      {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "Content"
+    }
+        ]
+      } 
+    ], 
+    "presets": [
+      {
+        "name": "Contact form"
+      }
+    ]
+  }
+{% endschema %}

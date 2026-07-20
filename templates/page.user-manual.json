@@ -1,0 +1,755 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "1_KRPM6G": {
+          "type": "1",
+          "settings": {
+            "heading": "",
+            "fontf": "1",
+            "text_cl": "#000000",
+            "text_fs": 32,
+            "text_lh": 0,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 0,
+            "hidden_mobile": false,
+            "text_fs_mb": 24,
+            "text_lh_mb": 0,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "1_KRPM6G"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": false,
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#ffffff",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "blocks": {
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08": {
+          "type": "blog_cate",
+          "settings": {
+            "title": "Blog categories",
+            "cat_link_list": "",
+            "count": true
+          }
+        }
+      },
+      "block_order": [
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_drawer": false,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "new_slideshow_QDEYda": {
+      "type": "new-slideshow",
+      "blocks": {
+        "slide_LqpWfR": {
+          "type": "slide",
+          "settings": {
+            "full_width": false,
+            "section_css": "",
+            "bg_color": "",
+            "css_name": "",
+            "css_html": "",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/User_Support_41c7f62c-5271-484a-b2aa-11b3b94cf447.jpg",
+            "image_mb": "shopify:\/\/shop_images\/User_Support_7889d50d-e38b-4566-bb84-7514c197a2f4.jpg",
+            "video_url": "",
+            "youtube_video": "",
+            "text_width": 100,
+            "show_text_shadow": false,
+            "title": "User Support",
+            "title_size": "64;36;28",
+            "title_color": "#ffffff",
+            "subtitle": "",
+            "subtitle_size": "36;30;24",
+            "subtitle_color": "#000000",
+            "link_click_type": "link_btn",
+            "button_label": "Button label",
+            "link": "",
+            "button_style_secondary": false,
+            "btn_color": "#000000",
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "box_align_mb": "middle-center",
+            "text_alignment_pad": "center",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_LqpWfR"
+      ],
+      "name": "New slideshow",
+      "settings": {
+        "css_name": "",
+        "padding_top": "0;0;0",
+        "padding_bottom": "0;0;0",
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "arrow_btn_color": "",
+        "show_controls": false,
+        "show_arrow": false,
+        "pagination_position": "center",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "show_text_below": false,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "page_breadcrumb_gkQQee": {
+      "type": "page-breadcrumb",
+      "custom_css": [
+        "@media (max-width: 1024px) {.breadcrumb_pr_wrap {display: none; }}"
+      ],
+      "name": "Page breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "#ffffff",
+        "cl_link": "#222222",
+        "url": "",
+        "title": ""
+      }
+    },
+    "jingva_file_list_F7EAdm": {
+      "type": "jingva-file-list",
+      "blocks": {
+        "block_JJF8jm": {
+          "type": "block",
+          "settings": {
+            "title": "Portable Power Station"
+          }
+        },
+        "block_JggMtg": {
+          "type": "block",
+          "settings": {
+            "title": "Expansion Battery"
+          }
+        },
+        "block_QxkhmH": {
+          "type": "block",
+          "settings": {
+            "title": "Solar Panel"
+          }
+        },
+        "block_GPmmfG": {
+          "type": "block",
+          "settings": {
+            "title": "Accessoriess"
+          }
+        }
+      },
+      "block_order": [
+        "block_JJF8jm",
+        "block_JggMtg",
+        "block_QxkhmH",
+        "block_GPmmfG"
+      ],
+      "name": "Jingva file list",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "33;48;24",
+        "padding_bottom": "52;24;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "User Manual",
+        "title_size": "36;32;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000"
+      }
+    },
+    "jingva_file_list_item_eQzqaV": {
+      "type": "jingva-file-list-item",
+      "blocks": {
+        "block_tCQ7bt": {
+          "type": "block",
+          "settings": {
+            "title": "F5000LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_F5000_LFP_user_manual_100V_120V_V2-20260106.pdf?v=1770702093"
+          }
+        },
+        "block_r3JTAF": {
+          "type": "block",
+          "settings": {
+            "title": "E3800LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E3800LFP_user_manual_100V_120V_-20251201.pdf?v=1769744832"
+          }
+        },
+        "block_Rc8Xzw": {
+          "type": "block",
+          "settings": {
+            "title": "E3600LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E3600LFP_user_manual_100V_120V_-20240628.pdf?v=1721185695"
+          }
+        },
+        "block_rc69zL": {
+          "type": "block",
+          "settings": {
+            "title": "F3000LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_F3000_LFP_user_manual_100V_120V_V2-20260310.pdf?v=1777365085"
+          }
+        },
+        "block_BpLB7N": {
+          "type": "block",
+          "settings": {
+            "title": "F1000LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_F1000_LFP_user_manual_100V_120V_V2.pdf?v=1773817684"
+          }
+        },
+        "block_rw9YQc": {
+          "type": "block",
+          "settings": {
+            "title": "E1000LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E1000LFP_user_manual_100V_120V_-20240627_78dd98dc-d262-4c68-8274-205c0e44987d.pdf?v=1731987961"
+          }
+        },
+        "block_nVD9Bc": {
+          "type": "block",
+          "settings": {
+            "title": "E2400LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E2400LFP_user_manual_100V_120V_-2025-04.pdf?v=1761901263"
+          }
+        },
+        "block_Jq6tKC": {
+          "type": "block",
+          "settings": {
+            "title": "E1500LFP User Manual V3",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E1500LFP_100_120V_V3_20260.pdf?v=1778228699"
+          }
+        },
+        "block_bfwApf": {
+          "type": "block",
+          "settings": {
+            "title": "E2000LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E2000LFP_user_manual_100V_120V_TT30-R_-20231206.pdf?v=1713750549"
+          }
+        },
+        "block_hhVgqC": {
+          "type": "block",
+          "settings": {
+            "title": "E500LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E500LFP_user_manual_100V_120V_-20240805_ded9107d-a64f-439d-bfe7-66471e6b7a88.pdf?v=1723097108"
+          }
+        },
+        "block_BMrmyf": {
+          "type": "block",
+          "settings": {
+            "title": "E300LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E300LFP_user_manual_100V_120V_USB-C_charge_Max_45W-20240325.pdf?v=1713231315"
+          }
+        },
+        "block_aggKMV": {
+          "type": "block",
+          "settings": {
+            "title": "E600LFP User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_E600LFP_V3_US_Manual_100V_120V_-20250213.pdf?v=1749006939"
+          }
+        },
+        "block_8FnMUA": {
+          "type": "block",
+          "settings": {
+            "title": "WB12200 User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_WB12200_User_manual_V2_-20251011_1.pdf?v=1765524542"
+          }
+        }
+      },
+      "block_order": [
+        "block_tCQ7bt",
+        "block_r3JTAF",
+        "block_Rc8Xzw",
+        "block_rc69zL",
+        "block_BpLB7N",
+        "block_rw9YQc",
+        "block_nVD9Bc",
+        "block_Jq6tKC",
+        "block_bfwApf",
+        "block_hhVgqC",
+        "block_BMrmyf",
+        "block_aggKMV",
+        "block_8FnMUA"
+      ],
+      "name": "Portable Power Station Manual",
+      "settings": {
+        "item_name": "Portable Power Station",
+        "file_image": "shopify:\/\/shop_images\/Group_222.svg"
+      }
+    },
+    "jingva_file_list_item_KxAPwX": {
+      "type": "jingva-file-list-item",
+      "blocks": {
+        "block_YyWPjB": {
+          "type": "block",
+          "settings": {
+            "title": "EP3000-48V User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/pecron_EP3000-48V_user_manual-20230707.pdf?v=1694589258"
+          }
+        },
+        "block_ccP7Yq": {
+          "type": "block",
+          "settings": {
+            "title": "EB3000-24V User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/pecron_EB3000_user_manual-20221024.pdf?v=1679589156"
+          }
+        },
+        "block_FNXXmt": {
+          "type": "block",
+          "settings": {
+            "title": "EP3800-48V User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_EP3800-48V_V2-20251202.pdf?v=1770799047"
+          }
+        },
+        "block_MBhePf": {
+          "type": "block",
+          "settings": {
+            "title": "FP5000-48V User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_FP5000-48V_English.pdf?v=1775207954"
+          }
+        },
+        "block_9WLQe9": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "title": "F3000LFP User Manual",
+            "download_url": ""
+          }
+        },
+        "block_Q4d3gP": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "title": "F3000LFP User Manual",
+            "download_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_YyWPjB",
+        "block_ccP7Yq",
+        "block_FNXXmt",
+        "block_MBhePf",
+        "block_9WLQe9",
+        "block_Q4d3gP"
+      ],
+      "name": "Extension Battery Manual",
+      "settings": {
+        "item_name": "Expansion Battery",
+        "file_image": "shopify:\/\/shop_images\/Group_222.svg"
+      }
+    },
+    "jingva_file_list_item_aKqnay": {
+      "type": "jingva-file-list-item",
+      "blocks": {
+        "block_8g6N6t": {
+          "type": "block",
+          "settings": {
+            "title": "PV300 User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_S300_300W.pdf?v=1774919868"
+          }
+        },
+        "block_Cp4hHa": {
+          "type": "block",
+          "settings": {
+            "title": "PV200 User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_S200_200W_NEW.pdf?v=1774923070"
+          }
+        },
+        "block_4QNktV": {
+          "type": "block",
+          "settings": {
+            "title": "PV100 User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_S100_100W.pdf?v=1774946692"
+          }
+        },
+        "block_KNwkWQ": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "title": "F3000LFP User Manual",
+            "download_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_8g6N6t",
+        "block_Cp4hHa",
+        "block_4QNktV",
+        "block_KNwkWQ"
+      ],
+      "name": "Solar Panel Manual",
+      "settings": {
+        "item_name": "Solar Panel",
+        "file_image": "shopify:\/\/shop_images\/Group_222.svg"
+      }
+    },
+    "jingva_file_list_item_ygtwg3": {
+      "type": "jingva-file-list-item",
+      "blocks": {
+        "block_hkp4cm": {
+          "type": "block",
+          "settings": {
+            "title": "DC1242-500W Car Charger User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_DC1242-500W_car_charger_manual.pdf?v=1763005183"
+          }
+        },
+        "block_jMQV6N": {
+          "type": "block",
+          "settings": {
+            "title": "U20 Cable Kit User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_Universal_Cable_Kit_U20_user_manual_-20251014.pdf?v=1763084736"
+          }
+        },
+        "block_FqqrHn": {
+          "type": "block",
+          "settings": {
+            "title": "D39 D77 UPS User Manual",
+            "download_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0509\/5263\/4556\/files\/PECRON_DC_UPS_Manual_4f242114-fc79-4fbd-b3af-52f663197ae4.pdf?v=1763625832"
+          }
+        },
+        "block_XjegMD": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "title": "F3000LFP User Manual",
+            "download_url": ""
+          }
+        },
+        "block_ALtrtj": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "title": "F3000LFP User Manual",
+            "download_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_hkp4cm",
+        "block_jMQV6N",
+        "block_FqqrHn",
+        "block_XjegMD",
+        "block_ALtrtj"
+      ],
+      "name": "Accessories Manual",
+      "settings": {
+        "item_name": "Accessoriess",
+        "file_image": "shopify:\/\/shop_images\/Group_222.svg"
+      }
+    },
+    "jingva_video_list_LmNVDK": {
+      "type": "jingva-video-list",
+      "blocks": {
+        "block_hz4qFL": {
+          "type": "block",
+          "settings": {
+            "title": "Portable Power Station"
+          }
+        },
+        "block_VbpK8i": {
+          "type": "block",
+          "settings": {
+            "title": "Extension Battery"
+          }
+        },
+        "block_qhKQre": {
+          "type": "block",
+          "settings": {
+            "title": "Solar Panel"
+          }
+        },
+        "block_kQHLPC": {
+          "type": "block",
+          "settings": {
+            "title": "Accessoriess"
+          }
+        }
+      },
+      "block_order": [
+        "block_hz4qFL",
+        "block_VbpK8i",
+        "block_qhKQre",
+        "block_kQHLPC"
+      ],
+      "disabled": true,
+      "name": "Jingva video list",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "User Guide Video",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000"
+      }
+    },
+    "jingva_video_list_item_WnfFHX": {
+      "type": "jingva-video-list-item",
+      "blocks": {
+        "block_pcWLhB": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "title": "this How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_Jh4yrP": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_C3cyth": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_pcWLhB",
+        "block_Jh4yrP",
+        "block_C3cyth"
+      ],
+      "disabled": true,
+      "name": "Jingva video list item",
+      "settings": {
+        "item_name": "Portable Power Station"
+      }
+    },
+    "jingva_video_list_item_mfri9G": {
+      "type": "jingva-video-list-item",
+      "blocks": {
+        "block_VgH8yQ": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_fciygh": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_rJzQ8k": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_XyEC9H": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_ifCBFP": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_VgH8yQ",
+        "block_fciygh",
+        "block_rJzQ8k",
+        "block_XyEC9H",
+        "block_ifCBFP"
+      ],
+      "disabled": true,
+      "name": "Jingva video list item",
+      "settings": {
+        "item_name": "Extension Battery"
+      }
+    },
+    "jingva_video_list_item_QHtwq8": {
+      "type": "jingva-video-list-item",
+      "blocks": {
+        "block_ntEgU8": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        },
+        "block_KA3nnw": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?",
+            "subtitle": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_ntEgU8",
+        "block_KA3nnw"
+      ],
+      "disabled": true,
+      "name": "Jingva video list item",
+      "settings": {
+        "item_name": "Solar Panel"
+      }
+    },
+    "jingva_video_list_item_Db4Gie": {
+      "type": "jingva-video-list-item",
+      "blocks": {
+        "block_C3LY6w": {
+          "type": "block",
+          "settings": {
+            "media_type": "youtube_video",
+            "image": "shopify:\/\/shop_images\/Rectangle_17.png",
+            "video_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=QQX-GG0-wkQ",
+            "title": "How to connect the E3600LFP and EP3000-48V together via a power cord?s",
+            "subtitle": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_C3LY6w"
+      ],
+      "disabled": true,
+      "name": "Jingva video list item",
+      "settings": {
+        "item_name": "Accessoriess"
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "new_slideshow_QDEYda",
+    "page_breadcrumb_gkQQee",
+    "jingva_file_list_F7EAdm",
+    "jingva_file_list_item_eQzqaV",
+    "jingva_file_list_item_KxAPwX",
+    "jingva_file_list_item_aKqnay",
+    "jingva_file_list_item_ygtwg3",
+    "jingva_video_list_LmNVDK",
+    "jingva_video_list_item_WnfFHX",
+    "jingva_video_list_item_mfri9G",
+    "jingva_video_list_item_QHtwq8",
+    "jingva_video_list_item_Db4Gie"
+  ]
+}

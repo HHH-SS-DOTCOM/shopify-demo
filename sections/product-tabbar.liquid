@@ -1,0 +1,376 @@
+{%if section.settings.show_section%}
+{%- liquid
+  assign tabbar_product_title = product.metafields.custom.title.value | default: product.metafields.custom.title | default: product.title
+-%}
+<div class="page-tabbar-container-box {{section.settings.css_name}}">
+  <style>
+    .page-tabbar-container {
+      position: fixed !important;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 600;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .page-tabbar {
+      height: 80px;
+      background: {{ section.settings.background_color }};
+      border-bottom: 1px solid #d8d8d8;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-100%);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .page-tabbar-container-box.sticky-box .page-tabbar {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .page-tabbar .common-wrapper {
+      box-sizing: border-box;
+      max-width: 1440px;
+      height: 100%;
+      padding-right: 112px !important;
+      padding-left: 112px !important;
+    }
+
+    .page-tabbar .bptib-inner-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .page-tabbar .bptib-inner-left-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .page-tabbar .bptib-inner-cover-box {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      overflow: hidden;
+    }
+
+    .page-tabbar .bptib-inner-cover-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .page-tabbar .bptib-inner-title-box {
+      overflow: hidden;
+      color: #000;
+      font-family: "Exo 2", var(--font-family-1);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-overflow: ellipsis;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    .page-tabbar .bptib-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      white-space: nowrap;
+    }
+
+    .page-tabbar .cell {
+      margin: 0;
+      padding: 0;
+      color: #666;
+      border: 0;
+      cursor: pointer;
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.1;
+      text-align: center;
+      text-transform: capitalize;
+      transition: color .2s ease;
+    }
+
+    .page-tabbar .cell.active {
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    @media screen and (max-width: 1199px) {
+      .page-tabbar .common-wrapper {
+        padding-right: 24px !important;
+        padding-left: 24px !important;
+      }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1280px) {
+      .page-tabbar {
+        height: 48px;
+      }
+
+      .page-tabbar .common-wrapper {
+        max-width: none;
+        padding-right: 24px !important;
+        padding-left: 24px !important;
+      }
+
+      .page-tabbar .bptib-inner-container {
+        justify-content: flex-start;
+        gap: 16px;
+        overflow: hidden;
+      }
+
+      .page-tabbar .bptib-inner-left-box {
+        flex: 0 0 auto;
+        gap: 16px;
+      }
+
+      .page-tabbar .bptib-inner-left-box::after {
+        display: block;
+        width: 1px;
+        height: 22px;
+        background: #d8d8d8;
+        content: "";
+      }
+
+      .page-tabbar .bptib-inner-cover-box {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+
+      .page-tabbar .bptib-inner-title-box {
+        max-width: 160px;
+        font-size: 20px;
+      }
+
+      .page-tabbar .bptib-inner {
+        flex: 1 1 auto;
+        gap: 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .page-tabbar .bptib-inner::-webkit-scrollbar {
+        display: none;
+      }
+
+      .page-tabbar .cell {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .page-tabbar {
+        height: 48px;
+      }
+
+      .page-tabbar .common-wrapper {
+        max-width: none;
+        padding-right: 0 !important;
+        padding-left: 16px !important;
+      }
+
+      .page-tabbar .bptib-inner-container {
+        justify-content: flex-start;
+        gap: 16px;
+        overflow: hidden;
+      }
+
+      .page-tabbar .bptib-inner-left-box {
+        flex: 0 0 auto;
+        gap: 16px;
+      }
+
+      .page-tabbar .bptib-inner-left-box::after {
+        display: block;
+        width: 1px;
+        height: 22px;
+        background: #d8d8d8;
+        content: "";
+      }
+
+      .page-tabbar .bptib-inner-title-box {
+        max-width: 80px;
+        font-size: 20px;
+      }
+
+      .page-tabbar .bptib-inner-cover-box {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+
+      .page-tabbar .bptib-inner {
+        flex: 1 1 auto;
+        gap: 16px;
+        max-width: none;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-right:16px;
+      }
+
+      .page-tabbar .bptib-inner::-webkit-scrollbar {
+        display: none;
+      }
+
+      .page-tabbar .cell {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+  <div class="page-tabbar-outer">
+    <div class="page-tabbar">
+      <div class="common-wrapper">
+        <div class="bptib-inner-container">
+          <div class="bptib-inner-left-box">
+            <div class="bptib-inner-cover-box">
+              {%- if product.featured_image -%}
+                <img src="{{ product.featured_image | image_url: width: 96 }}" alt="{{ tabbar_product_title | escape }}" width="36" height="36" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="bptib-inner-title-box">
+              {{ tabbar_product_title }}
+            </div>
+          </div>
+          <ul class="bptib-inner">
+            {% for block in section.blocks %}
+              <li class="cell {% if forloop.first %}active{% endif %}" data-target="{{ block.settings.name | handle }}" {{ block.shopify_attributes }}>
+                {{ block.settings.name }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var headerHeight = $(".t4s-section-header").outerHeight(true) || 0;
+      var announcementHeight = $("#shopify-section-announcement-bar").outerHeight(true) || 0;
+      var tabbarTriggerTop = null;
+
+      $(document).ready(function() {
+        checkStickyState();
+        $(window).on("scroll.product-tabbar-sticky", function() {
+          checkStickyState();
+        });
+        $(window).on("resize.product-tabbar-sticky", function() {
+          tabbarTriggerTop = null;
+          checkStickyState();
+        });
+
+        function checkStickyState() {
+          var $tabbar = $(".page-tabbar-container-box");
+          if (!$tabbar.length) return;
+          var scrollTop = $(window).scrollTop();
+
+          if (tabbarTriggerTop === null) {
+            tabbarTriggerTop = $tabbar.offset().top;
+          }
+
+          if (scrollTop >= tabbarTriggerTop) {
+            $tabbar.addClass("sticky-box");
+          } else {
+            $tabbar.removeClass("sticky-box");
+          }
+        }
+
+        $(".page-tabbar .cell").on("click", function() {
+          var target = $(this).data("target");
+          var $target = $(`.tabbar-item-${target}`);
+          if (!$target.length) return false;
+
+          $("html, body").animate({
+            scrollTop: $target.offset().top - $(".page-tabbar").outerHeight(true)
+          }, 500);
+
+          setTimeout(function() {
+            $(`.page-tabbar .cell[data-target="${target}"]`).addClass("active").siblings().removeClass("active");
+          }, 503);
+
+          return false;
+        });
+
+        $(window).on("scroll.product-tabbar-menu", function() {
+          $(".page-tabbar-outer").css("z-index", $(window).scrollTop() > headerHeight + announcementHeight ? "3" : "2");
+
+          $(".tabbar-item").each(function() {
+            var splitClass = $(this).attr("class").split("tabbar-item-")[1];
+            var target = splitClass.split(" ")[0];
+
+            if ($(window).scrollTop() + ($(window).height()) * 2 / 3 > $(this).offset().top) {
+              $(`.page-tabbar .cell[data-target="${target}"]`).addClass("active").siblings().removeClass("active");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</div>
+{%endif%}
+{% schema %}
+{
+"name": "Product tabbar",
+"class": "page-tabbar-container",
+"settings": [
+{
+  "type": "text",
+  "id": "css_name",
+  "label": "Css name"
+  },
+{
+"type": "checkbox",
+"id": "show_section",
+"label": "Show section?",
+"default":true
+},
+{
+  "type": "text",
+  "id": "title",
+  "label": "Title"
+  },
+{
+  "type": "color",
+  "id": "background_color",
+  "label": "Background Color",
+  "default": "#FFFFFF"
+}
+] ,
+"blocks": [{
+  "type": "item",
+  "name": "Item",
+  "settings": [
+  
+  {
+  "type": "text",
+  "id": "name",
+  "label": "Name"
+  }
+  
+  ]
+  }],
+"presets": [
+{
+  "name": "Product tabbar"  
+}]
+ 
+}
+{% endschema %}

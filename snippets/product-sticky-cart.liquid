@@ -1,0 +1,216 @@
+{%- liquid
+  assign sticky_variant = current_variant | default: product.selected_or_first_available_variant
+  assign sticky_compare_price = sticky_variant.compare_at_price
+  assign sticky_price = sticky_variant.price
+-%}
+
+<div
+  data-sticky-addtocart
+  data-main-product-select="#product-select-{{ pr_se_id }}"
+  class="product-sticky-cart t4s-sticky-atc t4s-sticky-atc--nav"
+>
+  <div class="common-wrapper">
+    <div class="product-sticky-cart__inner">
+      <div class="product-sticky-cart__price" data-sticky-price>
+        {%- if sticky_compare_price > sticky_price -%}
+          <ins>{{ sticky_price | money }}</ins>
+          <del>{{ sticky_compare_price | money }}</del>
+        {%- else -%}
+          {{ sticky_price | money }}
+        {%- endif -%}
+      </div>
+
+      <div class="product-sticky-cart__variant-wrap">
+        {%- if product.variants.size > 1 -%}
+          <span data-sticky-v-title hidden>{{ sticky_variant.title | escape }}</span>
+          <select class="product-sticky-cart__variant t4s-sticky-atc__v-title" data-sticky-select aria-label="Select variant">
+            {%- for variant in product.variants -%}
+              {%- capture option_price -%}
+                {%- if variant.compare_at_price > variant.price -%}
+                  <ins>{{ variant.price | money }}</ins><del>{{ variant.compare_at_price | money }}</del>
+                {%- else -%}
+                  {{ variant.price | money }}
+                {%- endif -%}
+              {%- endcapture -%}
+              <option
+                value="{{ variant.id }}"
+                data-price="{{ option_price | strip | escape }}"
+                data-available="{{ variant.available }}"
+                {% if variant.id == sticky_variant.id %}selected="selected"{% endif %}
+                {% unless variant.available %}disabled="disabled"{% endunless %}
+              >
+                {{ variant.title | escape }}
+              </option>
+            {%- endfor -%}
+          </select>
+          <svg class="t4s-icon-select-arrow" role="presentation" viewBox="0 0 19 12">
+            <use xlink:href="#t4s-select-arrow"></use>
+          </svg>
+        {%- else -%}
+          <span class="product-sticky-cart__variant t4s-sticky-atc__v-title" data-sticky-v-title>{{ sticky_variant.title | escape }}</span>
+        {%- endif -%}
+      </div>
+
+      <a
+        href="/cart/{{ sticky_variant.id }}:1"
+        class="product-sticky-cart__button t4s-sticky-atc__atc"
+        data-sticky-checkout-link
+        data-variant-id="{{ sticky_variant.id }}"
+        {% unless sticky_variant.available %}aria-disabled="true"{% endunless %}
+      >
+        <span class="t4s-btn-atc_text">Buy Now</span>
+      </a>
+
+      <button
+        type="button"
+        data-action-atc
+        data-animation-atc='{ "ani":"none","time":0 }'
+        data-variant-id="{{ sticky_variant.id }}"
+        class="product-sticky-cart__sync-atc"
+        {% unless sticky_variant.available %}aria-disabled="true" disabled="disabled"{% endunless %}
+        hidden
+      ></button>
+
+      <div class="product-sticky-cart__qty t4s-sticky-atc__qty" data-quantity-wrapper hidden>
+        <input
+          data-quantity-value
+          class="t4s-quantity-input"
+          type="number"
+          name="quantity"
+          value="{{ sticky_variant.quantity_rule.min | default: 1 }}"
+          min="{{ sticky_variant.quantity_rule.min | default: 1 }}"
+          max="{{ max_qty | default: 9999 }}"
+        >
+      </div>
+
+      <span data-sticky-img hidden>
+        {%- if product.featured_image -%}
+          <img
+            src="{{ product.featured_image | image_url: width: 80 }}"
+            data-orginal="{{ product.featured_image.src }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            width="80"
+            height="80"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-sticky-addtocart]').forEach(function(stickyCart) {
+    var link = stickyCart.querySelector('[data-sticky-checkout-link]');
+    var syncedAtc = stickyCart.querySelector('[data-action-atc]');
+    var stickySelect = stickyCart.querySelector('[data-sticky-select]');
+    var stickyPrice = stickyCart.querySelector('[data-sticky-price]');
+    var mainProductSection = document.querySelector('.t4s-section-main-product');
+    var mainVariantSelect = document.querySelector(stickyCart.getAttribute('data-main-product-select'));
+    if (!link || !syncedAtc) return;
+
+    var syncPastMainProduct = function() {
+      if (!mainProductSection) {
+        stickyCart.classList.add('is--past-main-product');
+        return;
+      }
+
+      var sectionBottom = mainProductSection.getBoundingClientRect().bottom + window.pageYOffset;
+      if (window.pageYOffset > sectionBottom) {
+        stickyCart.classList.add('is--past-main-product');
+      } else {
+        stickyCart.classList.remove('is--past-main-product');
+      }
+    };
+
+    var syncCheckoutLink = function() {
+      var variantId = syncedAtc.getAttribute('data-variant-id');
+      var disabled = syncedAtc.hasAttribute('disabled') || syncedAtc.getAttribute('aria-disabled') === 'true';
+
+      if (variantId) {
+        link.setAttribute('data-variant-id', variantId);
+        link.setAttribute('href', '/cart/' + variantId + ':1');
+
+        if (stickySelect && stickySelect.value !== variantId) {
+          stickySelect.value = variantId;
+        }
+      }
+
+      if (disabled) {
+        link.setAttribute('aria-disabled', 'true');
+      } else {
+        link.removeAttribute('aria-disabled');
+      }
+
+      if (stickySelect && stickyPrice) {
+        var selectedOption = stickySelect.options[stickySelect.selectedIndex];
+        if (selectedOption && selectedOption.getAttribute('data-price')) {
+          stickyPrice.innerHTML = selectedOption.getAttribute('data-price');
+        }
+      }
+    };
+
+    if (stickySelect) {
+      stickySelect.addEventListener('change', function() {
+        var selectedOption = stickySelect.options[stickySelect.selectedIndex];
+        if (!selectedOption) return;
+
+        var variantId = selectedOption.value;
+        var disabled = selectedOption.disabled || selectedOption.getAttribute('data-available') !== 'true';
+
+        if (mainVariantSelect && mainVariantSelect.value !== variantId) {
+          mainVariantSelect.value = variantId;
+          mainVariantSelect.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
+        }
+
+        syncedAtc.setAttribute('data-variant-id', variantId);
+
+        if (disabled) {
+          syncedAtc.setAttribute('disabled', 'disabled');
+          syncedAtc.setAttribute('aria-disabled', 'true');
+        } else {
+          syncedAtc.removeAttribute('disabled');
+          syncedAtc.removeAttribute('aria-disabled');
+        }
+
+        if (stickyPrice && selectedOption.getAttribute('data-price')) {
+          stickyPrice.innerHTML = selectedOption.getAttribute('data-price');
+        }
+
+        syncCheckoutLink();
+      });
+    }
+
+    syncPastMainProduct();
+    window.addEventListener('scroll', syncPastMainProduct, { passive: true });
+    window.addEventListener('resize', syncPastMainProduct);
+
+    syncCheckoutLink();
+    new MutationObserver(syncCheckoutLink).observe(syncedAtc, {
+      attributes: true,
+      attributeFilter: ['data-variant-id', 'disabled', 'aria-disabled']
+    });
+  });
+
+  document.addEventListener('click', function(event) {
+    var link = event.target.closest('[data-sticky-checkout-link]');
+    if (!link) return;
+
+    var stickyCart = link.closest('[data-sticky-addtocart]');
+    if (!stickyCart) return;
+
+    var stickySelect = stickyCart.querySelector('[data-sticky-select]');
+    var syncedAtc = stickyCart.querySelector('[data-action-atc]');
+    var variantId = stickySelect && stickySelect.value || syncedAtc && syncedAtc.getAttribute('data-variant-id') || link.getAttribute('data-variant-id');
+
+    if (link.getAttribute('aria-disabled') === 'true' || syncedAtc && syncedAtc.hasAttribute('disabled')) {
+      event.preventDefault();
+      return;
+    }
+
+    if (!variantId) return;
+
+    event.preventDefault();
+    window.location.href = '/cart/' + variantId + ':1';
+  });
+</script>

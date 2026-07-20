@@ -1,0 +1,209 @@
+
+<style>
+    .c-container {
+        max-width: 680px;
+        margin: 0 auto;
+        margin-top: 50px;
+        margin-bottom: 30px;
+    }
+
+    .c-container .Form__Submit{
+        width: 100%;
+    }
+</style>
+<div class="t4s-container">
+    <div class="c-container">
+        <div class="common-header  text-center small--text-center">
+             <h1 class="section-title common-title">{{ page.title }}</h1>
+        </div>
+
+
+  <div class="PageContent PageContent--narrow">
+    <div class="Rte">
+      {{- page.content -}}
+
+      {%- form 'contact', class: 'Form Form--spacingTight' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="Alert Alert--success">{{ 'contact.form.successfully_sent' | t }}</p>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="Form__Alert Alert Alert--error">
+            <ul class="Alert__ErrorList">
+              {%- for field in form.errors -%}
+                {%- if field == 'form' -%}
+                  <li class="Alert__ErrorItem">{{ form.errors.messages[field] }}</li>
+                {%- else -%}
+                  <li class="Alert__ErrorItem"><strong>{{ form.errors.translated_fields[field] }}</strong> {{ form.errors.messages[field] }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        <div class="Form__Group">
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[first_name]" aria-label="{{ 'contact.form.first_name' | t }}" placeholder="{{ 'contact.form.first_name' | t }}" required {% if customer %}value="{{ customer.first_name }}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.first_name' | t }}</label>
+          </div>
+
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[last_name]" aria-label="{{ 'contact.form.last_name' | t }}" placeholder="{{ 'contact.form.last_name' | t }}" required {% if customer %}value="{{ customer.last_name }}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.last_name' | t }}</label>
+          </div>
+        </div>
+      
+        <div class="Form__Group">
+          <div class="Form__Item">
+            <input type="email" class="Form__Input" name="contact[email]" aria-label="{{ 'contact.form.email' | t }}" placeholder="{{ 'contact.form.email' | t }}" required {% if customer %}value="{{ customer.email }}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.email' | t }}</label>
+          </div>
+          
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[company_name]" aria-label="{{ 'contact.form.company_name' | t }}" placeholder="{{ 'contact.form.company_name' | t }}" required {% if customer %}value="{{ customer.company_name }}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.company_name' | t }}</label>
+          </div>
+
+        </div>
+      
+      
+        <div class="Form__Group">
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[company_website]" aria-label="{{ 'contact.form.company_website' | t }}" placeholder="{{ 'contact.form.company_website' | t }}" required {% if customer %}value="{{ customer.company_website}}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.company_website' | t }}</label>
+          </div>
+
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[year_established]" aria-label="{{ 'contact.form.year_established' | t }}" placeholder="{{ 'contact.form.year_established' | t }}" required {% if customer %}value="{{ customer.year_established }}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.year_established' | t }}</label>
+          </div>
+        </div>
+      
+        <div class="Form__Group">
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[number_of_employees]" aria-label="{{ 'contact.form.number_of_employees' | t }}" placeholder="{{ 'contact.form.number_of_employees' | t }}" required {% if customer %}value="{{ customer.number_of_employees}}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.number_of_employees' | t }}</label>
+          </div>
+
+          <div class="Form__Item">
+            <input type="text" class="Form__Input" name="contact[annual_revenue]" aria-label="{{ 'contact.form.annual_revenue' | t }}" placeholder="{{ 'contact.form.annual_revenue' | t }}" required {% if customer %}value="{{ customer.annual_revenue }}"{% endif %}>
+            <label class="Form__FloatingLabel">{{ 'contact.form.annual_revenue' | t }}</label>
+          </div>
+        </div>
+      
+        {%- for block in section.blocks -%}
+          {%- assign field_title = block.settings.title -%}
+
+          {%- if field_title == blank -%}
+            {%- capture field_title -%}Custom field {% increment custom_field %}{%- endcapture -%}
+          {%- endif -%}
+
+          {%- if block.type == 'text' -%}
+            <div class="Form__Item">
+              {%- if block.settings.use_long_text -%}
+                <textarea name="contact[{{ field_title | escape }}]" cols="30" rows="10" class="Form__Textarea" aria-label="{{ block.settings.title | escape }}" placeholder="{{ block.settings.title | escape }}" {% if block.settings.is_required %}required{% endif %}></textarea>
+                <label class="Form__FloatingLabel">{{ block.settings.title | escape }}</label>
+              {%- else -%}
+                <input type="text" class="Form__Input" name="contact[{{ field_title | escape }}]" aria-label="{{ block.settings.title | escape }}" placeholder="{{ block.settings.title | escape }}" {% if block.settings.is_required %}required{% endif %}>
+                <label class="Form__FloatingLabel">{{ block.settings.title | escape }}</label>
+              {%- endif -%}
+            </div>
+          {%- elsif block.type == 'dropdown' -%}
+            {%- assign values = block.settings.values | split: ',' -%}
+
+            {%- if values == empty -%}
+              {%- continue -%}
+            {%- endif -%}
+
+            <div class="Form__Item">
+              <div class="Form__Select Select Select--primary">
+                {%- include 'icon' with 'select-arrow' -%}
+
+                <select name="contact[{{ field_title | escape }}]" title="{{ block.settings.title | escape }}" required>
+                  <option value="" disabled selected>{{ block.settings.title | escape }}</option>
+
+                  {%- for value in values -%}
+                    {%- assign trim_value = value | strip -%}
+
+                    <option value="{{ trim_value | escape }}">{{ trim_value | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <div class="Form__Item">
+          <textarea   name="contact[body]" cols="30" rows="10" class="Form__Textarea" aria-label="{{ 'contact.form.res_message' | t }}" placeholder="{{ 'contact.form.res_message' | t }}" required ></textarea>
+          <label  class="Form__FloatingLabel">{{ 'contact.form.res_message' | t }}</label>
+        </div>
+
+        <button type="submit" class="Form__Submit Button Button--primary Button--full">{{ 'contact.form.submit' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Custom field"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_long_text",
+          "label": "Use long text",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "is_required",
+          "label": "Field is required",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "Dropdown",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Custom field"
+        },
+        {
+          "type": "text",
+          "id": "values",
+          "label": "Values",
+          "info": "Separate each value by a comma.",
+          "default": "value 1, value 2, value 3"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "text",
+        "settings": {
+          "title": "Your phone (optional)"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

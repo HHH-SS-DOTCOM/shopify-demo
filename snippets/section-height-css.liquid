@@ -1,0 +1,28 @@
+{%- liquid
+  assign css_property = property | default: 'min-height'
+  assign css_selectors = selectors | default: selector
+  assign default_parts = default | default: '785px;auto;auto' | split: ';'
+  assign height_parts = height_setting | default: default | split: ';'
+  assign raw_pc = height_parts[0] | default: default_parts[0] | strip
+  assign raw_pad = height_parts[1] | default: raw_pc | strip
+  assign raw_mb = height_parts[2] | default: raw_pad | strip
+-%}
+{%- capture height_pc -%}{%- render 'css-length', raw_value: raw_pc, default_value: default_parts[0] | strip -%}{%- endcapture -%}
+{%- capture height_pad -%}{%- render 'css-length', raw_value: raw_pad, default_value: height_pc -%}{%- endcapture -%}
+{%- capture height_mb -%}{%- render 'css-length', raw_value: raw_mb, default_value: height_pad -%}{%- endcapture -%}
+{{ css_selectors }} {
+  --section-height: {{ height_pc }};
+  {{ css_property }}: var(--section-height);
+}
+@media screen and (min-width: 767px) and (max-width: 1024px) {
+  {{ css_selectors }} {
+    --section-height: {{ height_pad }};
+    {{ css_property }}: var(--section-height);
+  }
+}
+@media screen and (max-width: 767px) {
+  {{ css_selectors }} {
+    --section-height: {{ height_mb }};
+    {{ css_property }}: var(--section-height);
+  }
+}

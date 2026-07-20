@@ -1,0 +1,600 @@
+<div class="common-section-container image-text-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      {% liquid
+        assign item_blocks = section.blocks | where: "type", "block"
+        assign swiper_block = section.blocks | where: "type", "swiper_js" | first
+        assign fallback_slides_per_view = swiper_block.settings.pc_slides_per_view | default: 3
+        if section.settings.image_ratio != "ratioadapt"
+          assign image_ratio = section.settings.image_ratio
+        endif
+      %}
+      <div class="image-text-swiper-{{ section.id }} ">
+        {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+          <div class="common-header {%if section.settings.header_margin_bottom contains '-' %} has_low {%endif%} text-{{section.settings.header_text_align}} small--text-{{section.settings.header_mb_text_align}}">   
+           <div class="common-header-left-box">
+            {%if section.settings.title!=blank%}
+              <h2 class="section-title common-title  do">
+                  <span>
+                    {{section.settings.title}}
+                  </span>
+                
+              </h2>
+             {%endif%}
+             {%if section.settings.subtitle!=blank%}
+             <div class="section-subtitle common-subtitle "> 
+          {{section.settings.subtitle}}
+             </div>
+             {%endif%} 
+           </div>
+	           </div>
+	           {%endif%}
+	<div class="common-box-box">
+
+	        <div class="image-text-container-box swiper swiper-container swiper-{{ section.id }}">
+	<div class="swiper-wrapper">
+	              {%- for block in item_blocks -%}
+                <div class="image-text-item swiper-slide">
+                  <div class="image-text-meta">
+                       {%if  block.settings.btn_link != blank%}
+                    <a  href="{{block.settings.btn_link}}">
+                    {% endif %}
+                    <div class="image-box ">
+                        {% render "small-image-element",aspect_ratio:image_ratio,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                      </div>
+                        {%if  block.settings.btn_link != blank%}
+                  </a>
+                          {% endif %}
+                    {% if block.settings.title != blank or  block.settings.subtitle != blank or block.settings.btn_link !=blank%}
+                    <div class="text-box">
+                       
+                        {% if block.settings.title != blank %}
+                          <h3 class="title-box">
+                            {{ block.settings.title }}
+                          </h3>
+                        {% endif %}
+                        {% if block.settings.subtitle != blank %}
+                          <div class="subtitle-box">
+                            {{ block.settings.subtitle }}
+                          </div>
+                        {% endif %}
+                   
+                        {% if block.settings.btn_link !=blank %}
+                        <a aria-label="{{shop.name}}" href="{{block.settings.btn_link}}" class="link-box new-link btn">
+                          <span>
+                            {{ block.settings.btn_label }}
+                        </span>
+                     
+                        </a>
+                        <style>
+                          .common-section-container-{{section.id}} .image-text-container-box{
+                          padding-bottom:7px;
+                          }
+                        </style>
+                      {% endif %}
+                   
+                    </div>
+                  {% endif %}
+		            </div>
+                </div>
+	              {%- endfor -%}
+	            </div>
+	            </div>
+              {%- render 'swiper-js',
+                block: swiper_block,
+                swiper_id: section.id,
+                swiper_class: 'swiper',
+                wrapper_class: 'swiper-wrapper',
+                section_id: section.id,
+                section_container_id: section.id,
+                include_section_container_styles: false,
+                gtm_component_label: 'image_text_swiper'
+              -%}
+	          </div>
+           
+            
+</div>
+    </div>
+  </div>
+  <style>
+   
+    
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+      .common-section-container-{{section.id}} .common-box-box {
+        position: relative;
+      }
+     
+      .image-text-swiper-container .image-text-item .text-box{
+        margin-top: 10px;
+      }
+    
+ 
+      .image-text-swiper-container .image-text-item .text-box .title-box{
+        font-size: 15px;
+        color: #333;
+        line-height: 1.4;
+        font-weight: 400;
+        {% if section.settings.title_bold %}
+          font-weight: 600;
+        {%endif %}
+      }
+      .image-text-swiper-container .image-text-item .text-box .subtitle-box{
+        font-size: 13px;
+        color: #333;
+        margin-top: 6px;
+        line-height: 1.4;
+        font-weight:400;
+      }
+      .image-text-swiper-container .image-text-item .text-box .btn{
+        font-size: 14px;
+        color:#000;
+        margin-top: 15px;
+ 
+      }
+      .image-text-swiper-container .image-text-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+    
+	      .image-text-swiper-container .swiper-pagination .swiper-pagination-bullet{
+	    
+      background: #fff;
+  
+      }
+	      .image-text-swiper-container .swiper:not(.swiper-initialized) .swiper-slide{
+          max-width:calc(100% / {{ fallback_slides_per_view }}); 
+        }
+      @media (max-width: 767px) {
+        .common-section-container-{{section.id}} .swiper-button-next-{{section.id}},
+        .common-section-container-{{section.id}} .swiper-button-prev-{{section.id}} {
+          width: 40px;
+          height: 40px;
+        }
+        .common-section-container-{{section.id}} .swiper-button-next-{{section.id}} {
+          right: 8px;
+        }
+        .common-section-container-{{section.id}} .swiper-button-prev-{{section.id}} {
+          left: 8px;
+        }
+       
+	        .image-text-swiper-container .common-header{
+          margin-bottom: 23px!important;
+      }
+        .image-text-swiper-container .image-text-item .text-box .title-box {
+          font-size: 16px;
+          font-weight:600;
+      }
+      .image-text-swiper-container .image-text-item .text-box .subtitle-box{
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 37px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+   
+
+      }
+  </style>
+</div>
+
+{% schema %}
+  {
+    "name": "Image text swiper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+	          {
+	            "type": "header",
+	            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+	      {
+        "type": "select",
+        "id": "image_ratio",
+        "label": "Image ratio",
+        "default": "ratioadapt",
+        "info": "Aspect ratio custom will settings in general panel",
+        "options": [
+          {
+            "group": "Natural",
+            "value": "ratioadapt",
+            "label": "Adapt to image"
+          },
+          {
+            "group": "Landscape",
+            "value": "50",
+            "label": "2:1"
+          },
+          {
+            "group": "Landscape",
+            "value": "56.25",
+            "label": "16:9"
+          },
+          {
+            "group": "Landscape",
+            "value": "62.5",
+            "label": "8:5"
+          },
+          {
+            "group": "Landscape",
+            "value": "66.6",
+            "label": "3:2"
+          },
+          {
+            "group": "Landscape",
+            "value": "75",
+            "label": "4:3"
+          } ,
+          {
+            "group": "Squared",
+            "value": "100",
+            "label": "1:1"
+          }
+        ]
+      },
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        }
+        ]
+      },
+      {
+        "type": "swiper_js",
+        "name": "Swiper Settings",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "header",
+            "content": "PC Settings"
+          },
+          {
+            "type": "range",
+            "id": "big_pc_slides_per_view",
+            "label": "Big PC: Slides per view",
+            "min": 1,
+            "max": 6,
+            "step": 0.1,
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "pc_slides_per_view",
+            "label": "PC: Slides per view",
+            "min": 1,
+            "max": 6,
+            "step": 0.1,
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "pc_space_between",
+            "label": "PC: Space between",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "default": 14,
+            "unit": "px"
+          },
+          {
+            "type": "range",
+            "id": "pc_padding",
+            "label": "PC: Padding",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "default": 0,
+            "unit": "px"
+          },
+          {
+            "type": "header",
+            "content": "Mobile Settings"
+          },
+          {
+            "type": "range",
+            "id": "mb_slides_per_view",
+            "label": "Mobile: Slides per view",
+            "min": 1,
+            "max": 3,
+            "step": 0.1,
+            "default": 1.1
+          },
+          {
+            "type": "range",
+            "id": "mb_space_between",
+            "label": "Mobile: Space between",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "default": 12,
+            "unit": "px"
+          },
+          {
+            "type": "range",
+            "id": "mb_padding",
+            "label": "Mobile: Padding",
+            "min": 0,
+            "max": 50,
+            "step": 5,
+            "default": 0,
+            "unit": "px"
+          },
+          {
+            "type": "header",
+            "content": "Display Options"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_navigation",
+            "label": "Show navigation arrows",
+            "default": true
+          },
+          {
+            "type": "select",
+            "id": "show_navigation_on",
+            "label": "Show navigation on",
+            "default": "all",
+            "options": [
+              { "value": "all", "label": "PC & Mobile" },
+              { "value": "pc", "label": "PC only" },
+              { "value": "mobile", "label": "Mobile only" }
+            ]
+          },
+          {
+            "type": "checkbox",
+            "id": "show_pagination",
+            "label": "Show pagination dots",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "show_pagination_on",
+            "label": "Show pagination on",
+            "default": "all",
+            "options": [
+              { "value": "all", "label": "PC & Mobile" },
+              { "value": "pc", "label": "PC only" },
+              { "value": "mobile", "label": "Mobile only" }
+            ]
+          },
+          {
+            "type": "checkbox",
+            "id": "show_scrollbar",
+            "label": "Show scrollbar",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "overflow_visible",
+            "label": "Overflow visible",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "overflow_visible_on",
+            "label": "Overflow visible on",
+            "default": "all",
+            "options": [
+              { "value": "all", "label": "PC & Mobile" },
+              { "value": "pc", "label": "PC only" },
+              { "value": "mobile", "label": "Mobile only" }
+            ]
+          },
+          {
+            "type": "checkbox",
+            "id": "centered",
+            "label": "Center slides",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "centered_on",
+            "label": "Center slides on",
+            "default": "all",
+            "options": [
+              { "value": "all", "label": "PC & Mobile" },
+              { "value": "pc", "label": "PC only" },
+              { "value": "mobile", "label": "Mobile only" }
+            ]
+          },
+          {
+            "type": "checkbox",
+            "id": "loop",
+            "label": "Loop slides",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "loop_on",
+            "label": "Loop slides on",
+            "default": "all",
+            "options": [
+              { "value": "all", "label": "PC & Mobile" },
+              { "value": "pc", "label": "PC only" },
+              { "value": "mobile", "label": "Mobile only" }
+            ]
+          }
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Image text swiper"
+      }
+    ]
+  }
+{% endschema %}

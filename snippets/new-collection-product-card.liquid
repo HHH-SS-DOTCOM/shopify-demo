@@ -1,0 +1,228 @@
+{%- liquid
+  assign card_title = product.metafields.custom.title.value | default: product.metafields.custom.title | default: product.title
+  assign card_image = product.metafields.custom.cover.value | default: product.featured_image
+  assign activity = product.metafields.custom.activity.value | default: product.metafields.custom.activity
+  assign activity_text = activity.title | default: activity
+  assign accessories_length = product.metafields.custom.accessories_length.value | default: product.metafields.custom.accessories_length
+  assign default_button_label = 'products.product.shop_now' | t
+  assign button_label = button_label | default: default_button_label
+  assign current_variant = product.selected_or_first_available_variant
+  assign klarna_language = request.locale.iso_code | default: 'en'
+  assign klarna_country = localization.country.iso_code | default: 'US'
+  assign klarna_locale = klarna_language | append: '-' | append: klarna_country
+  if klarna_language contains '-'
+    assign klarna_locale = klarna_language
+  endif
+  assign judgeme_badge = product.metafields.judgeme.badge
+  assign rating = judgeme_badge | split: "data-average-rating='" | last | split: "'" | first | plus: 0
+  assign rating_count = judgeme_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+  if rating == 0
+    assign rating = product.metafields.reviews.rating.value.rating
+  endif
+  if rating_count == 0
+    assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
+  endif
+-%}
+
+<div class="new-product-card new-collection-product-card t4s-product t4s-pr-grid t4s-pr-custom t4s-pr-{{ product.id }} t4s-col-item is-t4s-pr-created" data-product-blocks data-section-id="{{ product.id }}-{{ index }}" data-product-id="{{ product.id }}" data-section-type="product-template">
+  <div class="new-product-card-inner">
+    <div class="new-product-card-top">
+      <div class="new-product-tags-box">
+        {%- if product.metafields.custom.tag != blank -%}
+          {%- for item in product.metafields.custom.tag.value -%}
+            {%- liquid
+              assign tag_title = item.title.value | default: item.title
+              assign tag_bg_color = item.bg_color.value | default: item.bg_color
+              assign tag_text_color = item.text_color.value | default: item.text_color
+            -%}
+            <div class="new-product-tag-item" style="{% if tag_bg_color != blank %}background-color: {{ tag_bg_color }};{% endif %}{% if tag_text_color != blank %} color: {{ tag_text_color }};{% endif %}">
+              {{ tag_title }}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if product.compare_at_price > product.price -%}
+        <div class="new-product-tag-item new-product-tag-item--sale">
+          {{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}% Off
+        </div>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ product.url }}" class="product-image-link" aria-label="{{ card_title | strip_html | escape }}">
+      <div class="new-product-card-image">
+        <div class="normal-image-box">
+          {%- if card_image != blank -%}
+            {% render "image-element", pc_img: card_image, alt: card_title %}
+          {%- endif -%}
+        </div>
+        <div class="swatch-image-box">
+          {% render "swatch-image", product: product %}
+        </div>
+      </div>
+    </a>
+
+    {%- unless product.has_only_default_variant -%}
+      <div class="product-item-color-swatch">
+        {%- for option in product.options -%}
+          {%- assign option_name = option | downcase -%}
+          {%- if option_name == 'color' -%}
+            {%- assign option_index = forloop.index0 -%}
+            {%- assign value_list = '' -%}
+            {%- for variant in product.variants -%}
+              {%- assign value = variant.options[option_index] -%}
+              {%- unless value_list contains value -%}
+                <button
+                  type="button"
+                  class="product-item-color-swatch-item {% if forloop.first %}active{% endif %}"
+                  title="{{ value | escape }}"
+                  data-mid="{{ variant.id }}"
+                  data-url="{{ variant.url }}"
+                  data-price="{{ variant.price | money }}"
+                  data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }} | a $365value{% endif %}"
+                  data-klarna-amount="{{ variant.price }}"
+                  aria-label="{{ value | escape }}"
+                >
+                  <span class="color-swatch-item color-swatch-item-{{ value | handleize }}" style="background-color: {{ value | handleize }};"></span>
+                </button>
+                {%- assign value_list = value_list | join: ',' -%}
+                {%- assign value_list = value_list | append: ',' | append: value -%}
+                {%- assign value_list = value_list | split: ',' -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endunless -%}
+
+    <div class="new-product-card-content">
+      <div class="new-product-card-content-top-box">
+        <div class="new-product-activity {% if activity_text == blank %}new-product-activity--empty{% endif %}">
+          {{ activity_text }}
+        </div>
+  
+        <h3 class="new-product-card-title">
+          <a href="{{ product.url }}">{{ card_title }}</a>
+        </h3>
+      </div>
+      <div class="new-product-card-content-bottom-box">
+
+      {%- if product.metafields.custom.sell_point.value != blank -%}
+        <div class="product-media-introduce">
+          {%- for text in product.metafields.custom.sell_point.value limit: 3 -%}
+            {%- liquid
+              assign sell_point_title = text.title.value | default: text.title
+              assign sell_point_content = text.content.value | default: text.content | default: text.subtitle.value | default: text.subtitle
+              assign sell_point_icon = text.icon.value | default: text.icon
+            -%}
+            <div class="item">
+            
+              <div class="introduce-info">
+                {%- if sell_point_title != blank -%}
+                  <div class="introduce-info_title">{{ sell_point_title }}</div>
+                {%- endif -%}
+                {%- if sell_point_content != blank -%}
+                  <div class="introduce-info_remark">{{ sell_point_content }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="new-product-card-info {% if accessories_length != blank %}has-accessories{% else %}has-no-accessories{% endif %}">
+        <div class="new-product-price-card">
+          {%- unless product.metafields.custom.hidden_price -%}
+            <div class="new-product-price">{{ current_variant.price | money }}</div>
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <div class="new-product-compare">{{ current_variant.compare_at_price | money }} | a $365value</div>
+            {%- endif -%}
+            <div class="new-product-klarna">
+              <klarna-placement
+                data-key="credit-promotion-auto-size"
+                data-locale="{{ klarna_locale }}"
+                data-purchase-amount="{{ current_variant.price }}"
+              ></klarna-placement>
+            </div>
+          {%- endunless -%}
+        </div>
+
+        {%- if accessories_length != blank -%}
+          <div class="new-product-benefit-card">
+            <div class="new-product-benefit">{{ accessories_length }} FREE Accessories</div>
+          </div>
+        {%- endif -%}
+
+        <div class="new-product-review-card">
+          {%- if rating != blank and rating != 0 -%}
+            <div class="new-product-review">{{ rating }}{% if rating_count != blank %} | {{ rating_count }} Reviews{% endif %}</div>
+          {%- elsif product.metafields.judgeme.badge != blank -%}
+            <div class="new-product-review">{{ product.metafields.judgeme.badge }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <a class="new-button" href="{{ product.url }}">{{ button_label }}</a>
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+  window.__glidezoneRefreshKlarnaPlacements = window.__glidezoneRefreshKlarnaPlacements || function() {
+    clearTimeout(window.__glidezoneKlarnaRefreshTimer);
+    window.__glidezoneKlarnaRefreshTimer = setTimeout(function() {
+      if (window.Klarna && window.Klarna.OnsiteMessaging && typeof window.Klarna.OnsiteMessaging.refresh === 'function') {
+        window.Klarna.OnsiteMessaging.refresh();
+      } else {
+        window.KlarnaOnsiteService = window.KlarnaOnsiteService || [];
+        window.KlarnaOnsiteService.push({ eventName: 'refresh-placements' });
+      }
+    }, 100);
+  };
+  window.__glidezoneRefreshKlarnaPlacements();
+
+  window.__glidezoneBindCollectionSwatches = window.__glidezoneBindCollectionSwatches || function() {
+    if (window.__glidezoneCollectionSwatchesBound) return;
+    window.__glidezoneCollectionSwatchesBound = true;
+
+    document.addEventListener('click', function(event) {
+      var swatch = event.target.closest('.new-collection-product-card .product-item-color-swatch-item');
+      if (!swatch) return;
+
+      var card = swatch.closest('.new-collection-product-card');
+      if (!card) return;
+
+      card.querySelectorAll('.product-item-color-swatch-item.active').forEach(function(item) {
+        item.classList.remove('active');
+      });
+      swatch.classList.add('active');
+
+      card.querySelectorAll('.img-variant.active').forEach(function(item) {
+        item.classList.remove('active');
+      });
+      var image = card.querySelector('.img-variant-' + swatch.dataset.mid);
+      if (image) image.classList.add('active');
+
+      card.querySelectorAll('.product-image-link, .new-product-card-title a, .new-button').forEach(function(link) {
+        if (swatch.dataset.url) link.setAttribute('href', swatch.dataset.url);
+      });
+
+      var price = card.querySelector('.new-product-price');
+      if (price && swatch.dataset.price) price.textContent = swatch.dataset.price;
+
+      var compare = card.querySelector('.new-product-compare');
+      if (compare) {
+        compare.textContent = swatch.dataset.compare || '';
+        compare.style.display = swatch.dataset.compare ? '' : 'none';
+      }
+
+      var klarnaPlacement = card.querySelector('klarna-placement');
+      if (klarnaPlacement && swatch.dataset.klarnaAmount) {
+        klarnaPlacement.setAttribute('data-purchase-amount', swatch.dataset.klarnaAmount);
+        window.__glidezoneRefreshKlarnaPlacements();
+      }
+    });
+  };
+  window.__glidezoneBindCollectionSwatches();
+</script>

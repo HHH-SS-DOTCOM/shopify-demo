@@ -1,0 +1,87 @@
+{%- comment -%}
+  Account Header with Welcome Card
+  Based on Figma design: 个人中心-空概览
+{%- endcomment -%}
+
+{%- liquid
+  assign customer_name = customer.name | default: customer.default_address.name | default: customer.email | split: ' ' | first
+  if customer_name == blank
+    assign customer_name = customer.email | split: '@' | first
+  endif
+
+  assign bg_desktop = settings.account_welcome_bg_desktop | default: blank
+  assign bg_tablet = settings.account_welcome_bg_tablet | default: blank
+  assign bg_mobile = settings.account_welcome_bg_mobile | default: blank
+  assign bg_color = settings.account_welcome_bg_color | default: '#f5f5f5'
+  assign bg_size = settings.account_welcome_bg_size | default: 'cover'
+  assign bg_position = settings.account_welcome_bg_position | default: 'center center'
+  assign bg_repeat = settings.account_welcome_bg_repeat | default: 'no-repeat'
+-%}
+
+<div class="account-header">
+  <div class="account-welcome-card"
+    style="
+      {% if bg_desktop %}--bg-desktop: url('{{ bg_desktop | image_url: width: 1920 }}');{% endif %}
+      {% if bg_tablet %}--bg-tablet: url('{{ bg_tablet | image_url: width: 1024 }}');{% endif %}
+      {% if bg_mobile %}--bg-mobile: url('{{ bg_mobile | image_url: width: 768 }}');{% endif %}
+      --account-welcome-bg-color: {{ bg_color }};
+      --account-welcome-bg-size: {{ bg_size }};
+      --account-welcome-bg-position: {{ bg_position }};
+      --account-welcome-bg-repeat: {{ bg_repeat }};
+    ">
+    <div class="account-welcome-content">
+      <div class="account-welcome-greeting">
+        {{ settings.account_welcome_greeting_text }}
+      </div>
+      <div class="account-welcome-name">
+        {{ customer_name }}
+      </div>
+      <div class="account-welcome-message">
+        {{ settings.account_welcome_message_text }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .account-welcome-card {
+    background-color: var(--account-welcome-bg-color, #f5f5f5);
+    background-size: var(--account-welcome-bg-size, cover);
+    background-position: var(--account-welcome-bg-position, center center);
+    background-repeat: var(--account-welcome-bg-repeat, no-repeat);
+    {% if bg_desktop %}
+    background-image: var(--bg-desktop)!important;
+    {% endif %}
+  }
+  .account-welcome-greeting {
+    /* Style as needed, color and size settings removed as per instruction */
+  }
+  .account-welcome-name {
+    /* Style as needed, color, size, weight settings removed as per instruction */
+  }
+  .account-welcome-message {
+    /* Style as needed, color and size settings removed as per instruction */
+  }
+
+  @media (max-width: 1024px) {
+    .account-welcome-card {
+      {% if bg_tablet %}
+      background-image: var(--bg-tablet)!important;
+      {% elsif bg_desktop %}
+      background-image: var(--bg-desktop)!important;
+      {% endif %}
+    }
+  }
+
+  @media (max-width: 767px) {
+    .account-welcome-card {
+      {% if bg_mobile %}
+      background-image: var(--bg-mobile)!important;
+      {% elsif bg_tablet %}
+      background-image: var(--bg-tablet)!important;
+      {% elsif bg_desktop %}
+      background-image: var(--bg-desktop)!important;
+      {% endif %}
+    }
+  }
+</style>

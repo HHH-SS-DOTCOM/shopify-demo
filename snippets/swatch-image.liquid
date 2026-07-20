@@ -1,0 +1,40 @@
+{%- unless product.has_only_default_variant -%}
+             
+    {% for option in product.options %}
+         
+        {%- if option == 'Color' or option == 'color' or option == 'COLOR' -%}
+            {%- assign optionIndex = forloop.index0 -%}
+            {%- assign valueList = '' -%}
+            {%- assign value = '' -%}
+            {%- if product.variants.size > 1 -%}
+               
+                    {% for variant in product.variants %}
+                        {%- assign value = variant.options[optionIndex] -%}
+                        {%- unless valueList contains value -%}
+                        <div class="img-variant img-variant-{{variant.id}} position-absolute {%if forloop.first %}active{%endif%}" data-mid="{{variant.id}}">
+
+                            {% if variant.image.src != blank %}
+                                {% render "image-element" ,pc_img:variant.image.src ,alt:variant.image.alt%}     
+                             
+                            {%else%}
+                            {%assign value_img= value | handle | append: '.png' | file_url %}
+                            <div class="image-wrap"
+                              style="height: 0; padding-bottom: {{ 100 | divided_by:value_img.aspect_ratio }}%;"
+                            >
+                                {% render "image-element" ,pc_img:value_img.src ,alt:value_img.alt%}     
+                         
+                           
+                        </div>                  
+{%endif%}
+                        </div> 
+                            {%- assign valueList = valueList | join: ',' -%}
+                            {%- assign valueList = valueList | append: ',' | append: value -%} 
+                            {%- assign valueList = valueList | split: ',' -%}
+                        {%- endunless -%}
+                    {% endfor %}
+                
+            {%- endif -%}
+        {%- endif -%}
+    {% endfor %}
+            
+{%- endunless -%}

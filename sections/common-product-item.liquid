@@ -1,0 +1,458 @@
+
+<section class="common-section-container common-section-container-{{section.id}} {{section.settings.section_css}} ">
+  {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+
+
+  
+{%style%}
+
+.common-section-container-{{section.id}} .header-box .common-subtitle,
+.common-section-container-{{section.id}} .content-box .common-subtitle{
+font-size: {{section.settings.content_title_size}}px;
+
+} 
+@media (min-width: 1921px){
+  .common-section-container-{{section.id}} .header-box .common-subtitle,
+.common-section-container-{{section.id}} .content-box .common-subtitle{
+    font-size: {{section.settings.content_title_size_big}}px;
+    
+    } 
+}
+@media screen and (min-width:820px) and (max-width: 1500px){
+  {%assign content_title_size_pc_small=section.settings.content_title_size|times:1%}
+  .common-section-container-{{section.id}} .header-box .common-subtitle,
+  .common-section-container-{{section.id}} .content-box .common-subtitle {
+    {%if content_title_size_pc_small >=20%}
+    font-size:calc({{content_title_size_pc_small}}px - 3px) ;
+    {%else%}
+    font-size:{{content_title_size_pc_small}}px ;
+    {%endif%}
+    }
+}
+@media screen and (min-width:590px) and (max-width: 990px){
+  .common-section-container-{{section.id}} .header-box .common-subtitle,
+.common-section-container-{{section.id}} .content-box .common-subtitle{
+    font-size: {{section.settings.content_title_size_pad}}px;
+    } 
+}
+@media (max-width: 589px){
+  .common-section-container-{{section.id}} .header-box .common-subtitle,
+.common-section-container-{{section.id}} .content-box .common-subtitle{
+    font-size: {{section.settings.content_title_size_mb}}px;
+    } 
+}
+.common-product-item-item{
+  {%assign third_layout=100.00|divided_by:section.settings.third_layout%}
+flex:0 1 {{third_layout}}%;
+}
+.common-product-item-item:nth-child(-n + {{section.settings.second_layout |plus:section.settings.first_layout}}){
+  {%assign second_layout=100.00|divided_by:section.settings.second_layout%}
+flex:0 1 {{second_layout}}%;
+}
+.common-product-item-item:nth-child(-n + {{section.settings.first_layout}}){
+  {%assign first_layout=100.00|divided_by:section.settings.first_layout%}
+flex:0 1 {{first_layout}}%;
+}
+
+
+
+{%endstyle%}
+
+  <div class="common-product-item-container common-product-item-container-{{section.id}}">
+  <div class="common-section-container-inner">
+<div class="common-wrapper">
+<div class="common-product-item-outer" style="max-width:{{section.settings.section_width}}%">
+
+  
+  {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+
+    <div class="common-header">
+    {%if section.settings.title!=blank%}
+    <h2 class="section-title common-title  d0">
+        {{section.settings.title}}
+    </h2>
+   {%endif%}
+   {%if section.settings.subtitle!=blank%}
+   <div class="section-subtitle common-subtitle   d0-1">
+{{section.settings.subtitle}}
+   </div>
+   {%endif%}
+   </div>
+   {%endif%}
+  <div class="common-product-item-box">
+    {%- if section.settings.image != blank -%}
+    <div class="header-box  d0-2">
+   
+    <div class="image-box">  
+
+     
+      {%- if section.settings.image != blank -%}
+      <div class="{% if section.settings.image_mb != blank %}common-small--hide{% endif %}">
+        <div  class="feature-row__image-wrapper"> 
+        <div style="padding-top:{{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100}}%;" data-image-loading-animation>
+          <div class="feature-row__image">
+          {{ section.settings.image | image_url: width: 3840 | image_tag:
+            loading: 'lazy',
+            sizes: "100vw",
+            widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+          }}
+        </div> 
+        </div> 
+      </div> 
+      </div>
+              {%- endif -%}              
+      {%- if section.settings.image_mb != blank -%}
+    <div class="common-pc--hide">
+      <div  class="feature-row__image-wrapper"> 
+      <div style="padding-top:{{ 1 | divided_by: section.settings.image_mb.aspect_ratio | times: 100}}%;" data-image-loading-animation>
+         <div class="feature-row__image">
+        {{ section.settings.image_mb | image_url: width: 3840 | image_tag:
+          loading: 'lazy',
+          sizes: "100vw",
+          widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+        }}
+      </div>
+      </div> 
+    </div> 
+    </div>
+    {%- endif -%}  
+  </div>
+     <div class="common-subtitle ">
+      {{section.settings.content_title}}
+     </div>
+</div>
+{%endif%}
+<div class="content-box  d0-3">
+
+   {% for block in section.blocks %}
+
+   
+  <div class="    common-product-item-item ">
+    <div class="pfi-inner">
+    
+      <div class="image-box">  
+        <div class="qty-box">
+          {{block.settings.qty}}
+        </div>
+        <div class="image-box-inner">
+
+     
+          {{ block.settings.image | image_url: width: 3840 | image_tag:
+            loading: 'lazy',
+         
+            sizes: "100vw",
+            widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+          }}
+          
+      
+         
+               
+    </div>
+    </div>
+   
+    {%if block.settings.title!=blank%}
+    <div class="common-subtitle ">{{block.settings.title}}</div>
+    {%endif%}
+    
+  
+  </div>
+  
+</div>
+
+  {% endfor %}
+   
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+</section>
+{% schema %}
+{
+  "name": "Common product item",
+  "settings": [
+   
+        {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+          {
+            "type": "range",
+            "id": "section_width",
+            "label": "Section width",
+            "default": 100,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          },
+{
+            "type": "color",
+            "id": "section_bg_color",
+            "label": "Bg color"
+          },
+       
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding top",
+          "default": 50,
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "default": 50,
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "unit": "px"
+        },{
+          "type": "range",
+          "id": "padding_top_pad",
+          "label": "Padding top(pad)",
+          "default": 50,
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_pad",
+          "label": "Padding bottom(Pad)",
+          "default": 50,
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_top_mb",
+          "label": "Padding top(Mb)",
+          "default": 20,
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_mb",
+          "label": "Padding bottom(Mb)",
+          "default": 20,
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "px"
+        },
+
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "title_size_big",
+          "label": "Title size(Max)",
+          "default":"52",
+          "info":"Unit:px; >=2560 screen"
+        },
+        {
+          "type": "text",
+          "id": "title_size",
+          "label": "Title size(pc)",
+          "default":"52",
+          "info":"Unit:px; <=1920 and >990 screen"
+        },
+        {
+          "type": "text",
+          "id": "title_size_pad",
+          "label": "Title size(pad)",
+          "default":"52",
+          "info":"Unit:px; <=990 screen"
+        },
+        {
+          "type": "text",
+          "id": "title_size_mb",
+          "label": "Title size(mb)",
+          "default":"30",
+          "info":"Unit:px; <=589 screen"
+        },   
+        { 
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color",
+          "default": "#000"
+        },
+        {
+          "type": "html",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_size_big",
+          "label": "Subtitle size(Max)",
+          "default":"16",
+          "info":"Unit:px; >=2560 screen"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_size",
+          "label": "Subtitle size(pc)",
+          "default":"16",
+          "info":"Unit:px; <=1920 and >990 screen"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_size_pad",
+          "label": "Subtitle size(pad)",
+          "default":"16",
+          "info":"Unit:px; <=990 screen"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_size_mb",
+          "label": "Subtitle size(mb)",
+          "default":"14",
+          "info":"Unit:px; <=589 screen"
+        },
+        {
+          "type": "text",
+          "id": "header_margin_bottom",
+          "label": "Header margin bottom",
+          "default":"80"
+        },
+        {
+          "type": "header",
+          "content": "media"
+        }, 
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image" 
+        },
+       
+        {
+          "type": "html",
+          "id": "content_title",
+          "label": "Content title "
+        },
+        {
+          "type": "text",
+          "id": "content_title_size_big",
+          "label": "Content title  size(Max)",
+          "default":"52",
+          "info":"Unit:px; >=2560 screen"
+        },
+        {
+          "type": "text",
+          "id": "content_title_size",
+          "label": "Content title  size(pc)",
+          "default":"52",
+          "info":"Unit:px; <=1920 and >990 screen"
+        },
+        {
+          "type": "text",
+          "id": "content_title_size_pad",
+          "label": "Content title  size(pad)",
+          "default":"52",
+          "info":"Unit:px; <=990 screen"
+        },
+        {
+          "type": "text",
+          "id": "content_title_size_mb",
+          "label": "Content title  size(mb)",
+          "default":"30",
+          "info":"Unit:px; <=589 screen"
+        },   
+        { 
+          "type": "color",
+          "id": "content_title_color",
+          "label": "Content title  color",
+          "default": "#000"
+        },
+        {
+          "type": "header",
+          "content": "Layout" 
+        },
+      
+        {
+          "type": "range",
+          "id": "first_layout",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "unit": "pre",
+          "default":5,
+          "label": "First col layout"
+        } ,
+        {
+          "type": "range",
+          "id": "second_layout",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "unit": "pre",
+          "default":6,
+          "label": "Second col layout"
+        } ,
+        {
+          "type": "range",
+          "id": "third_layout",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "unit": "pre",
+          "default":6,
+          "label": "Third col layout"
+        } 
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image" 
+      },
+      {
+        "type": "image_picker",
+        "id": "image_mb",
+        "label": "Image for mb" 
+      },
+      {
+        "type": "html",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "qty",
+        "label": "Qty",
+        "info":"x1"
+      }
+      ]
+    }
+  ], 
+  "presets": [
+    {
+      "name": "Common ptoduct item",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

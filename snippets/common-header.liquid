@@ -1,0 +1,28 @@
+
+{%if title!=blank or subtitle!=blank%}
+
+<div class="common-header {{class }} {%if header_margin_bottom contains '-' %} has_low {%endif%} text-{{header_text_align}} small--text-{{header_mb_text_align}}">   
+
+
+{%if topsubtitle!=blank%}
+  <div class="section-topsubtitle common-topsubtitle do">
+      {{topsubtitle}}
+  </div>
+ {%endif%}
+{%if title!=blank%}
+  <h2 class="section-title common-title do">
+      {{title}}
+  </h2>
+ {%endif%}
+ {%if subtitle!=blank%}
+ <div class="section-subtitle common-subtitle ">
+{{subtitle}}
+ </div>
+ {%endif%}
+ {%if btn_link!=blank and btn_label != blank%}
+ <a aria-label="{{shop.name}}" href="{{btn_link }}" class="new-link">
+{{btn_label}}
+ </a>
+ {%endif%}
+ </div>
+ {%endif%}

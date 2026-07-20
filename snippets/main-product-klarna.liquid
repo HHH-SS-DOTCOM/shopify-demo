@@ -1,0 +1,33 @@
+{%- liquid
+  assign selected_variant = current_variant | default: product.selected_or_first_available_variant
+  assign klarna_language = request.locale.iso_code | default: 'en'
+  assign klarna_country = localization.country.iso_code | default: 'US'
+  assign klarna_locale = klarna_language | append: '-' | append: klarna_country
+  if klarna_language contains '-'
+    assign klarna_locale = klarna_language
+  endif
+-%} 
+
+{%- if selected_variant != blank -%}
+  <div class="main-product-klarna-payment {{ wrapper_class }}" data-main-product-klarna>
+    <klarna-placement
+      data-key="credit-promotion-badge"
+      data-locale="{{ klarna_locale }}"
+      data-purchase-amount="{{ selected_variant.price }}"
+    ></klarna-placement>
+  </div>
+  <script>
+    window.__glidezoneRefreshKlarnaPlacements = window.__glidezoneRefreshKlarnaPlacements || function() {
+      clearTimeout(window.__glidezoneKlarnaRefreshTimer);
+      window.__glidezoneKlarnaRefreshTimer = setTimeout(function() {
+        if (window.Klarna && window.Klarna.OnsiteMessaging && typeof window.Klarna.OnsiteMessaging.refresh === 'function') {
+          window.Klarna.OnsiteMessaging.refresh();
+        } else if (window.KlarnaOnsiteService) {
+          window.KlarnaOnsiteService = window.KlarnaOnsiteService || [];
+          window.KlarnaOnsiteService.push({ eventName: 'refresh-placements' });
+        }
+      }, 120);
+    };
+    window.__glidezoneRefreshKlarnaPlacements();
+  </script>
+{%- endif -%}

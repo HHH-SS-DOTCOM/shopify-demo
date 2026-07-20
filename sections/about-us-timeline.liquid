@@ -1,0 +1,731 @@
+
+<section style="--line-width: 0;" class="common-section-container  common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+     
+        <div class="common-box-outer">
+          <div class="common-wrapper">
+          <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+            {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                </div>     
+              </div>  
+             
+           
+          <div class="common-box-box">
+             <!-- 代码写这里 -->
+         
+
+            <div class="content-box">
+              <div class="common-wrapper common-wrapper-{{section.id}}">   
+                <div class="common-pad--hide common-small--hide">
+           <div class="timeline-box">
+            <div class="timeline-box-inner">
+            <div class="timeline-line" ></div>
+            <div class="timeline-container">
+              {% comment %} 分上下，上是奇数，下是偶数 {% endcomment %}
+              <div class="timeline-top">
+                {% for block in section.blocks %}
+                  {% assign is_even = forloop.index0 | modulo: 2 %}
+                  {% if is_even == 0 %}
+                    <div class="content-item content-item-{{ forloop.index0 }} {%if forloop.index0 == 0%}active{%endif%}">
+                      <div class="content-point" data-index="{{ forloop.index0 }}"></div>
+                      <div class="year-box">{{ block.settings.year }}</div>
+                      <div class="content-box">{{ block.settings.content }}</div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              <div class="timeline-bottom">
+                {% for block in section.blocks %}
+                  {% assign is_even = forloop.index0 | modulo: 2 %}
+                  {% if is_even == 1 %}
+                    <div class="content-item content-item-{{ forloop.index0 }}">
+                      <div class="content-point" data-index="{{ forloop.index0 }}"></div>
+                      <div class="year-box">{{ block.settings.year }}</div>
+                      <div class="content-box">{{ block.settings.content }}</div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+           </div>
+          </div>
+        </div>
+          <div class="common-wrapper ">   
+           <div class="timeline-dot">
+            <div class="timeline-dot-air">
+
+            </div>
+            <div class="timeline-dot-line"></div>
+            {% for block in section.blocks %}
+              <div class="timeline-dot-item timeline-dot-item{{ forloop.index0 }} {%if forloop.index0 == 0%}active{%endif%}" data-index="{{ forloop.index0 }}">
+                <div class="timeline-dot-item-arrow"></div>
+  
+                <div class="timeline-dot-item-dot">
+                  {{ block.settings.year }}
+                </div>
+              </div>
+            {% endfor %}
+           </div>
+
+           <div class="common-pc--hide common-pad--show">
+            <div class="timeline-content-mb-box">
+              <div class="swiper swiper-container timeline-content-mb-swiper">
+                <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="timeline-content-mb-item swiper-slide  ">
+                <div class="timeline-content-mb-item-year">
+                  {{ block.settings.year }}
+                 </div>
+                <div class="timeline-content-mb-item-content">
+                {{ block.settings.content_mb }}
+               </div>
+              </div>
+             
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+           </div>
+          </div>
+          </div>
+        </div>
+        <style>
+          .common-section-container-{{section.id}} {
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+          }
+            .common-section-container-{{section.id}} .content-box{
+              color: #fff;
+              font-size: 14px; 
+            }
+            .common-section-container-{{section.id}} .content-box .year-box{
+              position: relative;
+              color: var(--color-active);
+              font-size: 28px; 
+              font-weight:600;
+              width: 63px;
+              flex-shrink: 0;
+            }
+            .common-section-container-{{section.id}} .content-box .year-box::after{
+              content: "";
+              position: absolute;
+              top: 0;
+              right: -17px;
+              width: 1px;
+              height: 100%;
+              background-color: #fff;
+            }
+            .common-section-container-{{section.id}} .content-box .content-item{
+              position: relative;
+              display: flex;
+                  gap: 38px;
+                  max-width: 342px;
+                  min-height: 145px;
+                  flex-shrink: 0;
+            }
+            .common-section-container-{{section.id}} .content-box .content-item .content-point{
+              content: "";
+              position: absolute;
+              bottom: -10px;
+              left: calc(60px + 17px - 8px);
+              width: 20px;
+              height: 20px;
+              background-color: rgba(var(--color-active-rgb), 0.55);
+              border-radius: 50px;
+              cursor: pointer;
+            }
+            .common-section-container-{{section.id}} .content-box .content-item .content-point::after{
+              content: "";
+              position: absolute;
+              bottom: 0;
+              left: -17px;
+              width: 10px;
+              height: 10px;
+              background-color: var(--color-active);
+              border-radius: 50px;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              z-index: 2;
+            }
+            .common-section-container-{{section.id}} .content-box .timeline-bottom .content-item .content-point{
+              bottom: unset;
+              top:-10px;
+            }
+          
+            .common-section-container-{{section.id}} .common-wrapper-{{section.id}}{
+              margin: 0;
+              margin-left: auto;
+              padding-right: 0px!important;
+              max-width: calc(100% - calc(100% - 1280px) / 2);
+            }
+            .common-section-container-{{section.id}}  .common-box-outer{
+            overflow: hidden;
+            }
+            .common-section-container-{{section.id}}  .common-box-box{
+              overflow: hidden;
+              }
+            .common-section-container-{{section.id}} .timeline-top,
+            .common-section-container-{{section.id}} .timeline-bottom{
+              display: flex;
+              gap: 108px;
+            }
+            .common-section-container-{{section.id}} .timeline-box{
+              position: relative;
+              overflow-x: auto;
+              -webkit-overflow-scrolling: touch;
+              scrollbar-width: none;
+              -ms-overflow-style: none;
+            }
+            .common-section-container-{{section.id}} .timeline-box::-webkit-scrollbar {
+              display: none;
+              width: 0;
+              height: 0;
+              background: transparent;
+            }
+         
+            .common-section-container-{{section.id}} .timeline-line{
+              position: absolute;
+              height: 2px;
+              width: 100%;
+              background: #fff;
+              top: 145px;
+            }
+          
+        
+            .common-section-container-{{section.id}} .timeline-line::after{
+              content:"";
+              position: absolute;
+              height: 100%;
+              width: var(--line-width);
+              background: linear-gradient(90deg, #FBBC04 0%, #000 100%);
+              top:0px;
+              left:0px;
+              transition: all 0.3s ease;
+            }
+            .common-section-container-{{section.id}} .timeline-bottom{
+              margin-left: 190px;
+            }
+            .common-section-container-{{section.id}} .timeline-bottom .year-box,
+            .common-section-container-{{section.id}} .timeline-bottom .content-box{
+            padding-top:38px;
+            }
+            .common-section-container-{{section.id}} .timeline-dot-item-arrow{
+            
+            }
+            .common-section-container-{{section.id}} .timeline-dot{
+              margin-top: 118px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 68px;
+              position: relative;
+              width: fit-content;
+              margin: 118px auto 0px;
+            }
+            .common-section-container-{{section.id}} .timeline-dot-item-arrow{
+              position: relative;
+              width: 20px;
+              height: 20px;
+              background: #00040;
+              border-radius: 50px;
+            }
+            .common-section-container-{{section.id}} .timeline-dot-item-arrow::after{
+              content:"";
+              position: absolute;
+              width: 10px;
+              height: 10px;
+              background: var(--color-active);
+              border-radius: 50px;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              z-index: 2;
+            }
+            .common-section-container-{{section.id}} .timeline-dot-item{
+              gap: 8px;
+              display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  align-items: center;
+                  cursor: pointer;
+            }
+            .common-section-container-{{section.id}} .timeline-dot-line{
+              width: calc(100% - 30px);
+              position: absolute;
+              background: rgba(255, 255, 255, 0.5);
+              left: 15px;
+              height: 2px;
+              top: 9px;
+        
+            }
+            .common-section-container-{{section.id}} .timeline-dot-line::after{
+              content:"";
+              position: absolute;
+              width: var(--dot-width);
+              height: 100%;
+              background: linear-gradient(90deg, #FBBC04 0%, #000 100%);
+              top:0px;
+              left:0px;
+              transition: all 0.3s ease;
+                }
+            .common-section-container-{{section.id}} .timeline-dot-air{
+              background-image:url(https://cdn.shopify.com/s/files/1/0509/5263/4556/files/Frame_57784fe2-86a6-40ec-a765-f01b84c52866.svg?v=1759993788);
+              background-size: 100% 100%;
+              background-repeat: no-repeat;
+              width: 36px;
+              height: 36px;
+        transition: all 0.3s ease;
+        position: absolute;
+        top: -36px;
+        left: var(--dot-width);
+        z-index: 1;
+        background-position: -5px center;
+            }
+         
+         
+            @media screen and (max-width: 1024px) {
+              .common-section-container-{{section.id}} {
+                aspect-ratio: 744 / 562;
+
+              }
+              .common-section-container-{{section.id}} .common-header{
+              margin-bottom:23px!important;
+              }
+              .common-section-container-{{section.id}} .timeline-dot{
+              margin-top:30px;
+              }
+              .common-section-container-{{section.id}} .timeline-dot-item-arrow::after{
+                width: 8px;
+                height: 8px;
+              }
+              .common-section-container-{{section.id}} .timeline-dot-item-arrow{
+                width: 16px;
+                height: 16px;
+              }
+              .common-section-container-{{section.id}} .timeline-dot-line{       
+              top:7px;
+              }
+              .common-section-container-{{section.id}} .timeline-dot-air{
+                width: 30px;
+                height: 30px;
+                top: -30px;
+                background-position: center;
+              }
+              .common-section-container-{{section.id}} .timeline-dot-item-dot{
+                font-size: 18px;
+              }
+              .common-section-container-{{section.id}} .timeline-dot{
+                    justify-content: space-between;
+                    gap: 28px;
+                    width: 100%;
+                    padding: 0px 15px;
+              }
+              .timeline-content-mb-box{
+              margin-top:30px;
+              }
+              .timeline-content-mb-item{
+                background: rgba(255, 255, 255, 0.85);
+                border-radius: 12px;
+                backdrop-filter: blur(12px);
+                padding: 24px 33px;
+                aspect-ratio: 648 / 265;
+              }
+              .timeline-content-mb-item-year{
+                font-size: 32px;
+                font-weight: 600;
+                color: var(--color-active);
+                margin-bottom: 5px;
+              }
+              .timeline-content-mb-item-content{
+                font-size: 20px;
+                color: var(--color-black);
+                line-height: 1.5;
+              }
+              
+            }
+
+            @media screen and (max-width: 767px) {
+              .common-section-container-{{section.id}} .timeline-dot-air{
+                width: 20px;
+                height: 20px;
+                top: -20px;
+              }
+              .common-section-container-{{section.id}} .timeline-dot-line{       
+                width: 100%;
+                left: 0px;
+                }
+                .common-section-container-{{section.id}} .timeline-dot{
+                  gap: 4px;
+                  padding: 0px 0px;
+            }
+            .common-section-container-{{section.id}}  .timeline-dot-item-dot{
+              font-size: 14px;
+            }
+            .common-section-container-{{section.id}}  .timeline-dot-line::after{
+              width: calc(var(--dot-width) + 14px);
+            }
+            .timeline-content-mb-box{
+            margin-top:38px;
+            }
+            .timeline-content-mb-item{
+            padding:24px;
+            }
+            .timeline-content-mb-item-year {
+              font-size: 24px;
+            }
+            .timeline-content-mb-item-content {
+              font-size: 14px;
+            }
+            .common-section-container-{{section.id}} .common-header{
+              margin-bottom: 15px !important;
+            }
+            }
+        </style>
+        {% comment %}
+        activeOffset等于containerOffset时，说明.active元素的左边正好与.timeline-container的左边对齐。
+        这是因为：
+        - jQuery的offset().left返回的是元素相对于文档（页面左边缘）的绝对距离。
+        - 如果.active元素是.timeline-container的第一个子元素，或者它们在页面上的布局正好左对齐，那么它们的offset().left值就会相等。
+        - 此时distance = activeOffset - containerOffset = 0，说明线的宽度为0，即线还没有延伸到任何内容项。
+        - 这种情况通常出现在第一个内容项active时，或者布局上两者左边重合时。
+
+        代码解释：
+        var containerOffset = $timelineContainer.offset().left;
+        var activeOffset = $activeItem.offset().left;
+        var distance = activeOffset - containerOffset;
+        // 如果activeOffset等于containerOffset，distance为0
+
+        {% endcomment %}
+        <script>
+        // 计算.content-item.active的.content-point中心距离.timeline-container左边的距离，并设置--line-width为像素值
+        $(document).ready(function() {
+          setLineWidth();
+        });
+        function setLineWidth() {
+          var $timelineLine = $('.common-section-container-{{section.id}} .timeline-line');
+          var $activeItem = $('.common-section-container-{{section.id}} .content-item.active');
+          var $activeDot = $('.common-section-container-{{section.id}} .timeline-dot-item.active');
+          var $timelineContainer = $('.common-section-container-{{section.id}} .timeline-container');
+          var $timelineDot = $('.common-section-container-{{section.id}} .timeline-dot');
+          var $timelineBoxInner = $('.common-section-container-{{section.id}} .timeline-box-inner');
+          // 获取$timelineBoxInner的内容width，为timeline-line添加同样宽度
+          if ($timelineBoxInner.length && $timelineLine.length) {
+            var timelineBoxWidth = $timelineBoxInner[0].scrollWidth;
+            $timelineLine.width(timelineBoxWidth);
+          }
+          if ($activeItem.length && $timelineContainer.length) {
+            var containerOffset = $timelineContainer.offset().left;
+            // 获取.active项的.content-point元素
+            var $contentPoint = $activeItem.find('.content-point');
+            var pointOffset = 0;
+            if ($contentPoint.length) {
+              // 计算.content-point的中心点
+              var pointLeft = $contentPoint.offset().left;
+              var pointWidth = $contentPoint.outerWidth();
+              pointOffset = pointLeft + pointWidth / 2;
+            } else {
+              // fallback: 用activeItem的左边
+              pointOffset = $activeItem.offset().left;
+            }
+            var distance = pointOffset - containerOffset;
+            distance = Math.max(0, distance);
+            $(".common-section-container-{{section.id}}").css('--line-width', distance  + 'px');
+       
+          }
+          if ($activeDot.length && $timelineContainer.length) {
+            var containerOffset = $timelineDot.offset().left;
+            var $contentPoint = $activeDot.find('.timeline-dot-item-dot');
+            var pointOffset = 0;
+            if ($contentPoint.length) {
+              var pointLeft = $contentPoint.offset().left;
+              var pointWidth = $contentPoint.outerWidth();
+              pointOffset = pointLeft + pointWidth / 2;
+            } else {
+              pointOffset = $activeDot.offset().left;
+            }
+            var distance = pointOffset - containerOffset - 14;
+            distance = Math.max(0, distance);
+           
+            $(".common-section-container-{{section.id}}").css('--dot-width', distance  + 'px');
+         
+          // 切换distance的时候，同时移动到对应content-point的位置
+          // 如果存在.active .content-point，则滚动.timeline-box，使该点居中可视区域
+          var $timelineBox = $(".common-section-container-{{section.id}} .timeline-box");
+          if ($activeItem.length && $timelineBox.length) {
+            var $contentPoint = $activeItem.find('.content-point');
+            if ($contentPoint.length) {
+              var boxWidth = $timelineBox.outerWidth();
+              var pointLeft = $contentPoint.offset().left;
+              var pointWidth = $contentPoint.outerWidth();
+              var boxLeft = $timelineBox.offset().left;
+              var scrollTo = $timelineBox.scrollLeft() + pointLeft + pointWidth/2 - boxLeft - boxWidth/2;
+              // 动画滚动
+              $timelineBox.animate({ scrollLeft: scrollTo }, 400);
+            }
+          }
+     
+          }
+        }
+
+        $(".common-section-container-{{section.id}} .timeline-dot-item").click(function() {
+            $(this).addClass('active').siblings().removeClass('active');
+            var index = $(this).data('index');
+            $(".common-section-container-{{section.id}} .content-item").removeClass('active');
+            $(".common-section-container-{{section.id}} .content-item-" + index).addClass('active');
+          setLineWidth();
+
+          $(".common-section-container-{{section.id}} .timeline-content-mb-swiper")[0] && swiper_{{section.id|replace:"-","_"}}_swiper.slideTo(index);
+        });
+
+$(".common-section-container-{{section.id}} .content-point").click(function() {
+ 
+  $(`.common-section-container-{{section.id}} .timeline-dot-item:eq(${$(this).data('index')})`).click();
+})
+        {% comment %} 使用jQuery左右滑动timeline-box {% endcomment %}
+        // 左右滑动timeline-box
+        var $timelineBox = $(".common-section-container-{{section.id}} .timeline-box");
+        var isDragging = false;
+        var startX, scrollLeft;
+
+        $timelineBox.on('mousedown touchstart', function(e) {
+          isDragging = true;
+          $timelineBox.addClass('dragging');
+          startX = e.pageX || e.originalEvent.touches[0].pageX;
+          scrollLeft = $timelineBox.scrollLeft();
+        });
+
+        $(document).on('mousemove touchmove', function(e) {
+          if (!isDragging) return;
+          var x = e.pageX || (e.originalEvent.touches && e.originalEvent.touches[0].pageX);
+          var walk = (startX - x); // 拖动距离
+          $timelineBox.scrollLeft(scrollLeft + walk);
+        });
+
+        $(document).on('mouseup touchend', function() {
+          isDragging = false;
+          $timelineBox.removeClass('dragging');
+        });
+
+        // 防止点击时选中内容
+        $timelineBox.on('mouseleave', function() {
+          isDragging = false;
+          $timelineBox.removeClass('dragging');
+        });
+
+ 
+      
+          var  swiper_{{section.id|replace:"-","_"}}_swiper = new Swiper(".timeline-content-mb-swiper", {
+             observer:true,
+             observeParents:true,
+             autoHeight: true,
+             slidesPerView: 1,
+               spaceBetween: 0,        
+           });
+          
+         
+         
+
+        {% comment %} swiper滑动触发，激活对应dot和timeline内容 {% endcomment %}
+        $(".timeline-content-mb-swiper")[0] && swiper_{{section.id|replace:"-","_"}}_swiper.on('slideChange', function () {
+          var activeIndex = swiper_{{section.id|replace:"-","_"}}_swiper.activeIndex;
+          // 激活dot
+          $(".common-section-container-{{section.id}} .timeline-dot-item").removeClass('active')
+            .eq(activeIndex).addClass('active');
+          // 激活内容项（仅在有.active状态可见/高亮时有效，可根据实际内容区调整）
+          $(".common-section-container-{{section.id}} .content-item").removeClass('active');
+          $(".common-section-container-{{section.id}} .content-item-" + activeIndex).addClass('active');
+          setLineWidth && setLineWidth();
+        });
+
+
+         
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "About us timeline",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "bg_image",
+            "label": "Background Image PC"
+          }, {
+            "type": "image_picker",
+            "id": "bg_image_pad",
+            "label": "Background Image pad"
+          },
+          {
+            "type": "image_picker",
+            "id": "bg_image_mb",
+            "label": "Background Image(mb)"
+          }
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Age"
+        },
+        {
+          "type": "liquid",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "liquid",
+          "id": "content_mb",
+          "label": "Content for mb"
+        }
+        ]
+      } 
+    ], 
+    "presets": [
+      {
+        "name": "About us timeline"
+      }
+    ]
+  }
+{% endschema %}

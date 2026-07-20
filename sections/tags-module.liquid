@@ -1,0 +1,328 @@
+{% doc %}
+  @prompt
+    Generate a module with only tags, each with only title and link, using blocks
+    
+{% enddoc %}
+{% assign ai_gen_id = section.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-tags-module-{{ ai_gen_id }} {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  .ai-tags-module__container-{{ ai_gen_id }} {
+    max-width: {{ section.settings.container_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-tags-module__list-{{ ai_gen_id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ section.settings.gap }}px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: {{ section.settings.alignment }};
+  }
+
+  .ai-tags-module__item-{{ ai_gen_id }} {
+    margin: 0;
+  }
+
+  .ai-tags-module__link-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: {{ section.settings.tag_padding_vertical }}px {{ section.settings.tag_padding_horizontal }}px;
+    background-color: {{ section.settings.tag_background }};
+    color: {{ section.settings.tag_text_color }};
+    text-decoration: none;
+    border-radius: {{ section.settings.border_radius }}px;
+    font-size: {{ section.settings.font_size }}px;
+    font-weight: {{ section.settings.font_weight }};
+    border: {{ section.settings.border_width }}px solid {{ section.settings.border_color }};
+    transition: all 0.3s ease;
+  }
+
+  .ai-tags-module__link-{{ ai_gen_id }}:hover {
+    background-color: {{ section.settings.tag_background_hover }};
+    color: {{ section.settings.tag_text_color_hover }};
+    border-color: {{ section.settings.border_color_hover }};
+    transform: translateY(-2px);
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-tags-module-{{ ai_gen_id }} {
+      padding: {{ section.settings.padding_top | times: 0.7 }}px 0 {{ section.settings.padding_bottom | times: 0.7 }}px;
+    }
+
+    .ai-tags-module__list-{{ ai_gen_id }} {
+      gap: {{ section.settings.gap | times: 0.8 }}px;
+    }
+
+    .ai-tags-module__link-{{ ai_gen_id }} {
+      font-size: {{ section.settings.font_size | times: 0.9 }}px;
+      padding: {{ section.settings.tag_padding_vertical | times: 0.8 }}px {{ section.settings.tag_padding_horizontal | times: 0.8 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-tags-module-{{ ai_gen_id }}">
+  <div class="ai-tags-module__container-{{ ai_gen_id }}">
+    <ul class="ai-tags-module__list-{{ ai_gen_id }}">
+      {% for block in section.blocks %}
+        {% if block.type == 'tag' and block.settings.title != blank %}
+          <li class="ai-tags-module__item-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}" class="ai-tags-module__link-{{ ai_gen_id }}">
+                {{ block.settings.title }}
+              </a>
+            {% else %}
+              <span class="ai-tags-module__link-{{ ai_gen_id }}">
+                {{ block.settings.title }}
+              </span>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tags module",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 600,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container width",
+      "default": 1200
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap between tags",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Tag style"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "font_weight",
+      "min": 300,
+      "max": 800,
+      "step": 100,
+      "label": "Font weight",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "tag_padding_vertical",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "tag_padding_horizontal",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "tag_background",
+      "label": "Background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "tag_text_color",
+      "label": "Text",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#dddddd"
+    },
+    {
+      "type": "color",
+      "id": "tag_background_hover",
+      "label": "Hover background",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "tag_text_color_hover",
+      "label": "Hover text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_color_hover",
+      "label": "Hover border",
+      "default": "#222222"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Tag",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tag"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tags module",
+      "blocks": [
+        {
+          "type": "tag",
+          "settings": {
+            "title": "New Arrivals"
+          }
+        },
+        {
+          "type": "tag",
+          "settings": {
+            "title": "Best Sellers"
+          }
+        },
+        {
+          "type": "tag",
+          "settings": {
+            "title": "Sale"
+          }
+        },
+        {
+          "type": "tag",
+          "settings": {
+            "title": "Featured"
+          }
+        },
+        {
+          "type": "tag",
+          "settings": {
+            "title": "Trending"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

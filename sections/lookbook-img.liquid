@@ -1,0 +1,832 @@
+{{ 'lookbook.css' | asset_url | stylesheet_tag }} 
+{{ 'section.css' | asset_url | stylesheet_tag }} 
+{{ 'collection-products.css' | asset_url | stylesheet_tag }}
+<link href="{{ 'base_drop.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'"> 
+{%- liquid
+  assign image_fix = image_nt | image_tag
+  assign sid = section.id
+  assign se_stts = section.settings 
+  assign image = se_stts.image
+  assign IsIMG = false
+  if image != blank
+  assign IsIMG = true
+  endif 
+  assign stt_layout = se_stts.layout
+  if stt_layout == 't4s-se-container' 
+    assign html_layout = '<div class="t4s-container">__</div></div>' | split: '__'
+  elsif stt_layout == 't4s-container-wrap'
+    assign html_layout = '<div class="t4s-container">__</div>' | split: '__'
+  else
+    assign html_layout = '__' | split: '__'
+  endif
+  assign routes_local = routes.cart_url | split: 'cart' | first 
+  assign root_url = routes.root_url 
+  if root_url != '/'
+    assign root_url = root_url | append: '/'
+  endif -%}
+
+<div class="t4s-section-inner t4s_nt_se_{{ sid }} t4s_se_{{ sid }} {{ stt_layout }}" {% render 'section_style', se_stts: se_stts %}>
+    {{- html_layout[0] -}}
+    {%- if stt_layout == 't4s-se-container' -%}<div class="t4s-container-inner">{%- endif -%}
+    {%- render 'section_tophead', se_stts: se_stts -%} 
+
+    <div class="t4s-pr t4s-lookbook-wrapper">
+      <div  class="t4s-lookbook-img  t4s-pr t4s-oh t4s_position_8 t4s_cover t4s_ratioadapt" timeline hdt-reveal="slide-in">
+        <div class="{%if section.settings.image%}common-small--hide{% endif %}">
+        {%- if IsIMG -%}
+        {%- assign ratio = image.aspect_ratio -%}
+        <div class="t4s-lookbook-img-wrap t4s_ratio" style="--aspect-ratioapt: {{ ratio | default: 1.7777 }}">
+          <img {% if image.presentation.focal_point != '50.0% 50.0%' %}style="object-position: {{ image.presentation.focal_point }}"{% endif %} class="lazyloadt4s t4s-lz--fadeIn t4s-obj-eff t4s-img-as-bg pin__image" data-src="{{ image | image_url: width: 1 }}" data-widths="[100,200,400,600,700,800,900,1000,1200,1400,1600]" data-optimumx="2" data-sizes="auto" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt | escape }}">
+          <span class="lazyloadt4s-loader is-bg-img" style="background: url({{ image | image_url: width: 1 }});"></span>  
+        </div>
+        
+      {%- else -%}
+        {%- capture current -%}{% cycle 1, 2 %}{%- endcapture -%}
+        {{ 'lifestyle-' | append: current | placeholder_svg_tag: 't4s-placeholder-svg t4s-svg-bg1' }}  
+      {%- endif -%}
+    </div>
+    {%if section.settings.image_mb%}
+      {%assign img_mb=section.settings.image_mb %}
+    <div class="common-pc--hide ">
+      {%- if img_mb -%}
+      {%- assign ratio = img_mb.aspect_ratio -%}
+      <div class="t4s-lookbook-img-wrap t4s_ratio" style="--aspect-ratioapt: {{ ratio | default: 1.7777 }}">
+        <img {% if img_mb.presentation.focal_point != '50.0% 50.0%' %}style="object-position: {{ img_mb.presentation.focal_point }}"{% endif %} class="lazyloadt4s t4s-lz--fadeIn t4s-obj-eff t4s-img-as-bg pin__image" data-src="{{ img_mb | image_url: width: 1 }}" data-widths="[100,200,400,600,700,800,900,1000,1200,1400,1600]" data-optimumx="2" data-sizes="auto" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="{{ img_mb.width }}" height="{{ img_mb.height }}" alt="{{ img_mb.alt | escape }}">
+        <span class="lazyloadt4s-loader is-bg-img" style="background: url({{ img_mb | image_url: width: 1 }});"></span>  
+      </div>
+      
+    {%- else -%}
+      {%- capture current -%}{% cycle 1, 2 %}{%- endcapture -%}
+      {{ 'lifestyle-' | append: current | placeholder_svg_tag: 't4s-placeholder-svg t4s-svg-bg1' }}  
+    {%- endif -%}
+  </div>
+{%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}  
+        {%- for block in section.blocks -%}{%- assign bk_stts = block.settings -%}
+          {%- case block.type -%}
+            {%- when 'pr' -%}{%- if bk_stts.product == blank -%}{%- continue -%}{%- endif -%}
+            <style>
+              @media screen and (max-width:767px){
+            .t4s-lookbook-pin-{{ section.id }}-{{forloop.index }}{
+              --ps-top: {{ bk_stts.pos_t_mb }}%!important;
+              --ps-left: {{ bk_stts.pos_l_mb }}%!important;
+            }
+              }
+            </style>
+            <span data-bid="t4s_{{ se_id }}{{ block.id }}"    data-pin-popup data-position="{{ bk_stts.pos_popup }}" data-is-pr data-href="{{ bk_stts.product.url }}" data-sid="render-pr_lb{{ se_stts.pr_pin_des }}" class="t4s-lookbook-pin t4s-lookbook-pin-{{ section.id }}-{{forloop.index }} is-type__pr pin__size--{{ bk_stts.pos_size }} pin_ic_{{ bk_stts.type }} pin__type_{{ block.id }}" {{ block.shopify_attributes }} {% render 'pin_position', bk_stts: bk_stts %}>
+                <span class="t4s-zoompin" ></span>
+                <span class="t4s-pin-tt">
+                  {%- if bk_stts.type != '3' -%}<i class="t4s-nav-link-icon"></i>
+                  {%- else -%}<span class="t4s-truncate">{{ bk_stts.shorttxt }}</span>
+                  {%- endif -%}
+                </span>
+              </span>
+            {%- when 'txt' -%}
+              <span data-bid="t4s_{{ se_id }}{{ block.id }}" data-pin-popup data-position="{{ bk_stts.pos_popup }}" class="t4s-lookbook-pin is-type__text pin__size--{{ bk_stts.pos_size }} pin_ic_{{ bk_stts.type }} pin__type_{{ block.id }}" {{ block.shopify_attributes }} {% render 'pin_position', bk_stts: bk_stts %}>
+                <span class="t4s-zoompin"></span>
+                <span class="t4s-pin-tt">
+                  {%- if bk_stts.type != '3' -%}<i class="t4s-nav-link-icon"></i>
+                  {%- else -%}<span class="t4s-truncate">{{ bk_stts.shorttxt }}</span>
+                  {%- endif -%}
+                </span>
+              </span>
+              <template id="temt4s_{{ se_id }}{{ block.id }}">
+                <div data-pin-wrapper id="" class="t4s-lb__wrapper t4s-lb-txt-wrapper">
+                   <div class="t4s-lb-arrow"></div>
+                   <div class="t4s-lb__header">
+                     <span class="t4s-lb__title">{{ 'sections.lookbook.title.text' | t }}</span>
+                     <button data-pin-close aria-label="{{ 'general.aria.close' | t }}"><svg role="presentation" class="t4s-iconsvg-close" viewBox="0 0 16 14" width="16"><path d="M15 0L1 14m14 0L1 0" stroke="currentColor" fill="none" fill-rule="evenodd"></path></svg></button>
+                   </div>
+                   <div class="t4s-lb__content">
+                      <div class="t4s-lb-title">{{ bk_stts.heading }}</div>
+                      <div class="t4s-lb-content t4s-rte">{{ bk_stts.text }}</div>
+                   </div>
+                </div>
+              </template>
+            {%- when 'url' -%}
+              <a aria-label="{{shop.name}}" href="{{ bk_stts.url }}" target="{{ bk_stts.open_link }}" class="t4s-lookbook-pin is-type__ink pin__size--{{ bk_stts.pos_size }} pin_ic_{{ bk_stts.type }} pin__type_{{ block.id }}" {% render 'pin_position', bk_stts: bk_stts %} >
+                <span class="t4s-zoompin"></span>
+                 <span class="t4s-pin-tt">
+                  {%- if bk_stts.type != '3' -%}<i class="t4s-nav-link-icon"></i>
+                  {%- else -%}<span class="t4s-truncate">{{ bk_stts.shorttxt }}</span>
+                  {%- endif -%}
+                </span>
+              </a>
+          {%- endcase -%}
+      {%- endfor -%}
+      {%- endif -%}  
+
+<div class="common-pc--hide"> 
+  <div class="show-more-product-btn show-more-product-btn-{{section.id }}">
+    <div class="icon-box">
+      {%- render 'icon' with 'eye', width: 18, height: 18, stroke_width: 1 -%}
+    </div>
+    <span>
+      show all product
+    </span>
+  </div>
+  <div class="mb-lookbook-img-product-container-box mb-lookbook-img-product-container-box-{{ section.id }}">
+<div class="mb-lookbook-img-product-container-header">
+ <div class="mb-lookbook-img-product-container-header-left-box">
+  In This Look
+  </div>
+  <div class="mb-lookbook-img-product-container-header-right-box">
+    {%- render 'icon' with 'close', width: 11, height: 11, stroke_width: 1 -%}
+  </div>
+</div>
+<div class="mb-lookbook-img-product-container-content">
+  {% for block in section.blocks %}
+{%render "pr_lb7",product:block.settings.product %}
+    {%endfor %}
+</div>
+  </div>
+</div>
+    </div> 
+    {{- html_layout[1] -}}
+
+
+
+
+
+
+  </div>
+<style>
+
+ /* look start*/
+ .t4s-lb__wrapper-7{
+  width: 280px;
+  background-color: transparent !important;
+  box-shadow: unset !important;
+}
+.loop-product-card{
+  min-height: 95px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+opacity:0;
+  border-radius: 12px;
+  padding: 15px 10px;
+  background-color:#fff;
+  transition: all 0.3s ease;
+}
+.t4s-lb__wrapper.is--opened .loop-product-card{
+  opacity:1;
+}
+.loop-product-image{
+  width: 56px;
+
+  object-fit: cover;
+}
+.loop-product-image img{
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+.loop-product-info{
+  margin-left: 15px;
+  max-width:150px;
+}
+.loop-product-title{
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.loop-product-info .t4s-product-price{
+  display: flex;
+      align-items: center;
+      flex-direction: row-reverse;
+      gap: 2px;
+      font-size: 14px;
+      align-items: center;
+      justify-content: flex-end;
+      color:#000;
+}
+.loop-product-info .t4s-product-price del{
+font-size:11px;
+color:#999999;
+}
+.loop-product-info .t4s-product-price ins{
+  font-size: 14px;
+  color:#000;
+}
+.loop-product-left-box{
+  display: flex;
+      align-items: center;
+}
+.loop-product-right-box a{
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  color:#000;
+  transition: all 0.3s ease;
+}
+.loop-product-right-box a:hover{
+background-color: var(--color-primary);
+color:#fff;
+}
+div[data-pin-wrapper][position="right"] .loop-product-card{
+  flex-direction: row-reverse;
+}
+div[data-pin-wrapper][position="right"] .loop-product-right-box svg{
+  transform: rotate(180deg);
+}
+/* look end*/
+
+@media screen and (max-width:999px){
+ .t4s-lookbook-wrapper div[data-pin-popup]{
+  pointer-events: none;
+  }
+  .t4s-lb__wrapper-7{
+  width:100%;
+}
+.mb-lookbook-img-product-container-content{
+  max-height: 385px;
+    overflow: auto;
+}
+  .mb-lookbook-img-product-container-box{
+    border-radius: 12px 12px 0px 0px;
+    position: fixed;
+    background: #fff;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    z-index: 477;
+    padding: 25px 24px;
+    pointer-events: none;
+    transform: translateY(100%);
+    padding-bottom:0px;
+    transition: all 0.3s ease;
+  }
+  .mb-lookbook-img-product-container-box.show-box{
+    pointer-events: auto;
+    transform: translateY(0%);
+  }
+  .mb-lookbook-img-product-container-header-left-box{
+    font-size: 24px;
+    color: #000;
+    font-weight: 600;
+  }
+  .mb-lookbook-img-product-container-header-right-box{
+    width: 32px;
+    height: 32px;
+    line-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .mb-lookbook-img-product-container-header-right-box svg{
+    width: 15px;
+    height: 15px;
+    color: #000;
+  }
+  .mb-lookbook-img-product-container-header{
+    display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--color-line);
+  }
+  .t4s_nt_se_{{ sid }}{
+  position:relative;
+  }
+  
+ 
+  
+ .mb-lookbook-img-product-container-box  div[data-pin-wrapper]
+  {
+  display:block;
+  display: block;
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0px);
+  pointer-events: all;
+  transform: unset !important;
+  }
+  .mb-lookbook-img-product-container-box .loop-product-card{
+    padding: 24px 0px;
+    border-radius: 0px;
+    opacity:1;
+  }
+  .mb-lookbook-img-product-container-box .t4s-lb-pr-wrapper+.t4s-lb-pr-wrapper .loop-product-card{
+    border-top: 1px solid var(--color-line);
+  }
+  .show-more-product-btn{
+    text-transform: capitalize;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 13px;
+    gap: 5px;
+    padding: 5px 12px;
+    background: #00000066;
+    border-radius: 50px;
+    z-index:5;
+  }
+  .show-more-product-btn .icon-box{
+    line-height:0;
+  }
+  .loop-product-info{
+  max-width:200px;
+  }
+}
+</style>
+  <script>
+    $(document).ready(function(){
+      let timer="",timeout="";
+      if($(window).width()>999){ 
+      setTimeout(function(){
+        $(".t4s-lookbook-pin-{{ section.id }}-1").click();
+      },1000);
+    }
+    })
+  
+    
+  
+
+$(".show-more-product-btn-{{section.id }}").click(function(){
+  
+  $(".custom-t4s-close-overlay").addClass("is--visible");
+  
+  $(".mb-lookbook-img-product-container-box-{{ section.id }}").addClass("show-box");
+})
+$(".mb-lookbook-img-product-container-box-{{section.id }} .mb-lookbook-img-product-container-header-right-box").click(function(){
+  $(".custom-t4s-close-overlay").removeClass("is--visible");
+    $(".mb-lookbook-img-product-container-box-{{ section.id }}").removeClass("show-box");
+})
+
+  </script>
+{%- schema -%}
+  {
+    "name": "Lookbook Single",
+    "class": "t4s-section t4s-section-all t4s_tp_lb",
+    "max_blocks": 40,
+    "settings": [
+        {
+                "type": "header",
+                "content": "1. Heading options"
+            },
+            {
+                "type": "select",
+                "id": "design_heading",
+                "label": "+ Design heading",
+                "default": "1",
+                "options": [
+                    {
+                        "value": "1",
+                        "label": "Design 01"
+                    },
+                    {
+                        "value": "2",
+                        "label": "Design 02"
+                    },
+                    {
+                        "value": "3",
+                        "label": "Design 03"
+                    },
+                    {
+                        "value": "4",
+                        "label": "Design 04"
+                    },
+                    {
+                        "value": "5",
+                        "label": "Design 05"
+                    },
+                    {
+                        "value": "6",
+                        "label": "Design 06 (width line-awesome)"
+                    },
+                    {
+                        "value": "7",
+                        "label": "Design 07"
+                    },
+                    {
+                        "value": "8",
+                        "label": "Design 08"
+                    },
+                    {
+                        "value": "9",
+                        "label": "Design 09"
+                    },
+                    {
+                        "value": "10",
+                        "label": "Design 10"
+                    },
+                    {
+                        "value": "11",
+                        "label": "Design 11"
+                    },
+                    {
+                        "value": "12",
+                        "label": "Design 12"
+                    },
+                    {
+                        "value": "13",
+                        "label": "Design 13"
+                    },
+                    {
+                        "value": "14",
+                        "label": "Design 14"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Design 15"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Design 16"
+                    }
+                ]
+            },
+            {
+                "type": "select",
+                "id": "heading_align",
+                "label": "+ Heading align",
+                "default": "t4s-text-center",
+                "options": [
+                    {
+                        "value": "t4s-text-start",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "t4s-text-center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "t4s-text-end",
+                        "label": "Right"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "id": "top_heading",
+                "label": "+ Heading"
+            },
+            {
+                "type": "text",
+                "id": "icon_heading",
+                "label": "Enter a name icon [LineAwesome](https://kalles.the4.co/font-lineawesome/)",
+                "info": "Only used for design 6",
+                "default": "las la-gem"
+            },
+            {
+                "type": "textarea",
+                "id": "top_subheading",
+                "label": "+ Subheading"
+            },
+            {
+                "type": "number",
+                "id": "tophead_mb",
+                "label": "+ Space bottom (px)",
+                "info": "The vertical spacing between heading and content.",
+                "default": 30
+            },
+      {
+        "type": "header","content": "2. Image Lookbook"
+      },
+      {
+        "type": "select","id": "img_size","label": "Image size",
+        "options": [
+          { "value": "1", "label": "Full Screen"},
+          { "value": "2", "label": "Auto"}
+        ]
+      },
+     {
+      "type":"image_picker","id":"image","label":"Choose Image"
+      },
+      {
+        "type":"image_picker","id":"image_mb","label":"Choose Image for mb"
+        },
+      {
+        "type": "header","content": "3. Pin product design"
+      },
+      {
+        "type": "select",
+        "id": "pr_pin_des",
+        "options": [
+            {
+                "value": "1",
+                "label": "Pin product design 1"
+            },
+            {
+                "value": "2",
+                "label": "Pin product design 2"
+            },
+            {
+                "value": "3",
+                "label": "Pin product design 3"
+            },
+            {
+                "value": "4",
+                "label": "Pin product design 4"
+            },
+            {
+                "value": "5",
+                "label": "Pin product design 5"
+            },
+            {
+                "value": "6",
+                "label": "Pin product design 6"
+            },
+            {
+                "value": "7",
+                "label": "Pin product design 7"
+            }
+        ],
+        "label": "Select design",
+          "default": "7"
+      },
+      {
+        "type": "header","content": "4. Design Settings"
+      },
+     
+      {
+        "type": "select",
+        "id": "layout",
+        "default": "t4s-se-container",
+        "label": "Section Layout",
+        "options": [
+            { "value": "t4s-se-container", "label": "Container"},
+            { "value": "t4s-container-wrap", "label": "Wrapped Container"},
+            { "value": "t4s-container-fluid", "label": "Full width"}
+        ]
+      },
+      {
+          "type": "color",
+          "id": "cl_bg",
+          "label": "Background"
+      },
+      {
+          "type": "color_background",
+          "id": "cl_bg_gradient",
+          "label": "Background gradient"
+      },
+      {
+          "type": "text",
+          "id": "mg",
+          "label": "Margin",
+          "info":"Margin top, margin right, margin bottom, margin left. If you not use to blank",
+          "default": ",,50px,",
+          "placeholder": ",,50px,"
+      },
+      {
+          "type": "text",
+          "id": "pd",
+          "label": "Padding",
+          "info":"Padding top, padding right, padding bottom, padding left. If you not use to blank",
+          "placeholder": "50px,,50px,"
+      },
+      {
+          "type": "header",
+          "content": "+ Design Tablet Options"
+        },
+        {
+          "type": "text",
+          "id": "mg_tb",
+          "label": "Margin",
+          "placeholder": ",,50px,"
+        },
+        {
+          "type": "text",
+          "id": "pd_tb",
+          "label": "Padding",
+          "placeholder": ",,50px,"
+        },
+      {
+          "type": "header",
+          "content": "+ Design mobile options"
+      },
+      {
+          "type": "text",
+          "id": "mg_mb",
+          "label": "Margin",
+          "default": ",,30px,",
+          "placeholder": ",,50px,"
+      },
+      {
+          "type": "text",
+          "id": "pd_mb",
+          "label": "Padding",
+          "placeholder": ",,50px,"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "pr",
+        "name": "Product",
+        "settings": [
+          {
+            "type": "header","content": "+ Pin options"
+          },
+          {
+            "type":"range","id":"pos_t","min":0,"max":100,"step":1,"unit":"%","label":"Position Top","default":50
+          },
+          {
+            "type":"range","id":"pos_l","min":0,"max":100,"step":1,"unit":"%","label":"Position Left","default":50
+          },
+          {
+            "type":"range","id":"pos_t_mb","min":0,"max":100,"step":1,"unit":"%","label":"Position Top for mb","default":50
+          },
+          {
+            "type":"range","id":"pos_l_mb","min":0,"max":100,"step":1,"unit":"%","label":"Position Left for mb","default":50
+          },
+
+          {
+           "type": "select","id": "pos_popup","label": "Position","default": "top",
+           "options": [
+              { "value": "top-start", "label": "Top start"},
+              { "value": "top", "label": "Top"},
+              { "value": "top-end", "label": "Top end"},
+              { "value": "bottom-start", "label": "Bottom start"},
+              { "value": "bottom", "label": "Bottom"},
+              { "value": "bottom-end", "label": "Bottom end"},
+              { "value": "left-start", "label": "Left start"},
+              { "value": "left", "label": "Left"},
+              { "value": "left-end", "label": "Left end"},
+              { "value": "right-start", "label": "Right start"},
+              { "value": "right", "label": "Right"},
+              { "value": "right-end", "label": "Right end"}
+           ]
+          },
+          {
+             "type": "select","id": "type","label": "Title type",
+             "options": [
+                { "value": "1", "label": "icon 1"},
+                { "value": "2", "label": "icon 2"},
+                { "value": "3", "label": "Short Text"}
+             ]
+          },
+         {
+          "type":"text","id":"shorttxt","label":"Short Text","default":"$59"
+          },
+          {
+           "type": "select","id": "pos_size","label": "Pin size","default": "medium",
+           "options": [
+              { "value": "small", "label": "Small"},
+              { "value": "medium", "label": "Medium"},
+              { "value": "exmedium", "label": "Large"},
+              { "value": "large", "label": "Extra large"},
+              { "value": "dex_large", "label": "Double extra large"}
+           ]
+          },
+          {
+           "type": "color","id": "bg_cl","label": "Background color","default": "#65affa"
+          },
+          {
+            "type": "color","id": "cl_text","label": "Icon/Text color","default": "#fff" 
+          },
+          
+          {
+             "type": "product","id": "product","label": "Choose product"
+          }
+        ]
+      },
+      {
+        "type": "txt",
+        "name": "Text",
+        "settings": [
+          {
+            "type": "header","content": "+ Pin options"
+          },
+          {
+            "type":"range","id":"pos_t","min":0,"max":100,"step":1,"unit":"%","label":"Position Top","default":50
+          },
+          {
+            "type":"range","id":"pos_l","min":0,"max":100,"step":1,"unit":"%","label":"Position Left","default":50
+          },
+          {
+           "type": "select","id": "pos_popup","label": "Position","default": "top",
+           "options": [
+              { "value": "top-start", "label": "Top start"},
+              { "value": "top", "label": "Top"},
+              { "value": "top-end", "label": "Top end"},
+              { "value": "bottom-start", "label": "Bottom start"},
+              { "value": "bottom", "label": "Bottom"},
+              { "value": "bottom-end", "label": "Bottom end"},
+              { "value": "left-start", "label": "Left start"},
+              { "value": "left", "label": "Left"},
+              { "value": "left-end", "label": "Left end"},
+              { "value": "right-start", "label": "Right start"},
+              { "value": "right", "label": "Right"},
+              { "value": "right-end", "label": "Right end"}
+           ]
+          },
+          {
+             "type": "select","id": "type","label": "Title type",
+             "options": [
+                { "value": "1", "label": "icon 1"},
+                { "value": "2", "label": "icon 2"},
+                { "value": "3", "label": "Short Text"}
+             ]
+          },
+         {
+          "type":"text","id":"shorttxt","label":"Short Text","default":"$59"
+          },
+          {
+           "type": "select","id": "pos_size","label": "Pin size","default": "medium",
+           "options": [
+              { "value": "small", "label": "Small"},
+              { "value": "medium", "label": "Medium"},
+              { "value": "exmedium", "label": "Large"},
+              { "value": "large", "label": "Extra large"},
+              { "value": "dex_large", "label": "Double extra large"}
+           ]
+          },
+          {
+           "type": "color","id": "bg_cl","label": "Background color","default": "#FF801F"
+          },
+          {
+            "type": "color","id": "cl_text","label": "Icon/Text color","default": "#fff" 
+          },
+          
+         {
+          "type":"text","id":"heading","label":"Heading","default":"01 - Water Resistance"
+          },
+         {
+          "type":"richtext","id":"text","label":"Content","default":"<p>With groundbreaking water resistant capabilities, The Mission has the highest waterproof rating of any smartwatch on the market.</p>"
+          }
+         ]
+      },
+      {
+        "type": "url",
+        "name": "Link",
+        "settings": [
+          {
+            "type": "header","content": "+ Pin options"
+          },
+          {
+            "type":"range","id":"pos_t","min":0,"max":100,"step":1,"unit":"%","label":"Position Top","default":50
+          },
+          {
+            "type":"range","id":"pos_l","min":0,"max":100,"step":1,"unit":"%","label":"Position Left","default":50
+          },
+          {
+             "type": "select","id": "type","label": "Title type",
+             "options": [
+                { "value": "1", "label": "icon 1"},
+                { "value": "2", "label": "icon 2"},
+                { "value": "3", "label": "Short Text"}
+             ]
+          },
+         {
+          "type":"text","id":"shorttxt","label":"Short Text","default":"$59"
+          },
+          {
+           "type": "select","id": "pos_size","label": "Pin size","default": "medium",
+           "options": [
+              { "value": "small", "label": "Small"},
+              { "value": "medium", "label": "Medium"},
+              { "value": "exmedium", "label": "Large"},
+              { "value": "large", "label": "Extra large"},
+              { "value": "dex_large", "label": "Double extra large"}
+           ]
+          },
+          {
+           "type": "color","id": "bg_cl","label": "Background color","default": "#334fb4"
+          },
+          {
+            "type": "color","id": "cl_text","label": "Icon/Text color","default": "#fff" 
+          },
+          {
+            "type": "header","content": "+ Popup options"
+          },
+         {
+          "type":"url","id":"url","label":"Link"
+          },
+          {
+            "type": "select",
+            "id": "open_link",
+            "options": [
+              {
+                "value": "_self",
+                "label": "Current window"
+              },
+             {
+                "value": "_blank",
+                "label": "New window"
+              }
+            ],
+            "label": "Open link in",
+            "default": "_blank"
+          }
+         ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Lookbook Single",
+        "category": "VIII. Lookbook"
+      }
+    ]
+  }
+{% endschema %}

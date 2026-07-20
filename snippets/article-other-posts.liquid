@@ -1,0 +1,398 @@
+<style>
+    @media (min-width: 1025px) {
+        .t4s-sidebar-right-box{
+        flex: 0 0 26%;
+        }
+    .t4s-main-article-page{
+    flex: 0 0 calc(100% - 26%);
+    padding-right:120px;
+    }
+    }
+    .article-side-title{
+    font-size:20px;
+    }
+    .t4s-article-other-posts{
+    margin-bottom:32px;
+    }
+    .t4s-article-other-posts .swiper-wrapper{ 
+        height: 325px;
+    }
+    .t4s-article-other-posts .swiper-wrapper .swiper-slide{ 
+        height: 98px;
+    }
+    .article-side-title-box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom:12px;
+    border-bottom: 1px solid #F2F4F9;
+    margin-bottom: 24px;
+    }
+    .article-side-view-all-btn-box{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-right: 12px;
+    }
+    .article-side-view-all-btn-box{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: 12px;
+        }
+        .article-side-view-all-btn-box .swiper-button{
+            width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 0;
+    cursor: pointer;
+        }
+        .article-side-view-all-btn-box .swiper-button.swiper-button-other-prev svg{
+            transform: rotate(180deg);
+        }
+        .article-side-view-all-btn-box .swiper-button.swiper-button-disabled{
+        color:#C9CACB;
+        }
+        .article-side-post-item-image{
+            border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    width: 98px;
+    flex-shrink: 0;
+        }
+        .article-side-post-item-image img{
+            width: 100%;
+    height: 100%;
+    object-fit: cover;
+        }
+        .article-side-post-item{
+            display: flex;
+                gap: 12px;
+        }
+        .article-side-post-item-title{
+            font-size: 16px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .article-side-post-item-author{
+            display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #595959;
+    font-size: 14px;
+        }
+        .swiper-pagination-other-posts{
+            position: static;
+        }
+        .swiper-pagination-other-posts .swiper-pagination-bullet{
+        width:44px;
+        height:44px;
+        border-radius:6px;
+        display:inline-flex;
+        justify-content: center;
+        align-items: center;
+        background-color:transparent;
+        border: 1px solid #D9D9D980;
+    color: var(--color-black);
+    opacity: 1;
+        }
+        .swiper-pagination-other-posts .swiper-pagination-bullet-active{
+        color: var(--color-active); 
+        border-color: var(--color-active);
+      font-weight:600;
+        }
+        .article-side-post-item-author-date-box{
+            display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 18px;
+                color: #595959;
+        }
+          @media screen and (min-width: 768px) and (max-width: 1024px) {
+            .t4s-article-other-posts .swiper-wrapper{
+                width: 100% !important;
+                height: calc(397px * 2); 
+            }
+            .t4s-article-other-posts .swiper-wrapper .swiper-slide{
+            margin-top:15px;
+            }
+            .article-side-post-item{
+                flex-direction: column;
+                border-radius: 12px; 
+                background: #fff;
+            }
+            .article-side-post-item-image {
+                width: 100%;
+            }
+            .article-side-post-item-image{
+                aspect-ratio: 5 / 2.8;
+            }
+            .t4s-article-other-posts .swiper-wrapper .swiper-slide{
+                height: auto;
+            }
+            .article-side-post-item-content{
+                padding: 12px 15px 24px;
+            }
+            .article-side-post-item-title {
+                font-size: 20px;
+                font-weight: 400;
+                -webkit-line-clamp: 3;
+                min-height: 90px;
+            }
+            .article-side-post-item-author svg{
+            display:none;
+            }
+            .article-side-post-item-author {
+                font-size: 18px;
+                font-weight: 500;
+            }
+            .t4s-article-other-posts {
+                margin-bottom: 68px;
+            }
+            .article-side-title-box{
+                padding-bottom: 0px;
+                border-bottom: unset;
+                margin-bottom: 24px;
+                font-size: 32px;
+            }
+        }
+        @media (max-width: 1024px) {
+            .article-side-view-all-btn-box .swiper-button{
+                width: 44px;
+                height: 44px;
+                border: 1px solid #D9D9D980;
+                color: var(--color-black);
+                border-radius: 6px;
+                background: #D9D9D980;
+            }
+        .t4s-sidebar-right-box {
+            max-width: unset;
+            width: calc(100% + 20px);
+            padding: 48px 24px;
+            background: #f8f8f8;
+            margin: 0px -10px;
+        
+        }
+            .t4s-sidebar-right-box{
+                padding-top: 48px;
+                background: #fff;
+            }
+            .article-side-title {
+                font-size: 32px;
+            }
+            .mb-swiper-pagination-box{
+            margin-top:43px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+           
+            }
+          
+        }
+        @media (max-width: 767px) {
+            .t4s-sidebar-right-box{
+                width: calc(100% + 0px);
+                margin: 0px 0px;
+            }
+            .article-side-title-box {
+                font-size: 24px;
+                margin-bottom: 10px;
+                border-bottom: unset;
+            }
+            .article-side-title{
+            font-size:24px;
+            }
+            .article-side-post-item-image{
+                width: 128px;
+                flex-shrink: 0;
+                height: 97px;
+            }
+            .article-side-post-item-title{
+                font-size: 16px;
+    min-height: unset;
+    margin-bottom: 12px;
+    font-weight: 500;
+    -webkit-line-clamp: 3;
+            }
+            .article-side-post-item-author-date-box{
+                flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 0;
+    font-weight: 600;
+            }
+            article-side-post-item-author svg{
+            display:none;
+            }
+            .article-side-post-item-date{
+                font-size: 15px;
+    font-weight: 400;
+            }
+            .article-side-post-item{
+                display: flex
+;
+    align-items: flex-start;
+    border-radius: 0;
+    background: transparent;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #E5E7EB;
+    margin-bottom: 12px;
+            }
+            .t4s-article-other-posts .swiper-wrapper .swiper-slide {
+                height: 127px;
+            }
+            .swiper-pagination-other-posts .swiper-pagination-bullet {
+                width: 40px;
+                height: 40px;
+            }
+            .article-side-view-all-btn-box .swiper-button {
+                width: 40px;
+                height: 40px;
+            }
+        }
+</style>
+
+<div class="t4s-article-other-posts">
+     <div class="article-side-title-box">
+        <h3 class="article-side-title">Other Blogs</h3>
+        <div  class="article-side-view-all-btn-box">
+            <div class=" swiper-button-other-prev swiper-button   swiper-button-prev-other-posts">
+                {%- render 'icon' with 'btnArrow', width: 9, height: 10, stroke_width: 1 -%}
+             </div> 
+
+
+             <div class="common-pc--hide common-pad--show">
+             {% comment %} 添加swiper指示点 {% endcomment %}
+             <div class="swiper-pagination swiper-pagination-other-posts"></div>
+             </div>
+             <div class="  swiper-button-other-next swiper-button  swiper-button-next-other-posts">
+          {%- render 'icon' with 'btnArrow', width: 9, height: 10, stroke_width: 1 -%}
+             </div>   
+         </div>
+        </div>
+         <div class="swiper-container swiper swiper-container-other-posts">
+            <div class="swiper-wrapper">
+                {% assign article_id = article.id %}
+                {% for article in blog.articles %}
+                  {% unless article.id == article_id %}
+                <div class="swiper-slide">
+                    <div class="article-side-post-item">
+                        <div class="article-side-post-item-image">
+                         <a href="{{ article.url }}"><img src="{{ article.image | image_url: width: 300 }}" alt="{{ article.title }}"></a>
+                        </div>
+                        <div class="article-side-post-item-content">
+                            <h4 class="article-side-post-item-title"><a href="{{ article.url }}">{{ article.title }}</a></h4>
+                            <div class="article-side-post-item-author-date-box">
+                            <div class="article-side-post-item-author">
+                            {%- render 'icon' with 'author', width: 20, height: 20 -%}
+                                <span>{{ article.author }}</span>
+                            </div>
+                            <div class="common-pc--hide common-pad--show">    
+                            <div class="article-side-post-item-date">
+                                    <span>{{ article.published_at | date: format: 'date' }}</span>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endunless %}
+                {% endfor %}
+            </div>
+         
+     </div>
+
+     <div class="mb-swiper-pagination-box">
+
+     </div>
+     <script>
+        const swiperOtherPosts = new Swiper('.swiper-container-other-posts', {
+            spaceBetween : 15,
+            slidesPerView:1,
+            grid: {
+              fill: 'column',
+              rows: 3,
+            },
+          navigation: {
+            nextEl: '.swiper-button-other-next',
+            prevEl: '.swiper-button-other-prev',
+          }, 
+          breakpoints: {
+            320: {
+                spaceBetween : 15,
+                slidesPerView: 1,
+                grid: {
+                  fill: 'column',
+                  rows: 3,
+                },
+            },
+            768: {
+                spaceBetween : 12,
+                slidesPerView: 2,
+                grid: {
+                  fill: 'column',
+                  rows: 2,
+                },
+              },
+            1025: {
+                spaceBetween : 15,
+                slidesPerView: 1,
+                grid: {
+                  fill: 'column',
+                  rows: 3,
+                },
+            },
+           
+          },
+        {% comment %} 添加1-n格式的自定义指示点 {% endcomment %}
+        pagination: {
+          el: '.swiper-pagination-other-posts',
+          clickable: true,
+          renderBullet: function (index, className) {
+            return '<span class="' + className + '">' + (index + 1) + '</span>';
+          }
+        },
+       
+      
+        });
+  // 当window的宽度改变时，自动设置swiper-wrapper高度 = 2个swiper-slide的高度 + 15
+  function setOtherPostsSwiperWrapperHeight() {
+    // 只在移动端(<1025)下进行
+    if ($(window).width() < 1025) {
+        var $swiperWrapper = $('.swiper-container-other-posts .swiper-wrapper');
+        var $slides = $swiperWrapper.find('.swiper-slide:visible');
+        if ($slides.length >= 2) {
+            var firstSlideHeight = $slides.eq(0).outerHeight(true) || 0;
+            var secondSlideHeight = $slides.eq(1).outerHeight(true) || 0;
+            var totalHeight = firstSlideHeight + secondSlideHeight + 5;
+            // 如果 window 宽度小于 767px，则用单个swiper-slide高度直接乘3
+            if ($(window).width() < 767) {
+                if ($slides.length >= 1) {
+                    var oneSlideHeight = $slides.eq(0).outerHeight(true) || 0;
+                    totalHeight = (oneSlideHeight * 3) + 30; // 两个间隔为15,但原本为5*2，调整如有需要
+                }
+            }
+            $swiperWrapper.height(totalHeight);
+        } else if ($slides.length === 1) {
+            // 只有1个slide时，只加自身高度
+            $swiperWrapper.height($slides.eq(0).outerHeight(true));
+        }
+    } else {
+      // PC恢复为auto
+      $('.swiper-container-other-posts .swiper-wrapper').css('height', '325px');
+    }
+  }
+  $(window).on('resize', function(){ setOtherPostsSwiperWrapperHeight(); });
+  // 初始调用
+  setTimeout(setOtherPostsSwiperWrapperHeight, 350);
+        if($(window).width() < 1025){
+          
+        $('.t4s-article-other-posts .mb-swiper-pagination-box').append($(".t4s-article-other-posts .article-side-view-all-btn-box"));
+        }
+     </script>
+</div>

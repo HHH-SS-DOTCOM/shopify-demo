@@ -1,0 +1,462 @@
+{% assign default_title_gradient = section.settings.title_gradient | default: 'linear-gradient(98deg, #64e68b 0%, #5bd7ff 50%, #ff67c9 100%)' %}
+
+<div class="common-section-container featured-service-container common-section-container-{{ section.id }} {{ section.settings.css_name }}">
+  <div class="common-section-container-inner">
+    <div class="{% unless section.settings.full_width %}common-wrapper{% endunless %} {% if section.settings.large %}large-common-wrapper{% endif %}">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="featured-service">
+        {% if section.settings.title != blank or section.settings.subtitle != blank %}
+          <div class="featured-service__header text-{{ section.settings.header_text_align }} small--text-{{ section.settings.header_mb_text_align }}">
+            {% if section.settings.title != blank %}
+              <h2 class="featured-service__heading">{{ section.settings.title }}</h2>
+            {% endif %}
+            {% if section.settings.subtitle != blank %}
+              <div class="featured-service__subheading">{{ section.settings.subtitle }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if section.blocks.size > 0 %}
+          <div class="featured-service__list">
+            {% for block in section.blocks %}
+              {% assign block_title_gradient = block.settings.title_gradient | default: default_title_gradient %}
+              {% assign block_background_gradient = block.settings.background_gradient | default: 'transparent' %}
+              {% assign block_bg_image_style = '' %}
+              {% if block.settings.bg_image != blank %}
+                {% assign block_bg_image_style = '--item-bg-image: url(' | append: block.settings.bg_image | image_url: width: 1 | append: ');' %}
+              {% endif %}
+              <div
+                class="featured-service__item"
+                style="--item-title-gradient: {{ block_title_gradient }}; --item-background-gradient: {{ block_background_gradient }}; {{ block_bg_image_style }}"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.url != blank %}
+                  <a aria-label="{{ block.settings.title | strip_html | default: shop.name }}" href="{{ block.settings.url }}" class="featured-service__link"></a>
+                {% endif %}
+
+                {% if block.settings.image != blank %}
+                  <div class="featured-service__image">
+                    {% render 'image-element', pc_img: block.settings.image, m_img: block.settings.image, alt: block.settings.image.alt %}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.title != blank %}
+                  <h3 class="featured-service__title">{{ block.settings.title }}</h3>
+                {% endif %}
+                {% if block.settings.subtitle != blank %}
+                  <div class="featured-service__text">{{ block.settings.subtitle }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .common-section-container-{{ section.id }} {
+    color: {{ section.settings.text_color | default: '#d8d2d8' }};
+  }
+ 
+
+  .common-section-container-{{ section.id }} .featured-service {
+    width: 100%;
+    text-align: center;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__header {
+    margin: 0 auto var(--margin-bottom, 36px);
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__heading {
+    margin: 0;
+    color: var(--title-color);
+    font-size: var(--title-size);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__subheading {
+    margin: 0 auto;
+ 
+    color: var(--subtitle-color);
+    font-size: var(--subtitle-size);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__list {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 80px;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__item {
+    position: relative;
+    min-width: 120px;
+    padding: 0;
+    border-radius: 12px;
+    background-color: transparent;
+    background-image: var(--item-background-gradient), var(--item-bg-image, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__image {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__title {
+    display: inline-block;
+    margin: 0;
+    background: var(--item-title-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 90%;
+    letter-spacing: -1.6px;
+  }
+
+  .common-section-container-{{ section.id }} .featured-service__text {
+    margin-top: 8px;
+    color: currentColor;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 90%;
+    letter-spacing: -0.64px;
+  }
+
+  {{ section.settings.section_css }}
+
+  @media screen and (min-width: 768px) and (max-width: 1280px) {
+    .common-section-container-{{ section.id }} .featured-service__header {
+      margin-bottom: 32px;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__list {
+      gap: clamp(28px, 5vw, 56px);
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__image {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 10px;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__title {
+      font-size: clamp(30px, 3.6vw, 34px);
+      letter-spacing: -0.8px;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__text {
+      font-size: 15px;
+      line-height: 1.1;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .common-section-container-{{ section.id }} .common-section-container-inner {
+      min-height: auto;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__header {
+      max-width: 320px;
+      margin: 0 auto 32px;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__heading {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__subheading {
+   
+      line-height: 1.25;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__list {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding:0px 12px;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__item {
+  
+      min-width: 0;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__image {
+      display: none;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__title {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .common-section-container-{{ section.id }} .featured-service__text {
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured service",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "css_name",
+      "label": "Css name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_top",
+      "label": "Show top border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_bottom",
+      "label": "Show bottom border",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "96;64;48",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "78;56;48",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "36",
+      "info": "unit:px"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient",
+      "default": "linear-gradient(104deg, #12010d 0%, #26051b 52%, #050004 100%)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image PC"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_pad",
+      "label": "Background Image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mb",
+      "label": "Background Image(mb)"
+    },
+    {
+      "type": "color_background",
+      "id": "title_gradient",
+      "label": "Default title gradient",
+      "default": "linear-gradient(98deg, #64e68b 0%, #5bd7ff 50%, #ff67c9 100%)"
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color",
+      "default": "#12010d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#d8d2d8"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "16;15;14",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#d8d2d8"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "html",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "color_background",
+          "id": "title_gradient",
+          "label": "Title gradient"
+        },
+        {
+          "type": "color_background",
+          "id": "background_gradient",
+          "label": "Item background gradient"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Item background image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured service"
+    }
+  ]
+}
+{% endschema %}

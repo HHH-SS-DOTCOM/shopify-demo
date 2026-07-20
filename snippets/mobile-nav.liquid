@@ -1,0 +1,715 @@
+{%- comment -%}
+menu_blocks
+menu_splits
+bk_stts.lazy_mn and admin_sp == false
+{%- endcomment -%}
+<style>
+    .submenu-header-left-box{
+           width: 15px !important;
+           margin-right: 5px;
+       }
+       .submenu-header-left-box svg{
+           width: 5px !important;
+       }
+   </style>
+
+{%- liquid
+    assign root_url = routes.root_url
+    assign showArrow = se_stts.arrow
+    assign request_path = request.path -%}
+  
+  <nav class="t4s-navigation t4s-text-{{ se_stts.align }} t4s-nav__{{ se_stts.hover }} t4s-nav-arrow__{{ se_stts.arrow }}"><ul data-menu-nav id="t4s-nav-ul" class="t4s-nav__ul t4s-d-inline-flex t4s-flex-wrap t4s-align-items-center">
+  {%- for block in se_blocks -%}
+     {%- liquid 
+        assign bk_stts = block.settings
+        assign blockID = block.id
+        assign bk_link = bk_stts.url
+        assign bk_link_split = bk_link | split: '?' | first
+        if request_path == bk_link_split and bk_link != blank
+            assign class_active = 'is--nav__active'
+        else
+            assign class_active = ''
+        endif
+        if bk_link == '/' or bk_link == blank
+           assign bk_link = root_url
+        endif -%}
+  
+  {%- case block.type -%}
+  {%- when 'new_mega_2' -%}
+      <li id="mb_item_{{ blockID }}" data-placement="{{ bk_stts.pos_sub | default: placement }}" class="t4s-type__{{ block.type }} menu-width__{{ bk_stts.wid }} t4s-menu-item has--children menu-has__offsets {{ class_active }}" {{ block.shopify_attributes }}>
+        <div class="item-inner">
+        <div class="item-title-box">
+            <a class="t4s-lh-1 t4s-d-flex t4s-align-items-center t4s-pr" href="{{ bk_link }}" target="{{ bk_stts.open_link }}"{% if bk_stts.cus_cl %} style="color:{{ bk_stts.cl }}"{% endif %}>{%- render 'title_menu', bk_stts: bk_stts, showArrow: showArrow -%}</a>
+        <div class="icon-box" data-id="{{ blockID }}">
+            {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+            </div> 
+        </div>
+        <div id="mb_content_{{ blockID }}" class="t4s-sub-menu t4s-pa t4s-op-0 t4s-pe-none t4s-current-scrollbar">
+            <div class="submenu-header-box">
+            
+                <div class="submenu-header-left-box" data-id="{{ blockID }}">
+                    {%- render 'icon' with 'return', width: 9.2, height: 15.6, stroke_width: 1 -%}
+                </div>  
+                <div class="submenu-header-middle-box">
+                {{ bk_stts.title }}
+                </div>  
+                <div class="submenu-header-right-box">
+                   777
+                </div>  
+            </div>  
+            <div class="t4s-container"{% if bk_stts.wid != 'full nav_t4cnt' %} style="width:{{ bk_stts.cus_wid }}px"{% endif %}>
+             <div class="t4s-row t4s-gx-{{ bk_stts.r_s_h_item }} t4s-gy-{{ bk_stts.r_s_v_item }} t4s-lazy_menu{% if bk_stts.enable_packery %} isotopet4s isotopet4s-later{% endif %}" data-id="{{ bk_stts.id }}" data-isotopet4s-js='{ "itemSelector": ".t4s-sub-column-item", "layoutMode": "packery","gutter": 0 }'>
+              <div class="new-mega-2-container">
+                  <div class="new-mega-2-left-box">
+                  <div class="new-mega-2-left-top-box">
+                      {{ block.settings.name }}
+                  </div>
+                      <div class="new-mega-2-left-bottom-box">
+                      {{ block.settings.content }}
+                  </div>
+                  </div>
+                  <div class="new-mega-2-right-box">
+                      {% for i in (1..6) %}
+                          
+                  {% capture title_handle %}item_title_{{ i }}{% endcapture %}
+                      {% capture image_handle %}item_image_{{ i }}{% endcapture %}
+                      {% capture image_mb_handle %}item_image_mb_{{ i }}{% endcapture %}
+                          {% capture url_handle %}item_url_{{ i }}{% endcapture %}
+                      
+              {%assign title = block.settings[title_handle]%}
+              {%assign image = block.settings[image_handle]%}
+              {%if block.settings[image_mb_handle]!=blank %}
+              {%assign image = block.settings[image_mb_handle]%}
+              {% endif %}
+              {%assign url = block.settings[url_handle] %}
+              {% if image != blank %}
+              <div class="new-menu-image-item">
+                  {% if url!=blank %}
+                      <a aria-label="{{shop.name}}" href="{{ url }}" class="new-menu-image-link">
+                      {% endif %}
+              <div class="image-box">
+              {% render "image-element",pc_img:image ,mb_img:image%}
+              </div>
+              <div class="name-box">
+                  
+              {{ title }}
+              </div>
+              {% if url!=blank %}
+              </a>
+          {% endif %}
+              </div>
+              {% endif %}
+              
+                      {% endfor %}
+                  </div>
+                  </div>
+             </div>
+          </div>
+         </div>
+        </div>
+        </li>
+     {%- when 'base' -%}
+        <li class="t4s-type__{{ block.type }} menu-width__{{ bk_stts.wid }} t4s-menu-item" {{ block.shopify_attributes }}>
+           <a aria-label="{{shop.name}}" href="{{ bk_stts.url }}" target="{{ bk_stts.open_link }}" style="color:#333">
+            {{ bk_stts.title }}
+              {% render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+           </a>
+        </li>
+      {%- when 'new_mega' -%}       
+            <li id="mb_item_{{ blockID }}" data-placement="{{ bk_stts.pos_sub | default: placement }}" class="t4s-type__{{ block.type }} menu-width__{{ bk_stts.wid }} t4s-menu-item has--children menu-has__offsets {{ class_active }}" {{ block.shopify_attributes }}>
+            <div class="item-inner">
+                <div class="item-title-box">
+                    <a class="t4s-lh-1 t4s-d-flex t4s-align-items-center t4s-pr" href="{{ bk_link }}" target="{{ bk_stts.open_link }}"{% if bk_stts.cus_cl %} style="color:{{ bk_stts.cl }}"{% endif %}>{%- render 'title_menu', bk_stts: bk_stts, showArrow: showArrow -%}</a>
+                <div class="icon-box" data-id="{{ blockID }}">
+                    {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                    </div> 
+                </div>
+                   <div id="mb_content_{{ blockID }}" class="t4s-sub-menu t4s-pa t4s-op-0 t4s-pe-none t4s-current-scrollbar">
+                    <div class="submenu-header-box">
+                        <div class="submenu-header-left-box" data-id="{{ blockID }}">
+                            {%- render 'icon' with 'return', width: 9.2, height: 15.6, stroke_width: 1 -%}
+                        </div>  
+                        <div class="submenu-header-middle-box">
+                        {{ bk_stts.title }}
+                        </div>  
+                    </div>  
+                    <div class="t4s-container"{% if bk_stts.wid != 'full nav_t4cnt' %} style="width:{{ bk_stts.cus_wid }}px"{% endif %}>
+                       <div class="t4s-col t4s-gx-{{ bk_stts.r_s_h_item }} t4s-gy-{{ bk_stts.r_s_v_item }} t4s-lazy_menu{% if bk_stts.enable_packery %} isotopet4s isotopet4s-later{% endif %}" data-id="{{ bk_stts.id }}" data-isotopet4s-js='{ "itemSelector": ".t4s-sub-column-item", "layoutMode": "packery","gutter": 0 }'>
+                           {% for i in (1..4) %}
+                               {% assign menu = 'menu' | append: i %}
+                               {% assign menu_name ='menu_name' | append: i %}
+                                {% if linklists[bk_stts[menu]].links.size > 0 and bk_stts[menu_name] != blank %}
+                                  <div data-index="{{i}}" class="panel-item-title">
+                                    {{bk_stts[menu_name]}} 
+                                     <div class="panel-item-icon">
+                                        <div class="plus">
+                                            {%- render 'icon' with 'plus', width: 12, height: 12, stroke_width: 1 -%}
+                                        </div>
+                                        <div class="dis">
+                                            {%- render 'icon' with 'minus', width: 12, height: 12, stroke_width: 1 -%}
+                                        </div> 
+                                    </div>
+                                    </div>
+                                  <ul class="panel-sub" data-index="{{i}}">
+                                   {%for link in linklists[bk_stts[menu]].links%}
+                                     <li><a aria-label="{{shop.name}}" href="{{ link.url }}" class="panel-item">{{ link.title }}</a></li>
+                                   {%endfor%}
+                                   </ul>
+                                {%endif%}
+                           {% endfor %} 
+                       </div>
+                       <div class="scroll-box-wrapper">
+                        <div class="wrapper-scroll">
+                            {% for product in bk_stts.product_list limit: 3 -%}
+                                <a aria-label="{{shop.name}}" href="{{ product.url }}" class="mega-product-item">
+                                  <div class="mega-product-image">
+                                    <img
+                                      width="{{ product.media[1].width }}"
+                                      height="{{ product.media[1].height }}"
+                                      src="{{ product.media[1] | image_url: width: 280 }}"
+                                      alt="  {%if product.metafields.custom.title!=blank %}
+                      {{product.metafields.custom.title }}
+                    {% else %}
+                      {{ product.title }}
+                      {%endif %}"
+                                    >
+                                  </div>
+                                  <div class="mega-product-title">
+                                    {%if product.metafields.custom.title!=blank %}
+                              {{product.metafields.custom.title }}
+                            {% else %}
+                               
+                      {{ product.title }}
+               
+                              {%endif %}
+                                  </div>
+                                </a>
+                              {%- endfor %}
+                        </div>
+                       </div>
+                    </div>
+                   </div>
+            </div>
+            </li>
+  
+          {%- when 'mega' -%}
+            <li id="mb_item_{{ blockID }}" data-placement="{{ bk_stts.pos_sub | default: placement }}" class="t4s-type__{{ block.type }} menu-width__{{ bk_stts.wid }} t4s-menu-item has--children menu-has__offsets {{ class_active }}" {{ block.shopify_attributes }}>
+                <div class="item-inner">
+                <div class="item-title-box">
+                <a class="t4s-lh-1 t4s-d-flex t4s-align-items-center t4s-pr" href="{{ bk_link }}" target="{{ bk_stts.open_link }}"{% if bk_stts.cus_cl %} style="color:{{ bk_stts.cl }}"{% endif %}>{%- render 'title_menu', bk_stts: bk_stts, showArrow: showArrow -%}</a>
+                <div class="icon-box" data-id="{{ blockid }}">
+                    {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                    </div> 
+              </div>
+               
+                     <div id="mb_content_{{ blockID }}" class="t4s-sub-menu t4s-pa t4s-op-0 t4s-pe-none t4s-current-scrollbar">
+                        <div class="submenu-header-box">
+                            <div class="submenu-header-left-box" data-id="{{ blockID }}">
+                                {%- render 'icon' with 'return', width: 9.2, height: 15.6, stroke_width: 1 -%}
+                            </div>  
+                            <div class="submenu-header-middle-box">
+                            {{ bk_stts.title }}
+                            </div>  
+                            <div class="submenu-header-right-box">
+                            
+                            </div>  
+                        </div>  
+                        <div class="t4s-container"{% if bk_stts.wid != 'full nav_t4cnt' %} style="width:{{ bk_stts.cus_wid }}px"{% endif %}>
+                   <div class="t4s-row t4s-gx-{{ bk_stts.r_s_h_item }} t4s-gy-{{ bk_stts.r_s_v_item }} t4s-lazy_menu{% if bk_stts.enable_packery %} isotopet4s isotopet4s-later{% endif %}" data-id="{{ bk_stts.id }}" data-isotopet4s-js='{ "itemSelector": ".t4s-sub-column-item", "layoutMode": "packery","gutter": 0 }'><div class="t4s-loading--bg"></div></div>
+                </div>
+               </div>
+            </div>
+            </li>
+  
+          {%- when 'drop' -%}
+            <li id="mb_item_{{ blockID }}" data-placement="{{ bk_stts.pos_sub | default: placement }}" class="t4s-type__{{ block.type }} t4s-menu-item has--children menu-has__offsets menu-pos__{{ bk_stts.pos }} {{ class_active }}" {{ block.shopify_attributes }}>
+                <div class="item-inner">
+                <div class="item-title-box">
+                    <a class="t4s-lh-1 t4s-d-flex t4s-align-items-center t4s-pr" href="{{ bk_link }}" target="{{ bk_stts.open_link }}"{% if bk_stts.cus_cl %} style="color:{{ bk_stts.cl }}"{% endif %}>{%- render 'title_menu', bk_stts: bk_stts, showArrow: showArrow -%}</a>
+                    <div class="icon-box" data-id="{{ blockid }}">
+                        {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                        </div> 
+                  </div>
+                {%- if linklists[bk_stts.menu].links.size > 0 -%}
+               <div id="mb_content_{{ blockID }}" class="t4s-sub-menu t4s-pa t4s-op-0 t4s-pe-none">
+                <div class="submenu-header-box">
+                    <div class="submenu-header-left-box" data-id="{{ blockID }}">
+                        {%- render 'icon' with 'return', width: 9.2, height: 15.6, stroke_width: 1 -%}
+                    </div>  
+                    <div class="submenu-header-middle-box">
+                    {{ bk_stts.title }}
+                    </div>  
+                    <div class="submenu-header-right-box">
+                    
+                    </div>  
+                </div>   
+                {%- if admin_sp == false -%}
+                     <div class="t4s-lazy_menu" data-handle="{{ bk_stts.menu }}"><div class="t4s-loading--bg"></div></div>
+                  {%- else -%}
+                     <div class="t4s-lazy_menu">{%- render 'menu_dropdown', handle_menu: bk_stts.menu -%}</div>
+                  {%- endif -%}
+               </div>
+              {%- endif -%}
+            </div>
+            </li>
+  
+       
+      {%- endcase -%}
+  
+  {%- endfor -%}
+
+  <div class="mb-show-all-product">
+   <a aria-label="{{shop.name}}" href="/products">Shop All Prouct</a>
+  </div>
+
+  </ul></nav>
+  
+  
+  <style>
+    .mb-show-all-product{
+        padding: 20px 24px;
+    color: #999;
+    font-size: 16px;
+    }
+    .mb-show-all-product a{
+        color: #999;
+        font-weight: 600;
+    }
+      .t4s-type__new_mega .t4s-sub-menu{
+      width:100%;
+      background: #fff;
+  
+      padding: 40px 0px 35px;
+      color: #000;
+      }
+      .new-mega-left-top-box{
+          font-size: 24px;
+      }
+      .t4s-type__base a{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0px 20px;
+        font-size: 16px;
+        color: #333;
+     
+      }
+      .new-mega-container{
+          display: flex;
+      justify-content: space-between;
+      width: 100%;
+      }
+   .submenu-header-middle-box{
+        font-size: 14px;
+      }
+      .new-mega-container .new-mega-right-box{
+      display:flex;
+      margin-right:-12px;
+  
+      }
+      .new-mega-container .new-menu-image-item{
+      width:472px;
+      position:relative;
+      margin-right:12px;
+  }
+  .new-mega-container .new-menu-image-item .name-box{
+      position: absolute;
+      bottom: 20px;
+      left: 28px;
+      font-size: 12px;
+      color: #fff;
+  }
+  .new-mega-container .new-mega-left-box{
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding-top:14px;
+      padding-right: 10px;
+  }
+  .new-mega-container .new-mega-left-bottom-box{
+      font-size: 12px;
+      color:var(--color-text);
+  }
+  .new-mega-container .new-mega-left-bottom-box p{
+  margin-bottom:0px;
+  }
+  .new-mega-containe .submenu-header-box{
+    justify-content: start;
+  }
+
+  .t4s-type__new_mega_2 .t4s-sub-menu{
+      width:100%;
+      background: #fff;
+      border-top: 1px solid #F2F2F2;
+      padding: 42px 0px 35px;
+      
+      }
+      .t4s-type__new_mega_2 .new-mega-2-left-top-box{
+          font-size: 24px;
+          flex: 0 1 43%;
+      }
+      .new-mega-2-container{
+       
+      width: 100%;
+      }
+      .new-mega-2-container .new-mega-2-right-box{
+      display:flex;
+      margin-right:-12px;
+  text-align:left;
+      }
+      .new-mega-2-container .new-menu-image-item{
+      width:20%;
+      max-width:350px;
+      position:relative;
+      margin-right:12px;
+  }
+  .new-mega-2-container .new-menu-image-item .name-box{
+   margin-top:11px;
+      font-size: 12px;
+      color: #B2B2B2;
+  }
+  .new-mega-2-container .new-mega-2-left-box{
+      display: flex;
+      text-align: left;
+      min-height: 227px;
+  }
+  .new-mega-2-container .new-mega-2-left-bottom-box{
+      font-size: 12px;
+      color:var(--color-text);
+      flex: 0 1 41%;
+      line-height:1.66667;
+  }
+  .new-mega-2-container .new-mega-2-left-bottom-box p{
+  margin-bottom:0px;
+  }
+  /* header mb */
+  @media screen and (min-width:1025px){
+    .mobile-nav-container-box{
+    display:none!important;
+    }
+}
+@media screen and (min-width:590px) and (max-width:1024px){
+    .mobile-nav-container-box{
+        max-width: 589px;
+    }
+}
+ 
+ @media screen and (max-width:1024px){
+    .t4s-site-nav__icons .t4s-site-nav__icon{
+      padding: 0 5px !important;
+    }
+    .mobile-nav-container-box{
+        display:none;
+     --header-top:60px;
+      position: fixed;
+      width: 100%;
+      height: calc(100% - var(--header-top));
+      z-index: 2222222;
+      background: #fff;
+      inset: 0;
+      top: calc(var(--header-top));
+      transform: translateX(-100%);
+      pointer-events: none;
+      transition:all 0.3s ease;
+    }
+    .mobile-nav-container-box.show-box{
+        transform: translateX(0%);
+        pointer-events: auto;
+    }
+    .mobile-nav-container-box ul[data-menu-nav]{
+      padding-left: 0px;
+      width: 100%;
+    }
+    .mobile-nav-container-box ul[data-menu-nav] li{
+        padding: 20px 0px;
+        width: 100%;
+        border-bottom: 1px solid var(--color-line);
+        margin: 0px 24px;
+ 
+    }
+    .mobile-nav-container-box .item-title-box{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+     
+    }
+    .mobile-nav-container-box .item-title-box a{
+      color: #000;
+    }
+    .t4s-type__base a{
+    padding:0px;
+    }
+    .mobile-nav-container-box ul[data-menu-nav] li .icon-box{
+      width: 20%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    body.is--opend-drawer .t4s-announcement-bar{
+  display:none;
+    }
+ 
+    .mobile-nav-container-box .submenu-header-box{
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      padding:19.6px 24px 17px;
+      font-size:14px;
+      padding-bottom:0px;
+    }
+    .mobile-nav-container-box  .panel-sub+.panel-item-title{
+    border-top:1px solid var(--color-line);
+    }
+    .mobile-nav-container-box .submenu-header-box .submenu-header-left-box,
+    .mobile-nav-container-box .submenu-header-box .submenu-header-right-box{
+      width: 40.2px;
+      height: 15.6px;
+      display: flex;
+   }
+   .mobile-nav-container-box .submenu-header-box .submenu-header-left-box svg{
+    width: 9.2px;
+    height: 15.6px;
+   }
+   .mobile-nav-container-box .t4s-sub-menu{
+    opacity: 1;
+     transform: translateX(-100%);
+    transition: all 0.3s ease;
+    inset: 0;
+    height: 100%;
+    padding-top:0px!important;
+    pointer-events: auto;
+    z-index:2;
+   }
+   .new-mega-container{
+    flex-direction: column;
+    margin-top: 50.8px;
+}
+
+.mobile-nav-container-box .t4s-sub-menu.show-box{
+    transform: translateX(0%); 
+}
+.new-mega-container .new-mega-left-box{
+    max-width: 281px;
+    padding: 0px;
+    margin-bottom: 38px;
+}
+.new-mega-left-top-box {
+    font-size: 25.6px;
+    margin-bottom: 14.4px;
+}
+.t4s-sub-menu .t4s-container{
+    overflow: auto;
+    height: 90vh;
+}
+html.t4s-browser-Safari .t4s-sub-menu .t4s-container{
+    overflow: auto;
+}
+.new-mega-container .new-mega-right-box{
+margin-right:-1.2px;
+}
+.new-mega-container .new-menu-image-item{
+    width: 100%;
+    margin-right: 1.2px;
+}
+.new-mega-container .new-menu-image-item .name-box{
+    position: relative;
+    left: 0px;
+    color: #000;
+    bottom: 0px;
+    margin-top: 8.89px;
+    text-align: left;
+    max-width:123px;
+}
+.new-mega-2-container .new-mega-2-left-box{
+    flex-direction: column;
+}
+.new-mega-2-container .new-mega-2-container{
+    margin-top: 50px;
+}
+.t4s-type__new_mega_2 .new-mega-2-left-top-box{
+    margin-bottom: 17.2px;
+}
+.new-mega-2-container .new-mega-2-left-bottom-box{
+    line-height: 1.582;
+    flex: 1;
+}
+.new-mega-2-container{
+margin-top:50px;
+}
+.new-mega-2-container .new-mega-2-right-box{
+    display:grid;
+margin-right:0px;
+grid-template-columns:repeat(2,1fr);
+gap:18.2px 1.2px;
+}
+.new-mega-2-container .new-menu-image-item{
+    margin-right:0px;
+    width: 100%;
+    }
+    .new-mega-2-container .new-menu-image-item .name-box{
+        color: #000;
+    margin-top: 8.8px;
+    }
+    .new-mega-2-container .new-mega-2-left-box{
+    min-height:auto;
+    margin-bottom:37.6px;
+    }
+    .t4s-sub-menu .t4s-container{
+    background:#fff;
+    }
+    .t4s-push-menu-btn .close-icon-box{
+    display:none;
+    }
+    .t4s-push-menu-btn.active .close-icon-box{
+        display:block;
+        }
+        .t4s-push-menu-btn .close-icon-box rect{
+            height: 1px;
+        }
+        .t4s-push-menu-btn  .menu-icon-box rect{
+            height: 2px;
+        }
+            .t4s-push-menu-btn.active .menu-icon-box{
+                display:none;
+                }
+   }
+   /* header mb end */
+    .panel-sub li a{
+        --color:#333;
+        color:var(--color);
+        font-size:13px;
+        line-height:1.66667;
+        font-weight:400;
+        text-decoration:none;
+        padding:10px 0px;
+        text-align: left;
+    }
+    .mobile-nav-container-box ul[data-menu-nav] .panel-sub{
+        padding: 0px;
+    }
+    .mobile-nav-container-box ul[data-menu-nav] .panel-sub li{
+        padding: 10px 0;
+        margin-left:0px;
+        text-align: left;
+        border:none;
+    }
+    .mobile-nav-container-box ul[data-menu-nav] .panel-sub li:first-child{
+    padding-top:0px;
+    }
+    .mobile-nav-container-box .panel-item-title{
+        color:#000;
+        font-size:16px;
+        font-weight:400;
+        text-decoration:none;
+        padding:20px 0px;
+        text-align: left;
+    }
+    .mobile-nav-container-box .panel-item-title{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .mobile-nav-container-box .panel-item-title .panel-item-icon .plus {
+        display: block;
+        font-weight: 500;
+    }
+    .mobile-nav-container-box .panel-item-title .panel-item-icon .dis {
+        display: none;
+        font-weight: 500;
+    }
+    .mobile-nav-container-box .panel-item-title.active .panel-item-icon .plus {
+        display: none;
+        font-weight: 500;
+    }
+    .mobile-nav-container-box .panel-item-title.active .panel-item-icon .dis {
+        display: block;
+        font-weight: 500;
+    }
+    /* 默认隐藏 panel-sub，实现默认收缩状态 */
+    .mobile-nav-container-box .panel-sub {
+        display: none;
+    }
+    .mobile-nav-container-box  .scroll-box-wrapper{
+   margin-right:-24px;
+        margin-top: 30px;
+    }
+    .mobile-nav-container-box  .scroll-box-wrapper .wrapper-scroll{
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 12px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-snap-type: x mandatory;
+        text-align:left;
+    }
+    .mobile-nav-container-box  .scroll-box-wrapper .wrapper-scroll .mega-product-item{
+        width: 70%;
+        flex-shrink: 0;
+        scroll-snap-align: start;
+     }
+     .mobile-nav-container-box  .scroll-box-wrapper .wrapper-scroll .mega-product-item .mega-product-image{
+        width: 100%;
+        height: 100%;
+        color: #333;
+     }
+     .mobile-nav-container-box  .scroll-box-wrapper .wrapper-scroll .mega-product-item .mega-product-title{
+        font-size: 12px;
+        color: #333;
+     }
+  </style>
+
+  <script>
+    $(document).ready(function(){
+    $(".mobile-nav-container-box").show();
+    })
+    $(".mobile-nav-container-box ul[data-menu-nav] li .icon-box").click(function(){
+   let id=$(this).data("id");
+   
+   $(`#mb_content_${id}`).addClass("show-box");
+    })
+
+   $(".mobile-nav-container-box .submenu-header-left-box").click(function(){
+    let id=$(this).data("id"); 
+ 
+    $(`#mb_content_${id}`).removeClass("show-box");
+    })
+    // 处理 panel-item-title 的点击事件 - 实现展开/收缩功能
+    $(".mobile-nav-container-box .panel-item-title").click(function(){
+        let $this = $(this);
+        let dataIndex = $this.data("index");
+        let $panelSub = $(`.panel-sub[data-index="${dataIndex}"]`);
+        
+        // 切换 active 状态
+        $this.toggleClass("active");
+        
+        // 显示/隐藏对应的 panel-sub
+        if ($this.hasClass("active")) {
+            $panelSub.slideDown(300);
+        } else {
+            $panelSub.slideUp(300);
+        }
+    });
+
+    $("div[data-menu-drawer]").click(function(){
+       
+        $(".t4s-close-overlay").hide();
+        $(".t4s-drawer-menu__close").hide();
+  // 切换 active 状态
+  if ($(this).hasClass("active")) {
+    $(`.mobile-nav-container-box`).removeClass("show-box");
+    $(".t4s-header__wrapper").removeClass("show-drawer");
+    $("body").removeClass("t4s-lock-scroll is--opend-drawer"); 
+    $(this).removeClass("active");  
+
+  } else {
+    $(".t4s-header__wrapper").addClass("show-drawer");
+    $(this).addClass("active"); 
+    $("body").addClass("t4s-lock-scroll is--opend-drawer"); 
+    $(`.mobile-nav-container-box`).addClass("show-box");
+  }
+     
+    })
+  </script>

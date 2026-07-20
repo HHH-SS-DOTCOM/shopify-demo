@@ -1,0 +1,664 @@
+<section class="common-section-container tabbar-content common-container-support common-section-container-{{section.id}} {% if section.settings.section_css contains "type-" %}lifestyle-type type-{{ section.settings.section_css | split:"type-" | last | handle }}{% else %}{{ section.settings.section_css }}{% endif %}">
+  {% render "common-style", item: section, id: section.id %}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+
+        <style>
+
+            .file-list-box ul{
+                padding-left: 0;
+
+            }
+            .file-list-title{
+               display: flex; 
+               align-items: center;
+               justify-content: space-evenly;
+               font-size: 24px;
+               font-weight: 600;
+               color: var(--heading-color);
+               font-size: 16px;
+               margin-bottom: 0;
+               white-space: nowrap;
+         
+            }
+            .file-list-title li{
+                border-bottom: 2px solid transparent;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 16px;
+                line-height: 1.5;
+                padding-bottom: 20px;
+                flex: 1;
+                text-align: center;
+                white-space: nowrap;
+            }
+            .file-list-title li:hover{
+                color: var(--accent-color);
+                border-bottom: 2px solid var(--accent-color);
+            }
+            .file-list-title li.active{
+                color: var(--accent-color);
+                border-bottom: 2px solid var(--accent-color);
+            }
+            .file-list-content-box{
+                /* width: 100%; */
+
+            }
+            .file-list-content-box .search-box{
+                margin: 96px 0;
+                width: 548px;
+                height: 48px;
+                border-radius: 24px;
+                border: 1px solid #C5C8CA;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-right: 4px;
+            } 
+            .file-list-content-box .search-box input{
+                flex: 1;
+                height: 48px;
+                border: 1px solid transparent;
+                background: transparent !important;
+                font-size: 16px;
+                padding: 8px;
+                padding-left: 32px;
+            }
+            .file-list-content-box input:not([type=submit]):not([type=checkbox]):focus{
+                outline: none;
+                border-color: transparent !important;
+            }
+
+            .file-list-content-box .search-box .search-file-btn{
+                width: 166px;
+                height: 40px;
+                border-radius: 24px;
+                background-color: var(--accent-color);
+                color: #fff;
+                font-size: 16px;
+                font-weight: 500;
+            }
+            .file-list-item-content-box{
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            } 
+            .file-list-item-content-box.active{
+                display: flex;
+            }
+            
+            /* 内容 */
+            .file-list-content{
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                
+                grid-gap: 24px;
+                width: 100%;
+            }
+            .file-list-content .file-list-item{
+                border-radius: 12px;
+                box-shadow: 0px 0px 32px 0px #00000026;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                padding: 64px 24px;
+            }
+
+            .file-list-content .file-list-item img{
+                width: 88px;
+                margin-bottom: 24px;
+            }
+            .file-list-content .file-list-item p{
+                font-size: 24px;
+                text-align: center;
+                color: var(--heading-color);
+                margin-bottom: 52px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                line-clamp: 2;
+                text-align: center;
+            }
+
+            .file-list-content .file-list-item a{
+                width: 170px;
+                height: 36px;
+                border-radius: 24px;
+                border: 2px solid var(--accent-color);
+                color: var(--accent-color);
+                font-size: 16px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+            }
+            
+            .file-show-more-btn{
+                display: none;
+                align-items: center;
+                justify-content: center;
+                gap: 17px;
+                color: var(--accent-color);
+                margin-top: 48px;
+                background: transparent;
+            }
+            .file-show-more-btn:hover{
+                background: transparent;
+                color: var(--accent-color);
+            }
+
+            .file-show-more-btn svg{
+                line-height: 0;
+                transition: all 0.3s ease-in-out;
+            }
+            .file-show-more-btn.active svg{
+                transform: rotate(180deg);
+            }
+
+            
+
+            /* ipad */
+            @media (max-width: 1024px) {
+                .file-list-title{
+                    gap: 52px;
+                    overflow-x: scroll;
+                    -ms-overflow-style: none; /* IE 和 Edge */
+                    scrollbar-width: none; /* Firefox */
+                    border-bottom: 1px solid #F2F4F9;
+                }
+                .file-list-title::-webkit-scrollbar {
+                    display: none; /* Chrome, Safari 和 Opera */
+                }
+                .file-list-title li{
+                    font-size: 20px;
+                    font-weight: 500;
+                    line-height: 30px;
+                }
+                .file-list-content{
+                    grid-template-columns: repeat(3, 1fr);
+                    
+                }
+                .file-list-content .file-list-item{
+                    box-shadow: 0px 0px 16px 0px #00000014;
+                    padding: 36px 12px;
+                }
+                .file-list-content .file-list-item img{
+                    margin-bottom: 20px;
+                }
+                
+                .file-list-content .file-list-item p{
+                    font-size: 20px;
+                    margin-bottom: 25px;
+                    
+                }
+                .file-list-content .file-list-item a{
+                    font-size: 20px;
+                    width: 168px;
+                    height: 40px;
+                }
+
+                .file-list-content-box .search-box{
+                    margin: 45px 0;
+                    width: 480px;
+                }
+
+                .file-show-more-btn{
+                    color: #6E6E73;
+                    margin-top: 24px;
+                }
+                .file-show-more-btn svg{
+                    transform: rotate(-90deg);
+                }
+    
+            }
+
+            /* mobile */
+            @media (max-width: 450px) {
+                .file-list-title{
+                    gap: 16px;
+                
+                }
+                .file-list-title li{
+                    font-size: 14px;
+                    font-weight: 600;
+                    line-height: 22px;
+                }
+                .file-list-content{
+                    grid-template-columns: repeat(2, 1fr);
+                    grid-gap: 11px;
+                }
+                .file-list-content .file-list-item{
+                    box-shadow: 0px 0px 32px 0px #00000026;
+                    padding: 24px 12px;
+                }
+                .file-list-content .file-list-item img{
+                    width: 66px;
+                    margin-bottom: 14px;
+                }
+                .file-list-content .file-list-item p{
+                    font-size: 16px;
+                    margin-bottom: 14px;
+                }
+                .file-list-content .file-list-item a{
+                    font-size: 14px;
+                    width: 122px;
+                    height: 32px;
+                }
+                .file-list-content-box .search-box{
+                    margin: 32px 0;
+                    width: 343px;
+                    height: 40px;
+                    padding-right: 2px;
+                }
+     
+                .file-list-content-box .search-box .search-file-btn{
+                    width: 97px;
+                    height: 36px;
+                    line-height: 1;
+                }
+            }   
+            
+            .file-item-hide-box,
+            .file-item-hide{
+                display: none !important;
+            }
+            .show-more-btn{
+                display: flex;
+            }
+
+            /* 这个是item-content li的样式 */
+            .jingva-file-list-item-box{
+                display: none;
+            }
+        </style>
+
+        <div class="common-box-outer">
+          <div class="{% if section.settings.full_width %}common-wrapper{% endif %}">
+            {% render "common-header", 
+              title: section.settings.title, 
+              subtitle: section.settings.subtitle,
+              header_text_align: section.settings.header_text_align,
+              header_mb_text_align: section.settings.header_mb_text_align,
+              header_margin_bottom: section.settings.header_margin_bottom
+            %}
+          </div>     
+          <div class="common-box-box">
+             <!-- 代码写这里 -->
+            <div class="file-list-box">
+                <ul class="file-list-title">
+                    {% for block in section.blocks %}
+                        <li class="{% if forloop.first %}active {% endif %}">
+                            {{ block.settings.title }}
+                        </li >
+                    {% endfor %}
+                </ul>
+                
+                {% comment %} 文件列表 {% endcomment %}
+                <ul class="file-list-content-box">
+                    {% for block in section.blocks %}
+                    <li id="file-{{ block.settings.title | handle }}" class="file-list-item-content-box {% if forloop.first %}active {% endif %} ">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search Product Model">
+                            <button type="submit" class="search-file-btn">
+                                Search
+                            </button>
+                        </div>
+                        <ul class="file-list-content">
+                            {% comment %} <li class="file-list-item">
+                                <img src="https://cdn.shopify.com/s/files/1/0509/5263/4556/files/Group_222.svg?v=1758177966" alt="file-icon">
+                                <p>F3000LFP<br>User Manual</p>
+                                <a href="#" class="download-btn">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20.2582 17.1581C21.9015 16.0025 22.6061 13.9151 21.9993 12C21.3926 10.0849 19.5345 9.0357 17.5256 9.03725H16.3651C15.6065 6.08065 13.1034 3.89786 10.071 3.5486C7.03862 3.19934 4.10487 4.7559 2.69392 7.46265C1.28297 10.1694 1.68699 13.4659 3.70984 15.7518" stroke="CurrentColor" stroke-width="2"/>
+                                        <path d="M12.0042 20.5L12 11.5" stroke="CurrentColor" stroke-width="2"/>
+                                        <path d="M15.1824 17.3181L12.0004 20.5001L8.81836 17.3181" stroke="CurrentColor" stroke-width="2"/>
+                                    </svg>
+                                    <span>Download</span>
+                                </a>
+                            </li>  {% endcomment %}
+                        </ul>
+                        <button type="button" class="file-show-more-btn">
+                           <span>VIEW MORE</span>
+                            <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 0.916748L6 5.91675L1 0.916748" stroke="CurrentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+          </div>
+        </div>
+
+        <script>
+            // 加载完成后执行
+            document.addEventListener('DOMContentLoaded', () => {
+                
+                // 找到所有的jingva-file-list-item-box
+                const fileListItemsBox = document.querySelectorAll('.jingva-file-list-item-box');
+                // 遍历每个fileListItemsBox
+                fileListItemsBox.forEach((box) => {
+                    // 找到当前box对应的file-list-item-content-box
+                    let currentContentBox = document.querySelector(`#${box.getAttribute('aria-label')}`);
+                    let currentContentBoxUl = currentContentBox.querySelector('ul');
+
+                    // 显示当前box
+                    box.style.display = 'block';
+                    // 显示当前content-box并将box下的所有li添加到currentContentBox
+                    const boxLis = box.querySelectorAll('li');
+                    boxLis.forEach(li => {
+                        currentContentBoxUl.appendChild(li);
+                    });
+                });
+
+
+
+                const fileListTitle = document.querySelector('.file-list-title');
+                const fileListItems = document.querySelectorAll('.file-list-item');
+                const fileShowMoreBtn = document.querySelectorAll('.file-show-more-btn');
+                const fileListContentBox = document.querySelector('.file-list-content-box');
+                let currentShowFileBox = fileListContentBox.querySelector('.active');
+                let currentShowNum = 8;
+                if (window.innerWidth > 1024) {
+                    currentShowNum = 8;
+                } else if (window.innerWidth <= 1024 && window.innerWidth > 450) {
+                    currentShowNum = 9;
+                } else {
+                    currentShowNum = 6;
+                }
+                
+                // 监听标题点击事件
+                fileListTitle.addEventListener('click', (e,index) => {
+                    if (e.target.tagName === 'LI') {
+                        // 找到点击的标题项的索引
+                        let index = Array.from(e.target.parentNode.children).indexOf(e.target);
+                        
+                        fileListTitle.querySelector('.active').classList.remove('active');
+                        e.target.classList.add('active');
+
+                        currentShowFileBox.classList.remove('active');
+                        currentShowFileBox = fileListContentBox.querySelectorAll(".file-list-item-content-box")[index];
+                        currentShowFileBox.classList.add('active');
+                        
+                    }
+                })
+                // 监听更多按钮点击事件
+                fileShowMoreBtn.forEach((btn, index) => {
+                    btn.addEventListener('click', (e) => {
+                        // 只掉父级的active类
+                        let parent = btn.parentNode;
+                        let ul = parent.querySelector('ul');
+                        let fileItems = ul.querySelectorAll('.file-list-item');
+                        if (btn.classList.contains('active')) {
+                            btn.classList.remove('active');
+                            // toggle label to VIEW MORE when collapsing
+                            const label = btn.querySelector('span');
+                            if (label) label.textContent = 'VIEW MORE';
+                            // 根据当前显示数量隐藏多余的文件项
+                            fileItems.forEach((item, index) => {
+                                if (index < currentShowNum) {
+                                    item.classList.remove('file-item-hide');
+                                } else {
+                                    item.classList.add('file-item-hide');
+                                }
+                            });
+                        } else {
+                            btn.classList.add('active');
+                            // toggle label to VIEW LESS when expanding
+                            const label = btn.querySelector('span');
+                            if (label) label.textContent = 'VIEW LESS';
+                            
+                            ul.querySelectorAll('.file-item-hide').forEach(item => {
+                                item.classList.remove('file-item-hide');
+                            })
+                        }
+        
+                    })
+                })
+
+            
+                // 默认执行一次
+                function initShowNum() {
+                    const allFileItemsBOx = fileListContentBox.querySelectorAll('.file-list-item-content-box');
+                    // 判斷allFileItemsBOx是否超过currentShowNum 超过才显示按钮
+                    fileShowMoreBtn.forEach(btn => {
+                        let parent = btn.parentNode;
+                        let ul = parent.querySelector('ul');
+                        let fileItems = ul.querySelectorAll('.file-list-item');
+                        if (fileItems.length > currentShowNum) {
+                            btn.classList.add('show-more-btn');
+                        } else {
+                            btn.classList.remove('show-more-btn');
+                        }
+                        // reset toggle state and label to default collapsed
+                        btn.classList.remove('active');
+                        const label = btn.querySelector('span');
+                        if (label) label.textContent = 'VIEW MORE';
+                    })
+                    allFileItemsBOx.forEach((item, index) => {
+                        item.querySelectorAll('.file-list-item').forEach((item, index) => {
+                            if (index < currentShowNum) {
+                                item.classList.remove('file-item-hide');
+                            } else {
+                                item.classList.add('file-item-hide');
+                            }
+                        })
+                    });
+                }
+                initShowNum();
+
+                // 搜索按钮
+                const searchFileBtn = document.querySelectorAll('.search-file-btn');
+                searchFileBtn.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        let searchText = btn.parentNode.querySelector('input').value.trim().toLowerCase();
+                        if (searchText !== '') {
+                            let showNum = 0;
+                            currentShowFileBox.querySelectorAll('.file-list-item').forEach(item => {
+                                let fileName = item.querySelector('p').textContent.toLowerCase();
+                                if (fileName.includes(searchText)) {
+                                    item.classList.remove('file-item-hide');
+                                    showNum++;
+                                } else {
+                                    item.classList.add('file-item-hide');
+                                }
+                            })
+                            
+                            // 判斷allFileItemsBOx是否超过currentShowNum 超过才显示按钮
+                            if (showNum > currentShowNum) {
+                                currentShowFileBox.querySelector('.show-more-btn').classList.add('show-more-btn');
+                            } else {
+                                currentShowFileBox.querySelector('.show-more-btn').classList.remove('show-more-btn');
+                            }
+                            
+                        } else {
+                           initShowNum();
+                        }
+                    })
+                })
+
+                // 监听尺寸变化
+                window.addEventListener('resize', () => {
+                    // 根据窗口宽度设置当前显示数量并初始化显示
+                    if (window.innerWidth > 1024) {
+                        currentShowNum = 8;
+                        initShowNum();
+                    } else if (window.innerWidth <= 1024 && window.innerWidth > 450) {
+                        currentShowNum = 9;
+                        initShowNum();
+                    } else {
+                        currentShowNum = 6;
+                        initShowNum();
+                    }
+
+                })
+
+
+            })
+
+
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Jingva file list",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "50;40;20",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "50;40;20",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "80",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Jingva file list"
+    }
+  ]
+}
+{% endschema %}

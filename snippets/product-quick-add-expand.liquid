@@ -1,0 +1,52 @@
+{%- liquid
+  assign bk_stts = block.settings
+  assign product_list = bk_stts.product_list
+  assign limit = bk_stts.limit | default: 2
+  assign title = bk_stts.title | default: 'Quick Add to Expand'
+  if product_list == blank
+    assign product_list = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+  endif
+-%}
+
+{%- if product_list != blank -%}
+  <div class="main-product-quick-expand" {{ block.shopify_attributes }}>
+    <div class="main-product-quick-expand__title">{{ title }}</div>
+    <div class="main-product-quick-expand__list"> 
+      {%- for quick_product in product_list limit: limit -%}
+        {%- liquid
+          assign quick_variant = quick_product.selected_or_first_available_variant
+          assign quick_image = quick_product.featured_media.preview_image | default: quick_product.featured_image
+          assign quick_compare_price = quick_variant.compare_at_price
+        -%}
+        {%- if quick_variant == blank -%}
+          {%- continue -%}
+        {%- endif -%}
+        <div class="main-product-quick-expand__item">
+          <a class="main-product-quick-expand__media" href="{{ quick_product.url }}" aria-label="{{ quick_product.title | escape }}">
+            {%- if quick_image != blank -%}
+              {{ quick_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60, 120', alt: quick_product.title }}
+            {%- endif -%}
+          </a>
+          <div class="main-product-quick-expand__content">
+            <a class="main-product-quick-expand__name" href="{{ quick_product.url }}">{{ quick_product.title }}</a>
+            <div class="main-product-quick-expand__price">
+              <span>{{ quick_variant.price | money_with_currency }}</span>
+              {%- if quick_compare_price > quick_variant.price -%}
+                <del>{{ quick_compare_price | money }}</del>
+              {%- endif -%}
+            </div>
+          </div>
+          <button
+            class="main-product-quick-expand__add t4s-btn-loading__svg"
+            type="button"
+            data-action-atc
+            data-variant-id="{{ quick_variant.id }}"
+            {% unless quick_variant.available %}disabled="disabled" aria-disabled="true"{% endunless %}
+          >
+            <span>{%- if quick_variant.available -%}Add{%- else -%}Sold out{%- endif -%}</span>
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

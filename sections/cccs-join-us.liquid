@@ -1,0 +1,132 @@
+{%if section.settings.show_section%}
+<div class="section-settings-box section-settings-box-{{section.id}} {{section.settings.css_name}}" >
+  {%style%}
+  .section-settings-box-{{section.id}}{
+    padding-top:{{section.settings.padding_top}}px;
+    padding-bottom:{{section.settings.padding_bottom}}px;
+   }
+   @media (max-width: 768px){
+    .section-settings-box-{{section.id}}{
+        padding-top:{{section.settings.padding_top | divided_by:2}}px;
+      padding-bottom:{{section.settings.padding_bottom |divided_by:2}}px;
+       
+      } 
+  }
+  @media (max-width: 589px){
+    .section-settings-box-{{section.id}}{
+        padding-top:{{section.settings.padding_top_mb }}px;
+      padding-bottom:{{section.settings.padding_bottom_mb}}px;
+       
+      } 
+  }
+  {%endstyle%}
+  <div class="cccs-join-us-container">
+  
+<div class="{%unless section.settings.full_width%}Container{%endunless%}">
+  
+  <h1 class="header text-center">
+      <div class="title cccs-title">
+      {{section.settings.title}}
+    </div>
+      <div class="subtitle ">
+      {{section.settings.content}}
+    </div>
+  </h1>
+  
+  <div class="form-container">
+    <!-- form.123formbuilder.com script begins here --><script type="text/javascript" defer src="https://form.123formbuilder.com/embed/6127054.js" data-role="form" data-default-width="650px"></script><!-- form.123formbuilder.com script ends here -->
+
+  </div>
+  
+ </div> 
+  </div>  
+</div>
+{%endif%}
+  
+{% schema %}
+  {
+    "name": "Cccs join us",
+    "settings": [
+{
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default":true
+  },
+  {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    
+    {
+      "type": "text",
+      "id": "css_name",
+      "label": "Css name"
+  },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 50,
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 50,
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "label": "Padding top(Mb)",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "label": "Padding bottom(Mb)",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+{
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+{
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    }],
+"presets": [
+      {
+        "name": "Cccs join us",
+        "category": "Image"
+      }
+    ]
+  }
+ 
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

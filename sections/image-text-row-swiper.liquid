@@ -1,0 +1,625 @@
+<div class="common-section-container image-text-row-swiper-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="image-text-row-swiper-swiper-{{ section.id }}">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+<div class="common-box-box">
+  <div class="image-text-row-swiper-container-box">
+<div class="swiper swiper-container swiper-container-{{section.id}}">
+<div class="swiper-wrapper">
+    {%- for block in section.blocks -%}
+      {%- assign index = forloop.index -%}
+   
+  
+      <div class="image-text-row-swiper-item swiper-slide image-text-row-swiper-item-{{ index }}">
+        {%  if block.settings.btn_link != blank and block.settings.btn_label == blank %}
+          <a aria-label="{{ shop.name }}" class="full-link" href="{{ block.settings.btn_link }}"></a>
+          {% endif %}
+        <div class="image-text-row-swiper-meta">
+          <div class="image-box ">
+            <div class="mask-box">
+
+            </div>
+           
+           
+                {% render "image-element" ,id:block.id,pc_img:block.settings.image,pad_img:block.settings.image_pad,m_img:block.settings.image_mb ,alt:block.settings.image.alt %}
+         
+          </div>
+  
+          <div class="text-box">      
+            {% if block.settings.title != blank %}
+              <div class="title-box">
+                {{ block.settings.title }}
+              </div>
+            {% endif %}
+            {% if block.settings.subtitle != blank %}
+              <div class="subtitle-box">
+                {{ block.settings.subtitle }}
+              </div>
+            {% endif %}
+       
+            {% if block.settings.btn_link != blank  %}
+              <div class="common-pc--hide">
+  <a aria-label="{{ shop.name }}" href="{{ block.settings.btn_link }}" class="link-box new-link btn">   
+                {%- render 'icon' with 'btnArrow', width: 8, height: 12, stroke_width: 1 -%}
+              </a>
+              </div>
+            
+            {% endif %}
+          </div>
+          
+        </div>
+        
+      </div>
+   
+  
+    {%- endfor -%}
+    </div>
+  
+    </div>
+    <div class="common-small--hide common-pad--hide">
+    <div class="itrs-swiper-button-box"> 
+      <div class=" "> 
+        <div class="itrs-swiper-button-inner-box"> 
+           <div class="swiper-button-prev-{{section.id}}  swiper-button-prev itrs-swiper-button   itrs-swiper-button-prev">
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div> 
+              <div class=" swiper-button-next-{{section.id}} swiper-button-next itrs-swiper-button   itrs-swiper-button-next">
+           {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div>   
+               </div>
+      </div>
+      </div>
+    </div>
+      <div class="common-pc--hide common-pad--show">
+        <div class="swiper-scrollbar new-swiper-scrollbar swiper-scrollbar-{{section.id}}"></div>
+      </div>
+     
+  </div>
+  
+            </div>
+          </div>        
+</div>
+    </div>
+   
+  <style>
+   .image-text-row-swiper-meta{
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    {% comment %} box-shadow: 0px 0px 32px 0px #00000026; {% endcomment %}
+
+  }
+    
+        .image-text-row-swiper-item .full-link{
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 4;
+        }
+     
+      .image-text-row-swiper-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .image-text-row-swiper-swiper-button-box{
+      margin-bottom:50px;
+      }
+     .image-text-row-swiper-item .image-box {
+      position: relative;
+      }
+      /* 遮罩层基础样式 */
+      .image-text-row-swiper-item .mask-box{
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 2;
+          background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60.91%, rgba(0, 0, 0, 0.9) 100%);
+          /* 移除无效的transition,因为background-image/gradient不支持过渡效果 */
+      }
+
+      /* 使用opacity来实现渐变效果 */
+      .image-text-row-swiper-item .mask-box::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(231, 142, 21, 0) 60.91%, rgba(231, 142, 21, 0.9) 100%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+      }
+
+      .image-text-row-swiper-item:hover .mask-box::after {
+          opacity: 1;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+      
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+          display: flex;
+              justify-content: center;
+              align-items: center;
+       gap:18.5px;
+        }
+        .common-section-container-{{section.id}} .common-header .image-text-row-swiper-swiper-button{
+        position:relative;
+        left:unset;
+        right:unset;
+        top:unset;
+        right:unset;
+        transform:unset;
+    transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+        line-height: 0;
+        cursor:pointer;
+        width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 50px;
+    display: flex 
+; 
+    justify-content: center;
+    align-items: center;
+}
+ 
+.common-section-container-{{section.id}} .common-header .image-text-row-swiper-swiper-button.swiper-button-disabled{
+opacity:0.5;
+}
+.common-section-container-{{section.id}} .common-header .image-text-row-swiper-swiper-button svg{
+transition: all 0.3s ease;
+}
+ 
+        .common-section-container-{{section.id}} .common-header .image-text-row-swiper-swiper-button:not(.swiper-button-disabled):hover{
+        color:var(--color-black);
+        }
+       
+.common-section-container-{{section.id}} .common-header .image-text-row-swiper-swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box{
+top: unset;
+    transform: unset;
+    padding: 10px 24px 32px;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    max-width: unset;
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+     gap:10px;
+      }
+      
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .title-box{
+           font-size: 24px;
+    font-weight: 500;
+    color: #fff;
+        {% if section.settings.title_bold %}
+          font-weight: 600;
+        {%endif %}
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .subtitle-box{
+        font-size: 16px;
+        color: #fff;
+        margin-top: 0px;
+        line-height: 1.4;
+        font-weight:400;
+    
+       max-height: 0;
+       overflow: hidden;
+       transition: max-height 1s ease, opacity .3s ease;
+       opacity: 0;
+       max-height: 0;
+ 
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item:hover .text-box .subtitle-box{
+        max-height: 300px;
+        opacity: 1;
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .subtitle-box p{
+      margin-bottom:0px;
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .btn{
+        font-size: 16px;
+        font-weight: 600;
+        gap: 10px;
+        align-items: center;
+        margin-top: 22px;
+        color:#fff;
+      }
+       .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .btn:hover{
+          color:#fff !important;
+          opacity:0.9;
+      }
+     
+      .image-text-row-swiper-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+
+      .itrs-swiper-button-box{
+        pointer-events: none;
+          position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 100%;
+    left:0px;
+
+      } 
+        .common-section-container-{{section.id}} .swiper-button-next:hover,
+.common-section-container-{{section.id}} .swiper-button-prev:hover{
+background-color:var(--color-primary);
+}
+         .itrs-swiper-button-inner-box{
+          display: flex;
+    justify-content: space-between;
+    align-items: center;
+      }
+    .common-section-container-{{section.id}} .itrs-swiper-button{
+            pointer-events: all;
+        background: #D9D9D9BF;
+        border-radius:50%;
+        width:56px;
+        height:56px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:2;
+       position: static;
+       color:#fff;
+transition: all 0.3s ease;
+        }
+    .common-section-container-{{section.id}} .swiper-button-prev{
+          margin-left:-68px;
+          }
+.common-section-container-{{section.id}} .swiper-button-next{
+          margin-right:-68px;
+          }
+            .itrs-swiper-button-prev svg{
+        transform:rotate(180deg);
+        }
+           .common-section-container-{{section.id}}  .common-main-box{
+        position: relative;
+        }
+.image-text-row-swiper-container-box{
+  position: relative;
+}
+ 
+       @media screen and (max-width: 1024px) {
+        .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box{
+          position: relative;
+          padding: 36px 24px;
+        }
+        .image-text-row-swiper-meta{
+          background: #0000D;
+        }
+        .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .title-box {
+          color: var(--color-active);
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .subtitle-box{
+        opacity: 1;
+        max-height: unset;
+        font-size: 20px;
+    color: var(--color-black);
+      }
+      .image-text-row-swiper-item .mask-box,
+      .image-text-row-swiper-item .mask-box::after{
+      display:none;
+      }
+      .image-text-row-swiper-swiper-container .new-swiper-scrollbar{
+      margin-top:35px!important;
+      }
+      .image-text-row-swiper-swiper-container .common-box-box  {
+      padding-right:0px!important;
+      margin-right:calc(var(--common-padding) * -1)!important;
+      }
+      }
+      @media (max-width: 767px) {
+        .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box {
+          padding: 24px 16px;
+          gap: 8px;
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .title-box{
+      font-size:20px;
+      }
+      .image-text-row-swiper-swiper-container .image-text-row-swiper-item .text-box .subtitle-box{
+        font-size:14px;
+        }
+        .image-text-row-swiper-swiper-container .new-swiper-scrollbar {
+          margin-top: 20px !important;
+      }
+      .image-text-row-swiper-swiper-container .common-header{
+      margin-bottom:45px;
+      }
+      }
+  </style>
+  <script>
+    $(document).ready(function(){
+      
+var swiper_{{section.id|replace:"-","_"}}_swiper = new Swiper(".swiper-container-{{section.id}}", {
+observer:true,
+observeParents:true,
+autoHeight: true,
+spaceBetween: 32,
+
+slidesPerView: 3.5,
+ navigation: {
+                    nextEl: '.swiper-button-next-{{section.id}}',
+                    prevEl: '.swiper-button-prev-{{section.id}}',
+                  },
+                  scrollbar: {
+                    el: '.swiper-scrollbar-{{section.id}}',
+                    hide: false,
+                    draggable: true
+                  },
+ breakpoints: { 
+     320: {  
+      slidesPerView: 1.2,
+      spaceBetween: 12,
+    },
+   
+    767: {  
+      slidesPerView: 1.6,
+      spaceBetween: 14,
+    },
+    1025: {  
+      spaceBetween: 24,
+      slidesPerView: 3,
+    }
+  }
+
+});
+    });
+ 
+</script>
+</div>
+ 
+{% schema %}
+  {
+    "name": "Image text row swiper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "unit": "pre",
+          "default": 4
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_pad",
+          "label": "Image(pad)"
+        },
+
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+       
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        }
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Image text row swiper"
+      }
+    ]
+  }
+{% endschema %}

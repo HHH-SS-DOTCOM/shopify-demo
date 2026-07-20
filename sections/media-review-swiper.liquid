@@ -1,0 +1,558 @@
+
+
+<div class="common-section-container  common-section-container-{{section.id}} {{section.settings.section_css}}" >
+   {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+  <div class="common-section-container-inner overflow-hidden">
+        
+  
+        <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.narrow%}narrow{%endif%} ">
+   
+    {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+        </div>
+ <div class="common-main-box">
+  <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.narrow%}narrow{%endif%} ">
+<div class="media-review-swiper-box">
+  <div class="media-review-swiper-box-inner">
+
+      <div class="swiper-container media-review-swiper-container swiper swiper-container-{{section.id}}">
+        <div class="swiper-wrapper">
+          {%for block in section.blocks%}
+          <div class="swiper-slide swiper-slide-{{block.id}}"> 
+         
+          <div class="media-review-item-inner">
+            {%if block.settings.url != blank%}
+              <a href="{{block.settings.url}}" class="media-review-item-inner-link">  <span>{{block.settings.url_text}} </span></a>
+              {%endif%}
+           
+       
+              {%if block.settings.topsubtitle != blank%}
+                <div class="text-box-topsubtitle">{{block.settings.topsubtitle}}</div>
+                {%endif%}
+                <div class="image-box">  
+                  <img src="{{block.settings.image|img_url:'master' }}" alt="{{ block.settings.image.alt |default:shop.name}}">
+                    </div> 
+ 
+              {%if block.settings.subtitle != blank%}
+                <div class="text-box-subtitle">{{block.settings.subtitle}}</div>
+                {%endif%}
+ 
+          </div>
+            </div>
+          {%endfor%}
+        </div>
+        
+
+   
+      </div>
+      
+    
+      </div>
+     {% comment %} <div class="media-review-swiper-button-box"> 
+<div class="common-wrapper"> 
+  <div class="media-review-swiper-button-inner-box"> 
+     <div class="  swiper-button-prev media-review-swiper-button   media-review-swiper-button-prev">
+           {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div> 
+        <div class=" swiper-button-next  media-review-swiper-button   media-review-swiper-button-next">
+     {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div>   
+         </div>
+</div>
+</div> {% endcomment %}
+</div>
+ 
+<style>
+  {%if section.settings.url != blank%}
+  .common-section-container-{{section.id}} .common-header{
+    display: flex;
+        align-items: center;
+        justify-content: space-between;
+  }
+  {%endif%}
+  .common-section-container-{{section.id}} .common-header-link{
+    display: block;
+    padding: 11px 25px;
+    border-radius: 50px;
+    font-size: 17px;
+    color: #fff;
+    font-weight: 600;
+    background-color:var(--color-primary);
+  }
+  .media-review-item-inner{
+    overflow: hidden;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    background: #F0F0F0CC;
+    backdrop-filter: blur(32px);
+    border: unset;
+    border-radius: 12px;
+    aspect-ratio: 600 / 325;
+    
+  }
+  .media-review-item-inner .text-box-topsubtitle{
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 50px;
+  }
+  .media-review-item-inner .image-box{
+  margin-bottom:25px;
+  }
+  .media-review-item-inner img{
+    max-height: 49px;
+  }
+  .common-section-container-{{section.id}} .swiper-container{
+    overflow: visible;
+  }
+  .common-section-container-{{section.id}} .swiper-slide {
+    height: 100%;
+}
+  .media-review-content-top-box{
+       display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+      .media-review-content-top-box .image-box {
+          height: 98px;
+    margin-bottom: 33px;
+      }
+    .media-review-content-top-box .image-box img{
+position: absolute;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%) scale(.5);
+    top: 50%;
+    }
+  .media-review-content-top-box .customer-name{
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+   
+.media-review-item-inner .text-box{
+  display: flex;
+      flex-direction: column;
+      flex: 1 1 0%;
+  }
+.media-review-item-inner .text-box-title{
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 0px;
+  }
+  .media-review-item-inner .text-box-subtitle{
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .media-review-item-inner .text-box-subtitle p{
+    margin-bottom:0px;
+  }
+  .media-review-item-inner .text-bottom-box{   
+     display: flex;
+    flex: 1 1 0%;
+    position: relative;
+    border-top: 1px solid #E5E7EB;
+    margin-top: 23px;
+    padding-top: 20px;
+    align-items: center;
+    gap: 9px;
+  }
+    .media-review-item-inner .text-bottom-box .product-image-box{
+    flex: 0 1 64px;
+    flex-shrink: 0;
+  }
+    .media-review-item-inner .text-bottom-box .product-title-box{
+        font-size: 16px;
+    font-weight: 400;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    line-height: 1.5;
+    }
+.media-review-item-inner:hover .media-review-item-inner-link{
+  opacity: 1;
+}
+.media-review-item-inner-link{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 16px;
+  z-index: 2;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.media-review-item-inner-link span{
+  display: block;
+  padding: 11px 25px;
+  border-radius: 50px;
+  font-size: 17px;
+  color: #fff;
+  font-weight: 600;
+  background-color: var(--color-primary);
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+.media-review-item-inner:hover .media-review-item-inner-link span{
+  opacity: 1;
+  transform: translateY(0px);
+}
+.media-review-swiper-button-box{
+        pointer-events: none;
+          position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 100%;
+    left:0px;
+
+      } 
+        .common-section-container-{{section.id}} .swiper-button-next:hover,
+.common-section-container-{{section.id}} .swiper-button-prev:hover{
+background-color:var(--color-primary);
+}
+         .media-review-swiper-button-inner-box{
+          display: flex;
+    justify-content: space-between;
+    align-items: center;
+      }
+    .common-section-container-{{section.id}} .media-review-swiper-button{
+            pointer-events: all;
+        background: #D9D9D9BF;
+        border-radius:50%;
+        width:56px;
+        height:56px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:2;
+       position: static;
+       color:#fff;
+transition: all 0.3s ease;
+        }
+    .common-section-container-{{section.id}} .swiper-button-prev{
+          margin-left:-68px;
+          }
+.common-section-container-{{section.id}} .swiper-button-next{
+          margin-right:-68px;
+          }
+            .media-review-swiper-button-prev svg{
+        transform:rotate(180deg);
+        }
+           .common-section-container-{{section.id}}  .common-main-box{
+        position: relative;
+        }
+        .common-section-container-{{section.id}} .common-main-box{
+        background-image: url('{{section.settings.section_bg_image|img_url:"master"}}');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        }
+        .media-review-swiper-box-inner{
+        padding:120px 0px;
+        }
+@media screen and (max-width:1024px) {
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 24px!important;
+  }
+  .media-review-item-inner{
+  padding:32px;
+  }
+  .media-review-item-inner .text-box-topsubtitle {
+    font-size: 24px;
+    margin-bottom:24px;
+  }
+  .media-review-item-inner{
+    aspect-ratio: unset;
+  }
+  .media-review-item-inner .text-box-subtitle {
+    -webkit-line-clamp: 4;
+    min-height: 103px;
+}
+.media-review-item-inner img {
+  max-height: 44px;
+}
+.media-review-swiper-box-inner {
+  padding: 64px 0px;
+}
+.common-section-container-{{section.id}} .common-main-box{
+  background-image: url('{{section.settings.section_bg_image_pad|img_url:"master"}}');
+ 
+}
+}
+@media screen and (max-width:767px) {
+  .media-review-item-inner{
+  padding:24px;
+  }
+  .media-review-item-inner .text-box-topsubtitle {
+    font-size: 16px;
+  }
+  .media-review-item-inner .text-box-subtitle{
+  font-size:14px;
+  }
+  .media-review-item-inner .text-box-subtitle {
+    min-height: 94px;
+}
+      .media-review-item-inner .text-bottom-box {
+        margin-top: 32px;
+    padding-top: 18px;
+    }
+    .common-section-container-{{section.id}} .common-main-box{
+      background-image: url('{{section.settings.section_bg_image_mb|img_url:"master"}}');
+     
+    }
+}
+</style>
+
+  <script>
+    $(document).ready(function(){
+      
+var swiper_{{section.id|replace:"-","_"}}_swiper = new Swiper(".swiper-container-{{section.id}}", {
+observer:true,
+observeParents:true,
+autoHeight: true,
+spaceBetween: 32,
+
+slidesPerView: 3.5,
+ navigation: {
+                    nextEl: '.media-review-swiper-button-next',
+                    prevEl: '.media-review-swiper-button-prev',
+                  },
+pagination: {
+el: '.swiper-pagination-{{section.id}}',
+clickable :true,
+},
+ breakpoints: { 
+     320: {  
+      slidesPerView: 1.1,
+      spaceBetween: 12,
+    },
+   
+    767: {  
+      slidesPerView: 1.5,
+      spaceBetween: 24,
+    },
+    1025: {  
+      spaceBetween: 24,
+      slidesPerView: 2,
+    }
+  }
+
+});
+    });
+ 
+</script>
+</div>
+</div>
+</div>
+</div>
+ {% schema %}
+ {
+      "name": "Media review swiper",
+   "settings": [
+ {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } , {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link" 
+        },
+        {
+          "type": "image_picker",
+          "id": "section_bg_image",
+          "label": "Bg image"
+        }, {
+          "type": "image_picker",
+          "id": "section_bg_image_pad",
+          "label": "Bg image(pad)"
+        },
+        {
+          "type": "image_picker",
+          "id": "section_bg_image_mb",
+          "label": "Bg image(mb)"
+        }
+   ],
+ 
+   "blocks": [
+    {
+      "type": "item", 
+      "name": "Item",
+      "settings": [
+   
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+        {
+          "type": "text",
+          "id": "topsubtitle",
+          "label": "Top Subtitle"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Review Content" 
+        },
+ 
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        } 
+
+      ]
+    }
+   ],
+   "presets": [
+     {
+      "name": "Media review swiper"
+     }
+   ]
+ }
+{% endschema %}

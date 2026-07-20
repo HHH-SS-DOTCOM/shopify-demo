@@ -1,0 +1,145 @@
+
+<ul class="jingva-video-list-item-box jingva-video-list-item-box-{{section.settings.item_name | handle}}" aria-label="video-{{section.settings.item_name | handle}}">
+    {% for block in section.blocks %}
+        <li class="video-list-item video-list-item-{{ block.id }} video-grid-item-{{ forloop.index }}">
+            <div class="video-grid-meta">
+              {%- assign youtube_url = block.settings.youtube_url-%}
+              {%- assign bg_video_id = block.settings.youtube_url.id-%}
+              {% assign image=""%}
+         
+              {% if bg_video_id != blank %}  
+                {% assign image = "https://img.youtube.com/vi/" | append: bg_video_id | append: "/hqdefault.jpg" %}
+              {% endif %}
+              {%if block.settings.image != blank %}
+              {% assign image=block.settings.image %}
+              {% endif %}
+                {%- if image != blank -%}
+                    <div class="image-box" data-id="{{block.id}}" data-index="{{forloop.index }}">  
+                  
+                      <button class="play-btn popup-play-btn" aria-label="Play video" data-type="{{ block.settings.media_type }}" data-videoid="{{ block.settings.video_url }}" data-youtube-videoid="https://www.youtube.com/embed/{{ bg_video_id }}?origin=https://plyr.io&amp;iv_load_policy=3&amp;modestbranding=1&amp;playsinline=1&amp;showinfo=0&amp;rel=0&amp;enablejsapi=1">
+                           {%- render 'icon' with 'play-video', width: 29, height: 40, stroke_width: 1 -%}
+                        </button> 
+                        {%if block.settings.image != blank %}
+                        {% render "image-element" ,pc_img:image,m_img:image ,alt:block.settings.image.alt,aspect_ratio_pc: 55.73 ,aspect_ratio_pad: 55.73,aspect_ratio_mb: 55.73 %}
+                      {% else %}
+                        {% if bg_video_id != blank %}
+                        <div class="feature-row__image-wrapper feature-row__image-wrapper">
+                          <div data-image-loading-animation style="padding-top: 55.73%;">
+                            <div class="feature-row__image">
+                              <picture>     
+                                <img src="{{ image }}">
+                              </picture>
+                            </div>
+                          </div>
+                        </div>
+                      {% endif %}
+                      {% endif %}
+                      </div> 
+                {%- endif -%}         
+
+                {%- if block.settings.title != blank  or block.settings.subtitle != blank -%}
+                    <div class="text-box">
+                        {%- if block.settings.title != blank -%}
+                            <h2 class="title-box">{{ block.settings.title  }}</h2>
+                        {%- endif -%}
+                        {%- if block.settings.subtitle != blank -%}
+                            <div class="subtitle-box">{{ block.settings.subtitle  }}</div>
+                        {%- endif -%}
+                        {%- if block.settings.author != blank or block.settings.time != blank -%}
+                            <div class="auther-time-box">
+                              <span class="author">{{ block.settings.author }}</span>
+                              <span class="time">{{ block.settings.time }}</span>
+                            </div>
+                        {%- endif -%}
+                    </div>
+                {%- endif -%}
+            </div>
+        </li>
+    {% endfor %}
+</ul>
+
+{% schema %}
+{
+    "name": "Jingva video item (Blog)",
+    "settings": [
+        {
+            "type": "text",
+            "id": "item_name",
+            "label": "Item Name"
+        },
+        {
+            "type": "image_picker",
+            "id": "video_image",
+            "label": "Video Image"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "block",
+            "settings": [
+                {
+                  "type": "select",
+                  "id": "media_type",
+                  "label": "Media type",
+                  "options": [
+                    {
+                      "value": "video",
+                      "label": "Video"
+                    },
+                    {
+                      "value": "youtube_video",
+                      "label": "YouTube Video"
+                    }
+                  ],
+                  "default": "video"
+                },
+                
+                {
+                  "type": "image_picker",
+                  "id": "image",
+                  "label": "Cover image" 
+                },
+                {
+                  "type": "textarea",
+                  "id": "video_url",
+                  "label": "Video url"
+                },
+              {
+                "type": "video_url",  
+            "id": "youtube_url",
+                "label": "Youtube video ID",
+                "accept": ["youtube","vimeo"],
+                "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+              },
+              {
+              "type": "text",
+              "id": "title",
+              "label": "Title" 
+            },
+            {
+              "type": "text",
+              "id": "subtitle",
+              "label": "Subtitle" 
+            },
+            {
+              "type": "text",
+              "id": "author",
+              "label": "Author" 
+            },
+            {
+              "type": "text",
+              "id": "time",
+              "label": "Time" 
+            }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Jingva video item (Blog)",
+            "settings": {}
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+{%- if 
+      bk_stts.discount_title != blank or
+      bk_stts.discount_subtitle != blank -%}
+<div class="product-discount" style="background-color: {{ bk_stts.discount_bg_color }}">
+  {%- if bk_stts.discount_logo != blank -%}
+    <div class="discount-logo">
+      {{ bk_stts.discount_logo | image_url: width: 100 | image_tag }}
+    </div>
+  {%- endif -%}
+  
+  <div class="discount-text-box">
+    {%- if bk_stts.discount_title != blank -%}
+      <div class="discount-title">
+        {{ bk_stts.discount_title }}
+      </div>
+    {%- endif -%}
+
+    {%- if bk_stts.discount_subtitle != blank -%}
+      <div class="discount-subtitle">
+        {{ bk_stts.discount_subtitle }}
+      </div>
+    {%- endif -%}
+  </div>
+  <style>
+    .product-discount{
+    padding: 16px 24px;
+    background: #fafafa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    }
+      .product-discount .discount-subtitle{
+    font-size: 16px;
+    line-height: 1.5;
+    }
+    .product-discount .discount-subtitle p{
+    margin-bottom:0px;
+  }
+  .product-discount .discount-title{
+    font-size: 18px;
+    font-weight: 600;
+  }
+      .product-discount .discount-logo{
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0001A;
+border-radius: 50px;
+    flex-shrink: 0;
+    }
+      .product-discount .discount-logo img{
+    width: 24px;
+    height: 24px;
+    }
+  </style>
+</div>
+{%- endif -%}

@@ -1,0 +1,810 @@
+{% assign swiper_block = section.blocks | where: 'type', 'swiper_js' | first %}
+{% assign swiper_id = section.id %}
+{% assign show_scrollbar_enabled = false %}
+{% assign overflow_visible_enabled = false %}
+{% if swiper_block != blank %}
+  {% assign show_scrollbar_enabled = swiper_block.settings.show_scrollbar %}
+  {% assign overflow_visible_enabled = swiper_block.settings.overflow_visible %}
+{% endif %}
+
+<div class="common-section-container overflow-hidden new-collection-terrain common-section-container-{{ section.id }} {{ section.settings.section_css }}">
+ 
+<style>
+  .common-section-container-{{ section.id }} .common-swiper-box {
+ position: relative;
+  }
+  
+  .common-section-container-{{ section.id }} .swiper-wrapper {
+    align-items: stretch;
+  }
+
+  .common-section-container-{{ section.id }} .swiper-slide {
+    height: auto;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card {
+    position: relative;
+    height: 100%;
+    min-height: 470px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #14162e;
+    color: #fff;
+    text-align: center;
+    isolation: isolate;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .12) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .18) 100%);
+    pointer-events: none;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__content {
+    position: relative;
+    z-index: 2;
+    padding: 50px 20px 0;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__title {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__power {
+    color:  #ffffff;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__subtitle {
+    margin-top: 6px;
+    color:  #F1F1F1;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 18px;
+    color: #ff6a00;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__price s {
+    color: #F1F1F1;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__bike {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 1;
+    width: 95%;
+    max-width: 100%;
+    height: auto;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__button {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    z-index: 4;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    font-weight:500;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card:hover .terrain-product-card__button,
+  .common-section-container-{{ section.id }} .terrain-product-card:focus-within .terrain-product-card__button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .common-section-container-{{ section.id }} .terrain-product-card__button:hover {
+    opacity: .82;
+  }
+  .common-section-container-{{ section.id }} .swiper-pagination-bullet{
+  background-color:#fff;
+  }
+  {{ section.settings.custom_css }}
+
+
+
+  @media screen and (min-width: 768px) and (max-width: 1280px) {
+    .common-section-container-{{ section.id }} .common-swiper-box {
+      max-width: calc(100% - 96px);
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card {
+      min-height: clamp(390px, 36.7vw, 470px);
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__content {
+      padding: clamp(34px, 4vw, 50px) 16px 0;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__title {
+      font-size: clamp(22px, 2.5vw, 28px);
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__price,
+    .common-section-container-{{ section.id }} .terrain-product-card__price s {
+      font-size: 14px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__bike {
+      width: min(96%, 360px);
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__button {
+      bottom: 14px;
+    }
+  }
+
+  @media screen and (min-width: 768px) and (max-width: 1024px) {
+    .common-section-container-{{ section.id }} .terrain-product-card {
+      min-height: 390px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__power,
+    .common-section-container-{{ section.id }} .terrain-product-card__subtitle {
+      font-size: 12px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__button {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .common-section-container-{{ section.id }} {
+      background:
+        radial-gradient(95% 50% at 50% 31%, rgba(255, 255, 255, .42) 0%, rgba(177, 116, 229, .58) 24%, rgba(78, 39, 143, .46) 52%, rgba(10, 9, 42, .42) 79%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(125% 72% at 50% 13%, rgba(65, 45, 147, .62) 0%, rgba(21, 14, 58, .74) 48%, rgba(0, 0, 0, 0) 100%),
+        #000 !important;
+    }
+
+    .common-section-container-{{ section.id }} .common-section-container-inner {
+      min-height: var(--section-height, auto);
+    }
+
+    .common-section-container-{{ section.id }} .common-wrapper {
+      position: relative;
+    }
+
+    .common-section-container-{{ section.id }} .common-header {
+      position: relative;
+      z-index: 2;
+      max-width: 361px;
+      margin-right: auto;
+      margin-left: auto;
+      margin-bottom: 0 !important;
+    }
+
+    .common-section-container-{{ section.id }} .common-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: .9;
+      text-transform: uppercase;
+    }
+
+    .common-section-container-{{ section.id }} .common-swiper-box {
+      position: relative;
+      max-width: none;
+      margin-top: 56px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-swiper {
+      overflow: hidden;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card {
+      min-height: 430px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__content {
+      padding-top: 56px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__title {
+      font-size: 28px;
+      margin-bottom:12px;
+    }
+    .common-section-container-{{ section.id }} .terrain-product-card__subtitle {
+      margin-top: 12px;
+      line-height: 0.9;
+    }
+    .common-section-container-{{ section.id }} .terrain-product-card__price {
+    margin-top:32px;
+    }
+
+    .common-section-container-{{ section.id }} .terrain-product-card__button {
+      opacity: 1;
+      pointer-events: auto;
+      bottom:26px;
+      font-size:16px;
+    }
+
+    .common-section-container-{{ section.id }} .common-swiper-pagination {
+      top: auto;
+      bottom: 0px;
+      left: 50%;
+      width: auto;
+      transform: translateX(-50%);
+      position: relative;
+      margin-top: 35px;
+    }
+
+    .common-section-container-{{ section.id }} .common-swiper-pagination .swiper-pagination-bullet {
+      width: 6px;
+      height: 6px;
+      margin: 0 4px;
+      background: #fff;
+      opacity: .56;
+    }
+
+    .common-section-container-{{ section.id }} .common-swiper-pagination .swiper-pagination-bullet-active {
+      width: 32px;
+      border-radius: 80px;
+      opacity: 1;
+    }
+  }
+</style>
+
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  <div class="common-section-container-inner">
+    <div class="{% unless section.settings.full_width %}common-wrapper{% endunless %} {% if section.settings.large %}large-common-wrapper{% endif %}">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+      {% render 'common-header', title: section.settings.title, subtitle: section.settings.subtitle, header_text_align: section.settings.header_text_align, header_mb_text_align: section.settings.header_mb_text_align, header_margin_bottom: section.settings.header_margin_bottom %}
+
+      <div class="common-swiper-box">
+     
+    
+
+      <div class="terrain-product-swiper swiper swiper-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% if block.type == 'product_card' and block.settings.product != blank %}
+              {% assign product = block.settings.product %}
+              {% assign card_title = block.settings.title | default: product.title %}
+              {% assign bike_image = block.settings.bike_image | default: product.featured_image %}
+              <div class="swiper-slide" {{ block.shopify_attributes }}>
+                <div class="terrain-product-card">
+                  {% if block.settings.background_image != blank %}
+                    <img
+                      class="terrain-product-card__bg"
+                      src="{{ block.settings.background_image | image_url: width: 900 }}"
+                      alt=""
+                      width="{{ block.settings.background_image.width }}"
+                      height="{{ block.settings.background_image.height }}"
+                      loading="lazy">
+                  {% endif %}
+
+                  <a class="terrain-product-card__link" href="{{ product.url }}" aria-label="{{ card_title | strip_html | escape }}"></a>
+
+                  <div class="terrain-product-card__content">
+                    <h3 class="terrain-product-card__title">{{ card_title }}</h3>
+                    {% if block.settings.power != blank %}
+                      <div class="terrain-product-card__power">{{ block.settings.power }}</div>
+                    {% endif %}
+                    {% if block.settings.subtitle != blank %}
+                      <div class="terrain-product-card__subtitle">{{ block.settings.subtitle }}</div>
+                    {% endif %}
+                    <div class="terrain-product-card__price">
+                      {% if product.price_varies %}
+                        <span>from {{ product.price_min | money }}</span>
+                      {% else %}
+                        <span>from {{ product.price | money }}</span>
+                      {% endif %}
+                      {% if product.compare_at_price > product.price %}
+                        <s>{{ product.compare_at_price | money }}</s>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  {% if bike_image != blank %}
+                    <img
+                      class="terrain-product-card__bike"
+                      src="{{ bike_image | image_url: width: 760 }}"
+                      alt="{{ card_title | strip_html | escape }}"
+                      width="{{ bike_image.width }}"
+                      height="{{ bike_image.height }}"
+                      loading="lazy">
+                  {% endif %}
+
+                  <a class="new-button terrain-product-card__button" href="{{ product.url }}">{{ section.settings.button_label }}</a>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {%- render 'swiper-js',
+        block: swiper_block,
+        swiper_id: swiper_id,
+        swiper_class: 'swiper',
+        wrapper_class: 'swiper-wrapper',
+        section_container_id: section.id,
+        show_scrollbar: show_scrollbar_enabled,
+        overflow_visible: overflow_visible_enabled,
+        include_section_container_styles: false,
+        gtm_component_label: 'image_swiper'
+      -%}
+    </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "New collection swiper",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_top",
+      "label": "Show top border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_bottom",
+      "label": "Show bottom border",
+      "default": false
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient",
+      "default": "linear-gradient(180deg, #111035 0%, #312253 55%, #02030a 100%)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image PC"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_pad",
+      "label": "Background Image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mb",
+      "label": "Background Image(mb)"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "74;54;44",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "74;54;44",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "42",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "CONQUER EVERY TERRAIN"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "16;14;12",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "liquid",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "swiper_js",
+      "name": "Swiper Settings",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "PC Settings"
+        },
+        {
+          "type": "range",
+          "id": "big_pc_slides_per_view",
+          "label": "Big PC: Slides per view",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pc_slides_per_view",
+          "label": "PC: Slides per view",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pc_space_between",
+          "label": "PC: Space between",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "pc_padding",
+          "label": "PC: Padding",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Settings"
+        },
+        {
+          "type": "range",
+          "id": "mb_slides_per_view",
+          "label": "Mobile: Slides per view",
+          "min": 1,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.1
+        },
+        {
+          "type": "range",
+          "id": "mb_space_between",
+          "label": "Mobile: Space between",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mb_padding",
+          "label": "Mobile: Padding",
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Display Options"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_navigation",
+          "label": "Show navigation arrows",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "show_navigation_on",
+          "label": "Show navigation on",
+          "default": "pc",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pagination",
+          "label": "Show pagination dots",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "show_pagination_on",
+          "label": "Show pagination on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_scrollbar",
+          "label": "Show scrollbar",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "overflow_visible",
+          "label": "Overflow visible",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "overflow_visible_on",
+          "label": "Overflow visible on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "centered",
+          "label": "Center slides",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "centered_on",
+          "label": "Center slides on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "loop",
+          "label": "Loop slides",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "loop_on",
+          "label": "Loop slides on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Card background image"
+        },
+        {
+          "type": "image_picker",
+          "id": "bike_image",
+          "label": "Bike image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "power",
+          "label": "Power text"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New collection swiper"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{%- comment -%}
+  menu_blocks
+  menu_splits
+  bk_stts.lazy_mn and admin_sp == false
+{%- endcomment -%}
+{% assign menu = se_stts.menu %}
+ 
+
+<nav class="t4s-navigation t4s-text-{{ se_stts.align }} t4s-nav__{{ se_stts.hover }} t4s-nav-arrow__{{ se_stts.arrow }}">
+  <ul data-menu-nav id="t4s-nav-ul" class="t4s-nav__ul t4s-d-inline-flex t4s-flex-wrap t4s-align-items-center">
+    {%- for link in linklists[menu].links -%}
+      <li class="t4s-type__simple t4s-menu-item">
+          {%assign link_title=link.title%}
+        {% if link.title contains "|"%}
+  {%assign link_title=link.title|split:"|" |first%}
+    {%assign link_tag=link.title|split:"|" |last%}
+  {%endif %}
+        <a
+          class="t4s-lh-1 t4s-d-flex t4s-align-items-center t4s-pr"
+          data-name="{{ link_title |handle}}"
+          href="{{ link.url }}"
+          {% if link.active %}aria-current="page"{% endif %}
+        >
+          {%- if link.title contains '|' -%}
+            {%- assign title_parts = link.title | split: '|' -%}
+            {{ title_parts[0] | strip }}<span class="t4s-menu-sale-badge t4s-ml__5">{{ title_parts[1] }}</span>
+          {%- else -%}
+            {{ link.title }}
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>
+ 

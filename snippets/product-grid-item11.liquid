@@ -1,0 +1,156 @@
+
+<div class="new-product-card new-collection-product-card" data-product-blocks data-section-id="{{ product.id }}-{{index }}"
+  data-product-id="{{ product.id }}"
+  data-section-type="product-template">
+  <div class="new-product-card-inner">
+{%assign color_text= 'Color' %}
+    <a href="{{ product.url }}" class="product-image-link">
+      {% if product.compare_at_price > product.price  or product.metafields.custom.tag != blank %}        
+      <div class="product-tag-box">
+            {% if product.compare_at_price > product.price %}
+              <div class="product-tag-item product-tag-sale">
+                 {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}  off
+              </div>
+            {% endif %}
+            
+           
+        </div>
+      {% endif %}
+    <div class="new-product-card-image">
+     
+            {% if product.media[1] %}
+            <div class="second-image-box"> 
+              {% render "image-element" ,pc_img:product.media[1],m_img:"",alt:product.media[1].alt%}     
+              </div>
+            {% endif %}
+              <div class="normal-image-box">
+                {%if product.metafields.custom.cover != blank%}
+  
+                  {% render "image-element",pc_img:product.metafields.custom.cover.value ,alt:product.media[1].alt%}
+                {%else%}
+                  {% render "image-element",pc_img:product.featured_image ,alt:product.featured_image.alt%}
+                {%endif%}
+              </div>
+            <div class="swatch-image-box"> 
+            {%render "swatch-image",product:product%}
+            </div>
+    </div>
+</a>
+    <div class="new-product-card-content">
+    <div class="title-box">
+      <div class="title-top-box">
+        <div class="new-product-tags-box">
+          {% if product.metafields.custom.tag != blank %}
+            {%for item in product.metafields.custom.tag.value %}
+              <div class="new-product-tag-item" style="background-color: {{ item.bg_color }};color:{{ item.text_color }}">
+                {{ item.title }} 
+              </div>
+            {%endfor%}
+          {%endif%}
+        </div>
+        <h3 class="new-product-card-title">
+          <a href="{{ product.url }}">
+            {%- if product.metafields.custom.title  != blank -%}
+              {{ product.metafields.custom.title}}
+            {%- else -%}
+              {{ product.title }}
+            {%- endif -%}     
+          </a>
+        </h3>
+        <div class="list-view-content">
+          <div style="{{ jm_style }}" class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</div>
+        </div>
+        {% comment %} <div class="grid-color-view-box">
+          <div class="product-item-color-swatch">
+            {%- unless product.has_only_default_variant -%}
+                {% for option in product.options %}
+                    {%- if option == 'Color' or option == 'color' or option == 'COLOR' -%}
+                        {%- assign optionIndex = forloop.index0 -%}
+                        {%- assign valueList = '' -%}
+                        {%- assign value = '' -%}
+                        {%- if product.variants.size > 1 -%}
+                            {% for variant in product.variants %}
+                            
+                                {%- assign value = variant.options[optionIndex] -%}
+                                {%- unless valueList contains value -%}
+                                    <div class="product-item-color-swatch-item {%if forloop.first %}active{%endif%}" data-mid="{{variant.id}}">
+                                        <span class="color-swatch-item color-swatch-item-{{value | handleize}}" style="background-color: {{ value | handleize }}"></span>
+                                    </div>
+                                    {%- assign valueList = valueList | join: ',' -%}
+                                    {%- assign valueList = valueList | append: ',' | append: value -%}
+                                    {%- assign valueList = valueList | split: ',' -%}
+                                {%- endunless -%}
+                            {% endfor %}
+                        {%- endif -%}
+                    {%- endif -%}
+                {% endfor %}
+            {%- endunless -%}
+          </div>
+        </div> {% endcomment %}
+    
+      </div>
+      {% if product.metafields.custom.subtitle != blank %}
+        <div class="new-product-card-subtitle">
+          {{ product.metafields.custom.subtitle }}
+        </div>
+      {% endif %}
+ 
+      {% if product.metafields.custom.desc != blank %}
+        <div class="new-product-card-desc">
+          {{ product.metafields.custom.desc }}
+        </div>
+      {% endif %}
+      <div class="product-media-introduce"> 
+           
+  {% for text in product.metafields.custom.sell_point.value %}
+      <div class="item">
+        {% if text.icon != blank %} 
+          <img class="img_icon inline-block" src="{{ text.icon|image_url:width:40 }}" alt="" width="24" height="25">
+        {% endif %}
+          <div class="introduce-info">
+            {% if text.title != blank %}
+             <div class="introduce-info_title">{{ text.title }}</div>
+            {% endif %}
+            {% if text.subtitle != blank %}
+            <div class="introduce-info_remark">{{ text.subtitle }}</div>
+            {% endif %}
+           
+        </div>
+      </div>
+ {% endfor %}
+</div>
+   
+ 
+
+
+    </div>
+  
+         <div class="new-product-card-bottom">
+           {%unless product.metafields.custom.hidden_price %}
+       
+
+          {%- render 'product-price-single', variant: product.selected_or_first_available_variant, product: product, PR_no_pick: false, type_sale: block_price_stts.type_sale, price_varies_style: '0', style_inline: style_price -%}
+      {%endunless %}
+             <a class="new-button" href="{{ product.url }}">
+              {{ 'products.product.shop_now' | t }}
+             </a>
+     {% comment %} {%assign current_variant= product.selected_or_first_available_variant%}
+     {%assign  isProductAvailable = product.available%}
+            <div class="new-product-card-button">
+              <button  data-action-delay    type="button" data-action-atc data-variant-id="{{current_variant.id }}" class="t4s-sticky-atc__atc t4s-btn-loading__svg"{% unless current_variant.available %} aria-disabled="true"{% endunless %}{% unless isProductAvailable %} disabled="disabled"{% endunless %}>
+          <span class="t4s-btn-atc_text">
+            <text>
+              {% if current_variant.available == false or isProductAvailable == false %}{{ 'products.product.sold_out' | t }}{% elsif isPreoder %}{{ 'products.product.pre_order' | t }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+            </text>
+            {%- render 'icon' with 'cart', width: 20, height: 20, stroke_width: 1 -%}
+          </span>
+          <span class="t4s-loading__spinner" hidden>
+            <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg"><circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg>
+          </span>
+        </button>
+        </div>  {% endcomment %}
+      </div>
+    </div>
+ 
+  </div>
+</div>

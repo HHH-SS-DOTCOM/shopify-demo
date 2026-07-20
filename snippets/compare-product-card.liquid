@@ -1,0 +1,28 @@
+<div class="compare-product-card compare-product-card-{{ index }}">
+    <div class="compare-product-card-inner">
+       <div class="table-th table-th-image table-th-0">
+        <div class="compare-product-card-image">
+            <a href="{{ product.url }}">
+            {% render "image-element",pc_img:product.featured_image,m_img:product.featured_image,alt:product.featured_image.alt,aspect_ratio_pc:100,aspect_ratio_mb:100 %}
+            </a>
+        </div>
+        <div class="compare-product-card-title">
+            <a href="{{ product.url }}">
+                {%if product.metafields.custom.title!=blank %}
+                    {{product.metafields.custom.title }}
+                  {% else %}
+                    {{ product.title }}
+                    {%endif %}
+       
+            </a>
+        </div>
+       </div>
+       {% assign value_list=value|split:"||"%}
+       {% for value in value_list %}
+       <div class="table-th table-th-{{ forloop.index }}">
+        {{ value }}
+       </div>
+       {% endfor %}
+       
+    </div>
+</div>

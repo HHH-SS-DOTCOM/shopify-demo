@@ -1,0 +1,509 @@
+{%- if section.settings.show_section -%}
+  {%- liquid
+    assign feature_blocks = section.blocks | where: 'type', 'feature'
+    assign bg_image = section.settings.image | default: section.settings.bg_image
+    assign bg_image_pad = section.settings.image_pad | default: section.settings.bg_image_pad | default: bg_image
+    assign bg_image_mb = section.settings.image_mb | default: section.settings.bg_image_mb | default: bg_image_pad
+  -%}
+
+  {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+  <style>
+    .product-media-tab-{{ section.id }} {
+      position: relative;
+      overflow: hidden;
+      color: {{ section.settings.text_color }};
+      {%- if bg_image != blank -%}
+        background-image: url({{ bg_image | image_url: width: 2400 }});
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      {%- else -%}
+        background:
+        radial-gradient(circle at 75% 38%, rgba(255, 56, 128, .34) 0, rgba(255, 56, 128, 0) 34%),
+        linear-gradient(158deg, #140017 0%, #570032 44%, #d17a00 100%);
+      {%- endif -%}
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__inner {
+      display: grid;
+      grid-template-columns: minmax(320px, 470px) minmax(420px, 1fr);
+      align-items: center;
+      min-height: var(--section-height, 600px);
+      gap: 60px;
+      padding-top: var(--padding-top, 80px);
+      padding-bottom: var(--padding-bottom, 80px);
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__content {
+      max-width: 470px;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__eyebrow {
+      margin-bottom: 12px;
+      color: var(--topsubtitle-color, {{ section.settings.topsubtitle_color }});
+      font-size: var(--topsubtitle-size, 18px);
+      line-height: 1.1;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__title {
+      margin: 0;
+      color: var(--title-color, {{ section.settings.title_color }});
+      font-size: var(--title-size, 40px);
+      font-weight: 700;
+      line-height: .96;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__subtitle {
+      margin-top: 30px;
+      max-width: 465px;
+      color: var(--subtitle-color, {{ section.settings.subtitle_color }});
+      font-size: var(--subtitle-size, 16px);
+      line-height: 1.35;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__media-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__media {
+      position: relative;
+      width: min(100%, 700px);
+      min-height: 350px;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .28s ease, transform .28s ease, visibility .28s ease;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__panel.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__tabs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__tab {
+      min-width: 104px;
+      height: 48px;
+      padding: 0 26px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__tab.is-active {
+      background: rgba(255, 255, 255, .22);
+    }
+
+    .product-media-tab-{{ section.id }} .product-media-tab__button {
+      margin-top: 28px;
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1280px) {
+      .product-media-tab-{{ section.id }} .product-media-tab__inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        min-height: var(--section-height, auto);
+      }
+
+      {%- if bg_image_pad != blank -%}
+        .product-media-tab-{{ section.id }} {
+          background-image: url({{ bg_image_pad | image_url: width: 1400 }});
+        }
+      {%- endif -%}
+
+      .product-media-tab-{{ section.id }} .product-media-tab__content {
+        max-width: 620px;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__media {
+        width: min(100%, 720px);
+        min-height: 320px;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      {%- if bg_image_mb != blank -%}
+        .product-media-tab-{{ section.id }} {
+          background-image: url({{ bg_image_mb | image_url: width: 900 }});
+        }
+      {%- endif -%}
+
+      .product-media-tab-{{ section.id }} .product-media-tab__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        min-height: 649px;
+        padding: 0 0 0;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__media-area {
+        display: contents;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__media {
+        order: 1;
+       
+        min-height: 263px;
+ 
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__panel {
+        align-items: flex-start;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__image {
+        width: 100%;
+        height: 263px;
+        max-height: none;
+        object-fit: contain;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__tabs {
+        order: 2;
+        margin: 30px auto 0;
+        padding: 8px;
+        gap: 16px;
+        border-color: rgba(255, 255, 255, .46);
+        background: rgba(255, 255, 255, .04);
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__content {
+        order: 3;
+        max-width: 361px;
+        margin: 48px auto 0;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__title {
+        font-size: 29px;
+        line-height: .96;
+        letter-spacing: 0;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__subtitle {
+        margin-top: 30px;
+        font-size: var(--subtitle-size, 15px);
+        line-height: 1.26;
+      }
+
+      .product-media-tab-{{ section.id }} .product-media-tab__tab {
+        min-width: 73px;
+        height: 41px;
+        padding: 0 20px;
+        font-size: 16px;
+      }
+    }
+
+    {{ section.settings.custom_css }}
+  </style>
+
+  <section class="common-section-container common-section-container-{{ section.id }} product-media-tab product-media-tab-{{ section.id }} {{ section.settings.section_css }}" data-product-media-tab="{{ section.id }}">
+    <div class="product-media-tab__inner common-wrapper">
+      <div class="product-media-tab__content">
+        {%- if section.settings.topsubtitle != blank -%}
+          <div class="product-media-tab__eyebrow">{{ section.settings.topsubtitle }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="product-media-tab__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.subtitle != blank -%}
+          <div class="product-media-tab__subtitle">{{ section.settings.subtitle }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.btn_label != blank and section.settings.link != blank -%}
+          <a {% if section.settings.link contains 'http' %}target="_blank"{% endif %} href="{{ section.settings.link }}" class="new-button product-media-tab__button">
+            {{ section.settings.btn_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if feature_blocks.size > 0 -%}
+        <div class="product-media-tab__media-area">
+          <div class="product-media-tab__media">
+            {%- for block in feature_blocks -%}
+              {%- liquid
+                assign tab_image = block.settings.media_image
+                assign tab_image_mobile = block.settings.media_image_mobile | default: tab_image
+              -%}
+              <div class="product-media-tab__panel{% if forloop.first %} is-active{% endif %}" data-product-media-panel="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                {%- if tab_image != blank -%}
+                  <picture>
+                    {%- if tab_image_mobile != blank -%}
+                      <source media="(max-width: 767px)" srcset="{{ tab_image_mobile | image_url: width: 800 }}">
+                    {%- endif -%}
+                    <img
+                      class="product-media-tab__image"
+                      src="{{ tab_image | image_url: width: 1400 }}"
+                      alt="{{ block.settings.title | default: section.settings.title | strip_html | escape }}"
+                      width="{{ tab_image.width }}"
+                      height="{{ tab_image.height }}"
+                      loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+                  </picture>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="product-media-tab__tabs" role="tablist" aria-label="{{ section.settings.title | strip_html | escape }}">
+            {%- for block in feature_blocks -%}
+              <button
+                type="button"
+                class="product-media-tab__tab{% if forloop.first %} is-active{% endif %}"
+                data-product-media-tab-button="{{ forloop.index0 }}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+                {{ block.settings.tab_label | default: block.settings.title | default: forloop.index }}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      var section = document.querySelector('[data-product-media-tab="{{ section.id }}"]');
+      if (!section) return;
+
+      var buttons = Array.prototype.slice.call(section.querySelectorAll('[data-product-media-tab-button]'));
+      var panels = Array.prototype.slice.call(section.querySelectorAll('[data-product-media-panel]'));
+      if (!buttons.length || !panels.length) return;
+
+      buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          var index = button.getAttribute('data-product-media-tab-button');
+
+          buttons.forEach(function(item) {
+            var active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          panels.forEach(function(panel) {
+            panel.classList.toggle('is-active', panel.getAttribute('data-product-media-panel') === index);
+          });
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product media tab",
+  "class": "no-margin-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section?",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_top",
+      "label": "Show top border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_bottom",
+      "label": "Show bottom border",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "600px;600px;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "18;40;32",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "80;40;32",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image PC"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_pad",
+      "label": "Background Image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mb",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "topsubtitle",
+      "label": "Topsubtitle"
+    },
+    {
+      "type": "text",
+      "id": "topsubtitle_size",
+      "label": "Topsubtitle size",
+      "default": "18;18;18",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "topsubtitle_color",
+      "label": "Topsubtitle color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "More than a scooter.<br>A repairable machine."
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "44;38;34",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Most scooters are designed to be replaced.<br>JL86 is designed to be maintained."
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "16;16;15",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Btn label",
+      "default": "View Our Story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label",
+          "default": "Fold"
+        },
+        {
+          "type": "image_picker",
+          "id": "media_image",
+          "label": "Tab image PC"
+        },
+        {
+          "type": "image_picker",
+          "id": "media_image_mobile",
+          "label": "Tab image mobile"
+        } 
+        
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product media tab",
+      "category": "text"
+       
+    }
+  ]
+}
+{% endschema %}

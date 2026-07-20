@@ -1,0 +1,1425 @@
+
+<section class="common-section-container  common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+        <div class="common-box-outer">
+          <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+            {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                </div> 
+          <div class="common-box-box">
+             <div class="build-bundle-container">
+              <div class="build-bundle-left-box">
+              {% for block in section.blocks %}
+           
+                <div class="bundle-item-box {%if forloop.first %}active{%endif %}">
+<div class="bundle-item-title">
+<h2>
+  {{block.settings.title }}
+</h2>
+<div class="icon-box">
+  <div class="icon-plus-box">
+    {%- render 'icon' with 'plus', width: 12, height: 12, stroke_width: 1 -%}
+  </div>
+  <div class="icon-minus-box">
+    {%- render 'icon' with 'minus', width: 12, height: 12, stroke_width: 1 -%}
+  </div>
+</div>
+</div>
+<div class="bundle-item-product-grid-box" {% if forloop.first %}style="display:block"{%endif %}>
+<div class="bundle-item-product-grid">
+ 
+ {% assign collection=collections[block.settings.collection] %}
+ {% if collection != blank%}
+  {%for product in collection.products %}
+ {% render "bundle_product",product:product,index:forloop.index,bid:block.id %}
+ {%endfor %}
+ {%endif %}
+  
+</div>
+</div>
+                </div>
+              {% endfor %}
+              </div>
+              <div class="build-bundle-right-box">
+                <div class="build-bundle-right-inner-box">
+                  <div class="build-bundle-right-title-box">
+                    <div class="build-bundle-right-title-left-box">
+                      Your Bundle
+                    </div>
+                    <div class="build-bundle-right-title-right-box">
+                      <div id="mb-collage-bundle-btn">
+                        {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="build-bundle-right-bundle-msg-box">
+                   <text>
+                    Add <span class="bundle-num"></span> more <span class="bundle-save"></span>% off !
+                   </text>
+                   <div class="build-bundle-msg-process-box">
+                    <div class="build-bundle-msg-process-bar">
+                    
+                    </div>
+                   </div>
+                     
+                  </div>
+             <div class="build-bundle-content-viewBox">
+              <div class="build-bundle-right-grid-box">
+
+              </div>
+              <div class="build-bundle-price-box">
+               <div class="subtotal-price-item">  
+                <div class="subtotal-price-left-box">
+                  {{ 'cart.mini_cart.subtotal' | t }}
+                </div>
+                <div class="subtotal-price-right-box" data-currency="{{ 0|money |split:"0."|first}}">
+                  {{ 0|money }}
+                </div>
+               </div>
+              </div>
+              <div class="build-bundle-bundle-price-box">
+                <div class="bundle-price-item">  
+                 <div class="bundle-price-left-box">
+                  Bundle Price
+                 </div>
+                 <div class="bundle-price-right-box">
+                  <div class="bundle-now-price-box">  
+                    {{ 0|money }}
+                  </div>
+                  <div class="bundle-orign-price-box">  
+                  Save <price>{{ 0|money }}</price>  
+                  </div>
+                 </div>
+                </div>
+               </div>
+             </div>
+<div class="submit-btn new-button t4s-btn-loading__svg" id="bundle-submit-btn">
+<text>
+ <span class="no-add-text"><price></price> Add more to save</span> 
+ <span class="enable-add-text">Add Bundle to cart</span>
+</text>
+ 
+  <span class="t4s-loading__spinner" hidden>
+    <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg"><circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg>
+  </span>
+</div>
+</div>
+              </div>
+             </div>
+          </div>
+        </div>
+        <style>
+          .build-bundle-container .product-colors {
+            display: flex;
+            gap: 4.63px;
+            margin-top: 3px;
+            margin-bottom:3px;
+            min-height:20px;
+          }
+          .build-bundle-container .color-swatch {
+              width: 18px;
+              height: 18px;
+            border-radius: 50%;
+            border: 1px solid #fff;
+            box-shadow: 0 0 0 1px #ddd;
+            cursor: pointer;
+          }
+          .build-bundle-container .color-swatch.active {
+            box-shadow: 0 0 0 1px var(--color-primary);
+          } 
+          .build-bundle-container .bundle-item .color-swatch{
+          display:none;
+          position: absolute;
+          bottom: 5px;
+          right: 5px;
+          width:10px;
+          height:10px;
+          }
+          .build-bundle-container .bundle-item.selected-item .color-swatch{
+          display:block;
+          }
+          .build-bundle-container .product-price:not(.active){
+          display:none;
+          }
+          .build-bundle-container .variant-box{
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            opacity: 1;
+            z-index:2;
+            background:transparent;
+          }
+          .build-bundle-container .variant-image-box{
+          opacity:0;
+          position: absolute;
+          top: 0px;
+          left: 0px;
+          width: 100%;
+          height: 100%;
+          z-index: 2;
+          background: transparent;
+          transition: all 0.3s ease;
+          }
+          .build-bundle-container .variant-image-box.active{
+          opacity:1;
+          }
+          .build-bundle-container{
+            display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+        }
+        .build-bundle-left-box{
+          max-width: 1025px;
+          width: 72%;
+        }
+        .build-bundle-right-box{
+          border-radius: 20px;
+          border: 1px solid #000;
+          width: 27.1%;
+          max-width: 390px;
+          padding: 30px;
+          position: sticky;
+          top: var(--header-height);
+        }
+          .bundle-item-product-grid{
+            padding-top:30px;
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:33px 30px;
+          padding-bottom:50px;
+          }
+          .product-media-wrapper{
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+          width: 100%;
+          margin-bottom: 10px;
+          }
+          .product-media-wrapper .hover-box{
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            opacity:0;
+           
+    -webkit-transition: opacity .5s, -webkit-transform 2s cubic-bezier(0,0,.44,1.18);
+    transition: opacity .5s, transform 2s cubic-bezier(0,0,.44,1.18), -webkit-transform 2s cubic-bezier(0,0,.44,1.18);
+            }
+            .product-media-wrapper:hover .hover-box{
+              opacity:1;
+            }
+            .bundle-product-card{
+              display: flex;
+                  flex-direction: column;
+                  gap: 5px;
+                  justify-content: center;
+                  align-items: center;
+            }
+            .bundle-product-card .t4s-product-title{
+            font-size:16px;
+            display: -webkit-box;
+-webkit-box-orient: vertical;
+-webkit-line-clamp: 1;
+overflow: hidden;
+          }
+          .bundle-product-card  .t4s-product-price{
+            font-size:15px;
+            color:#000;
+          }
+          .bundle-product-card  .t4s-product-price del{
+            font-size:15px;
+            color:#868686;
+          }
+          .bundle-item-box{
+            padding-top: 20px;
+            border-top: 1px solid #000;
+          }
+          .bundle-item-title{
+            cursor:pointer;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .bundle-item-title h2{
+            font-size: 18px;
+          }
+      .bundle-item-product-grid-box{
+          display:none;
+          }
+          .bundle-item-box .icon-plus-box{
+            display:block;
+            }
+            .bundle-item-box .icon-minus-box{
+              display:none;
+              }
+              .bundle-item-box.active .icon-minus-box{
+              display:block;
+              }
+              .bundle-item-box.active .icon-plus-box{
+                display:none;
+                } 
+                .bundle-product-card .act-container{
+                  width: 100%;
+                  text-align: center;
+                }
+                .bundle-product-card .act-container:not(.active){
+                display:none;
+                }
+                .bundle-product-card .add-to-bunle-btn{
+       color:var(--color-primary);
+       border:1px solid var(--color-primary);
+       font-size:16px;
+       border-radius: 50px;
+       width: 100%;
+       padding: 11px;
+       line-height: 1.3;
+       cursor:pointer;
+       text-transform: uppercase;
+       transition:all 0.3s ease;
+                }
+                .bundle-product-card .add-to-bunle-btn:hover{
+                  background-color: var(--color-primary);
+                  color: #fff;
+                }
+                .bundle-product-card.selected-product .add-to-bunle-btn-available{
+                display:none!important;
+                }
+                .bundle-product-card .product-quantity-box{
+                  display:none;
+                  }
+                .bundle-product-card.selected-product .product-quantity-box{
+                  display:block!important;
+                  }
+                .bundle-product-card .unavailable-viewBox{
+                  pointer-events: none;
+                  opacity: 0.5;
+                }
+                .build-bundle-right-grid-box{
+                display:grid;
+                grid-template-columns:repeat(3,1fr);
+                gap:15px;
+                overflow: auto;
+                max-height: 293px;
+                }
+                .build-bundle-right-grid-box::-webkit-scrollbar {
+                  width: 4px; /* 宽度 */
+           
+                }
+                
+                /* 滑动条轨道 */
+                .build-bundle-right-grid-box::-webkit-scrollbar-track {
+                  background-color: #f1f1f1; /* 轨道颜色 */
+                }
+                
+                /* 滑动条滑块 */
+                .build-bundle-right-grid-box::-webkit-scrollbar-thumb {
+                  background-color: #c2c2c2; /* 滑块颜色 */
+                  border-radius: 4px; /* 滑块圆角 */
+                }
+                
+               
+                .build-bundle-right-grid-box .bundle-item{
+                  border-radius: 8px;
+                  border: 1px dashed var(--color-primary);
+                  aspect-ratio: 100 / 125;
+                  color:var(--color-primary);
+                  font-size:20px;
+                  display: flex;
+                  font-family:"Jost-Italic";
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+        background-size: contain;
+    background-repeat: no-repeat;
+        position: relative;
+    overflow: hidden;
+                }
+                .build-bundle-right-grid-box .bundle-item.selected-item{
+                  border: 1px solid var(--color-primary);
+                }
+                .build-bundle-right-grid-box .bundle-item.selected-item text{
+                  display: none;
+                }
+                .build-bundle-right-grid-box .bundle-item .close-btn{
+                  opacity: 0;
+                  pointer-events: none;
+                  background-color: var(--color-primary);
+    width: 12px;
+    height: 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    cursor: pointer;
+                background-image:url("{{'bg_close.svg'|asset_url }}");
+                } 
+                .build-bundle-right-grid-box .bundle-item.selected-item .close-btn{
+                  opacity: 1;
+                  pointer-events: all;
+                }
+                .build-bundle-right-grid-box .bundle-item.selected-item .close-btn i{
+                display:none;
+                }
+                .build-bundle-right-grid-box{
+                  padding-bottom: 28px;
+                  border-bottom: 1px solid #ededed;
+                  margin-bottom:28px;
+                }
+                .subtotal-price-item{
+                  font-size: 20px;
+                  font-weight: 700;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                }
+                .build-bundle-bundle-price-box{
+                  display:none;
+                }
+                .bundle-price-right-box{
+                  text-align: right;
+                }
+                .bundle-now-price-box{
+                  text-decoration: line-through;
+                }
+                .bundle-price-item{
+                  width:100%;
+                  display: flex;
+                  justify-content: space-between;
+                  font-size:14px;
+                  margin-top:5px;
+                  margin-bottom:-18px;
+                }
+                .bundle-price-left-box,
+                .bundle-now-price-box{
+      
+                color:#666;
+                }
+                .bundle-orign-price-box{
+                color:#CE2226;
+                margin-top:5px;
+                }
+                #bundle-submit-btn{
+                  font-size: 19px;
+                  font-weight: 600;
+                  text-align: center;
+                  border-radius: 50px;
+                  padding: 13px;
+                  line-height: 1.37;
+                  color: #fff;
+                  margin-top: 28px;
+                  cursor: pointer;
+                  width:100%;
+                  justify-content: center;
+                  opacity: 0.5;
+                  pointer-events: none;
+                  min-height:52px;
+                }
+                #bundle-submit-btn.all-choice{
+                  opacity: 1;
+                  pointer-events: all;
+                }
+               .act-container .product-quantity{
+                height: 44px;
+    border-radius: 50px;
+    border: 1px solid var(--color-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    color:var(--color-primary);
+                }
+                .act-container .product-quantity .qty-btn{
+                  background: transparent;
+                  color: var(--color-primary);
+                  line-height:0;
+                } 
+                .common-section-container-{{section.id}} .build-bundle-container.already-choice .add-to-bunle-btn,
+                .common-section-container-{{section.id}} .build-bundle-container.already-choice .qty-btn.plus{
+                opacity:0.5;
+                pointer-events: none;
+                }
+                #bundle-submit-btn.is--loading text {
+                display:none;
+                }
+                #bundle-submit-btn .enable-add-text{
+display:none;
+}
+#bundle-submit-btn.all-choice .enable-add-text{
+  display:block;
+  }
+  #bundle-submit-btn.all-choice .no-add-text{
+    display:none;
+    }
+    
+    @media screen and (min-width:768px){
+      .build-bundle-right-title-box{
+        display:none;
+        }
+        .build-bundle-right-bundle-msg-box{
+        display:none!important;
+        }
+        #bundle-submit-btn .no-add-text price{
+          display:none!important;
+        }
+    }
+    @media screen and (min-width:768px) and (max-width:1300px){
+      .bundle-item-product-grid {
+        padding-top: 10px;
+    
+        grid-template-columns: repeat(2, 1fr);
+        gap: 23px 20px;
+        padding-bottom: 40px;
+    }
+    .bundle-product-card .add-to-bunle-btn {
+      font-size: 14px;
+      padding: 9px;
+    }
+    .build-bundle-left-box {
+    width: 60%;
+}
+.build-bundle-right-box{
+  width: 33.1%;
+}
+.build-bundle-right-grid-box {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-bottom: 18px;
+    margin-bottom: 18px;
+}
+.build-bundle-right-box {
+  border-radius: 16px;
+  padding: 15px;
+}
+.subtotal-price-item {
+  font-size: 16px;
+}
+#bundle-submit-btn{
+  font-size: 15px;
+  padding: 8px 10px;
+  min-height: 40px;
+}
+    }
+                @media screen and (max-width:767px){
+                  
+                  .build-bundle-content-viewBox{
+                  display:none;
+                  }
+                  .build-bundle-container{
+                    flex-direction: column;
+                    gap: 15px;
+                  }
+                  .bundle-item-product-grid {
+                    padding-top: 30px;
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 27px 7px;
+                    padding-bottom: 50px;
+                }
+                .build-bundle-right-box,
+                .build-bundle-left-box {
+                  max-width: 1025px;
+                  width: 100%;
+              }
+              .bundle-item-product-grid {
+                padding-top: 4px;
+              }
+              .bundle-item-product-grid .product-media-wrapper {
+                margin-bottom: 5px;
+            }
+            .bundle-product-card {
+              text-align: center;
+          }
+          .bundle-product-card .t4s-product-title {
+            font-size: 14px;
+            min-height: 33.59px;
+        }
+        .bundle-product-card .t4s-product-price {
+          font-size: 12px;
+          color: #000;
+      }
+      .bundle-product-card .t4s-product-price del{
+      font-size:11px;
+      }
+      .bundle-product-card .add-to-bunle-btn{
+        font-size: 12px;
+        min-height: 44px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .build-bundle-right-box{
+        position: sticky;
+        bottom: 0px;
+        background: #fff;
+        border: unset;
+        padding: 24px;
+        margin-left: -24px;
+        margin-right: -24px;
+        width: calc(100% + 48px);
+        z-index:3;
+        box-shadow: 0 -4px 13px -9px rgba(0, 0, 0, 0.3);
+      }
+    
+      .build-bundle-right-title-box{
+      display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+      }
+      #mb-collage-bundle-btn{
+        width: 24px;
+        height: 24px;
+        border-radius: 50px;
+        background: #F4F4F4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #mb-collage-bundle-btn svg{
+        width: 5px;
+        transform: rotate(-90deg);
+        transition:all 0.3s ease;
+      }
+      
+      .build-bundle-msg-process-box{
+      width:100%;
+      height:6px;
+      border-radius:50px;
+      background:#D9D9D9;
+      margin-top: 12px;
+      margin-bottom: 15px;
+      }
+      #bundle-submit-btn{
+        font-size: 16px;
+        min-height: 44px;
+        margin-top: 0px;
+      }
+      .build-bundle-right-bundle-msg-box{
+      display:none;
+      padding-bottom:15px;
+      }
+      .build-bundle-content-viewBox {
+      padding-bottom:15px;
+      }
+      .build-bundle-right-box.mb-show-bundle-box .build-bundle-content-viewBox {
+      display:block;
+      }
+      .build-bundle-right-box.mb-show-bundle-box .build-bundle-right-bundle-msg-box {
+        display:none!important;
+        }
+        .build-bundle-right-box.mb-show-bundle-box #mb-collage-bundle-btn svg{
+          transform: rotate(90deg);
+        }
+        .build-bundle-right-bundle-msg-box text{
+          font-size: 14px;
+    color: #555555;
+        }
+        .build-bundle-right-bundle-msg-box .progress-fill{
+        height:6px;
+        background-color:var(--color-primary);
+        border-radius:50px;
+        transition:width 0.3s ease;
+        }
+        .bundle-price-item{
+          margin-bottom: 13px;
+        }
+        .build-bundle-right-grid-box{
+          gap: 13px;
+        }
+        .build-bundle-right-grid-box .bundle-item{
+          font-family: "Jost";
+        }
+                }
+        </style>
+        <script>
+          let bundle_num = {{ section.settings.bundle_num }};
+          let currency="{{ 0|money }}";
+          let bundle_msg={};
+          let selected_list=[];
+          let bundle_list = [ 
+            {% for i in (1..4) %}
+              {% capture bundle_step_ %}bundle_step_{{i}}{% endcapture %}
+              {% capture bundle_text_ %}bundle_text_{{i}}{% endcapture %}
+              {% capture bundle_code_ %}bundle_code_{{i}}{% endcapture %}
+              {% capture bundle_save_ %}bundle_save_{{i}}{% endcapture %}
+      
+              {% assign bundle_step = section.settings[bundle_step_] %}
+              {% assign bundle_text = section.settings[bundle_text_] %}
+              {% assign bundle_code = section.settings[bundle_code_] %}
+              {% assign bundle_save = section.settings[bundle_save_] %}
+              {% if bundle_code != blank %}
+                {bundle_save:"{{ bundle_save }}",bundle_step:{{ bundle_step | default: 0 }},bundle_text:"{{ bundle_text }}",bundle_code:"{{ bundle_code }}"}{% unless forloop.last %},{% endunless %}
+              {% endif %}
+            {% endfor %}
+          ];
+          let bundle_product_list = [
+            {% for block in section.blocks %}
+              {% assign collection=collections[block.settings.collection] %}
+              {% if collection != blank%}
+               {%for product in collection.products %}
+          
+                {% if product != blank%}
+                  {% for option in product.options_with_values %}
+                    {% if option.name  contains 'olor' %}
+                      {% assign color_option_index = forloop.index0 %}
+                    {% endif %}
+                  {% endfor %}
+         
+                  {% for variant in product.variants %}
+                   
+                 { 
+                  id:"{{variant.id}}{{block.id }}",
+                    pid:{{ product.id |json}},
+                   vid:{{ variant.id |json}},
+                    qty:1,
+                    color:{{variant.options[color_option_index]|handle |json }},
+                    {% if variant.featured_image != blank %}
+                    img:{{ variant.featured_image|img_url:'master' |json}},
+                    {% else %}
+                      img:{{ product.featured_media|img_url:'master' |json}},
+                    {% endif %}
+                    price:{{ variant.price |json}},
+                    orign_price:{{ variant.compare_at_price |json}}
+                 } {% unless forloop.last %},{% endunless %}
+                 {%endfor %}
+                 ,
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+            {% endfor %}
+          ];
+
+          console.log(bundle_list,bundle_product_list,"bundle_product_list"); 
+          
+          function initBundleLayout(){
+            for(let i=1; i<=bundle_num; i++){
+              let bundle_item_html = "";
+              for(let j=0; j<bundle_list.length; j++){ 
+              
+                if(parseInt(bundle_list[j].bundle_step) === i){
+                  bundle_item_html = bundle_list[j].bundle_text;
+                  break; // 这里放在 if 内
+                }
+              }
+              
+              let bundle_item = `<div class="bundle-item bundle-item-${i-1}" data-index="${i-1}"><div class="color-swatch "></div><div class="close-btn"></div><text>${bundle_item_html}</text></div>`;
+              $(".build-bundle-right-grid-box").append(bundle_item);
+            }
+          }
+          
+          $(document).ready(function(){
+            initBundleLayout();
+          });
+
+          $(".color-swatch").click(function(){
+            let vid=$(this).data('vid'),
+            id=$(this).data("id"),
+            qty=$(this).data("qty"),
+            color=$(this).data('color');
+            let el=$(this).parents(".bundle-product-card");
+            $(this).addClass("active").siblings().removeClass("active");
+            $(`.product-price-${vid}`).addClass("active").siblings().removeClass("active");
+            $(`.variant-image-box-${vid}`).addClass("active").siblings().removeClass("active");
+      
+             
+            console.log($(this).data("qty"),vid,"el");
+            el.find(`.act-container`).hide();
+            el.find(`.act-container-${id}`).show();
+
+            })
+          $(".add-to-bunle-btn-available").click(function(){
+           let that=this,
+           index=$(this).data("index"),
+           id=$(this).data("id"),
+           vid=$(this).data("vid"); 
+           console.log(vid,id,index,"color");
+        updateBundleList(vid,id,"plus",index);
+    
+          })
+ 
+
+            // Quantity change
+        $('.common-section-container-{{section.id}} .qty-btn.plus').on('click', function () {
+          let   index=$(this).data("index"),
+          id=$(this).data("id"),
+            vid=$(this).data("vid"),
+            color=$(this).data("color"),
+            $qty = $('.qty-value-'+id);
+          let current = parseInt($qty.text())+1;
+       
+       // 将更新后的数量赋值回DOM元素
+    $qty.text(current);
+          let that=this;
+          console.log($(this).parents(".bundle-product-card").find(`.bg_color_${color}`),"11");
+$(this).parents(".bundle-product-card").find(`.bg_color_${color}`).data("qty",current);
+          updateBundleList(vid,id,"plus",index);
+        });
+    
+        $('.common-section-container-{{section.id}} .qty-btn.minus').on('click', function () {
+          let   index=$(this).data("index"),
+          id=$(this).data("id"),
+          vid=$(this).data("vid"),
+          color=$(this).data("color"),
+          $qty = $('.qty-value-'+id);
+          let that=this; 
+          let current = parseInt($qty.text());
+          if (current >= 1) {
+            
+             // 将更新后的数量赋值回DOM元素 
+             if(current==1){
+            $(`.common-section-container-{{section.id}} .bundle-product-card-${id}`).removeClass("selected-product");
+            }else{
+              $qty.text(current-1);
+            }
+            $(this).parents(".bundle-product-card").find(`.bg_color_${color}`).data("qty",current);
+            updateBundleList(vid,id,"qty-minus",index);
+          }
+          
+        
+        });
+    
+function updateBundleList(vid,id,status,index){
+  function setLayout(vid,id,status,index){
+     
+    let match_product = bundle_product_list.find(p => p.vid == vid);
+    
+    if (status == "plus") {
+       // 创建新对象并添加到列表
+       const params = {
+        ...match_product, // 复制原产品属性
+        index_id: vid +""+ selected_list.length, // 设置 index_id
+        // 可以在这里添加其他自定义属性
+    };
+    selected_list.push(params);
+    }
+    else if (status == "minus") {
+        // 从列表中移除产品
+
+        console.log(index,"id + index");
+        let index_ = selected_list.findIndex(p => p.index_id === (index));
+        if (index_ !== -1) {
+            selected_list.splice(index_, 1);
+        }
+    }
+    else if (status == "qty-minus") {
+      // 从列表中移除产品
+ 
+      let index_ = selected_list.findIndex(p => p.id === id );
+      if (index_ !== -1) {
+          selected_list.splice(index_, 1);
+      }
+  }
+ 
+  console.log(selected_list,"selected_list");
+  $(`.build-bundle-right-grid-box .bundle-item`).css("background-image",`unset`);
+      $(`.build-bundle-right-grid-box .bundle-item`).removeClass("selected-item");
+      $(".act-container .add-to-bunle-btn-available").show();
+      $(".act-container .product-quantity-box").hide();
+
+    selected_list.forEach((v,k) => {
+            console.log($(`.act-container-${v.id}`));
+      $(`.act-container-${v.id} .add-to-bunle-btn-available`).hide();
+      $(`.act-container-${v.id} .product-quantity-box`).show();
+      $(`.build-bundle-right-grid-box .bundle-item-${k}`).css("background-image",`url(${v.img})`);
+      $(`.build-bundle-right-grid-box .bundle-item-${k}`).addClass("selected-item");
+      $(`.build-bundle-right-grid-box .bundle-item-${k} .color-swatch`).addClass(`bg_color_${v.color}`); 
+      $(`.build-bundle-right-grid-box .bundle-item-${k} .close-btn`).data("vid",`${v.vid}`); 
+      $(`.build-bundle-right-grid-box .bundle-item-${k} .close-btn`).data("index",`${k}`); 
+      $(`.build-bundle-right-grid-box .bundle-item-${k} .close-btn`).data("id",`${v.id}`); 
+      $(`.build-bundle-right-grid-box .bundle-item-${k} .close-btn`).data("index_id",`${v.vid+""+k}`); 
+      $(`.build-bundle-right-grid-box .bundle-item-${k} .close-btn`).html(`<i>vid:${vid};index:${k};id:${v.id}</i>`); 
+    });
+
+
+ 
+setBundleMsg();
+setMoreBundleLayout(status);
+}
+  function setCode(){
+    let bundle_status=false;
+    bundle_list.forEach((v,k) => {
+     
+     if(v.bundle_step==selected_list.length){
+    bundle_msg=v;
+    console.log(bundle_msg,"bundle_msg");
+    } 
+    });
+    if(selected_list.length<bundle_list[0].bundle_step){
+      bundle_msg="";
+    }
+  }
+
+  function setPrice(){
+    let discount=bundle_msg.bundle_save;
+    let currency=$(".subtotal-price-right-box").data("currency");
+    let total_price=0,
+    total_orign_price=0,
+    total_now_price=0;
+    selected_list.forEach((v,k) => {
+      total_price+=v.price;
+    });
+
+   let bundle_save= parseInt(bundle_msg.bundle_save)||0;
+   total_now_price=total_price*((100 - bundle_save) * 0.01)/100;
+   total_orign_price=total_price/100;
+   total_save_price=total_price*(bundle_save * 0.01)/100;
+   console.log(bundle_save);
+if(bundle_save!=0){
+  $(".build-bundle-bundle-price-box").show();
+  
+}else{
+  $(".build-bundle-bundle-price-box").hide();
+ 
+}
+   
+$(".subtotal-price-right-box").text(`${currency}${total_now_price.toFixed(2)}`);
+$("#bundle-submit-btn .no-add-text price").text(`${currency}${total_now_price.toFixed(2)} | `);
+$(".bundle-now-price-box").text(`${currency}${total_orign_price.toFixed(2)}`);
+$(".bundle-orign-price-box price").text(`${currency}${total_save_price.toFixed(2)}`);
+    console.log(total_now_price,total_orign_price);
+  }
+
+  function setSubmit(){
+  if(selected_list.length>=bundle_list[0].bundle_step){
+  $('#bundle-submit-btn').addClass("all-choice");
+  }else{
+    $('#bundle-submit-btn').removeClass("all-choice");
+  }
+}
+
+
+function setBundleMsg() {
+  const $msgBox = $('.build-bundle-right-bundle-msg-box');
+  
+  // 如果没有选中任何商品，隐藏整个消息盒子
+  if (!selected_list || selected_list.length === 0) {
+    $msgBox.hide();
+    $("#bundle-submit-btn .no-add-text price").hide();
+    return;
+  } else {
+    $msgBox.show();
+    $("#bundle-submit-btn .no-add-text price").show();
+  }
+  // 检查是否有可用的套餐
+  if (!bundle_list || bundle_list.length === 0) return;
+  
+  // 排序套餐列表（按 bundle_step 升序）
+  const sortedBundles = [...bundle_list].sort((a, b) => a.bundle_step - b.bundle_step);
+  const currentItems = selected_list.length;
+  
+  // 找到当前可达到的最高套餐
+  const currentBundle = sortedBundles.reduce((highest, bundle) => {
+    return currentItems >= bundle.bundle_step ? bundle : highest;
+  }, sortedBundles[0]);
+  
+  // 找到下一个目标套餐
+  const nextBundle = sortedBundles.find(bundle => bundle.bundle_step > currentItems) || currentBundle;
+  
+  // 更新提示文本
+  if (currentItems >= nextBundle.bundle_step) {
+    $('.bundle-num').text('0');
+    $('.bundle-save').text(currentBundle.bundle_save);
+  } else {
+    $('.bundle-num').text(nextBundle.bundle_step - currentItems);
+    $('.bundle-save').text(nextBundle.bundle_save);
+  }
+  
+  // 更新进度条
+  const progressBar = $('.build-bundle-msg-process-bar');
+  const progressPercent = Math.min(100, (currentItems / nextBundle.bundle_step) * 100);
+  
+  // 清空现有进度条标记
+  progressBar.empty();
+  
+  // 添加进度条填充
+  const progressFill = $('<div class="progress-fill">')
+    .css('width', `${progressPercent}%`)
+    .appendTo(progressBar);
+  
+  // 为每个套餐步骤添加标记
+  sortedBundles.forEach(bundle => {
+    const markerPercent = Math.min(100, (bundle.bundle_step / nextBundle.bundle_step) * 100);
+    const isCompleted = currentItems >= bundle.bundle_step;
+    
+    const marker = $('<div class="progress-marker">')
+      .css('left', `${markerPercent}%`)
+      .addClass(isCompleted ? 'completed' : 'pending')
+      .attr('title', `${bundle.bundle_step}件: ${bundle.bundle_save}% off`)
+      .appendTo(progressBar);
+  });
+}
+
+
+function setMoreBundleLayout(status){
+  let i_=selected_list.length;
+  console.log(i_,status,"i_");
+  if(selected_list.length>=bundle_num){
+  if(status=="plus"){
+      let bundle_item = `<div class="bundle-item bundle-item-${i_}" data-index="${i_}"><div class="color-swatch "></div><div class="close-btn"></div><text></text></div>`;
+                $(".build-bundle-right-grid-box").append(bundle_item);
+  }
+} 
+   if(status=="minus"){
+    if(selected_list.length>=bundle_num-1){
+    $(`.build-bundle-right-grid-box .bundle-item-${i_+1}`).remove();
+    }
+  }
+ 
+}
+
+  setLayout(vid,id,status,index);
+  setCode();
+  setPrice(); 
+  setSubmit();
+}
+
+
+$("#bundle-submit-btn").click(function(){
+let submitList ="";
+console.log(submitList);
+submitList= createSubmitList(selected_list)
+$("#bundle-submit-btn").addClass('is--loading');
+fetch("/cart/add.js", {
+  method: 'POST',
+  body: JSON.stringify({ items: submitList }),
+  credentials: 'same-origin',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Requested-With': 'XMLHttpRequest'
+  }
+})
+  .then(response => response.json())
+  .then(function (data) {
+ 
+    $("#bundle-submit-btn").removeClass('is--loading');
+ window.location.href=`/checkout?discount=${bundle_msg.bundle_code}`;  
+
+  
+  }.bind(this));
+})
+
+
+function setAtcBtn(){
+
+  submitList= createAllList(selected_list);
+  console.log(submitList,"submitList");
+  $(`.bundle-product-card .add-to-bunle-btn-available`).show();
+  $(`.bundle-product-card .product-quantity-box`).hide();
+  $(`.bundle-product-card`).removeClass('selected-product');
+  $(`.bundle-product-card .qty-value`).text(1);
+  submitList.forEach((v,k) => {
+    console.log(v.quantity,"v.quantity");
+    if(v.quantity>=1){ 
+ 
+      $(`.act-container-${v.id} .qty-value`).text(v.quantity);
+      $(`.act-container-${v.id} .add-to-bunle-btn-available`).hide();
+      $(`.act-container-${v.id} .product-quantity-box`).show();
+    }
+  })
+  }
+  function createSubmitList(items) {
+    const submitList = [];
+    const idMap = new Map();
+  
+    // 统计每个vid出现的次数，并保存id
+    items.forEach(item => { 
+      const { vid, id } = item;
+      if (idMap.has(vid)) {
+        const obj = idMap.get(vid);
+        obj.quantity += 1;
+        idMap.set(vid, obj); 
+      } else {
+        idMap.set(vid, {  id: vid, quantity: 1 });
+      }
+    });
+  
+    // 转换为目标格式
+    idMap.forEach(value => {
+      submitList.push(value);
+    });
+  
+    return submitList;
+  }
+
+
+  function createAllList(items) {
+    const submitList = [];
+    const idMap = new Map();
+  
+    // 统计每个vid出现的次数，并保存id
+    items.forEach(item => { 
+      const { vid, id } = item;
+      if (idMap.has(vid)) {
+        const obj = idMap.get(vid);
+        obj.quantity += 1;
+        idMap.set(vid, obj); 
+      } else {
+        idMap.set(vid, { id: id, vid: vid, quantity: 1 });
+      }
+    });
+  
+    // 转换为目标格式
+    idMap.forEach(value => {
+      submitList.push(value);
+    });
+  
+    return submitList;
+  }
+
+
+  $(".build-bundle-container").on("click", ".close-btn", function() {
+    let index = $(this).data("index"),
+    id=$(this).data("id"),
+    index_id=$(this).data("index_id"),
+    vid= $(this).data("vid");
+    console.log(index_id,id,vid,index, "移除的索引位置");
+ 
+  
+updateBundleList(vid,id,"minus",index_id);
+setAtcBtn();
+})
+
+
+$(".bundle-item-title").on("click", function() {
+  const $currentBox = $(this).closest(".bundle-item-box");
+  const $productGrid = $currentBox.find(".bundle-item-product-grid-box");
+  
+  // 先关闭其他所有盒子
+  $(".bundle-item-box.active").not($currentBox)
+    .removeClass("active")
+    .find(".bundle-item-product-grid-box").slideUp();
+  
+  // 切换当前盒子状态
+  $currentBox.toggleClass("active");
+  
+  // 根据当前状态显示或隐藏产品网格
+  if ($currentBox.hasClass("active")) {
+    $productGrid.slideDown();
+  } else {
+    $productGrid.slideUp();
+  }
+});
+
+
+
+
+
+{% comment %} 移动端功能 {% endcomment %}
+$(".build-bundle-right-title-box").click(function(){
+$(".build-bundle-right-box").toggleClass("mb-show-bundle-box");
+})
+        </script>
+        
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+   "name": "Build bundle",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          },
+          {
+          "type":"header",
+          "content": "Bundle settings"
+          },
+          { 
+            "type": "range",
+            "id": "bundle_num",
+            "label": "Bundle Numer",
+            "default": 6,
+            "min":1,
+            "max":9,
+            "info":"最多绑定促销几个产品"
+          },
+          {
+            "type": "paragraph",
+            "content": "=== Item 1 ==="
+        },
+           { 
+            "type": "range",
+            "id": "bundle_step_1",
+            "label": "Bundle step",
+            "default": 6,
+            "min":1,
+            "max":9,
+            "info":"产品的bundle位置"
+          },{ 
+            "type": "html",
+            "id": "bundle_text_1",
+            "label": "Bundle text",
+            "info":"产品的bundle文案"
+          },{ 
+            "type": "html",
+            "id": "bundle_code_1",
+            "label": "Bundle code",
+            "info":"产品的bundle折扣码"
+          },{ 
+            "type": "range",
+            "id": "bundle_save_1",
+            "min":0,
+            "max":70,
+            "default":20,
+"step":1,
+            "label": "Bundle save",
+            "info":"产品的bundle折扣比例"
+          },{
+            "type": "paragraph",
+            "content": "=== Item 2 ==="
+        },
+           { 
+            "type": "range",
+            "id": "bundle_step_2",
+            "label": "Bundle step",
+            "default": 6,
+            "min":1,
+            "max":9,
+            "info":"产品的bundle位置"
+          },{ 
+            "type": "html",
+            "id": "bundle_text_2",
+            "label": "Bundle text",
+            "info":"产品的bundle文案"
+          },{ 
+            "type": "text",
+            "id": "bundle_code_2",
+            "label": "Bundle code",
+            "info":"产品的bundle折扣码"
+          },{ 
+            "type": "range",
+            "id": "bundle_save_2",
+            "min":0,
+            "max":70,
+            "default":20,
+"step":1,
+            "label": "Bundle save",
+            "info":"产品的bundle折扣比例"
+          },{
+            "type": "paragraph",
+            "content": "=== Item 3 ==="
+        },
+           { 
+            "type": "range", 
+            "id": "bundle_step_3",
+            "label": "Bundle step",
+            "default": 6,
+            "min":1,
+            "max":9,
+            "info":"产品的bundle位置"
+          },{ 
+            "type": "html",
+            "id": "bundle_text_3",
+            "label": "Bundle text",
+            "info":"产品的bundle文案"
+          },{ 
+            "type": "text",
+            "id": "bundle_code_3",
+            "label": "Bundle code",
+            "info":"产品的bundle折扣码"
+          },{ 
+            "type": "range",
+            "id": "bundle_save_3",
+            "min":0,
+            "max":70,
+            "default":20,
+"step":1,
+            "label": "Bundle save",
+            "info":"产品的bundle折扣比例"
+          },{
+            "type": "paragraph",
+            "content": "=== Item 4 ==="
+        },
+           { 
+            "type": "range",
+            "id": "bundle_step_4",
+            "label": "Bundle step",
+            "default": 6,
+            "min":1,
+            "max":9,
+            "info":"产品的bundle位置"
+          },{ 
+            "type": "html",
+            "id": "bundle_text_4",
+            "label": "Bundle text",
+            "info":"产品的bundle文案"
+          },{ 
+            "type": "text",
+            "id": "bundle_code_4",
+            "label": "Bundle code",
+            "info":"产品的bundle折扣码"
+          },
+          { 
+            "type": "range",
+            "id": "bundle_save_4",
+            "min":0,
+            "max":70,
+            "default":20,
+"step":1,
+            "label": "Bundle save",
+            "info":"产品的bundle折扣比例"
+          }
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+ 
+{
+  "type": "text",
+  "id": "title",
+  "label": "Title"
+},
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+        },
+       
+        ]
+      } 
+    ], 
+    "presets": [
+      {
+        "name": "Build bundle"
+      }
+    ]
+  }
+{% endschema %} 

@@ -1,0 +1,75 @@
+<!-- Product Card -->
+<div class="product-card product-card-{{ card_product.id }}">
+ 
+
+    <div class="product-image">
+      <a aria-label="{{shop.name}}" href="{{ card_product.url }}">
+        {% assign iamge= card_product.featured_image%}
+        {% if card_product.metafields.custom.custom.complementary_products_cover != blank %}
+            {%assign image=card_product.metafields.custom.custom.complementary_products_cover  %}
+            {%endif %}
+      <img src="{{ card_product.featured_image | img_url: '400x' }}" alt="  {%if card_product.metafields.custom.title!=blank %}
+                    {{card_product.metafields.custom.title }}
+                  {% else %}
+                    {{ card_product.title }}
+                    {%endif %}">
+                  </a>
+    </div>
+    <div class="product-right-viewBox">
+    {% assign color_option_index = -1 %}
+    {% for option in card_product.options_with_values %}
+      {% if option.name  contains 'olor' %}
+        {% assign color_option_index = forloop.index0 %}
+      {% endif %}
+    {% endfor %}
+    <div class="product-info">
+        <div class="product-top-box">
+            <h3 class="product-title">
+              <a aria-label="{{shop.name}}" href="{{ card_product.url }}">
+                {%if card_product.metafields.custom.title!=blank %}
+                    {{card_product.metafields.custom.title }}
+                  {% else %}
+                    {{ card_product.title }}
+                    {%endif %}
+                  </a>
+            </h3>
+            
+        </div>
+    
+        <div class="product-colors hide hidden dn">
+          {% if color_option_index != -1 %}
+          {% assign used_colors = '' %}
+          {% for variant in card_product.variants %}
+            {% assign color = variant.options[color_option_index] %}
+            {% unless used_colors contains color %}
+               
+              <div data-vid="{{ variant.id }}" data-pid="{{ card_product.id }}"
+                class="color-swatch mini-cart-color-swatch bg_color_{{color|handle }} {% if forloop.first %}active{% endif %}"
+                data-color="{{ color | escape }}"
+                style="background-color:{{ color | downcase }};background-color:{{color_option.color.value}};{%if color_option.image!=blank%} background-image:url({{color_option.image.value|img_url:'master'}}){%endif %} ">
+              </div>
+              {% assign used_colors = used_colors | append: color | append: ',' %}
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+        </div>
+    
+    </div>
+ 
+    <div class="product-bottom">
+      {% for variant in card_product.variants %}
+        <div class="product-price product-price-{{ variant.id }} {% if forloop.first %}active{% endif %} ">
+          {%- render 'product-price-single-fbt', variant: variant, product: card_product, PR_no_pick: false, type_sale: block_price_stts.type_sale, price_varies_style: '0', style_inline: style_price -%}
+        </div>
+        {% endfor %}
+        <button data-action-delay data-qty="1" data-animation-atc='{ "ani":"t4s-ani-shake","time":3000 }' type="button" data-action-atc data-variant-id="{{ card_product.selected_or_first_available_variant.id }}" class="compare-add-to-cart-btn new-link t4s-btn-loading__svg"{% unless card_product.selected_or_first_available_variant.available %} aria-disabled="true"  disabled="disabled"{% endunless %}>
+          <span class="t4s-btn-atc_text">{% if card_product.selected_or_first_available_variant.available == false  %}{{ 'products.product.sold_out' | t }} {% else %}  {%- render 'icon' with 'plus', width: 10, height: 10, stroke_width: 2 -%}<span>Add</span>{%- endif -%}</span>
+          <span class="t4s-loading__spinner" hidden>
+            <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg"><circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg>
+          </span>
+        </button>
+    </div>
+  </div>
+  </div>
+
+  

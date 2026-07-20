@@ -1,0 +1,574 @@
+
+  
+  
+  {% if section.settings.show_section %}
+  <div class="common-media-container swsddsdsd common-media-container-{{section.id }} common-section {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %}"  >
+    {% assign variant = product.selected_or_first_available_variant %}
+    {% for block in section.blocks %}
+  {%assign has_text=false %}
+    <section class="common-section-container common-section-container-{{block.id}} {{block.settings.block_css}}">
+   <div class="common-section-container-inner">
+        <div class="common-media-item common-media-item-{{block.id}} {% if block.settings.image != blank %}common-media-item--has-media common-media-item--text-overlay{% endif %} {%if block.settings.is_page_banner%}common-banner{%endif%} ">
+   
+        <style>
+          {{block.settings.custom_html_css}}
+           </style>
+           {%render "common-style",item:block,id:block.id%}
+
+
+           {%style%}
+
+       
+           {%if block.settings.slide_height!="adapt_image"%}
+           @media screen and (min-width: 1400px) {
+            .common-media-item-{{block.id}}  .bg-text-wrapper{
+              padding:80px 0px;
+            }
+           .common-media-item-{{block.id}} .feature-row__image-wrapper{
+          
+            min-height:{{block.settings.slide_height}};
+
+           }
+          }
+
+          {%endif%}
+
+          
+
+           {%assign header_margin_bottom_pc_small=block.settings.header_margin_bottom|times:1%}
+        
+           .common-media-item-{{block.id}}  .common-header{ 
+            margin-bottom:{{block.settings.header_margin_bottom}}px;
+          }
+          @media screen and (min-width:768px) and (max-width: 1500px){
+            .common-media-item-{{block.id}}  .common-header{
+               
+              margin-bottom:{{header_margin_bottom_pc_small }}px;
+              {%if header_margin_bottom_pc_small >=80%}
+              margin-bottom:{{header_margin_bottom_pc_small |minus: 15}}px;
+              {%endif%}
+              {%if block.settings.header_margin_bottom contains '-'%}
+              margin-bottom:{{header_margin_bottom_pc_small |divided_by:1920.00|times:100.00}}vw;
+              {%endif%}
+            }
+          }
+         
+           @media screen and (min-width:1921px){
+            .common-section-container-{{block.id}} .featured-box  .content {
+              font-size: {{block.settings.featured_content_size_max}}px;
+              }
+              .common-section-container-{{block.id}} .featured-box  .label{
+              font-size: {{block.settings.featured_label_size_max}}px;
+              }
+           }
+        
+           .common-section-container-{{block.id}} .bg-text-wrapper-inner{
+            max-width:{{block.settings.text_width}};
+}
+
+           .common-section-container-{{block.id}} .featured-box  .content {
+            font-size: {{block.settings.featured_content_size}}px;
+            color:{{block.settings.featured_label_color}};
+            }
+            .common-section-container-{{block.id}} .featured-box  .label{
+            font-size: {{block.settings.featured_label_size}}px;
+            color:{{block.settings.featured_content_color}};
+            }
+                 @media screen and (min-width:1000px) and (max-width: 1500px){
+              {%assign featured_content_size_pc_small=block.settings.featured_content_size|times:1%}
+              {%assign featured_label_size_pc_small=block.settings.featured_label_size|times:1%}
+              .common-section-container-{{block.id}} .featured-box  .content {
+                {%if title_size_pc_small >=50%}
+                font-size:calc({{featured_content_size_pc_small}}px - 10px) ;
+                {%elsif title_size_pc_small >=30%}
+                font-size:calc({{featured_content_size_pc_small}}px - 5px) ;
+                {%else%}
+                font-size:{{featured_content_size_pc_small}}px ;
+                {%endif%}
+                }
+                .common-section-container-{{block.id}} .featured-box  .label{
+                  {%if featured_label_size_pc_small >=20%}
+                  font-size:calc({{featured_label_size_pc_small}}px - 3px) ;
+                  {%else%}
+                  font-size:{{featured_label_size_pc_small}}px ;
+                  {%endif%}
+                }
+
+          }
+             
+            
+            @media screen and (min-width:768px) and (max-width: 990px){
+          
+            .common-section-container-{{block.id}} .featured-box  .content {
+            font-size: {{block.settings.featured_content_size_pad}}px;
+            }
+            .common-section-container-{{block.id}} .featured-box  .label{
+            font-size: {{block.settings.featured_label_size_pad}}px;
+            }
+             
+            }
+             
+            @media (max-width: 767px){
+              .common-section-container-{{block.id}} .bg-text-wrapper-inner{
+                max-width:{{block.settings.text_width_mb}}%
+    }
+            .common-section-container-{{block.id}} .featured-box  .content{
+            font-size: {{block.settings.featured_content_size_mb}}px;
+            }
+            .common-section-container-{{block.id}} .featured-box  .label{
+            font-size: {{block.settings.featured_label_size_mb}}px;
+            }
+            {%if block.settings.allow_mobile_width%}
+            .common-media-item-{{block.id}} .bg-text-wrapper-inner {
+              max-width:{{block.settings.text_width}}%!important;
+          }  
+             {%endif%}
+            }
+           {%endstyle%}
+
+
+    
+
+   <div class="common-media-inner ">
+    <div class=" {%if block.settings.media_page%}common-wrapper{%endif%}   {%unless block.settings.media_page_mb%} common-full-mb {%endunless%}"> 
+   
+   
+<div class="media-box"> 
+ 
+  <div class="image-box">  
+    {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+ 
+</div>
+ 
+
+ 
+</div>
+{% if   block.settings.title != blank or block.settings.subtitle != blank   %}
+  
+<div class="bg-text-container text-box common-text-box">
+ 
+    
+    <div class="bg-text-wrapper   bg-text-wrapper-{{section.id}} prtext-wrapper {%if block.settings.text_position_mb%}outer{%endif%}  bg-text-wrapper-item  bg-text-wrapper-item-{{block.id}}" style="color:{{ block.settings.text_color }};">
+
+       {%unless block.settings.full_width%}
+<div class="common-wrapper ">
+{%endunless%} 
+      <div class="bg-text-table-wrapper">
+  <div class="hero__text-content  {{ block.settings.text_alignment }}  {{ block.settings.text_alignment_mb }}">
+    <div   class="bg-text-wrapper-inner text-{{block.settings.text_align}} small--text-{{block.settings.text_align_mb}} ">
+    
+     {% if block.settings.title != blank %}
+      <h1 class="title common-title  ">{{ block.settings.title }}</h1>   
+    {% endif %}
+   
+      {% if block.settings.subtitle != blank %}
+      <div class="subtitle common-subtitle   bottom  "> {{ block.settings.subtitle }}</div>
+       {% endif %}
+      
+       {%if block.settings.custom_html_content!=blank%}
+
+
+       <div class="custom_html_box   ">   
+        
+         {{block.settings.custom_html_content}}
+      
+       </div>
+       {%endif%}
+     
+    </div>   
+</div>
+</div>
+  {%unless block.settings.full_width%}
+</div>
+{%endunless%}
+</div>
+
+
+    
+
+</div>
+{% endif %}
+  
+  
+   
+</div> 
+    
+ 
+
+</div>
+</div>
+</div>
+
+    </section>
+  
+    {%if block.settings.image or collection.metafields.custom.image %}
+      {%assign has_text=true %}
+      {%endif %}
+
+  {% endfor %}
+  <style>
+ 
+    {% unless has_text %}
+      .common-media-container-{{section.id }} .prtext-wrapper{
+        position: relative;
+      }
+    .common-media-container-{{section.id }}  .bg-text-wrapper{
+    padding:20px 0px;
+    }
+    .common-media-container-{{section.id }} .common-title{
+      color: #000!important;
+    }
+    .common-media-container-{{section.id }} .common-subtitle{
+      color:var(--text-color)!important;
+    }
+    {%endunless %}
+   
+    .common-media-container-{{section.id }} .bg-text-wrapper .common-wrapper {
+    height:100%;
+    }
+    
+  </style>
+  <script>
+    $(document).ready(function(){
+    if($(window).width()<=767){
+   $(".common-media-container-{{section.id }}").after($(".t4s-pr_breadcrumbs"));
+    }
+    })
+  </script>
+  </div>
+  
+  
+  
+  
+  
+  {%endif%}
+  {% schema %}
+  {
+    "name": "Collection banner media" ,
+    "max_blocks":1,
+    "class": "no-margin-section",
+    "settings": [
+    {
+            "type": "checkbox",
+            "id": "show_section",
+            "label": "Show section?",
+             "default":true
+          },
+  {
+          "type": "text",
+          "id": "section_css",
+          "label": "Section css"
+        }
+     
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "media_page", 
+            "label": "Container for pc",
+            "default":true
+          },
+        
+          {
+            "type": "checkbox",
+            "id": "media_page_mb", 
+            "label": "Container for mb",
+            "default":true
+          },
+        {
+          "type": "text",
+          "id": "block_css",
+          "label": "Block css"
+        },
+        
+  { 
+              "type": "color",
+              "id": "bg_color",
+              "label": "Bg color"
+            },
+            {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+              "label": "Padding top",
+              "default":"50;40;20",
+              "info":"Unit:px    PC;Pad;Mb",
+            },
+            {
+              "type": "text",
+              "id": "padding_bottom",
+              "label": "Padding bottom",
+              "default":"50;40;20",
+              "info":"Unit:px    PC;Pad;Mb",
+            },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default":"#000000"
+        },
+        
+          {
+            "type": "select", 
+            "id": "slide_height",
+            "options": [
+              {
+                "value": "adapt_image",
+                "label": "Adapt image"
+              },
+              {
+                "value": "560px",
+                "label": "560px"
+              },
+              {
+                "value": "820px",
+                "label": "820px"
+              },
+              {
+                "value": "900px",
+                "label": "900px"
+                      }
+            ],
+            "default": "adapt_image",
+            "label": "Media height"
+          },
+        
+        
+    
+        {
+          "type": "header",
+          "content": "Text settings"
+        }, 
+         
+      {
+        "type": "select",
+        "id": "text_align",
+        "label": "Text alignment",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      }, {
+        "type": "select",
+        "id": "text_align_mb",
+        "label": "Text alignment(mb)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      }, 
+      {
+        "type": "select",
+        "id": "text_alignment",
+        "label": "Text position",
+        "default": "vertical-center horizontal-left",
+        "options": [
+        {
+          "value": "vertical-top horizontal-left",
+          "label": "Top left"
+        },
+        {
+          "value": "vertical-top horizontal-center",
+          "label": "Top center"
+        },
+        {
+          "value": "vertical-top horizontal-right",
+          "label": "Top right"
+        },
+          {
+            "value": "vertical-center horizontal-left",
+            "label": "Center left"
+          },
+          {
+            "value": "vertical-center horizontal-center",
+            "label": "Center"
+          },
+          {
+            "value": "vertical-center horizontal-right",
+            "label": "Center right"
+          },
+          {
+            "value": "vertical-bottom horizontal-left",
+            "label": "Bottom left"
+          },
+          {
+            "value": "vertical-bottom horizontal-center",
+            "label": "Bottom center"
+          },
+          {
+            "value": "vertical-bottom horizontal-right",
+            "label": "Bottom right"
+          }
+        ]
+      } ,
+      {
+        "type": "select",
+        "id": "text_alignment_mb",
+        "label": "Text position for mobile",
+        "default": "mb-vertical-top mb-horizontal-left",
+        "options": [
+        {
+          "value": "mb-vertical-top mb-horizontal-left",
+          "label": "Top left"
+        },
+        {
+          "value": "mb-vertical-top mb-horizontal-center",
+          "label": "Top center"
+        },
+        {
+          "value": "mb-vertical-top mb-horizontal-right",
+          "label": "Top right"
+        },
+          {
+            "value": "mb-vertical-center mb-horizontal-left",
+            "label": "Center left"
+          },
+          {
+            "value": "mb-vertical-center mb-horizontal-center",
+            "label": "Center"
+          },
+          {
+            "value": "mb-vertical-center mb-horizontal-right",
+            "label": "Center right"
+          },
+          {
+            "value": "mb-vertical-bottom mb-horizontal-left",
+            "label": "Bottom left"
+          },
+          {
+            "value": "mb-vertical-bottom mb-horizontal-center",
+            "label": "Bottom center"
+          },
+          {
+            "value": "mb-vertical-bottom mb-horizontal-right",
+            "label": "Bottom right"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "text_width",
+        "label": "Text width",
+        "info": "%/px/vw"
+      },
+      {
+        "type": "range",
+        "id": "text_width_mb",
+        "label": "Text width for mb",
+        "min": 0,
+        "max": 100,
+        "default": 100, 
+        "step": 1,
+        "unit": "%"
+      },
+     
+        {
+          "type": "checkbox",
+          "id": "text_position_mb",
+          "label": "Text top position for mobile",
+          "default": false
+        },
+    
+        {
+          "type": "header",
+          "content": "media"
+        }, 
+       
+          
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Background Image PC",
+            "info": "Size: 1920px*980px"
+          }, {
+            "type": "image_picker",
+            "id": "image_pad",
+            "label": "Background Image pad",
+            "info": "Size: 750px*768px"
+          },{
+            "type": "image_picker",
+            "id": "image_mb",
+            "label": "Background Image Mobile",
+            "info": "Size: 750px*768px"
+          },
+          
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "title_size",
+          "label": "Title size",
+          "default":"36;30;24",
+         "info":"Unit:px    PC;Pad;Mb",
+        },
+  
+        { 
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color",
+          "default": "#000"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_size",
+          "label": "Subtitle size",
+          "default":"36;30;24",
+         "info":"Unit:px    PC;Pad;Mb",
+        }, 
+        { 
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle color",
+          "default": "#000"
+        }  
+        ]}  
+    ],
+    "presets": [
+      {
+        "name": "Collection banner media" 
+  
+      }
+    ]
+  }
+  {% endschema %}
+  

@@ -1,0 +1,395 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "18952756-58af-4afa-a0cc-b1b54300fb8b": {
+          "type": "1",
+          "settings": {
+            "heading": "",
+            "fontf": "inherit",
+            "text_cl": "#ffffff",
+            "text_fs": 20,
+            "text_lh": 20,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 15,
+            "hidden_mobile": false,
+            "text_fs_mb": 20,
+            "text_lh_mb": 20,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 10
+          }
+        },
+        "cc993342-0dd0-41d6-a6c4-a5f3c87e6f96": {
+          "type": "3",
+          "settings": {
+            "breadcrumb_color": "#f2f2f2",
+            "brc_mgb": 5
+          }
+        }
+      },
+      "block_order": [
+        "18952756-58af-4afa-a0cc-b1b54300fb8b",
+        "cc993342-0dd0-41d6-a6c4-a5f3c87e6f96"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": false,
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#000000",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "disabled": true,
+      "settings": {
+        "enable_drawer": true,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "new_slideshow_6XjXrB": {
+      "type": "new-slideshow",
+      "blocks": {
+        "slide_wbiXUJ": {
+          "type": "slide",
+          "settings": {
+            "full_width": false,
+            "section_css": "",
+            "bg_color": "",
+            "css_name": "",
+            "css_html": "",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Affiliate_Program.jpg",
+            "image_pad": "shopify:\/\/shop_images\/Affiliate_Program_e7e73fe4-5fa6-469b-ab3d-db1aaa19bd58.jpg",
+            "image_mb": "shopify:\/\/shop_images\/Affiliate_Program_f7b6825f-4caa-4baf-9448-b910ebe738e7.jpg",
+            "video_url": "",
+            "youtube_video": "",
+            "text_width": 100,
+            "show_text_shadow": false,
+            "title": "Affiliate Program",
+            "title_size": "64;54;28",
+            "title_color": "#ffffff",
+            "subtitle": "",
+            "subtitle_size": "36;30;24",
+            "subtitle_color": "#000000",
+            "link_click_type": "link_btn",
+            "button_label": "Button label",
+            "link": "",
+            "button_style_secondary": false,
+            "btn_color": "#000000",
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "box_align_mb": "middle-center",
+            "text_alignment_pad": "center",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_wbiXUJ"
+      ],
+      "name": "New slideshow",
+      "settings": {
+        "css_name": "",
+        "padding_top": "0;0;0",
+        "padding_bottom": "0;0;0",
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "arrow_btn_color": "",
+        "show_controls": false,
+        "show_arrow": false,
+        "pagination_position": "center",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "show_text_below": false,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "page_breadcrumb_cfbB3k": {
+      "type": "page-breadcrumb",
+      "custom_css": [
+        "@media (max-width: 1024px) {.t4s-pr_breadcrumbs {display: none; }}"
+      ],
+      "name": "Page breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "rgba(0,0,0,0)",
+        "cl_link": "#ffffff",
+        "url": "",
+        "title": ""
+      }
+    },
+    "feature_columns_affiliate_TriJXL": {
+      "type": "feature_columns-affiliate",
+      "blocks": {
+        "text_block_cYTpAR": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Rectangle_6.png",
+            "title": "Sign Up",
+            "text": "<p>Join PECRON affiliate program<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "open_link": "_blank",
+            "btn_icon": false,
+            "button_style": "default",
+            "btn_size": "large",
+            "btn_cl": "dark",
+            "button_effect": "fade"
+          }
+        },
+        "text_block_3Xf9aP": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Rectangle_166_0ad6a4c0-cb94-4650-8d7b-d38119c84117.png",
+            "title": "Recommend",
+            "text": "<p>Share PECRON with your audience<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "open_link": "_blank",
+            "btn_icon": false,
+            "button_style": "default",
+            "btn_size": "large",
+            "btn_cl": "dark",
+            "button_effect": "fade"
+          }
+        },
+        "text_block_wNM4ax": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify:\/\/shop_images\/Rectangle_167.png",
+            "title": "Earn Money",
+            "text": "<p>Earn up to 5%-10% in affiliate commissions<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "open_link": "_blank",
+            "btn_icon": false,
+            "button_style": "default",
+            "btn_size": "large",
+            "btn_cl": "dark",
+            "button_effect": "fade"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_cYTpAR",
+        "text_block_3Xf9aP",
+        "text_block_wNM4ax"
+      ],
+      "name": "Text columns affiliate",
+      "settings": {
+        "design_heading": "1",
+        "heading_align": "t4s-text-start",
+        "top_heading": "",
+        "icon_heading": "las la-gem",
+        "top_subheading": "",
+        "tophead_mb": 30,
+        "text_align": "start",
+        "pos_text": "default",
+        "fs_title": 24,
+        "fs_text": 16,
+        "fs_title_mb": 20,
+        "fs_text_mb": 14,
+        "image_ratio": "ratio1_1",
+        "image_size": "cover",
+        "image_position": "8",
+        "img_effect": "none",
+        "b_effect": "none",
+        "layout_des": "1",
+        "space_h_item": "20",
+        "space_v_item": "6",
+        "space_h_item_mb": "0",
+        "space_v_item_mb": "0",
+        "col_dk": "3",
+        "col_tb": "3",
+        "col_mb": "1",
+        "loop": true,
+        "au_time": 0,
+        "au_hover": true,
+        "nav_btn": false,
+        "btn_vi": "hover",
+        "btn_owl": "default",
+        "btn_shape": "none",
+        "btn_cl": "dark",
+        "btn_size": "small",
+        "btn_hidden_mobile": true,
+        "nav_dot": false,
+        "dot_owl": "default",
+        "dots_cl": "dark",
+        "dots_round": true,
+        "dots_space": 10,
+        "dots_hidden_mobile": false,
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "0,0,0,0",
+        "pd": "40px,,50px,",
+        "mg_tb": "",
+        "pd_tb": "44px,0,44px,",
+        "mg_mb": "",
+        "pd_mb": "0,0,24px,",
+        "use_cus_css": false,
+        "code_cus_css": ""
+      }
+    },
+    "custom_liquid_zk8bmB": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": "<p class='affiliate-p'>\nJoin the PECRON's Affiliate Program and become our brand ambassador today! If you are social media influencer, content creators, publishers or bloggers want to monetize your traffic, then you can't miss out our affiliate program! \n<br>For deeper business collaboration-Email: <b> <a href=\"mailto:herman@pecron.com\">herman@pecron.com<\/a><\/b><br><br>\n<\/p>\n<style>\n.affiliate-p{\n font-size:16px;\n margin-bottom:0; \n}\n\n@media (max-width: 1024px){\n.affiliate-p{\n font-size:20px;\n}\n}\n@media (max-width: 767px){\n.affiliate-p{\n font-size:14px;\n}\n}\n<\/style>",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": ",,50px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "featured_service_affiliate_ddRHBa": {
+      "type": "featured-service-affiliate",
+      "blocks": {
+        "block_QLm8mw": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Group_568.png",
+            "title": "15 Days",
+            "subtitle": "Cookie Duration",
+            "url": ""
+          }
+        },
+        "block_ggRgiR": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Group_569.png",
+            "title": "Up To 10%",
+            "subtitle": "Commission On Every Sale",
+            "url": ""
+          }
+        },
+        "block_DFFHCJ": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Group_570.png",
+            "title": "High-Value Products",
+            "subtitle": "Earn High Commissions",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_QLm8mw",
+        "block_ggRgiR",
+        "block_DFFHCJ"
+      ],
+      "name": "service affiliate",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "css_name": "",
+        "padding_top": "0;0;0",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "section_css": "",
+        "bg_color": "",
+        "text_color": "",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000"
+      }
+    },
+    "custom_liquid_xwmn6i": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": "<div class='form-hr'  ><\/div>\n<style>\n.form-hr{display:none;}\n@media (max-width: 767px){\n\n.form-hr{\n display:block;\nwidth:100%;\nheight:12px;\nbackground:#FAFAFA;\n}\n}\n<\/style>",
+        "layout": "t4s-container-fluid",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "4px,,24px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "affiliate_form_qagVip": {
+      "type": "affiliate-form",
+      "custom_css": [
+        "@media screen and (max-width: 767px) {}"
+      ],
+      "name": "Affiliate Form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "new_slideshow_6XjXrB",
+    "page_breadcrumb_cfbB3k",
+    "feature_columns_affiliate_TriJXL",
+    "custom_liquid_zk8bmB",
+    "featured_service_affiliate_ddRHBa",
+    "custom_liquid_xwmn6i",
+    "affiliate_form_qagVip"
+  ]
+}

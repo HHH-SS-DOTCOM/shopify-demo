@@ -1,0 +1,250 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "1_KRPM6G": {
+          "type": "1",
+          "settings": {
+            "heading": "",
+            "fontf": "1",
+            "text_cl": "#000000",
+            "text_fs": 32,
+            "text_lh": 0,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 0,
+            "hidden_mobile": false,
+            "text_fs_mb": 24,
+            "text_lh_mb": 0,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "1_KRPM6G"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": false,
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#ffffff",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "blocks": {
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08": {
+          "type": "blog_cate",
+          "settings": {
+            "title": "Blog categories",
+            "cat_link_list": "",
+            "count": true
+          }
+        }
+      },
+      "block_order": [
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_drawer": false,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "app_download_7r9VWq": {
+      "type": "app-download",
+      "name": "App download",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#f8f8f8",
+        "padding_top": "96;48;48",
+        "padding_bottom": "50;48;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "50",
+        "title": "Download for iOS   Android",
+        "title_size": "36;32;20",
+        "title_color": "#101010",
+        "subtitle": "",
+        "subtitle_size": "36;32;20",
+        "subtitle_color": "#101010",
+        "content_image": "shopify:\/\/shop_images\/PC_Pad.png",
+        "content_title": "PECRON APP",
+        "content_description": "Control, monitor, and even automate power consumption from afar with PECRON App.",
+        "app_download_link": "https:\/\/apps.apple.com\/us\/app\/pecron\/id6761811134",
+        "google_play_link": "https:\/\/play.google.com\/store\/apps\/details?id=com.pecron.new",
+        "apk_link": "",
+        "apk_text": "Download the PECRON app apk file"
+      }
+    },
+    "image_text_row_am8GDt": {
+      "type": "image-text-row",
+      "blocks": {
+        "block_XidXxe": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/New_APP_code.png",
+            "title": "IOS APP Download",
+            "subtitle": "",
+            "btn_link": ""
+          }
+        },
+        "block_gwkbyq": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/New_APP_code.png",
+            "title": "Android APP Download",
+            "subtitle": "",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_XidXxe",
+        "block_gwkbyq"
+      ],
+      "custom_css": [
+        ".image-text-row-item-1,.image-text-row-item-2 {flex: 0 0 50%; max-width: 50%; text-align: center;}",
+        ".image-text-row-item img {width: 50%; max-width: 220px; height: auto; display: block; margin: 0 auto;}",
+        ".image-text-row-swiper-container .image-text-row-item .text-box {position: relative; color: #000;}",
+        ".image-text-row-swiper-container .image-text-row-item .text-box .title-box {font-size: 24px; font-weight: 500; color: #000;}",
+        ".image-text-row-item .mask-box {display: none;}",
+        ".image-text-row-item .text-box {margin-top: -400px;}"
+      ],
+      "name": "Image text row",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "title_bold": false
+      }
+    },
+    "common_header_app_bEHDXC": {
+      "type": "common-header-app",
+      "name": "Common header app",
+      "settings": {
+        "full_width": false,
+        "wrapper": "normal",
+        "section_css": "",
+        "css": "",
+        "bg_color": "#f8f8f8",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "step_number": "2",
+        "title": "WiFi Connect APP",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "How to connect E1500LFP to the APP via WiFi or Bluetooth?\nOther models can also refer to this video\nVery easy.\n Please refer to the following video",
+        "subtitle_size": "16;20;14",
+        "subtitle_color": "#000000",
+        "btn_label": "",
+        "btn_link": ""
+      }
+    },
+    "video_featured_app_qWCmrX": {
+      "type": "video_featured_app",
+      "custom_css": [
+        ".t4s-bg-video {border-radius: 12px; overflow: hidden;}"
+      ],
+      "name": "Video featured app",
+      "settings": {
+        "se_height": "t4s_ratio16_9",
+        "custom_dk": true,
+        "height_dk": 675,
+        "custom_tb": true,
+        "height_tb": 392,
+        "custom_mb": true,
+        "height_mb": 193,
+        "use_cover": false,
+        "source": "1",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=vLLSFqGDv6Q",
+        "au_video": false,
+        "loop_video": true,
+        "bg_overlay": "#000000",
+        "bg_opacity": 0,
+        "layout": "t4s-se-container",
+        "cl_bg": "#f8f8f8",
+        "cl_bg_gradient": "",
+        "mg": ",,,",
+        "pd": ",,50px,",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": "",
+        "use_cus_css": false,
+        "code_cus_css": ""
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "app_download_7r9VWq",
+    "image_text_row_am8GDt",
+    "common_header_app_bEHDXC",
+    "video_featured_app_qWCmrX"
+  ]
+}

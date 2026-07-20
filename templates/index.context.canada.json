@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "jingva_slideshow_iDKNfG": {
+      "settings": {},
+      "blocks": {
+        "slide_BcRq4G": {
+          "disabled": true,
+          "settings": {}
+        },
+        "slide_LYGbHw": {
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CANADA_PC.jpg",
+            "image_mb": "shopify://shop_images/CANADA_-_SJ.jpg"
+          }
+        },
+        "slide_Y3KRBV": {
+          "disabled": true,
+          "settings": {}
+        },
+        "slide_NG9EXJ": {
+          "disabled": true,
+          "settings": {}
+        },
+        "slide_yWQx3c": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    }
+  }
+}

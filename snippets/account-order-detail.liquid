@@ -1,0 +1,560 @@
+{%- comment -%}
+  Account Order Detail
+  Based on Figma design: 个人中心-订单详情
+  Displays single order details with products, addresses, and summary
+{%- endcomment -%}
+
+{%- if order -%}
+  {%- comment -%} Discount icon SVG {%- endcomment -%}
+  
+  
+  <div class="account-order-detail-wrapper">
+
+<div class="common-pc--hide common-pad--show">
+
+    <div class="pad-mb-content-header">
+      <a href="{{ routes.account_url }}?view=orders" class="return-back-box">
+        {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+    </a >
+      
+        <p class="account-order-detail-status">
+        {% if order.cancelled %}
+          {{ 'customer.order.status.cancelled' | t }}
+        {% elsif order.financial_status == 'paid' and order.fulfillment_status == 'fulfilled' %}
+          {{ 'customer.order.status.successful' | t | default: 'Transaction Successful' }}
+        {% elsif order.financial_status == 'pending' %}
+          {{ 'customer.order.status.pending' | t | default: 'Pending Payment' }}
+        {% elsif order.financial_status == 'authorized' %}
+          {{ 'customer.order.status.authorized' | t | default: 'Payment Authorized' }}
+        {% elsif order.financial_status == 'paid' %}
+          {{ 'customer.order.status.paid' | t | default: 'Paid' }}
+        {% elsif order.financial_status == 'partially_paid' %}
+          {{ 'customer.order.status.partially_paid' | t | default: 'Partially Paid' }}
+        {% elsif order.financial_status == 'refunded' %} 
+          {{ 'customer.order.status.refunded' | t | default: 'Refunded' }}
+        {% elsif order.financial_status == 'partially_refunded' %}
+          {{ 'customer.order.status.partially_refunded' | t | default: 'Partially Refunded' }}
+        {% else %}
+          {{ order.financial_status | capitalize }}
+        {% endif %}
+      </p>
+ 
+    <span></span>
+    </div>
+
+  </div>
+    <div class="account-order-detail-card">
+      {%- comment -%} Order Header {%- endcomment -%}
+      <div class="account-order-detail-header">
+        <div class="account-order-detail-title-group">
+         
+          <div class="account-order-detail-title-wrapper">
+<div class="account-order-detail-title-group-inner"> 
+  <div class="common-small--hide common-pad--hide">
+    <a href="{{ routes.account_url }}?view=orders" class="return-back-box">
+        {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+    </a >
+  </div>
+            <h1 class="account-order-detail-title"> {{ 'customer.order.title' | t: name: order.name }}</h1>
+        {%- comment -%} 订单状态 Order Status {%- endcomment -%}
+     <div class="common-small--hide common-pad--hide">
+        <p class="account-order-detail-status">
+        {% if order.cancelled %}
+          {{ 'customer.order.status.cancelled' | t }}
+        {% elsif order.financial_status == 'paid' and order.fulfillment_status == 'fulfilled' %}
+          {{ 'customer.order.status.successful' | t | default: 'Transaction Successful' }}
+        {% elsif order.financial_status == 'pending' %}
+          {{ 'customer.order.status.pending' | t | default: 'Pending Payment' }}
+        {% elsif order.financial_status == 'authorized' %}
+          {{ 'customer.order.status.authorized' | t | default: 'Payment Authorized' }}
+        {% elsif order.financial_status == 'paid' %}
+          {{ 'customer.order.status.paid' | t | default: 'Paid' }}
+        {% elsif order.financial_status == 'partially_paid' %}
+          {{ 'customer.order.status.partially_paid' | t | default: 'Partially Paid' }}
+        {% elsif order.financial_status == 'refunded' %} 
+          {{ 'customer.order.status.refunded' | t | default: 'Refunded' }}
+        {% elsif order.financial_status == 'partially_refunded' %}
+          {{ 'customer.order.status.partially_refunded' | t | default: 'Partially Refunded' }}
+        {% else %}
+          {{ order.financial_status | capitalize }}
+        {% endif %}
+      </p>
+    </div>
+    </div>
+           
+          </div>
+        </div>
+        
+        <div class="common-small--hide common-pad--hide">
+          <div class="account-order-btn-container">
+            {% assign product_count = order.line_items.size %}
+            {% if product_count == 1 %}
+              {% assign only_item = order.line_items.first %}
+              {% if only_item.product and only_item.product.url %}
+                {% assign variant_id = only_item.variant.id %}
+                <a href="{{ routes.cart_url }}/{{ variant_id }}:1"
+                  class="account-order-btn account-order-btn-primary"
+                  aria-label="Buy again from order {{ order.name }}">
+                  Buy again
+                </a>
+              {% endif %}
+            {% else %}
+                {% assign variant_id_list = '' %}
+                {% for item in order.line_items %}
+                  {% assign variant_id_list = variant_id_list | append: item.variant.id %}
+                  {% unless forloop.last %}
+                    {% assign variant_id_list = variant_id_list | append: ';' %}
+                  {% endunless %}
+                {% endfor %}
+                <div class="new-button account-order-btn account-order-add-to-cart-btn account-order-btn-primary t4s-btn-loading__svg" data-variant-list="{{ variant_id_list }}">
+                    <span class="new-button-text">
+                      {{ 'products.product.add_to_cart' | t }}
+                    </span>
+                    <span class="t4s-loading__spinner" hidden>
+                        <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                          <circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                      </span>
+                  </div>
+                  <div class="hidden hide">
+                    <button data-action-delay type="button" data-action-atc data-variant-id=" " class="t4s-sticky-atc__atc new-button t4s-btn-loading__svg"></button>
+                  </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} Order Content {%- endcomment -%}
+      <div class="account-order-detail-content">
+        {%- comment -%} Divider {%- endcomment -%}
+        <div class="account-order-detail-divider"></div>
+
+        {%- comment -%} Products List {%- endcomment -%}
+        <div class="account-order-detail-products">
+        {%- for line_item in order.line_items -%}
+          <div class="account-order-detail-product-item">
+            <div class="account-order-detail-product-item-inner"> 
+            {%- comment -%} Product Image {%- endcomment -%}
+            <div class="account-order-detail-product-image">
+              {%- if line_item.image -%}
+                <img src="{{ line_item.image | image_url: width: 176 }}"
+                     alt="{{ line_item.title | escape }}"
+                     width="88"
+                     height="88"
+                     loading="lazy">
+              {%- else -%}
+                <div class="account-order-product-placeholder" aria-hidden="true"></div>
+              {%- endif -%}
+            </div>
+
+            {%- comment -%} Product Info {%- endcomment -%}
+            <div class="account-order-detail-product-info">
+              <h3 class="account-order-detail-product-title">
+                {%- if line_item.url != blank -%}
+                  <a href="{{ line_item.url }}" aria-label="{{ line_item.title | escape }}">{{ line_item.title }}</a>
+                {%- else -%}
+                  {{ line_item.title }}
+                {%- endif -%}
+              </h3>
+              <div class="common-pc--hide common-pad--show">
+                 
+                  {% if line_item.sku != blank%}
+                    <div class="account-order-detail-product-meta-row account-order-detail-product-meta-sku">
+                      <span class="account-order-detail-meta-label">SKU:</span>
+                      <span class="account-order-detail-meta-value">{{ line_item.sku }}</span>
+                    </div>
+                  {% elsif line_item.variant != blank and line_item.variant.title != 'Default Title' %}
+                    <div class="account-order-detail-product-meta-row account-order-detail-product-meta-variant">
+                      <span class="account-order-detail-meta-label">Variant:</span>
+                      <span class="account-order-detail-meta-value">{{ line_item.variant.title }}</span>
+                    </div>
+                  {% endif %}
+            
+              </div>
+              {%- comment -%} Product Properties (Variant, Selling Plan, Properties) {%- endcomment -%}
+              {%- assign property_size = line_item.properties | size -%}
+              {%- unless line_item.selling_plan_allocation == nil and property_size == 0 -%}
+                <div class="account-order-detail-product-properties">
+                  {%- unless line_item.product.has_only_default_variant -%}
+                    <span class="account-order-detail-product-variant">{{ line_item.variant.title }}</span>
+                  {%- endunless -%}
+                  {%- unless line_item.selling_plan_allocation == nil -%}
+                    <span class="account-order-detail-product-selling-plan">{{ line_item.selling_plan_allocation.selling_plan.name }}</span>
+                  {%- endunless -%}
+                  {%- if property_size != 0 -%}
+                    {%- for property in line_item.properties -%}
+                      {% assign property_first_char = property.first | slice: 0 %}
+                      {%- if property.last != blank and property_first_char != '_' -%}
+                        <span class="account-order-detail-product-property">
+                          {{ property.first }}:&nbsp;
+                          {%- if property.last contains '/uploads/' -%}
+                            <a href="{{ property.last }}" aria-label="{{ property.last | split: '/' | last }}">{{ property.last | split: '/' | last }}</a>
+                          {%- else -%}
+                            {{ property.last }}
+                          {%- endif -%}
+                        </span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                </div>
+              {%- endunless -%}
+
+              {%- comment -%} Line Level Discounts {%- endcomment -%}
+              {%- if line_item.line_level_discount_allocations != blank -%}
+                <ul class="account-order-detail-product-discounts" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                  {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                    <li>
+                     {%- render 'icon' with 'discount', width: 12, height: 12 -%}
+                      {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- comment -%} Fulfillment Information {%- endcomment -%}
+              {%- if line_item.fulfillment -%}
+                <div class="account-order-detail-product-fulfillment">
+                  {%- assign created_at = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
+                  <span>{{ 'customer.order.fulfilled_at_html' | t: date: created_at }}</span>
+                  {%- if line_item.fulfillment.tracking_url -%}
+                    <a href="{{ line_item.fulfillment.tracking_url }}" aria-label="{{ 'customer.order.track_shipment' | t }}">
+                      {{ 'customer.order.track_shipment' | t }}
+                    </a>
+                  {%- endif -%}
+                  <span>
+                    {{ line_item.fulfillment.tracking_company }}
+                    {%- if line_item.fulfillment.tracking_number -%} #{{ line_item.fulfillment.tracking_number }} {%- endif -%}
+                  </span>
+                </div>
+              {%- endif -%}
+              <div class="common-small--hide common-pad--hide">
+             
+              {%- comment -%} Product Actions {%- endcomment -%}
+              <div class="account-order-detail-product-actions">
+                <button 
+                  data-action-delay 
+                  data-qty="1" 
+                  data-animation-atc='{ "ani":"t4s-ani-shake","time":3000 }' 
+                  type="button" 
+                  data-action-atc 
+                  data-variant-id="{{ line_item.variant.id }}" 
+                  class="account-order-btn account-order-btn-secondary t4s-btn-loading__svg"
+                  {% unless line_item.product.available %} aria-disabled="true" disabled="disabled"{% endunless %}>
+                  <span class="t4s-btn-atc_text">
+                    {% if line_item.product.available == false %}
+                      {{ 'products.product.sold_out' | t }}
+                    {% else %}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {% endif %}
+                  </span>
+                  <span class="t4s-loading__spinner" hidden>
+                    <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                      <circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                    </svg>
+                  </span>
+                </button>
+                
+                {%- assign variant_id = line_item.variant.id -%}
+                <a href="{{ routes.cart_url }}/{{ variant_id }}:1"
+                  class="account-order-btn account-order-btn-secondary"
+                  aria-label="Buy now {{ line_item.title }}">
+                  Buy Now
+                </a>
+              </div>
+            </div>
+            </div>
+            <div class="common-pad--hide common-small--hide">
+            {%- comment -%} Product Meta (SKU, Quantity) {%- endcomment -%}
+            <div class="account-order-detail-product-meta">
+              <div class="common-small--hide common-pad--hide">
+              {% if line_item.sku != blank%}
+                <div class="account-order-detail-product-meta-row account-order-detail-product-meta-sku">
+                  <span class="account-order-detail-meta-label">SKU</span>
+                  <span class="account-order-detail-meta-value">{{ line_item.sku }}</span>
+                </div>
+              {% elsif line_item.variant != blank and line_item.variant.title != 'Default Title' %}
+                <div class="account-order-detail-product-meta-row account-order-detail-product-meta-variant">
+                  <span class="account-order-detail-meta-label">Variant</span>
+                  <span class="account-order-detail-meta-value">{{ line_item.variant.title }}</span>
+                </div>
+              {% endif %}
+            </div>
+              <div class="account-order-detail-product-meta-row">
+              
+                
+                  <span class="account-order-detail-meta-label">x{{ line_item.quantity }}</span>
+              
+               
+              </div>
+            </div>
+          </div>
+            {%- comment -%} Product Price & Order Price {%- endcomment -%}
+            <div class="account-order-detail-product-price">
+              {% comment %} 产品价格展示，仅一件的单价，和实际支付有关的总价应该在下方“订单价格”或“该行商品总价”部分显示 {% endcomment %}
+              {%- if line_item.variant.compare_at_price and line_item.variant.compare_at_price > line_item.price -%}
+                <span class="account-order-detail-price-current">{{ line_item.price | money }}</span>
+                <span class="account-order-detail-price-original">{{ line_item.variant.compare_at_price | money }}</span>
+              {%- else -%}
+                <span class="account-order-detail-price-current">{{ line_item.price | money }}</span>
+              {%- endif -%}
+              {%- if line_item.unit_price_measurement -%}
+                <span class="account-order-detail-unit-price">
+                  {%- capture unit_price_separator -%}
+                    <span aria-hidden="true">/</span><span class="visually-hidden">{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+                  {%- endcapture -%}
+                  {%- capture unit_price_base_unit -%}
+                    {%- if line_item.unit_price_measurement.reference_value != 1 -%}
+                      {{- line_item.unit_price_measurement.reference_value -}}
+                    {%- endif -%}
+                    {{ line_item.unit_price_measurement.reference_unit }}
+                  {%- endcapture -%}
+                  <span data-unit-price>{{ line_item.unit_price | money }}</span>{{- unit_price_separator -}}{{- unit_price_base_unit -}}
+                </span>
+              {%- endif -%}
+         
+              <div class="common-pad--show common-pc--hide">
+                <span class="account-order-detail-meta-label">x{{ line_item.quantity }}</span>
+              </div>
+              <span class="account-order-detail-product-line-total">
+                <span class="account-order-detail-meta-label">
+                  {{ 'customer.order.total' | t }}
+                </span>
+                <span class="account-order-detail-meta-value">
+                  {{ line_item.final_line_price | money }}
+                </span>
+              </span>
+            </div>
+
+           </div>
+           <div class="common-pc--hide common-pad--show">
+             
+            {%- comment -%} Product Actions {%- endcomment -%}
+            <div class="account-order-detail-product-actions">
+              <button 
+                data-action-delay 
+                data-qty="1" 
+                data-animation-atc='{ "ani":"t4s-ani-shake","time":3000 }' 
+                type="button" 
+                data-action-atc 
+                data-variant-id="{{ line_item.variant.id }}" 
+                class="account-order-btn account-order-btn-secondary t4s-btn-loading__svg"
+                {% unless line_item.product.available %} aria-disabled="true" disabled="disabled"{% endunless %}>
+                <span class="t4s-btn-atc_text">
+                  {% if line_item.product.available == false %}
+                    {{ 'products.product.sold_out' | t }}
+                  {% else %}
+                    {{ 'products.product.add_to_cart' | t }}
+                  {% endif %}
+                </span>
+                <span class="t4s-loading__spinner" hidden>
+                  <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                  </svg>
+                </span>
+              </button>
+              
+              {%- assign variant_id = line_item.variant.id -%}
+              <a href="{{ routes.cart_url }}/{{ variant_id }}:1"
+                class="account-order-btn account-order-btn-secondary"
+                aria-label="Buy now {{ line_item.title }}">
+                Buy Now
+              </a>
+            </div>
+          </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} Divider {%- endcomment -%}
+      <div class="account-order-detail-divider"></div>
+
+      {%- comment -%} Order Summary {%- endcomment -%}
+      <div class="account-order-detail-summary">
+        <div class="account-order-detail-summary-row">
+          <span class="account-order-detail-summary-label">{{ 'customer.order.subtotal' | t }}</span>
+          <span class="account-order-detail-summary-value">{{ order.line_items_subtotal_price | money }}</span>
+        </div>
+        
+        {%- comment -%} Cart Level Discounts {%- endcomment -%}
+        {%- if order.cart_level_discount_applications != blank -%}
+          {%- for discount_application in order.cart_level_discount_applications -%}
+            <div class="account-order-detail-summary-row account-order-detail-summary-discount">
+              <span class="account-order-detail-summary-label">
+                {{ 'customer.order.discount' | t }}
+                <span class="account-order-detail-discount-title">
+                 {%- render 'icon' with 'discount', width: 12, height: 12 -%}
+                  {{ discount_application.title }}
+                </span>
+              </span>
+              <span class="account-order-detail-summary-value">-{{ discount_application.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+        
+        {%- comment -%} Shipping Methods {%- endcomment -%}
+        {%- for shipping_method in order.shipping_methods -%}
+          <div class="account-order-detail-summary-row">
+            <span class="account-order-detail-summary-label">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</span>
+            <span class="account-order-detail-summary-value">{{ shipping_method.price | money }}</span>
+          </div>
+        {%- endfor -%}
+        
+        {%- comment -%} Tax Lines {%- endcomment -%}
+        {%- for tax_line in order.tax_lines -%}
+          <div class="account-order-detail-summary-row">
+            <span class="account-order-detail-summary-label">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</span>
+            <span class="account-order-detail-summary-value">{{ tax_line.price | money }}</span>
+          </div>
+        {%- endfor -%}
+        
+        <div class="account-order-detail-summary-row account-order-detail-summary-total">
+          <span class="account-order-detail-summary-label">{{ 'customer.order.total' | t }}</span>
+          <span class="account-order-detail-summary-value">{{ order.total_price | money_with_currency }}</span>
+        </div>
+
+
+      <div class="account-order-detail-summary-row">
+        <span class="account-order-detail-summary-label">{{ 'customer.orders.date' | t }}</span>
+        <span class="account-order-detail-summary-value">
+          {{ order.created_at | date: "%B %e, %Y" }}
+        </span>
+      </div>
+      <div class="account-order-detail-summary-row">
+        <span class="account-order-detail-summary-label">{{ 'customer.order.payment_status' | t }}</span>
+        <span class="account-order-detail-summary-value">
+          {% if order.cancelled %}
+            {{ 'customer.order.status.cancelled' | t }}
+          {% elsif order.financial_status == 'paid' and order.fulfillment_status == 'fulfilled' %}
+            {{ 'customer.order.status.successful' | t | default: 'Transaction Successful' }}
+          {% elsif order.financial_status == 'pending' %}
+            {{ 'customer.order.status.pending' | t | default: 'Pending Payment' }}
+          {% elsif order.financial_status == 'authorized' %}
+            {{ 'customer.order.status.authorized' | t | default: 'Payment Authorized' }}
+          {% elsif order.financial_status == 'paid' %}
+            {{ 'customer.order.status.paid' | t | default: 'Paid' }}
+          {% elsif order.financial_status == 'partially_paid' %}
+            {{ 'customer.order.status.partially_paid' | t | default: 'Partially Paid' }}
+          {% elsif order.financial_status == 'refunded' %} 
+            {{ 'customer.order.status.refunded' | t | default: 'Refunded' }}
+          {% elsif order.financial_status == 'partially_refunded' %}
+            {{ 'customer.order.status.partially_refunded' | t | default: 'Partially Refunded' }}
+          {% else %}
+            {{ order.financial_status | capitalize }}
+          {% endif %}
+        </span>
+      </div>
+      <div class="account-order-detail-summary-row">
+        <span class="account-order-detail-summary-label">{{ 'customer.order.fulfillment_status' | t }}</span>
+        <span class="account-order-detail-summary-value">
+            {% if order.fulfillment_status == 'fulfilled' %}
+              {{ 'customer.order.status.successful' | t | default: 'Completed' }}
+            {% elsif order.fulfillment_status == 'partial' %}
+              {{ 'customer.order.status.partially_fulfilled' | t | default: 'Partially Fulfilled' }}
+            {% else %}
+              {{ order.fulfillment_status | capitalize }}
+            {% endif %}
+        </span>
+      </div>
+
+
+        
+      </div>
+
+      {%- comment -%} Divider {%- endcomment -%}
+      <div class="account-order-detail-divider"></div>
+
+      {%- comment -%} Addresses {%- endcomment -%}
+    
+      </div>
+      <div class="common-pc--hide common-pad--show">
+        <div class="account-order-btn-container">
+          {% assign product_count = order.line_items.size %}
+          {% if product_count == 1 %}
+            {% assign only_item = order.line_items.first %}
+            {% if only_item.product and only_item.product.url %}
+              {% assign variant_id = only_item.variant.id %}
+              <a href="{{ routes.cart_url }}/{{ variant_id }}:1"
+                class="account-order-btn account-order-btn-primary"
+                aria-label="Buy again from order {{ order.name }}">
+                Buy again
+              </a>
+            {% endif %}
+          {% else %}
+              {% assign variant_id_list = '' %}
+              {% for item in order.line_items %}
+                {% assign variant_id_list = variant_id_list | append: item.variant.id %}
+                {% unless forloop.last %}
+                  {% assign variant_id_list = variant_id_list | append: ';' %}
+                {% endunless %}
+              {% endfor %}
+              <div class="new-button account-order-btn account-order-add-to-cart-btn account-order-btn-primary t4s-btn-loading__svg" data-variant-list="{{ variant_id_list }}">
+                  <span class="new-button-text">
+                    {{ 'products.product.add_to_cart' | t }}
+                  </span>
+                  <span class="t4s-loading__spinner" hidden>
+                      <svg width="16" height="16" hidden class="t4s-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="t4s-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                      </svg>
+                    </span>
+                </div>
+                <div class="hidden hide">
+                  <button data-action-delay type="button" data-action-atc data-variant-id=" " class="t4s-sticky-atc__atc new-button t4s-btn-loading__svg"></button>
+                </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div> 
+  <div class="account-order-detail-addresses">
+    {%- comment -%} Billing Address {%- endcomment -%}
+    <div class="account-order-detail-address">
+      <h2 class="account-order-detail-address-title">Billing Address</h2>
+      <div class="common-small--hide common-pad--hide">
+        <p class="account-order-detail-address-status">
+          Payment Status: {{ order.financial_status_label }}
+        </p>
+      </div>
+      {%- if order.billing_address -%}
+        <div class="account-order-detail-address-content">
+          <p class="account-order-detail-address-name">{{ order.billing_address.company | default: order.billing_address.name }}</p>
+          <p class="account-order-detail-address-line">{{ order.billing_address.address1 }}</p>
+          {%- if order.billing_address.address2 != blank -%}
+            <p class="account-order-detail-address-line">{{ order.billing_address.address2 }}</p>
+          {%- endif -%}
+          <p class="account-order-detail-address-line">
+            {{ order.billing_address.city }}{% if order.billing_address.province %}, {{ order.billing_address.province }}{% endif %} {{ order.billing_address.zip }}
+          </p>
+          <p class="account-order-detail-address-country">{{ order.billing_address.country }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Shipping Address {%- endcomment -%}
+    <div class="account-order-detail-address">
+      <h2 class="account-order-detail-address-title">Shipping Address</h2>
+      <div class="common-small--hide common-pad--hide">
+      <p class="account-order-detail-address-status">
+        Fulfillment Status: {% if order.fulfillment_status != blank %}{{ order.fulfillment_status_label }}{% else %}Unfulfilled{% endif %}
+      </p>
+      </div>
+      {%- if order.shipping_address -%}
+        <div class="account-order-detail-address-content">
+          <p class="account-order-detail-address-name">{{ order.shipping_address.company | default: order.shipping_address.name }}</p>
+          <p class="account-order-detail-address-line">{{ order.shipping_address.address1 }}</p>
+          {%- if order.shipping_address.address2 != blank -%}
+            <p class="account-order-detail-address-line">{{ order.shipping_address.address2 }}</p>
+          {%- endif -%}
+          <p class="account-order-detail-address-line">
+            {{ order.shipping_address.city }}{% if order.shipping_address.province %}, {{ order.shipping_address.province }}{% endif %} {{ order.shipping_address.zip }}
+          </p>
+          <p class="account-order-detail-address-country">{{ order.shipping_address.country }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- comment -%} Hidden button for single item add to cart {%- endcomment -%}
+  <div class="hidden hide">
+    <button data-action-delay type="button" data-action-atc data-variant-id=" " class="t4s-sticky-atc__atc new-button t4s-btn-loading__svg" {% unless product.variants[0].available %} aria-disabled="true" disabled="disabled"{% endunless %}></button>
+  </div>
+{%- endif -%}
+

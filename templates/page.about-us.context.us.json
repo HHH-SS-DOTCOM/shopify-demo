@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.about-us.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "patents_of_ecron_amj6JX": {
+      "settings": {
+        "subtitle": "PECRON has obtained 118 intellectual property rights, including 65 inventions and patents, and 15 software copyrights. It has also passed the ISO 9001 quality management system certification. Additionally, it has successively been recognized as a \"National High-Tech Enterprise\" and a \"Shenzhen High-Tech Enterprise.\""
+      },
+      "blocks": {}
+    }
+  }
+}

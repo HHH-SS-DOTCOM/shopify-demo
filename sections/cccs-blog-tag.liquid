@@ -1,0 +1,277 @@
+{%if section.settings.show_section%}
+<div class="section-settings-box section-settings-box-{{section.id}} {{section.settings.css_name}}" >
+  {%style%}
+  .section-settings-box-{{section.id}}{
+    padding-top:{{section.settings.padding_top}}px;
+    padding-bottom:{{section.settings.padding_bottom}}px;
+   }
+
+   .section-settings-box-{{section.id}} .cccsbt-container .title {
+        text-align: center;
+        margin: 1em 0 2em;
+        color: #5c5c5c;
+        font-size: 22px;
+    }
+    .section-settings-box-{{section.id}} .cccsbt-container .text-box {
+        width:990px;
+        margin: 0 auto;
+    }
+
+    .section-settings-box-{{section.id}} .cccsbt-container .text-box .filter-item-list{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      padding-left:0;
+    }
+    .section-settings-box-{{section.id}} .cccsbt-container .text-box .filter-item-list .advanced-filter-cell{
+      width:200px;
+      height: 30px;
+      text-align: left;
+    }
+   @media (max-width: 768px){
+    .section-settings-box-{{section.id}}{
+        padding-top:{{section.settings.padding_top | divided_by:2}}px;
+      padding-bottom:{{section.settings.padding_bottom |divided_by:2}}px;
+       
+      } 
+      .section-settings-box-{{section.id}} .cccsbt-container .text-box {
+        width:100%;
+    }
+    .section-settings-box-{{section.id}} .cccsbt-container .text-box .filter-item-list .advanced-filter-cell{
+      width:49%;
+
+    }
+  }
+  @media (max-width: 589px){
+    .section-settings-box-{{section.id}}{
+        padding-top:{{section.settings.padding_top_mb }}px;
+      padding-bottom:{{section.settings.padding_bottom_mb}}px;
+       
+      } 
+  }
+  {% endstyle %}
+<div class="{% unless section.settings.full_width %}Container{% endunless %}">
+  
+  <div class="cccsbt-container common-wrapper">
+    <div class="text-box">
+    <h2 class="title">
+      {{section.settings.title}}
+    </h2>
+    <div class="content">
+   {%assign blog=blogs['Carvers']%}
+    {%- capture itemtag -%}{{ tag | append:"_" }}{%- endcapture -%}
+{%- capture link_id -%}{{ index | prepend:"filter-" }}{%- endcapture -%}
+{% assign list_current_tag = blog.all_tags %}
+{% assign this_blog_handle=blog.handle|prepend:"blogs/" %}  
+
+
+
+
+{% for filter_current_tag in list_current_tag %}
+{% assign check1 = false %}
+{%if filter_current_tag contains itemtag %}
+{% assign check1 = true %}
+
+
+
+
+{% break %}
+{% endif %}
+{% endfor %}
+{%assign has_tag_status=false%}
+{%if list_current_tag!=blank%}
+{%assign has_tag_status=false%}
+{%endif%}
+
+ {%- assign groups = '' -%}
+{% for filter_current_tag in list_current_tag %}
+
+ {% if filter_current_tag contains 'area_' %}
+   {%- assign tag_parts = filter_current_tag | split: '_' -%}
+{%- assign tag_parts_first = tag_parts.first -%}
+{%- assign groups = groups | append: tag_parts_first| append: ',' -%}
+{%endif%}
+{% endfor %}
+
+
+  {%- assign groups = groups | split: ',' | compact | uniq -%}
+{% if check1 == true %}
+
+{%for group in groups%}
+{%assign group_downcase=group|downcase%}
+{%if  group_downcase=='tags' or  group_downcase=="product"%}{%continue%}{%endif%}
+ {% assign tagNum = 0 %}
+<div class="filter-type ">
+ 
+ 
+
+  <ul class="filter-item-list  blog-filter-list"  >                        
+    {% for filter_current_tag in list_current_tag %}
+
+    {% assign custom_current_tag = filter_current_tag  %}
+      {% assign custom_current_tag_prev = filter_current_tag | split:"_"|first %}
+     {% assign custom_current_tag_append = filter_current_tag | split:"_"|last %}
+    {% assign fcheck = false %}
+    {% assign cur_tag = current_tags %}
+    {% assign tagCount1 = 0 %}
+   
+    {% for ct in cur_tag %}
+    {% if ct == custom_current_tag %}
+    {% assign fcheck = true %}
+    {% endif %}
+    {% endfor %}
+    
+   
+    
+    {%if custom_current_tag contains itemtag %}
+    {% for article in blogs[blog.handle].articles %}
+    {% for articleTag in article.tags %}
+     
+
+    {% if articleTag == filter_current_tag %}
+    {% assign tagCount1 = tagCount1 | plus: 1 %}
+    {% endif %}
+    {% endfor %}
+    {% endfor %}
+    
+    <div class="advanced-filter-cell">
+ 
+ {%if custom_current_tag_prev ==group%}
+     {% assign tagNum =tagNum| plus: 1 %}
+    {% if fcheck %}
+    <li class="advanced-filter active-filter" data-group="{{ itemtag}}" data-handle="{{ custom_current_tag_append | handleize }}">
+   <a href="/blogs/{{ blog.handle }}" >
+        {{ custom_current_tag_append |append:"</span> &nbsp;("  |append:tagCount1|append:")"}}
+      </a></li>
+    {% else %} 
+    <li class="advanced-filter" data-group="{{ itemtag}}" data-handle="{{ custom_current_tag_append | handleize }}">
+      
+      <a href="/blogs/{{ blog.handle }}/tagged/{{ filter_current_tag | handleize }}">
+        {{ custom_current_tag_append |append:"</span> &nbsp;("  |append:tagCount1 |append:")"}}
+      </a>
+      
+      
+      </li>
+    {% endif %}
+    {% endif %}
+    </div>
+    {% endif %}
+    {% endfor %} 
+    
+  </ul>
+<!--     </div> -->
+</div>
+{%endfor%}
+{% endif %}
+
+<!-- end of tag setting-->
+      
+    </div>
+    </div>
+ </div>  
+ </div> 
+ 
+  
+</div>
+{%endif%}
+  
+{% schema %}
+  {
+    "name": "Cccs blog tag",
+    "settings": [
+{
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default":true
+  },
+  {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    
+    {
+      "type": "text",
+      "id": "css_name",
+      "label": "Css name"
+  },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 50,
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 50,
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "label": "Padding top(Mb)",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "label": "Padding bottom(Mb)",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+ {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+{
+      "type": "html",
+      "id": "content",
+      "label": "Content"
+    }],
+"blocks": [
+      {
+        "type": "text_block",
+        "name": "Column",
+        "settings": [
+        {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+        ]
+      }
+    ],
+"presets": [
+      {
+        "name": "Cccs blog tag",
+        "category": "Text"
+      }
+    ]
+  }
+ 
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

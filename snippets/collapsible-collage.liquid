@@ -1,0 +1,26 @@
+ 
+    {%- liquid
+      assign collage_content = bk_stts.content
+      assign specs_title = bk_stts.title | strip | upcase
+      if specs_title == 'TECHNICAL SPECIFICATIONS' and collage_content contains '<p><strong>Battery Type'
+        assign collage_content = '<table class="product-specs-table"><tbody><tr><th>Battery Type</th><td>60V 40Ah Lithium-ion Battery</td></tr><tr><th>Total Capacity</th><td>2400Wh<br>Up to 2,500 charge cycles<br>Removable quick-release battery system</td></tr><tr><th>Motor</th><td>Dual hub motors</td></tr><tr><th>Rated Power</th><td>2 × 5000W</td></tr><tr><th>Charger</th><td>67.2V 5A Fast Charger</td></tr><tr><th>Charging Time</th><td>7–8 hours (full charge)</td></tr><tr><th>Brakes</th><td>Front & Rear Hydraulic Disc Brakes<br>Four-piston KETE hydraulic calipers<br>3mm thick brake rotors<br>Visible brake fluid reservoir</td></tr><tr><th>Tires</th><td>13-inch All-Terrain Vacuum Tires</td></tr><tr><th>Temp. Range</th><td>-4°F to 212°F (-20°C to 100°C)</td></tr><tr><th>Shocks</th><td>Full hydraulic suspension system (front & rear)</td></tr></tbody></table><a class="product-specs-table__link" href="#product-specs">Detailed Specs &gt;</a>'
+      endif
+    -%}
+
+    {% if collage_content != blank %}
+    <div class="collage-item{% if bk_stts.open %} open{% endif %}" data-collage-item>
+        
+        <div class="collage-header" data-collage-toggle>
+          <h2>{{ bk_stts.title }}</h2>
+          <div class="icon-box">
+             {%- render 'icon' with 'btnArrow', width: 12, height: 12, stroke_width: 1 -%}
+          </div>
+        </div>   
+        <div class="collage-content"{% if bk_stts.open %} style="display:block;"{% endif %}>
+         {{ collage_content }}  
+        </div> 
+      </div>
+    {% endif %}
+
+ 
+ 

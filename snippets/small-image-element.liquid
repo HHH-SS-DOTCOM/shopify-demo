@@ -1,0 +1,50 @@
+ 
+{%if aspect_ratio%}
+  {%assign aspect_ratio_set=aspect_ratio%} 
+  
+  {%else%}
+  {%assign aspect_ratio_set= 1 | divided_by:pc_img.aspect_ratio | times: 100%}
+  {% if m_img != blank %}
+  {%assign aspect_ratio_set_mb= 1 | divided_by:m_img.aspect_ratio | times: 100%}
+  {% endif %}
+  {%endif%}
+  {%assign img_name=pc_img | img_url: 'master' %}
+  {%assign img_handle=img_name|handle%}
+  <div  class="feature-row__image-wrapper feature-row__image-wrapper-{{ img_handle }} {{class}}"> 
+    {% style %}
+    
+    .feature-row__image-wrapper-{{ img_handle }} {
+      --aspect-ratio: {{ aspect_ratio_set }}%;
+    }
+    {% if m_img != blank %}
+    @media (max-width: 589px) { 
+      .feature-row__image-wrapper-{{ img_handle }} {
+        --aspect-ratio: {{ aspect_ratio_set_mb }}%;
+      }
+    }
+    {% endif %}
+    .feature-row__image-wrapper div[data-image-loading-animation]{
+      padding-top:var(--aspect-ratio);
+    }
+  {%endstyle%}
+      <div  data-image-loading-animation>
+        <div class="feature-row__image">
+     <picture>
+              {% if m_img != blank %}
+              <source
+                srcset="{{ m_img | img_url: '750x' }}"
+                media="(max-width: 589px)"
+              >
+              <source
+                srcset="{{ m_img | img_url: '999x' }}"
+                media="(max-width: 999px)"
+              >
+              {% endif %}
+            
+              <img
+           
+                 src="{{ pc_img | img_url: '1000x' }}" alt="{{ alt }}" loading="lazy" width="auto" height="100%">
+            </picture>
+  </div>
+  </div>
+  </div>

@@ -1,0 +1,19 @@
+<div class="tabbar-item tabbar-item-{{section.settings.title|handle}}" data-target="{{section.settings.title|handle}}"></div>
+{% schema %}
+    {
+      "name": "Page tabbar item" ,
+      "class":"tabbar-item-container",
+      "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title" 
+      }
+      ],
+      "presets": [
+        {
+          "name": "Page tabbar item" 
+        }
+      ]
+    }
+  {% endschema %}

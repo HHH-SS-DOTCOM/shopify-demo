@@ -1,0 +1,977 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "18952756-58af-4afa-a0cc-b1b54300fb8b": {
+          "type": "1",
+          "settings": {
+            "heading": "",
+            "fontf": "inherit",
+            "text_cl": "#ffffff",
+            "text_fs": 20,
+            "text_lh": 20,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 15,
+            "hidden_mobile": false,
+            "text_fs_mb": 20,
+            "text_lh_mb": 20,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 10
+          }
+        },
+        "cc993342-0dd0-41d6-a6c4-a5f3c87e6f96": {
+          "type": "3",
+          "settings": {
+            "breadcrumb_color": "#f2f2f2",
+            "brc_mgb": 5
+          }
+        }
+      },
+      "block_order": [
+        "18952756-58af-4afa-a0cc-b1b54300fb8b",
+        "cc993342-0dd0-41d6-a6c4-a5f3c87e6f96"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": false,
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#000000",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "disabled": true,
+      "settings": {
+        "enable_drawer": true,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "common_media_AXYMTM": {
+      "type": "common-media",
+      "blocks": {
+        "image_hWkaRT": {
+          "type": "image",
+          "settings": {
+            "block_css": "about-us-banner",
+            "full_width": true,
+            "bg_color": "",
+            "padding_top": "0;0;0",
+            "padding_bottom": "48;24;24",
+            "text_color": "#000000",
+            "slide_height": "adapt_image",
+            "media_page": false,
+            "media_page_mb": false,
+            "text_where": "into",
+            "text_align": "center",
+            "text_align_mb": "center",
+            "text_alignment": "vertical-top horizontal-center",
+            "text_alignment_mb": "mb-vertical-top mb-horizontal-left",
+            "text_width": "",
+            "text_width_mb": 100,
+            "text_position_mb": false,
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/PC.jpg",
+            "image_pad": "shopify:\/\/shop_images\/Pad.jpg",
+            "image_mb": "shopify:\/\/shop_images\/H5.jpg",
+            "video_url": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "36;30;24",
+            "topsubtitle_color": "#000000",
+            "title": "Power It Possible",
+            "title_size": "72;40;32",
+            "title_color": "#ffffff",
+            "subtitle": "Outdoor Emergency Portable Power\nSolutions Expert",
+            "subtitle_size": "22;24;14",
+            "subtitle_color": "#ffffff",
+            "btn_label": "",
+            "link": "",
+            "transparent_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "image_hWkaRT"
+      ],
+      "name": "Common media",
+      "settings": {
+        "show_section": true,
+        "section_css": ""
+      }
+    },
+    "about_us_video_7trbrG": {
+      "type": "about-us-video",
+      "name": "About us video",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "48;24;24",
+        "padding_bottom": "50;48;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "94",
+        "title": "About <font style=\"color:var(--color-active)\">Pecron<\/font>",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "PECRON was founded in 2012 with the Belief of “Renewable Is The Future” and the Vision of “Building Up A World That Runs On Green Energy”. We captured market opportunities with a series of marketable outdoor power stations, and started to build our brand image and focused on developing high-quality, efficient and environmental friendly solutions for customers to access power wherever they go.",
+        "subtitle_size": "16;22;16",
+        "subtitle_color": "#595959",
+        "use_cover": true,
+        "image": "shopify:\/\/shop_images\/Rectangle_169.png",
+        "image_pad": "shopify:\/\/shop_images\/Rectangle_15_de133806-d11f-4bc8-91e3-fc407ddd208f.png",
+        "image_mb": "shopify:\/\/shop_images\/Rectangle_15_f1e2edbe-8ac0-4192-88aa-6334e7cdb333.png",
+        "media_type": "youtube_video",
+        "youtube": "https:\/\/www.youtube.com\/watch?v=gv8AQJjJiXM"
+      }
+    },
+    "about_us_timeline_iUYK9f": {
+      "type": "about-us-timeline",
+      "blocks": {
+        "block_xbYQiT": {
+          "type": "block",
+          "settings": {
+            "year": "2012",
+            "content": "Miyang Technology founded.",
+            "content_mb": "Miyang Technology founded."
+          }
+        },
+        "block_aEzb9j": {
+          "type": "block",
+          "settings": {
+            "year": "2014",
+            "content": "Launched first portable AC\/DC power station, P1000-II.",
+            "content_mb": "Launched first portable AC\/DC power station, P1000-II."
+          }
+        },
+        "block_VHwdTW": {
+          "type": "block",
+          "settings": {
+            "year": "2015",
+            "content": "Registered the Pecron brand.",
+            "content_mb": "Registered the Pecron brand."
+          }
+        },
+        "block_FLwyMU": {
+          "type": "block",
+          "settings": {
+            "year": "2017",
+            "content": "Became designated supplier for ZTE’s 5G project.",
+            "content_mb": "Became designated supplier for ZTE’s 5G project."
+          }
+        },
+        "block_cxPhrC": {
+          "type": "block",
+          "settings": {
+            "year": "2018",
+            "content": "Received “National High-Tech Enterprise” and “Shenzhen High-Tech Enterprise” certificates.\nEstablished Huizhou branch factory.",
+            "content_mb": "Received “National High-Tech Enterprise” and “Shenzhen High-Tech Enterprise” certificates.\nEstablished Huizhou branch factory."
+          }
+        },
+        "block_CJmrjA": {
+          "type": "block",
+          "settings": {
+            "year": "2019",
+            "content": "Launched omni-channel online marketing.\nIntroduced Chinese brand Baikelong.",
+            "content_mb": "Launched omni-channel online marketing.\nIntroduced Chinese brand Baikelong."
+          }
+        },
+        "block_GanQTM": {
+          "type": "block",
+          "settings": {
+            "year": "2020",
+            "content": "Achieved ISO9001 certification.\nExpanded product portfolio and launched new models.\nStarted overseas e-commerce retail and debuted on Indiegogo.",
+            "content_mb": "Achieved ISO9001 certification.\nExpanded product portfolio and launched new models.\nStarted overseas e-commerce retail and debuted on Indiegogo."
+          }
+        },
+        "block_WhiWh9": {
+          "type": "block",
+          "settings": {
+            "year": "2021",
+            "content": "Ranked among Double 11 best-sellers.\nReleased flagship E3000 series.\nRelocated Shenzhen headquarters.",
+            "content_mb": "Ranked among Double 11 best-sellers.\nReleased flagship E3000 series.\nRelocated Shenzhen headquarters."
+          }
+        },
+        "block_UeLagX": {
+          "type": "block",
+          "settings": {
+            "year": "2022",
+            "content": "Introduced U-BalanceSelf fast-charging technology.\nRanked Top 10 on Gedian list.\nCNET, Forbes, Electrek, Techraday and more authoritative media outlets have reported on PECRON's Power Station.",
+            "content_mb": "Introduced U-BalanceSelf fast-charging technology.\nRanked Top 10 on Gedian list.\nCNET, Forbes, Electrek, Techraday and more authoritative media outlets have reported on PECRON's Power Station."
+          }
+        },
+        "block_KAkXdB": {
+          "type": "block",
+          "settings": {
+            "year": "2023",
+            "content": "Broadened product line and global presence.\nAdded overseas warehouses in Germany, Canada, and Japan.",
+            "content_mb": "Broadened product line and global presence.\nAdded overseas warehouses in Germany, Canada, and Japan."
+          }
+        },
+        "block_GBzBMd": {
+          "type": "block",
+          "settings": {
+            "year": "2024",
+            "content": "Moved to 10,000㎡ factory with 100,000+ unit capacity.\nOpened Japan branch and independent R&D center.\nAwarded “Famous Brand of Guangdong.”",
+            "content_mb": "Moved to 10,000㎡ factory with 100,000+ unit capacity.\nOpened Japan branch and independent R&D center.\nAwarded “Famous Brand of Guangdong.”"
+          }
+        },
+        "block_BTHVnQ": {
+          "type": "block",
+          "settings": {
+            "year": "2025",
+            "content": "Launched cost-effective F-Series.\nEstablished Europe branch.\nRecognized as “Specialized & Innovative Enterprise.”\nExpanded into H-Series home storage and DC UPS.\nScaled up R&D and sales teams.",
+            "content_mb": "Launched cost-effective F-Series.\nEstablished Europe branch.\nRecognized as “Specialized & Innovative Enterprise.”\nExpanded into H-Series home storage and DC UPS.\nScaled up R&D and sales teams."
+          }
+        }
+      },
+      "block_order": [
+        "block_xbYQiT",
+        "block_aEzb9j",
+        "block_VHwdTW",
+        "block_FLwyMU",
+        "block_cxPhrC",
+        "block_CJmrjA",
+        "block_GanQTM",
+        "block_WhiWh9",
+        "block_UeLagX",
+        "block_KAkXdB",
+        "block_GBzBMd",
+        "block_BTHVnQ"
+      ],
+      "name": "About us timeline",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "96;48;20",
+        "padding_bottom": "64;48;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "Milestone",
+        "title_size": "48;32;24",
+        "title_color": "#ffffff",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "bg_image": "shopify:\/\/shop_images\/Group_4.png",
+        "bg_image_pad": "shopify:\/\/shop_images\/Rectangle_16.png",
+        "bg_image_mb": "shopify:\/\/shop_images\/Rectangle_16_ca2e25e2-1ab7-42d8-94fc-828514cac1ae.png"
+      }
+    },
+    "image_text_row_swiper_FJp6yy": {
+      "type": "image-text-row-swiper",
+      "blocks": {
+        "block_bA4qHm": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1_576d75b9-c148-43a8-b337-4894444d396b.jpg",
+            "image_pad": "shopify:\/\/shop_images\/1_cdf4257e-b72c-469f-a83a-82ebb7de335c.jpg",
+            "image_mb": "shopify:\/\/shop_images\/1_dc13413b-8cc3-4cd0-b7ec-bb06410f41be.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_4TACVN": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2_2b9edfe9-0506-4d98-acca-e0b5b1632d9f.jpg",
+            "image_pad": "shopify:\/\/shop_images\/2_39674e96-067c-44cc-815d-3260f7065528.jpg",
+            "image_mb": "shopify:\/\/shop_images\/2_bee368bf-f094-4a62-a26f-66f76fa98010.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_DefRLN": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/3_cdad3b78-65fe-425b-a653-71892a28b0bf.jpg",
+            "image_pad": "shopify:\/\/shop_images\/3_daf62cf7-2713-4e57-ac53-075f361f83b1.jpg",
+            "image_mb": "shopify:\/\/shop_images\/3_d1fe3819-d75f-4781-8947-c5b58cf9b01c.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_BDMCtK": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4_75cb6966-9476-4694-bf08-c315c2259629.jpg",
+            "image_pad": "shopify:\/\/shop_images\/4_683c8a0a-789f-4cd8-b5f5-4fdec5de7b2a.jpg",
+            "image_mb": "shopify:\/\/shop_images\/4_cd3c9866-514e-4eec-9acd-e1d555316b8f.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_nVmPTH": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/5_619e181a-0a65-431d-9f3b-a1672963dcea.jpg",
+            "image_pad": "shopify:\/\/shop_images\/5_6d252379-b605-437e-809f-7319fc75ce94.jpg",
+            "image_mb": "shopify:\/\/shop_images\/5_41fdcb37-d5e1-4557-83c1-adf5b79a554f.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_UczwLK": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/6_4f36abde-fd86-4f6e-a330-bda5ad4fa893.jpg",
+            "image_pad": "shopify:\/\/shop_images\/6_f753ce43-6873-48a5-a460-f335e9a65b0c.jpg",
+            "image_mb": "shopify:\/\/shop_images\/6_6c5b1cfb-e621-4501-8210-a4bece4263c8.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_AWGABa": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/7_ad8f7800-826e-4d5b-a30e-e64f27b2890a.jpg",
+            "image_pad": "shopify:\/\/shop_images\/8_27d8d057-57e1-4261-a45e-acd7bef1977f.jpg",
+            "image_mb": "shopify:\/\/shop_images\/7_331e90ba-0ba3-423c-89b6-ee4bb6a8ff18.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_wfMe3j": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/8_4ca0bca3-6d9e-4f86-86c6-91609144725e.jpg",
+            "image_pad": "shopify:\/\/shop_images\/7_fb9fd323-d279-43a4-9df3-61a2bd10ff64.jpg",
+            "image_mb": "shopify:\/\/shop_images\/8_145df22f-b0dc-4a33-a380-6c21ff34b330.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_7TYDiK": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/9_31f2ee80-7055-457c-9ec1-76d446f70b13.jpg",
+            "image_pad": "shopify:\/\/shop_images\/9_aabc8d66-355a-40aa-800e-632f51b02d3d.jpg",
+            "image_mb": "shopify:\/\/shop_images\/9_128b9383-9faa-4fb5-8428-86565ca6beea.jpg",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>With local stock available, PECRON ensures fast delivery, reducing wait times and meeting customer demands efficiently.<\/p>",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_bA4qHm",
+        "block_4TACVN",
+        "block_DefRLN",
+        "block_BDMCtK",
+        "block_nVmPTH",
+        "block_UczwLK",
+        "block_AWGABa",
+        "block_wfMe3j",
+        "block_7TYDiK"
+      ],
+      "name": "Image text row swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "100;40;48",
+        "padding_bottom": "50;40;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "<font style=\"color:var(--color-active)\">Pecron<\/font> Technical Workshop",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "pre_show": 4,
+        "pre_show_mb": 1,
+        "gap": 10,
+        "gap_mb": 10,
+        "title_bold": false
+      }
+    },
+    "image_text_row_swiper_87CT4C": {
+      "type": "image-text-row-swiper",
+      "blocks": {
+        "block_MqwznR": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectan444gle_15.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectang_le_343_b9b263b1-76a6-44b8-b9c8-a937134e1a26.png",
+            "image_mb": "shopify:\/\/shop_images\/Recta_ngle_342.png",
+            "title": "Portable Power Station",
+            "subtitle": "<p>PECRON's Residential ESS works with solar panels, enabling you to produce, store, save and efficiently handle your solar power. As a dependable renewable energy storage option, it lessens reliance on the grid and fossil fuels, providing long-term cost savings and aiding a greener future.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_qFNCjX": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectanffvvgle_14.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectang_le_343_b9b263b1-76a6-44b8-b9c8-a937134e1a26.png",
+            "image_mb": "shopify:\/\/shop_images\/Recta_ngle_342.png",
+            "title": "Home Energy",
+            "subtitle": "<p>PECRON's Residential ESS works with solar panels, enabling you to produce, store, save and efficiently handle your solar power. As a dependable renewable energy storage option, it lessens reliance on the grid and fossil fuels, providing long-term cost savings and aiding a greener future.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_gwqJEy": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectanffffgle_14.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectang_le_343_b9b263b1-76a6-44b8-b9c8-a937134e1a26.png",
+            "image_mb": "shopify:\/\/shop_images\/Recta_ngle_342.png",
+            "title": "Commercial & Industrial Power",
+            "subtitle": "<p>PECRON's Residential ESS works with solar panels, enabling you to produce, store, save and efficiently handle your solar power. As a dependable renewable energy storage option, it lessens reliance on the grid and fossil fuels, providing long-term cost savings and aiding a greener future.<\/p>",
+            "btn_link": ""
+          }
+        },
+        "block_TM8KRh": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectanffffgle_14.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectang_le_343_b9b263b1-76a6-44b8-b9c8-a937134e1a26.png",
+            "image_mb": "shopify:\/\/shop_images\/Recta_ngle_342.png",
+            "title": "Free Automatic Warranty",
+            "subtitle": "<p>PECRON's Residential ESS works with solar panels, enabling you to produce, store, save and efficiently handle your solar power. As a dependable renewable energy storage option, it lessens reliance on the grid and fossil fuels, providing long-term cost savings and aiding a greener future.<\/p>",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_MqwznR",
+        "block_qFNCjX",
+        "block_gwqJEy",
+        "block_TM8KRh"
+      ],
+      "name": "Image text row swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "96;40;24",
+        "padding_bottom": "48;40;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "Renewable Storage for a Sustainable Future",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "PECRON- A renowned supplier of portable power stations and energy storage solutions, offers rechargeable portable power supplies, home battery storage systems, industrial and commercial energy storage systems, and other products.",
+        "subtitle_size": "16;16;16",
+        "subtitle_color": "#595959",
+        "pre_show": 4,
+        "pre_show_mb": 1,
+        "gap": 10,
+        "gap_mb": 10,
+        "title_bold": false
+      }
+    },
+    "culture_of_ecron_CU9y9U": {
+      "type": "culture-of-ecron",
+      "blocks": {
+        "block_xQiYn6": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Our_Mission.jpg",
+            "image_pad": "shopify:\/\/shop_images\/Our_Mission_bc1ba5ab-e356-4afc-8864-e09814822256.jpg",
+            "image_mb": "shopify:\/\/shop_images\/Our_Mission_bc1ba5ab-e356-4afc-8864-e09814822256.jpg",
+            "logo": "<svg width=\"48\" height=\"48\" viewbox=\"0 0 48 48\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M24 6C14.0589 6 6 14.0589 6 24C6 33.9411 14.0589 42 24 42C33.9411 42 42 33.9411 42 24\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M24 15C19.0294 15 15 19.0294 15 24C15 28.9706 19.0294 33 24 33C28.9706 33 33 28.9706 33 24\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M24 24.0001L30.3 17.6943\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M30.2969 11.4264V17.7H36.622L41.997 12.3002H35.7002V6L30.2969 11.4264Z\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<\/svg>",
+            "title": "Our Mission",
+            "subtitle": "<p>Provide clean and independent energy for all people.<\/p>"
+          }
+        },
+        "block_kBG4TD": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Our_Vision.jpg",
+            "image_pad": "shopify:\/\/shop_images\/Our_Vision_94632746-328a-41ef-b89f-bb92cb104bd5.jpg",
+            "image_mb": "shopify:\/\/shop_images\/Our_Vision_94632746-328a-41ef-b89f-bb92cb104bd5.jpg",
+            "logo": "<svg width=\"48\" height=\"48\" viewbox=\"0 0 48 48\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M7 43H39L23 17L7 43Z\" stroke=\"white\" stroke-width=\"3\"><\/path>\n<path d=\"M18.0781 25L23.0012 28L27.9243 25\" stroke=\"white\" stroke-width=\"3\"><\/path>\n<path d=\"M23 17V12V4\" stroke=\"white\" stroke-width=\"3\"><\/path>\n<path d=\"M35 4H23V12H35L32 8L35 4Z\" stroke=\"white\" stroke-width=\"3\"><\/path>\n<\/svg>",
+            "title": "Our Vision",
+            "subtitle": "<p>To be a great company with sustainable energy solutions.<\/p>"
+          }
+        },
+        "block_PJGxPj": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Our_Value.jpg",
+            "image_pad": "shopify:\/\/shop_images\/Our_Value_9771fbfa-7c28-42ef-927c-02b632b9ce5f.jpg",
+            "image_mb": "shopify:\/\/shop_images\/Our_Value_9771fbfa-7c28-42ef-927c-02b632b9ce5f.jpg",
+            "logo": "<svg width=\"48\" height=\"48\" viewbox=\"0 0 48 48\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M12 8H36L44 18L24 42L4 18L12 8Z\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M4 18H44\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M24 42L16 18\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M24 42L32 18\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<path d=\"M8 13L4 18L24 42L44 18L40 13\" stroke=\"#000\" stroke-width=\"3\"><\/path>\n<\/svg>",
+            "title": "Our Value",
+            "subtitle": "<p>Create a better world with love and innovation.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_xQiYn6",
+        "block_kBG4TD",
+        "block_PJGxPj"
+      ],
+      "name": "Culture of ecron",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "48;40;24",
+        "padding_bottom": "96;40;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "64",
+        "title": "Culture of <font style=\"color:var(--color-active)\">Pecron<\/font>",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "pre_show": 4,
+        "pre_show_mb": 1,
+        "gap": 10,
+        "gap_mb": 10,
+        "title_bold": false
+      }
+    },
+    "patents_of_ecron_amj6JX": {
+      "type": "patents-of-ecron",
+      "blocks": {
+        "block_te8hKV": {
+          "type": "block",
+          "settings": {
+            "title": "<span data-target=\"118\">0<\/span>",
+            "subtitle": "<p>Patent for invention<\/p>"
+          }
+        },
+        "block_TePPct": {
+          "type": "block",
+          "settings": {
+            "title": "<span data-target=\"65\">0<\/span>",
+            "subtitle": "<p>Software copyright<\/p>"
+          }
+        },
+        "block_tAqGiK": {
+          "type": "block",
+          "settings": {
+            "title": "<span data-target=\"15\">0<\/span>",
+            "subtitle": "<p>Intellectual property<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_te8hKV",
+        "block_TePPct",
+        "block_tAqGiK"
+      ],
+      "name": "Patents of ecron",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#f8f8f8",
+        "padding_top": "50;65;48",
+        "padding_bottom": "96;65;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "110",
+        "title": "Inventions and Patents",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "PECRON has obtained 118 intellectual property rights, including 65 inventions and patents, and 15 software copyrights. It has also passed the ISO 9001 quality management system certification. Additionally, it has successively been recognized as a \"National High-Tech Enterprise\" and a \"Shenzhen High-Tech Enterprise.\"",
+        "subtitle_size": "16;22;16",
+        "subtitle_color": "#595959",
+        "pre_show": 4,
+        "pre_show_mb": 1,
+        "gap": 10,
+        "gap_mb": 10,
+        "title_bold": false
+      }
+    },
+    "image_swiper_gbntnJ": {
+      "type": "image-swiper",
+      "blocks": {
+        "item_ytMhjR": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024105442_613_26.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        },
+        "item_bEfRE8": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024105521_614_26.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        },
+        "item_U7XyKr": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024110644_619_26.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        },
+        "item_9nMVHh": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024110645_620_26.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        },
+        "item_hJmxjz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024110645_621_26.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        },
+        "item_6cVLHy": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024115212_616_757.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        },
+        "item_9kbrgm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/20251024115213_617_757.jpg",
+            "title": "",
+            "subtitle": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_ytMhjR",
+        "item_bEfRE8",
+        "item_U7XyKr",
+        "item_9nMVHh",
+        "item_hJmxjz",
+        "item_6cVLHy",
+        "item_9kbrgm"
+      ],
+      "name": "Image swiper",
+      "settings": {
+        "full_width": true,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "96;65;48",
+        "padding_bottom": "96;34;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "23",
+        "title": "Exhibition Display",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "btn_label": "Learn More",
+        "btn_link": ""
+      }
+    },
+    "compare_product_YchP6h": {
+      "type": "compare-product",
+      "blocks": {
+        "block_dEcFB6": {
+          "type": "block",
+          "settings": {
+            "title": "Portable Power Station",
+            "content": "",
+            "label": "Capacity||\nAC Output||\nAC Input||\nSolar Input||\nDC Output||\nBattery Type||\nMobile APP||\nDimensions||\nWeight",
+            "product_1": "pecron-e3600lfp-portable-power-station-3600w-3072wh",
+            "value_1": "3072Wh||\n3600W 100V~120V \/\n2pcs +240V box up to 240W 7200W||\n3200W Max||\n2400W Max||\nDC 30A Max||\nLiFePo4 3,500+ Cycles||\nAPP（Wifi  + Bluetooth ）||\nL17.5*W12.1*H13.8 in||\n79 lbs(36Kg);",
+            "product_2": "pecron-f3000lfp-portable-power-station-3600w-3072wh",
+            "value_2": "3072Wh||\n3600W 100V~120V \/4500W for 5S|| \n1800W Max||\n1600W Max||\nDC 10A Max||\nLiFePo4 3,500+ Cycles||\nAPP（Wifi  + Bluetooth ）||\nL19.3*W11.6*H11.1 in||\nAround 28.7kg \/ 63.3lb",
+            "product_3": "pecron-e1000lfp-portable-power-station-2000w-1024wh",
+            "value_3": "1024Wh||\n1800W 100V~120V||\n1000W Max||\n600W Max||\nDC 20A Max||\nLiFePo4 3,500+ Cycles||\nAPP（Wifi  + Bluetooth ）||\nL14.9*W9.4*H10 in||\n29lbs(13.5Kg)",
+            "product_4": "",
+            "value_4": "",
+            "product_5": "",
+            "value_5": "",
+            "product_6": "",
+            "value_6": "",
+            "product_7": "",
+            "value_7": "",
+            "product_8": "",
+            "value_8": ""
+          }
+        },
+        "block_PJCYiH": {
+          "type": "block",
+          "settings": {
+            "title": "Home Battery Backup",
+            "content": "",
+            "label": "Capacity||\nDC Output||\nSolar Input||\nBattery Type||\nUse For||\nDimensions||\nWeight",
+            "product_1": "pecron-ep3000-expansion-battery-3072wh",
+            "value_1": "3072Wh||\nXT60:  12V 30A;PD 100W; USB-18W||\n400W Max||\nLiFePo4 3,500+ Cycles||\nE1500LFP\/ E3600LFP\/ E1000LFP\/ E2400LFP\/ F3000LFP||\nL17.3xW12.2xH7.8in||\n57lbs(26Kg)",
+            "product_2": "pecron-expandable-battery-pack-eb3000-3072wh",
+            "value_2": "3072Wh||\nXT60:  12V 30A;PD 100W; USB-18W||\n400W Max||\nLiFePo4 3,500+ Cycles||\nE2000LFP||\nL17.3xW12.2xH7.8in||\n26KG\/About 57.3bs",
+            "product_3": "",
+            "value_3": "",
+            "product_4": "",
+            "value_4": "",
+            "product_5": "",
+            "value_5": "",
+            "product_6": "",
+            "value_6": "",
+            "product_7": "",
+            "value_7": "",
+            "product_8": "",
+            "value_8": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_dEcFB6",
+        "block_PJCYiH"
+      ],
+      "name": "Compare product",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;34;24",
+        "padding_bottom": "50;40;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "Our Star Products",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000"
+      }
+    },
+    "media_review_swiper_kBVUUV": {
+      "type": "media-review-swiper",
+      "blocks": {
+        "item_QkdFe9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/e9569fafe677fa9ea9a6075fee824fe3_1200px-CNET__282022_29.svg_1_3effc1b1-a8d9-480b-96e5-f9535fcc383f.png",
+            "topsubtitle": "",
+            "subtitle": "<p>Pecron E2000LFP (1,920Wh): I discussed this unit briefly earlier as the runner up to the Delta Mini in the \"best portable power station for camping\" race. It has It has \"best portable power station for camping\" race. It has It has <\/p>",
+            "url": ""
+          }
+        },
+        "item_8AbrQg": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame.png",
+            "topsubtitle": "",
+            "subtitle": "<p>For me and my limited time, an offer from <a href=\"http:\/\/pecron.com\/\">Pecron<\/a> for a solution that would do all of that for me sounded perfect, so I went with Pecron’s system.<\/p><p>To make it all work as a solar shed, I’d have to mount the various components around the container. I started with the solar panels, which would need a frame. I used pressure-treated 2x4s to build a pair of mounts for the solar panels, each of which would hold three 200W panels.<\/p>",
+            "url": ""
+          }
+        },
+        "item_jx8qxK": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/forbes.webp",
+            "topsubtitle": "",
+            "subtitle": "<p>Pecron E2000LFP Real-World Testing- 1920Wh of power on tap with 2000W of output makes for a very capable portable power station. If you’re worried about being able to maintain basic electrical services to your home during a blackout (or you need portable power for activities like camping) the Pecron E2000LFP is well worth considering. It offers a lot of power, a lot of outputs, and a lot of flexibility (should you choose to expand its base capabilities) at a very compelling price.<br\/><\/p>",
+            "url": ""
+          }
+        },
+        "item_qT8Emx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/tech_536949a9-a07c-440f-9adf-d788a7193a39.png",
+            "topsubtitle": "",
+            "subtitle": "<p>A power station that packs a hefty 1500Whr LiFePo4 battery and a 2200W AC inverter, the Pecron E1500 gets the job done whenever needed. Other features include UPS mode, fast charging, and Wi-Fi. It is one of the most affordable units we tested and, thus, is hard to resist.<\/p>",
+            "url": ""
+          }
+        },
+        "item_q4Pc4t": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/gadget.png",
+            "topsubtitle": "",
+            "subtitle": "<p>The PECRON E3600LFP Portable Power Station is a very capable device and a welcomed addition to our ever-evolving hurricane\/storm prep kit in our home. Its fast recharging is a major plus.<br\/>With a 3072 Wh “portable” power station that will provide up to 3600 watts of output. It has the latest LiFePO4 battery technology which will provide longer life on the battery cells inside. It has a whopping 16 output ports, with 5 for AC power and 11 for DC power. It can recharge either by AC at 3200W, and 32V – 150V at 2400W (max).<\/p>",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_QkdFe9",
+        "item_8AbrQg",
+        "item_jx8qxK",
+        "item_qT8Emx",
+        "item_q4Pc4t"
+      ],
+      "name": "Media review swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;40;24",
+        "padding_bottom": "96;32;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "A Word From Media",
+        "title_size": "48;32;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "btn_label": "Learn More",
+        "btn_link": "",
+        "section_bg_image": "shopify:\/\/shop_images\/Rectangle_317.png",
+        "section_bg_image_pad": "shopify:\/\/shop_images\/Rectangle_17_38d52cd7-0b25-4f62-979b-021c18ff2aba.png",
+        "section_bg_image_mb": "shopify:\/\/shop_images\/Rectangle_17_6c0616ae-c5e4-438f-8c2e-b1e09db1a450.png"
+      }
+    },
+    "left_text_right_image_swiper_YCTtBm": {
+      "type": "left-text-right-image-swiper",
+      "blocks": {
+        "item_p4CqJz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectangle_337.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectangle_345_8542a6c3-5ce0-43bc-b035-7b7fd35282ad.png",
+            "title": "After-Sales Service",
+            "subtitle": "<p>Worry-free after-sales service; a responsible after-sales attitude and a fast-responding after-sales team will safeguard your needs.<\/p>"
+          }
+        },
+        "item_nLCGQV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectangle_337.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectangle_345_8542a6c3-5ce0-43bc-b035-7b7fd35282ad.png",
+            "title": "Quality You Can Trust",
+            "subtitle": "<p>13 years of expertise in portable power & solar energy — trusted by thousands of real users.<\/p>"
+          }
+        },
+        "item_LqYEx4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectangle_337.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectangle_345_8542a6c3-5ce0-43bc-b035-7b7fd35282ad.png",
+            "title": "Best Value Guaranteed",
+            "subtitle": "<p>Engineered, manufactured, and sold directly by Pecron — factory to customer, ensuring the most competitive pricing in the industry.<\/p>"
+          }
+        },
+        "item_pi8aQM": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Rectangle_337.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectangle_345_8542a6c3-5ce0-43bc-b035-7b7fd35282ad.png",
+            "title": "After-Sales Service",
+            "subtitle": "<p>Convenient local pickup lets you access essential power supply without delay.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_p4CqJz",
+        "item_nLCGQV",
+        "item_LqYEx4",
+        "item_pi8aQM"
+      ],
+      "name": "Right image swiper",
+      "settings": {
+        "full_width": true,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#f8f8f8",
+        "padding_top": "96;32;48",
+        "padding_bottom": "50;64;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "Product &amp; Technology Guarantee",
+        "title_size": "48;32;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "btn_label": "Learn More",
+        "btn_link": ""
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "common_media_AXYMTM",
+    "about_us_video_7trbrG",
+    "about_us_timeline_iUYK9f",
+    "image_text_row_swiper_FJp6yy",
+    "image_text_row_swiper_87CT4C",
+    "culture_of_ecron_CU9y9U",
+    "patents_of_ecron_amj6JX",
+    "image_swiper_gbntnJ",
+    "compare_product_YchP6h",
+    "media_review_swiper_kBVUUV",
+    "left_text_right_image_swiper_YCTtBm"
+  ]
+}

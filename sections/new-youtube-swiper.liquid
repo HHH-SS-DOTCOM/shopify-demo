@@ -1,0 +1,586 @@
+
+<div class="common-section-container new-youtube-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}" >
+    <div class="common-section-container-inner">
+    {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+  
+  <div class="new-youtube-swiper-{{ section.id }} ">
+    <div class="common-wrapper">
+     {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+          <div class="common-header {%if section.settings.header_margin_bottom contains '-' %} has_low {%endif%} text-{{section.settings.header_text_align}} small--text-{{section.settings.header_mb_text_align}}">   
+           <div class="common-header-left-box">
+            {%if section.settings.title!=blank%}
+              <h2 class="section-title common-title  do">
+                  <span>
+                    {{section.settings.title}}
+                  </span>
+                
+              </h2>
+             {%endif%}
+             {%if section.settings.subtitle!=blank%}
+             <div class="section-subtitle common-subtitle "> 
+          {{section.settings.subtitle}}
+             </div>
+             {%endif%} 
+           </div>
+            
+           <div class="common-header-right-box">
+            <div class="common-small--hide">
+              <a class="new-link" href="{{ section.settings.btn_link }}">
+                <span>{{ section.settings.btn_label }}</span>
+                {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 1 -%}
+              </a>
+            </div>      
+           </div>
+           </div>
+           {%endif%}
+    </div>
+  <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+  <div class="  new-youtube-swiper-swiper-container new-youtube-swiper-section-swiper-container  d0-1">  
+    <div class="swiper-contianer swiper new-youtube-swiper-swiper-contianer new-youtube-swiper-swiper-contianer-{{section.id}}">
+      <div class="swiper-wrapper">
+          {%- for block in section.blocks -%}
+          <div  data-id="{{block.id}}" data-index="{{forloop.index }}"
+          class="video-grid-item swiper-slide video-grid-item-{{forloop.index }} video-grid-item--{{ block.id }}"
+          data-index="{{ forloop.index0 }}">
+          <div class="video-grid-meta">
+            {%- assign youtube_url = block.settings.youtube_url-%}
+            {%- assign bg_video_id = block.settings.youtube_url.id-%}
+            {% assign image=""%}
+       
+            {% if bg_video_id != blank %}  
+              {% assign image = "https://img.youtube.com/vi/" | append: bg_video_id | append: "/hqdefault.jpg" %}
+            {% endif %}
+            {%if block.settings.image != blank %}
+            {% assign image=block.settings.image %}
+            {% endif %}
+              {%- if image != blank -%}
+                  <div class="image-box" data-id="{{block.id}}" data-index="{{forloop.index }}">  
+                
+                    <button class="play-btn popup-play-btn" aria-label="Play video" data-type="{{ block.settings.media_type }}" data-videoid="{{ block.settings.video_url }}" data-youtube-videoid="https://www.youtube.com/embed/{{ bg_video_id }}?origin=https://plyr.io&amp;iv_load_policy=3&amp;modestbranding=1&amp;playsinline=1&amp;showinfo=0&amp;rel=0&amp;enablejsapi=1">
+                         {%- render 'icon' with 'play-video', width: 29, height: 40, stroke_width: 1 -%}
+                      </button> 
+                      {%if block.settings.image != blank %}
+                      {% render "image-element" ,pc_img:image,m_img:image ,alt:block.settings.image.alt,aspect_ratio_pc: 55.5 ,aspect_ratio_pad: 55.5,aspect_ratio_mb: 55.5 %}
+                    {% else %}
+                      {% if bg_video_id != blank %}
+                      <div class="feature-row__image-wrapper feature-row__image-wrapper">
+                        <div data-image-loading-animation style="padding-top: 55.73%;">
+                          <div class="feature-row__image">
+                            <picture>     
+                              <img src="{{ image }}">
+                            </picture>
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                    {% endif %}
+                    </div> 
+              {%- endif -%}         
+
+                       
+            
+         
+    {%- if block.settings.title != blank  and block.settings.subtitle != blank-%}
+          <div class="text-box">
+            {%- if block.settings.title != blank -%}
+            <h2 class="title-box">{{ block.settings.title  }}</h2>
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <div class="subtitle-box">{{ block.settings.subtitle  }}</div>
+          {%- endif -%}
+          </div>
+          {%- endif -%}
+        
+          </div>
+          
+        </div>
+          {%- endfor -%}
+        </div>
+        
+    
+       
+      </div>
+     
+      
+<div class="new-youtube-swiper-button-box"> 
+<div class="common-wrapper"> 
+  <div class="new-youtube-swiper-button-inner-box"> 
+     <div class="  swiper-button-prev new-youtube-swiper-button   new-youtube-swiper-button-prev">
+           {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div> 
+        <div class=" swiper-button-next  new-youtube-swiper-button   new-youtube-swiper-button-next">
+     {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div>   
+         </div>
+</div>
+  
+</div>
+   
+     <div class="common-pc--hide">
+              <a class="new-link" href="{{ section.settings.btn_link }}">
+                <span>{{ section.settings.btn_label }}</span>
+                {%- render 'icon' with 'btnArrow', width: 8, height: 12, stroke_width: 1 -%}
+              </a>
+            </div>
+     
+     
+  </div>
+   </div>
+  
+   {% render 'popup-video', section: section %}
+   
+  </div>
+     
+  </div>
+  <style>
+    .common-section-container-{{section.id}}{
+      --section-color:#541597;
+      }
+      .new-youtube-swiper-button-inner-box{
+          display: flex;
+    justify-content: space-between;
+    align-items: center;
+      }
+    .new-youtube-swiper-swiper-contianer .video-grid-item{
+  
+    }
+       .common-section-container-{{section.id}} .common-header{
+          display: flex;
+              justify-content: space-between;
+              align-items: center;
+        }
+         .common-section-container-{{section.id}} .common-header .new-link{
+            align-items: center;
+    display: flex;
+    justify-content: center;
+        gap: 8px;
+        font-size:16px;
+        color:#6E6E73;
+        font-weight:400;
+        }
+           .common-section-container-{{section.id}} .common-header .new-link svg{
+              width: 7px;
+          }
+    .new-youtube-swiper-swiper-contianer  .video-grid-meta{
+   border-radius:6px;
+   overflow:hidden;
+  
+    }
+    .new-youtube-swiper-swiper-container{
+    position:relative;
+    }
+    .new-youtube-swiper-swiper-contianer  .video-grid-meta .text-box{
+      padding: 20px 10px 30px;
+    }
+    .new-youtube-swiper-swiper-contianer  .video-grid-meta .title-box{
+    color:#fff;
+      font-size:20px;
+      margin-top: 0px;
+      margin-bottom: 0px;
+    }
+    .new-youtube-swiper-swiper-contianer  .video-grid-meta .subtitle-box{
+      color:#fff;
+        font-size:14px;
+        margin-top:5px;
+      }
+      .new-youtube-swiper-swiper-contianer  .video-grid-meta .image-box{
+      cursor:pointer;
+      }
+      .new-youtube-swiper-swiper-contianer  .play-btn{
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width:106px;
+      height:106px;
+          display: flex;
+    background: #D9D9D9BF;
+    border-radius: 50px;
+    justify-content: center;
+    align-items: center;
+        color: var(--color-black);
+    }
+      .new-youtube-swiper-swiper-contianer .swiper-contianer {
+        border-radius:6px;
+      }
+      .common-section-container-{{section.id}} .swiper-button-next:hover,
+.common-section-container-{{section.id}} .swiper-button-prev:hover{
+background-color:var(--color-primary);
+}
+          .new-youtube-swiper-container .swiper-button-prev{
+          margin-left:-68px;
+          }
+          .new-youtube-swiper-container .swiper-button-next{
+          margin-right:-68px;
+          }
+      .new-youtube-swiper-container .swiper-button-prev,
+      .new-youtube-swiper-container .swiper-button-next{
+        transition: transform 0.3s ease;
+        color:#ffffff;
+      }
+      .new-youtube-swiper-container .new-youtube-swiper-button{
+      margin-top:0px;
+      }
+  
+      .new-youtube-swiper-container .new-youtube-swiper-button svg{
+      width:6px;
+      }
+      .new-youtube-swiper-container .swiper-button-prev:after,
+      .new-youtube-swiper-container  .swiper-container-rtl .swiper-button-next:after,
+      .new-youtube-swiper-container .swiper-button-next:after,
+      .new-youtube-swiper-container  .swiper-container-rtl .swiper-button-prev:after{
+      display:none;
+      }
+      .new-youtube-swiper-button-box{
+        pointer-events: none;
+          position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 100%;
+      }
+      .new-youtube-swiper-container .new-youtube-swiper-button{
+            pointer-events: all;
+        background: #D9D9D9BF;
+        border-radius:50%;
+        width:56px;
+        height:56px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:2;
+       position: static;
+          color:#fff;
+          transition: all 0.3s ease;
+        }
+        {% comment %} .new-youtube-swiper-button-next{
+        right:-83px!important;
+        }
+   .new-youtube-swiper-button-prev{
+        left:-83px!important;
+        } {% endcomment %}
+        .new-youtube-swiper-button-prev svg{
+        transform:rotate(180deg);
+        }
+        .new-youtube-swiper-container .tool-tip-trigger__content{
+       position:relative;
+  z-index:3;
+      }
+      .new-youtube-swiper-container  .tool-tip-trigger__content-outer{
+        z-index:1;
+      }
+  
+    @media screen and (max-width: 1424px) {
+      .new-youtube-swiper-button-prev{
+        left: 0 !important;
+        }
+        .new-youtube-swiper-button-next{
+        right: 0 !important;
+        }
+        
+    }
+    @media screen and (max-width: 1024px) {
+        .new-youtube-swiper-swiper-contianer  .play-btn{
+            width: 88px;
+    height: 88px; 
+        }
+          .new-youtube-swiper-swiper-contianer  .play-btn svg{
+          width:26px;
+          }
+      .new-youtube-swiper-swiper-container {
+      padding-left:var(--common-padding);
+      }
+      .new-youtube-swiper-container .new-youtube-swiper-button svg{
+        width:14px;
+        }
+      .new-youtube-swiper-swiper-contianer .video-grid-item{
+        width:100%;
+      }
+      .new-youtube-swiper-swiper-contianer .video-grid-meta .title-box{
+        font-size:14px;
+        color:#161616;
+      }
+      .new-youtube-swiper-swiper-contianer .video-grid-meta .subtitle-box{
+        font-size:12px;
+        color:#161616;
+        min-height:50px;
+      }
+      .new-youtube-swiper-swiper-contianer  .video-grid-meta{
+        background:#fff;
+         }
+         .new-youtube-swiper-swiper-contianer .video-grid-meta .text-box {
+          padding: 7px 7px 11px;
+      }
+      .new-youtube-swiper-swiper-contianer .video-grid-meta{
+      border-radius:12px;
+      }
+      .new-youtube-swiper-container .new-youtube-swiper-button {
+        width: 37px;
+        height: 37px;
+        background:rgba(0,0,0,0.3)
+      }
+      .new-youtube-swiper-container .new-youtube-swiper-button  svg{
+      width:16px;
+      }
+        .new-youtube-swiper-container .new-link{
+        position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #6E6E73;
+    margin-top: 20px;
+    font-size: 14px;
+    gap: 8px;
+        }
+              .new-youtube-swiper-container .image-box .feature-row__image-wrapper {
+        --aspect-ratio: 88.88%!important;
+        }
+        .new-youtube-swiper-button-box{
+        display:none;
+        }
+    }
+  </style>
+ <script>
+
+  $(document).ready(function(){
+     
+    
+    var  swiper_{{section.id|replace:"-","_"}}_swiper = new Swiper(".new-youtube-swiper-swiper-contianer-{{section.id}}", {
+       observer:true,
+       observeParents:true,
+       autoHeight: true,
+       slidesPerView: 3,
+    
+         spaceBetween: 20,
+ 
+     navigation: {
+                     nextEl: '.new-youtube-swiper-button-next',
+                     prevEl: '.new-youtube-swiper-button-prev',
+                   }, 
+       breakpoints: { 
+      320: {  
+       slidesPerView: 1.1,
+       spaceBetween: 12,
+     },
+    
+     767: {  
+       slidesPerView: 1.8,
+       spaceBetween: 12,
+     },
+     1025: {  
+       spaceBetween: 24,
+       slidesPerView: 3,
+     }
+       },
+        
+     });
+    
+   });
+   
+ </script>
+  </div>
+  
+  {% schema %}
+    {
+      "name": "New youtube swiper",
+      "settings": [
+     {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,   {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link" 
+        }
+      ],
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Item",
+          "settings": [
+          {
+            "type": "select",
+            "id": "media_type",
+            "label": "Media type",
+            "options": [
+              {
+                "value": "video",
+                "label": "Video"
+              },
+              {
+                "value": "youtube_video",
+                "label": "YouTube Video"
+              }
+            ],
+            "default": "video"
+          },
+          
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Cover image" 
+          },
+          {
+            "type": "textarea",
+            "id": "video_url",
+            "label": "Video url"
+          },
+         {
+          "type": "video_url",  
+       "id": "youtube_url",
+          "label": "Youtube video ID",
+          "accept": ["youtube","vimeo"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+
+            {
+              "type": "text",
+              "id": "title",
+              "label": "Title" 
+            },
+            {
+              "type": "text",
+              "id": "subtitle",
+              "label": "Subtitle" 
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "New youtube swiper" 
+        }
+      ]
+    }
+  {% endschema %}
+  

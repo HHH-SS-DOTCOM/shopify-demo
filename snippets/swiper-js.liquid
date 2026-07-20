@@ -1,0 +1,576 @@
+{%- liquid
+  assign swiper_id = swiper_id | default: section.id | default: block.id
+  assign swiper_class = swiper_class | default: 'swiper'
+  assign wrapper_class = wrapper_class | default: 'swiper-wrapper'
+  assign gtm_event_name = gtm_event_name | default: 'swiper_card_slide'
+  assign gtm_component_label = gtm_component_label | default: ''
+  if block != blank and block.settings != blank
+    assign big_pc_slides_per_view = block.settings.big_pc_slides_per_view | default: 4
+    assign pc_slides_per_view = block.settings.pc_slides_per_view | default: 4
+    assign pc_space_between = block.settings.pc_space_between | default: 20
+    assign pc_padding = block.settings.pc_padding | default: 0
+
+    assign mb_slides_per_view = block.settings.mb_slides_per_view | default: 1.2
+    assign mb_space_between = block.settings.mb_space_between | default: 10
+    assign mb_padding = block.settings.mb_padding | default: 0
+
+    assign show_navigation = block.settings.show_navigation | default: true, allow_false: true
+    assign show_navigation_on = block.settings.show_navigation_on | default: 'all'
+    assign show_pagination = block.settings.show_pagination | default: false, allow_false: true
+    assign show_pagination_on = block.settings.show_pagination_on | default: 'all'
+    assign show_scrollbar = show_scrollbar | default: block.settings.show_scrollbar | default: false, allow_false: true
+    assign overflow_visible = block.settings.overflow_visible | default: false, allow_false: true
+    assign centered = block.settings.centered | default: false, allow_false: true
+    assign centered_on = block.settings.centered_on | default: 'all'
+    assign overflow_visible_on = block.settings.overflow_visible_on | default: 'all'
+    assign loop = block.settings.loop | default: false, allow_false: true
+    assign loop_on = block.settings.loop_on | default: 'all'
+
+    assign slide_width = block.settings.slide_width | default: 'auto'
+  else
+    assign big_pc_slides_per_view = 4
+    assign pc_slides_per_view = 4
+    assign pc_space_between = 20
+    assign pc_padding = 0
+
+    assign mb_slides_per_view = 1.2
+    assign mb_space_between = 10
+    assign mb_padding = 0
+
+    assign show_navigation = true
+    assign show_navigation_on = 'all'
+    assign show_pagination = false
+    assign show_pagination_on = 'all'
+    assign show_scrollbar = show_scrollbar | default: false, allow_false: true
+    assign overflow_visible = true
+    assign overflow_visible_on = 'all'
+    assign centered = false
+    assign centered_on = 'all'
+
+    assign loop = false
+    assign loop_on = 'all'
+
+    assign slide_width = 'auto'
+  endif
+-%}
+
+{%- if show_navigation -%}
+  <!-- Navigation arrows -->
+  <div class="swiper-button-next common-swiper-button-next swiper-button-next-{{swiper_id}}">
+    {%- render 'icon' with 'btnArrow', width: 24, height: 24, stroke_width: 1 -%}
+  </div>
+  <div class="swiper-button-prev common-swiper-button-prev swiper-button-prev-{{swiper_id}}">
+    {%- render 'icon' with 'btnArrow', width: 24, height: 24, stroke_width: 1 -%}
+  </div>
+{%- endif -%}
+
+{%- if show_pagination -%}
+  <!-- Pagination dots -->
+  <div class="swiper-pagination common-swiper-pagination swiper-pagination-{{swiper_id}}"></div>
+{%- endif -%}
+
+{%- if show_scrollbar -%}
+  <div class="swiper-scrollbar common-swiper-scrollbar swiper-scrollbar-{{swiper_id}}"></div>
+{%- endif -%}
+
+<style>
+  .common-section-container-{{section_id}} .common-swiper-box{
+  position: relative; 
+  }
+  .{{swiper_class}}-{{swiper_id}} {
+    padding: {{pc_padding}}px;
+    {%- if overflow_visible -%}
+      {%- if overflow_visible_on == 'all' -%}
+      overflow: visible;
+      {%- elsif overflow_visible_on == 'pc' -%}
+      overflow: visible;
+      @media (max-width: 767px) {
+        overflow: hidden;
+      }
+      {%- elsif overflow_visible_on == 'mobile' -%}
+      overflow: hidden;
+      @media (max-width: 767px) {
+        overflow: visible;
+      }
+      {%- endif -%}
+    {%- else -%}
+    overflow: hidden;
+    {%- endif -%}
+  }
+
+  .common-section-container-{{swiper_id}}{
+    {%- if overflow_visible -%}
+      {%- if overflow_visible_on == 'all' or overflow_visible_on == 'pc' -%}
+      overflow: hidden;
+      {%- elsif overflow_visible_on == 'mobile' -%}
+      @media (max-width: 767px) {
+        overflow: hidden;
+        
+      }
+      {%- endif -%}
+    {%- endif -%}
+  }
+  .{{swiper_class}}-{{swiper_id}} .{{wrapper_class}} {
+    align-items: stretch;
+  }
+
+  .{{swiper_class}}-{{swiper_id}} .swiper-slide {
+    height: auto;
+
+    {%- if slide_width != 'auto' and slide_width != blank -%}
+    width: {{slide_width}};
+    {%- endif -%}
+    flex-shrink: 0;
+  }
+
+  {%- if show_navigation -%}
+  .swiper-button-next.swiper-button-next-{{swiper_id}}.common-swiper-navigation-hidden,
+  .swiper-button-prev.swiper-button-prev-{{swiper_id}}.common-swiper-navigation-hidden {
+    display: none !important;
+  }
+
+  .swiper-button-next.swiper-button-next-{{swiper_id}},
+  .swiper-button-prev.swiper-button-prev-{{swiper_id}} ,
+  .common-swiper-button{
+    width: 60px;
+    height: 60px;
+   
+    color: #fff;
+    margin-top: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .swiper-button-next.swiper-button-next-{{swiper_id}},
+  .swiper-button-prev.swiper-button-prev-{{swiper_id}}
+  .common-swiper-button{
+  background-color:transparent;
+ 
+  }
+  .swiper-button-next.swiper-button-next-{{swiper_id}}.swiper-button-disabled,
+  .swiper-button-prev.swiper-button-prev-{{swiper_id}}.swiper-button-disabled ,
+  .common-swiper-button{
+ 
+  opacity:0.3;
+  }
+  .swiper-button-next.swiper-button-next-{{swiper_id}}:after,
+  .swiper-button-prev.swiper-button-prev-{{swiper_id}}:after,
+  .common-swiper-button:after {
+    display: none;
+  }
+
+  .swiper-button-next.swiper-button-next-{{swiper_id}} ,
+  .common-swiper-button-next{
+    right: -64px;
+  }
+
+  .swiper-button-prev.swiper-button-prev-{{swiper_id}} ,
+  .common-swiper-button-prev {
+    left: -64px;
+  }
+    .swiper-button-prev.swiper-button-prev-{{swiper_id}} svg,
+  ,
+  .common-swiper-button-prev  svg{
+    transform: rotate(180deg);
+  }
+ 
+
+  /* 根据 show_navigation_on 设置控制显示 */
+  {%- if show_navigation_on == 'pc' -%}
+  @media (max-width: 767px) {
+    .swiper-button-next.swiper-button-next-{{swiper_id}},
+    .swiper-button-prev.swiper-button-prev-{{swiper_id}} {
+      display: none !important;
+    }
+  }
+  {%- elsif show_navigation_on == 'mobile' -%}
+  @media (min-width: 768px) {
+    .swiper-button-next.swiper-button-next-{{swiper_id}},
+    .swiper-button-prev.swiper-button-prev-{{swiper_id}} {
+      display: none !important;
+    }
+  }
+  {%- endif -%}
+
+  @media (max-width: 1440px) {
+    .swiper-button-next.swiper-button-next-{{swiper_id}} {
+      right: 10px;
+    }
+
+    .swiper-button-prev.swiper-button-prev-{{swiper_id}} {
+      left: 10px;
+    }
+  }
+
+  @media (max-width: 767px) {
+ 
+    .swiper-button-next.swiper-button-next-{{swiper_id}},
+    .swiper-button-prev.swiper-button-prev-{{swiper_id}} {
+      width: 48px;
+      height: 48px;
+    }
+
+    .swiper-button-next.swiper-button-next-{{swiper_id}} svg,
+    .swiper-button-prev.swiper-button-prev-{{swiper_id}} svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  {%- endif -%}
+
+  {%- if show_pagination -%}
+  .swiper-pagination-{{swiper_id}}.common-swiper-pagination {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: fit-content;
+    height: 6px;
+    margin: 30px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transform: none;
+  }
+
+  .swiper-pagination-{{swiper_id}}.common-swiper-pagination .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+    margin: 0;
+    border-radius: 999px;
+ 
+    opacity: .5;
+    transition: width .25s ease, opacity .25s ease;
+  }
+
+  .swiper-pagination-{{swiper_id}}.common-swiper-pagination .swiper-pagination-bullet-active {
+    width: 32px;
+    opacity: 1;
+  }
+
+  /* 根据 show_pagination_on 设置控制显示 */
+  {%- if show_pagination_on == 'pc' -%}
+  @media (max-width: 767px) {
+    .swiper-pagination-{{swiper_id}} {
+      display: none !important;
+    }
+  }
+  {%- elsif show_pagination_on == 'mobile' -%}
+  @media (min-width: 768px) {
+    .swiper-pagination-{{swiper_id}} {
+      display: none !important;
+    }
+  }
+  {%- endif -%}
+  {%- endif -%}
+
+  {%- if show_scrollbar -%}
+  .swiper-scrollbar.swiper-scrollbar-{{swiper_id}} {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: 4px;
+    margin-top: 16px;
+  }
+  {%- endif -%}
+
+  @media (max-width: 768px) {
+    .{{swiper_class}}-{{swiper_id}} {
+      padding: {{mb_padding}}px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var swiperId = '{{swiper_id}}';
+    var swiperClass = '{{swiper_class}}';
+    var wrapperClass = '{{wrapper_class}}';
+    var gtmEventName = {{ gtm_event_name | json }};
+    var gtmComponentLabel = {{ gtm_component_label | json }};
+    var functionName = 'initSwiper_' + swiperId.toString().replace(/[^a-zA-Z0-9]/g, '_');
+
+    window[functionName] = function(attempt) {
+      attempt = attempt || 0;
+
+      if (typeof Swiper !== 'function') {
+        if (attempt < 20) {
+          setTimeout(function() {
+            window[functionName](attempt + 1);
+          }, 50);
+        }
+        return;
+      }
+
+      var swiperEls = Array.prototype.slice.call(
+        document.getElementsByClassName(swiperClass + '-' + swiperId)
+      );
+
+      if (!swiperEls.length) {
+        if (attempt < 20) {
+          setTimeout(function() {
+            window[functionName](attempt + 1);
+          }, 50);
+        }
+        return;
+      }
+
+      swiperEls.forEach(function(swiperEl) {
+        if (swiperEl.swiper) {
+          try {
+            swiperEl.swiper.update();
+          } catch (e) {}
+          return;
+        }
+
+      var wrapperSelector = '.' + wrapperClass.split(/\s+/).filter(Boolean).join('.');
+      var swiperWrapper = swiperEl.querySelector(wrapperSelector);
+      var realSlideCount = swiperWrapper
+        ? Array.prototype.filter.call(swiperWrapper.children, function(child) {
+            return child.classList && child.classList.contains('swiper-slide');
+          }).length
+        : swiperEl.querySelectorAll('.swiper-slide').length;
+
+      // 检查是否应该显示导航和分页
+      var isMobile = window.innerWidth <= 767;
+      var shouldShowNavigation = {% if show_navigation %}true{% else %}false{% endif %};
+      var shouldShowPagination = {% if show_pagination %}true{% else %}false{% endif %};
+      var shouldShowScrollbar = {% if show_scrollbar %}true{% else %}false{% endif %};
+      var shouldCenterSlides = {% if centered %}true{% else %}false{% endif %};
+      var shouldLoop = {% if loop %}true{% else %}false{% endif %};
+
+      {%- if show_navigation -%}
+      var showNavigationOn = '{{show_navigation_on}}';
+      if (showNavigationOn === 'pc' && isMobile) {
+        shouldShowNavigation = false;
+      } else if (showNavigationOn === 'mobile' && !isMobile) {
+        shouldShowNavigation = false;
+      }
+      {%- endif -%}
+
+      {%- if show_pagination -%}
+      var showPaginationOn = '{{show_pagination_on}}';
+      if (showPaginationOn === 'pc' && isMobile) {
+        shouldShowPagination = false;
+      } else if (showPaginationOn === 'mobile' && !isMobile) {
+        shouldShowPagination = false;
+      }
+      {%- endif -%}
+
+      {%- if centered -%}
+      var centeredOn = '{{centered_on}}';
+      if (centeredOn === 'pc' && isMobile) {
+        shouldCenterSlides = false;
+      } else if (centeredOn === 'mobile' && !isMobile) {
+        shouldCenterSlides = false;
+      }
+      {%- endif -%}
+
+      {%- if loop -%}
+      var loopOn = '{{loop_on}}';
+      if (loopOn === 'pc' && isMobile) {
+        shouldLoop = false;
+      } else if (loopOn === 'mobile' && !isMobile) {
+        shouldLoop = false;
+      }
+      {%- endif -%}
+
+      /* Swiper 11 breakpoints 为 mobile-first：根级应使用最小屏参数，避免在断点合并前短暂沿用 PC 的 slidesPerView（例如误显示 5 张） */
+      var swiperConfig = {
+        slidesPerView: {{ mb_slides_per_view }},
+        spaceBetween: {{ mb_space_between }},
+        loop: shouldLoop,
+        centeredSlides: shouldCenterSlides,
+        freeMode: false,
+        observer: true,
+        observeParents: true,
+        observeSlideChildren: true,
+        {%- if show_navigation -%}
+        navigation: shouldShowNavigation ? {
+          nextEl: '.swiper-button-next-{{swiper_id}}',
+          prevEl: '.swiper-button-prev-{{swiper_id}}',
+        } : false,
+        {%- else -%}
+        navigation: false,
+        {%- endif -%}
+        {%- if show_pagination -%}
+        pagination: shouldShowPagination ? {
+          el: '.swiper-pagination-{{swiper_id}}',
+          clickable: true,
+
+        } : false,
+        {%- else -%}
+        pagination: false,
+        {%- endif -%}
+        {%- if show_scrollbar -%}
+        scrollbar: shouldShowScrollbar ? {
+          el: '.swiper-scrollbar-{{swiper_id}}',
+          draggable: true,
+        } : false,
+        {%- else -%}
+        scrollbar: false,
+        {%- endif -%}
+        breakpoints: {
+          320: {
+            slidesPerView: {{mb_slides_per_view}},
+            spaceBetween: {{mb_space_between}},
+          },
+          768: {
+            slidesPerView: {{ pc_slides_per_view }},
+            spaceBetween: {{ pc_space_between }},
+          },
+             1280: {
+            slidesPerView: {{ pc_slides_per_view }},
+            spaceBetween: {{pc_space_between}},
+          },
+          1400: {
+            slidesPerView: {{ pc_slides_per_view }},
+            spaceBetween: {{ pc_space_between }}
+          },
+          1690: {
+            spaceBetween: {{ pc_space_between }},
+            slidesPerView: {{big_pc_slides_per_view}}
+           
+          }
+        }
+      }; 
+
+      var swiper = new Swiper(swiperEl, swiperConfig);
+
+      function getCurrentSlidesPerView() {
+        var slidesPerView = swiper.params && swiper.params.slidesPerView;
+        if (slidesPerView === 'auto') return 1;
+        slidesPerView = parseFloat(slidesPerView);
+        return Number.isFinite(slidesPerView) && slidesPerView > 0 ? slidesPerView : 1;
+      }
+
+      function updateNavigationVisibility() {
+        if (!swiper.navigation) return;
+        var nextEl = document.querySelector('.swiper-button-next-{{swiper_id}}');
+        var prevEl = document.querySelector('.swiper-button-prev-{{swiper_id}}');
+        if (!nextEl || !prevEl) return;
+
+        var shouldHideNavigation = realSlideCount <= getCurrentSlidesPerView();
+        nextEl.classList.toggle('common-swiper-navigation-hidden', shouldHideNavigation);
+        prevEl.classList.toggle('common-swiper-navigation-hidden', shouldHideNavigation);
+
+        if (shouldHideNavigation && swiper.navigation.disable) {
+          swiper.navigation.disable();
+        } else if (!shouldHideNavigation && swiper.navigation.enable) {
+          swiper.navigation.enable();
+          swiper.navigation.update();
+        }
+      }
+
+      /* 首帧布局/断点偶发未生效时强制对齐一次 */
+      requestAnimationFrame(function () {
+        try {
+          swiper.update();
+          updateNavigationVisibility();
+        } catch (e) {}
+      });
+      setTimeout(function () {
+        try {
+          swiper.update();
+          updateNavigationVisibility();
+        } catch (e) {}
+      }, 120);
+
+      var lastDataLayerSlideIndex =
+        typeof swiper.realIndex === 'number' ? swiper.realIndex : swiper.activeIndex;
+
+      function pushSwiperCardGtm(s) {
+        var ri = typeof s.realIndex === 'number' ? s.realIndex : s.activeIndex;
+        if (typeof ri !== 'number' || ri === lastDataLayerSlideIndex) return;
+        lastDataLayerSlideIndex = ri;
+        var payload = {
+          event: gtmEventName,
+          swiper_id: String(swiperId),
+          slide_index: ri,
+          slide_previous_index: typeof s.previousIndex === 'number' ? s.previousIndex : undefined,
+          interaction_type: 'swiper_slide_change'
+        };
+        if (gtmComponentLabel) payload.swiper_component_label = gtmComponentLabel;
+        try {
+          if (typeof window.bcPushDataLayer === 'function') {
+            window.bcPushDataLayer(payload);
+          } else {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(payload);
+          }
+        } catch (e) {}
+      }
+
+      // 回调函数数组
+      var slideChangeCallbacks = [];
+      var slideChangeTransitionEndCallbacks = [];
+
+      // 注册 slideChange 回调的方法
+      swiper.onSlideChange = function(callback) {
+        if (typeof callback === 'function') {
+          slideChangeCallbacks.push(callback);
+        }
+      };
+
+      // 注册 slideChangeTransitionEnd 回调的方法
+      swiper.onSlideChangeTransitionEnd = function(callback) {
+        if (typeof callback === 'function') {
+          slideChangeTransitionEndCallbacks.push(callback);
+        }
+      };
+
+      // 监听 Swiper 滑动事件，更新按钮状态并触发回调
+      swiper.on('slideChange', function() {
+        // 触发所有注册的 slideChange 回调
+        slideChangeCallbacks.forEach(function(callback) {
+          try {
+            callback(swiper, swiper.activeIndex, swiper.previousIndex);
+          } catch (e) {
+            console.error('Error in slideChange callback:', e);
+          }
+        });
+
+        // GTM：横向滑动/切卡后推送自定义事件（在 GTM 中用「自定义事件」事件名称匹配 {{ gtm_event_name }}）
+        pushSwiperCardGtm(swiper);
+      });
+
+      // 监听 slideChangeTransitionEnd 事件，触发回调
+      swiper.on('slideChangeTransitionEnd', function() {
+        slideChangeTransitionEndCallbacks.forEach(function(callback) {
+          try {
+            callback(swiper, swiper.activeIndex, swiper.previousIndex);
+          } catch (e) {
+            console.error('Error in slideChangeTransitionEnd callback:', e);
+          }
+        });
+      });
+
+      // 监听窗口大小变化
+      var resizeTimeout;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+          try {
+            swiper.update();
+            updateNavigationVisibility();
+          } catch (e) {}
+          // 切换移动端/PC端尺寸时，触发分页器的重新渲染和更新
+          if (swiper.pagination && swiper.pagination.el) {
+             swiper.pagination.render();
+             swiper.pagination.update();
+          }
+        }, 100);
+      });
+      });
+    };
+
+    {% comment %} 已经有这部分的加载了，Swiper资源加载部分已移除，仅初始化swiper {% endcomment %}
+    if (window[functionName]) {
+      window[functionName]();
+    }
+  })();
+</script>

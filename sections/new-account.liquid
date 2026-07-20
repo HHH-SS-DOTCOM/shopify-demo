@@ -1,0 +1,42 @@
+<div class="account-page-wrapper">
+  {{ 'new-account.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'new-account.js' | asset_url }}" defer></script>
+  {% render 'account-sidebar' %}
+  <div class="account-main">
+    <div class="account-content-index account-cell-box ">
+      {% render 'account-header' %}
+      {% render 'account-content' %}
+    </div>
+
+    <div class="account-content-orders account-cell-box">
+        {% render 'account-new-order' %}
+      </div>
+    
+    <div class="account-content-profile account-cell-box">
+      {% render 'account-new-my-profile', form_code: section.settings.profile_form_code %}
+    </div>
+
+    <div class="account-contact-us-container">
+ 
+    </div>
+  </div>
+</div>
+
+
+  
+    
+{%- schema -%}
+{
+  "name": "New ccount",
+  "tag": "section",
+  "class": "t4s-section new-t4s-section-customers t4s-container",
+  "settings": [
+    {
+      "type": "text",
+      "id": "profile_form_code",
+      "label": "Powerful Form Builder Code (Profile)",
+      "info": "Enter the form code from Powerful Form Builder for the profile form"
+    }
+  ]
+}
+{% endschema %}

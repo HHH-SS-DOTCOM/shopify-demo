@@ -1,0 +1,419 @@
+<div class="common-section-container logo-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="logo-swiper-{{ section.id }} ">
+        {% render "common-header",topsubtitle:section.settings.topsubtitle,title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+  
+<div class="common-box-box">
+
+        <div class="logo-container-box swiper swiper-container">
+<div class="swiper-wrapper">
+              {%- for block in section.blocks -%}
+                <div class="logo-item swiper-slide">
+                  <div class="logo-meta">
+                    <div class="image-box ">
+                      {%if  block.settings.btn_link != blank%}
+                    <a aria-label="{{shop.name}}" href="{{block.settings.btn_link}}">
+                    {% endif %}
+                        {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                        {%if  block.settings.btn_link != blank%}
+                  </a>
+                          {% endif %}
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+            </div>
+          </div>
+           
+            
+</div>
+    </div>
+  </div>
+  <style>
+    
+     
+     
+      .logo-swiper-container .logo-item .text-box{
+        margin-top: 10px;
+      }
+      .logo-swiper-container .logo-item .logo-meta{
+    max-width:160px;
+    width:100%;
+    }
+  
+      .logo-swiper-container .logo-item .text-box .title-box{
+        font-size: 15px;
+        color: #333;
+        line-height: 1.4;
+        font-weight: 400;
+        {% if section.settings.title_bold %}
+          font-weight: 600;
+        {%endif %}
+      }
+     .common-section-container-{{section.id}} .common-box-box{
+      padding: 40px 0px;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+      }
+      .logo-swiper-container .logo-item .text-box .subtitle-box{
+        font-size: 13px;
+        color: #333;
+        margin-top: 6px;
+        line-height: 1.4;
+        font-weight:400;
+      }
+      .logo-swiper-container .logo-item .text-box .btn{
+        font-size: 14px;
+        color:var(--color-second);
+        margin-top: 24px;
+ 
+      }
+      .logo-swiper-container .logo-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+    
+      .logo-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+     
+      @media (max-width: 767px) {
+        .logo-swiper-container .logo-item .logo-meta{
+          max-width:160px;
+          width:160px;
+          }
+        .logo-swiper-container .logo-item{
+        width:auto;
+        }
+        .common-section-container-{{section.id}} .common-box-box{
+          padding: 5px 0px;
+        }
+
+        .common-section-container-{{section.id}}  .common-wrapper  {
+        padding:0px!important;
+        }
+        .common-section-container-{{section.id}} .common-header .logo-swiper-button{
+        color:#4d4d4f;
+      }
+        
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+        gap:8px;
+        }
+        .logo-swiper-container .common-header{
+          margin-bottom: 23px!important;
+      }
+        .logo-swiper-container .logo-item .text-box .title-box {
+          font-size: 16px;
+          font-weight:600;
+      }
+      .logo-swiper-container .logo-item .text-box .subtitle-box{
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 37px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+  .common-section-container-{{section.id}} .swiper-wrapper{
+    transition: all 0.3s linear;
+  }
+
+      }
+  </style>
+  <script>
+    $(document).ready(function(){
+      
+        var swiper_{{ section.id|replace:'-',"_" }} = new Swiper(".common-section-container-{{section.id}} .swiper", {
+          observer: true,
+          observeParents: true,
+          observeSlideChildren: true,
+          autoHeight: true,
+          slidesPerView: 1.2,
+          spaceBetween: 9.404,
+          speed: 4000, // 控制滚动速度，数值越大越慢
+    autoplay: {
+      delay: 0,
+      disableOnInteraction: false,
+    },
+    freeMode: true,
+    freeModeMomentum: false,
+    allowTouchMove: false,
+          loop:true, 
+          centeredSlides:true,
+          breakpoints: {
+            320: {
+             
+              slidesPerView: "auto",
+              spaceBetween: 50,
+              loop:true,
+              centeredSlides:true
+            },
+            589: {
+              loop:true,
+              centeredSlides:true,
+            {%if section.settings.pre_show > 3.5 %}
+              slidesPerView: 3,
+              {%elsif section.settings.pre_show > 2.5 and section.settings.pre_show < 3.5 %}
+                slidesPerView: 2.5,
+                {%else %}
+                  slidesPerView: 2,
+              {%endif %}
+              {%if section.settings.pre_show > 15 %}
+                spaceBetween: 10,
+                {%else %}
+                  spaceBetween: {{ section.settings.gap }},
+              {%endif %}
+             
+            },
+            999: {
+              autoplay:false,
+              loop:false, 
+              centeredSlides:false,
+              slidesPerView: {{ section.settings.pre_show }},
+              spaceBetween: {{ section.settings.gap }},
+            }
+          },
+        });
+    
+    
+      
+      })
+      </script>
+</div>
+
+{% schema %}
+  {
+    "name": "Logo swiper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+       
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Link"
+        }
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Logo swiper"
+      }
+    ]
+  }
+{% endschema %}

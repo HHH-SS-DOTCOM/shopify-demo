@@ -1,0 +1,183 @@
+{%if section.settings.show_section%}
+<div class="section-settings-box section-settings-box-{{section.id}} {{section.settings.css_name}}" >
+  {% style %}
+  .section-settings-box-{{section.id}}{
+    padding-top:{{section.settings.padding_top}}px;
+    padding-bottom:{{section.settings.padding_bottom}}px;
+   }
+
+   .section-settings-box-{{section.id}} .AspectRatio{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+   }
+   @media (max-width: 768px){
+    .section-settings-box-{{section.id}}{
+        padding-top:{{section.settings.padding_top | divided_by:2}}px;
+      padding-bottom:{{section.settings.padding_bottom |divided_by:2}}px;
+       
+      } 
+  }
+  @media (max-width: 589px){
+    .section-settings-box-{{section.id}}{
+        padding-top:{{section.settings.padding_top_mb }}px;
+      padding-bottom:{{section.settings.padding_bottom_mb}}px;
+       
+      } 
+  }
+  {% endstyle %}
+<div class="{% unless section.settings.full_width %}Container{% endunless %}">
+  
+  <div class="cccstai-container common-wrapper" style="max-width: 990px;gap:20px;">
+    <div class="text-box">
+            <div class="title">
+            {{section.settings.title}}a
+            </div>
+            <div class="content">
+            {{section.settings.content}}
+            </div>
+        </div>
+    
+    <div class="image-box">
+      <div class="swiper-container">
+        <div class="swiper-wrapper"> 
+      {% for block in section.blocks %}
+       <div class="swiper-slide">
+            <div class="FeatureText__ImageWrapper">
+                <div class="AspectRatio">
+                    <img src="{{block.settings.image | img_url: '445x'}}" alt="{{block.settings.image.alt | escape}}">
+                </div>
+            </div>
+        </div>
+      {% endfor %}
+       </div>
+         <div class="swiper-button-prev ">
+        <svg t="1648396591759" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2330" width="30" height="30"><path d="M761.6 489.6l-432-435.2c-9.6-9.6-25.6-9.6-35.2 0-9.6 9.6-9.6 25.6 0 35.2l416 416-416 425.6c-9.6 9.6-9.6 25.6 0 35.2s25.6 9.6 35.2 0l432-441.6C771.2 515.2 771.2 499.2 761.6 489.6z" p-id="2331" fill="#ffffff"></path></svg>
+        </div>
+        <div class="swiper-button-next">
+        <svg t="1648396591759" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2330" width="30" height="30"><path d="M761.6 489.6l-432-435.2c-9.6-9.6-25.6-9.6-35.2 0-9.6 9.6-9.6 25.6 0 35.2l416 416-416 425.6c-9.6 9.6-9.6 25.6 0 35.2s25.6 9.6 35.2 0l432-441.6C771.2 515.2 771.2 499.2 761.6 489.6z" p-id="2331" fill="#ffffff"></path></svg>
+        </div>
+        </div>
+    </div>
+    
+    
+ 
+ </div>  
+ </div> 
+<script>
+    var section_{{ section.id| replace: '-', "_"}}Swiper = new Swiper('.section-settings-box-{{section.id}} .swiper-container', {
+        // autoplay: true,
+        //   autoHeight:true,
+        navigation: {
+            nextEl: '.section-settings-box-{{section.id}} .swiper-button-next',
+            prevEl: '.section-settings-box-{{section.id}} .swiper-button-prev',
+        },
+    })
+
+</script>
+  
+  
+</div>
+{%endif%}
+  
+{% schema %}
+  {
+    "name": "Cccs text and image",
+    "settings": [
+{
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default":true
+  },
+  {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    
+    {
+      "type": "text",
+      "id": "css_name",
+      "label": "Css name"
+  },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 50,
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 50,
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "label": "Padding top(Mb)",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "label": "Padding bottom(Mb)",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+ {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+{
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    }],
+"blocks": [
+      {
+        "type": "text_block",
+        "name": "Column",
+        "settings": [
+        {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+"info":"400*315px"
+    }
+        ]
+      }
+    ],
+"presets": [
+      {
+        "name": "Cccs text and image",
+        "category": "Image"
+      }
+    ]
+  }
+ 
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

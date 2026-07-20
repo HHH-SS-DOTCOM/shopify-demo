@@ -1,0 +1,6 @@
+{%- case product_des -%}
+  {%- when 'new_collection_2' -%}
+    {%- render 'new-collection-product-card-2', product: product, index: index -%}
+  {%- else -%}
+    {%- render 'new-collection-product-card', product: product, index: index -%}
+{%- endcase -%}

@@ -1,0 +1,67 @@
+{%- liquid 
+  assign show_img = settings.show_img
+  assign enable_rating = settings.enable_rating
+  assign isGrowaveWishlist = false
+  if settings.wishlist_mode == "3" and shop.customer_accounts_enabled
+    assign isGrowaveWishlist = true
+  endif
+  assign enable_pr_size = settings.enable_pr_size
+  assign pr_size_pos = settings.pr_size_pos 
+  assign show_size_type = settings.show_size_type
+  assign size_ck = settings.size_ck | append: ',size,sizes,Größe' 
+  assign get_size = size_ck | downcase | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+
+  assign enable_pr_color = settings.enable_pr_color
+  assign show_cl_type = settings.show_color_type
+  assign color_ck = settings.color_ck | append: ',color,colors,couleur,colour'
+  assign get_color = color_ck | downcase | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+
+  assign price_varies_style = settings.price_varies_style
+  assign app_review = settings.app_review
+  assign use_countdown = false
+-%}
+
+ <!-- Product Card -->
+ <div data-pin-wrapper id="id_nt_t4s" class="t4s-lb__wrapper t4s-lb__wrapper-7 t4s-lb-pr-wrapper">
+<div class="loop-product-card product-card-{{ product.id }}">
+  <div class="loop-product-left-box">
+    <div class="loop-product-image">
+      {% assign iamge= product.featured_image%}
+      {% if product.metafields.custom.custom.complementary_products_cover != blank %}
+          {%assign image=product.metafields.custom.custom.complementary_products_cover  %}
+          {%endif %}
+          <a aria-label="{{shop.name}}" href="{{ product.url }}">
+    <img src="{{ product.featured_image | img_url: '400x' }}" alt="  
+                    {%if product.metafields.custom.title!=blank %}
+                      {{product.metafields.custom.title }}
+                    {% else %}
+                      {{ product.title }}
+                      {%endif %}
+              ">
+    </a>
+  </div>
+ 
+  <div class="loop-product-info">
+    {%if product.metafields.custom.title!=blank or product.title != blank%}
+          <h3 class="loop-product-title">
+            {%if product.metafields.custom.title!=blank %}
+              {{product.metafields.custom.title }}
+            {% else %}
+              {{ product.title }}
+              {%endif %}
+          </h3>
+          {%endif %}
+          {%- render 'product-price-single', variant: product.selected_or_first_available_variant, product: product, PR_no_pick: false, type_sale: block_price_stts.type_sale, price_varies_style: '0', style_inline: style_price -%}
+ 
+  </div>
+  </div>
+  <div class="loop-product-right-box">
+    <a aria-label="{{shop.name}}" href="{{ product.url }}">
+      <svg width="5" height="9" viewBox="0 0 5 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.399902 0.649414L3.9999 4.49993L0.399902 8.35045" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+        </svg>        
+    </a>
+  </div>
+</div>
+</div>
+

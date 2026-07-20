@@ -1,0 +1,99 @@
+
+<div class="bundle-product-card bundle-product-card-{{ id }}" >
+    {% assign color_option_index = -1 %}
+    {% for option in product.options_with_values %}
+      {% if option.name  contains 'olor' %}
+        {% assign color_option_index = forloop.index0 %}
+      {% endif %}
+    {% endfor %}
+
+    {% liquid
+    assign image = product.featured_media | default: placeholder_img
+    assign image2 = product.media[1]
+    assign pr_url = product.url
+%}
+<div class="product-media-wrapper t4s-product-img image-hover">
+    <div class="normal-box">    
+        {% render "image-element" ,pc_img:image,m_img:"",alt:image.alt%}     
+    </div>
+    <div class="hover-box t4s-product-hover-img">    
+        {% render "image-element" ,pc_img:image2,m_img:"",alt:image2.alt%}     
+    </div>
+
+    <div class="variant-box t4s-product-hover-img">    
+        {% for variant in product.variants %}
+          {%if variant.featured_image !=blank %}
+            <div class="variant-image-box variant-image-box-{{ variant.id }}"> 
+                {% render "image-element" ,pc_img:variant.featured_image,m_img:"",alt:variant.featured_image.alt%}    
+            </div>
+            {%endif %}
+        {% endfor %}
+    </div>
+
+</div>
+{%- render 'product-rating', product: product, app_review: "2" -%} 
+
+<h2 class="t4s-product-title"><a aria-label="{{shop.name}}" href="{{product.url }}">   {%if product.metafields.custom.title!=blank %}
+                      {{product.metafields.custom.title }}
+                    {% else %}
+                      {{ product.title }}
+                      {%endif %} </a></h3>
+
+ {% for variant in product.variants %}
+    <div class="product-price product-price-{{ variant.id }} {% if forloop.first %}active{% endif %} ">
+        {%- render 'product-price', variant: variant, product: product, price_varies_style: price_varies_style, type: 'card', isGrouped: isGrouped -%}
+    </div>
+    {% endfor %}
+ 
+
+
+    <div class="product-colors">
+      {% if color_option_index != -1 %}
+      {% assign used_colors = '' %}
+      {% for variant in product.variants %}
+        {% assign color = variant.options[color_option_index] %}
+        {% unless used_colors contains color %}
+           
+          <div data-vid="{{ variant.id }}" data-id="{{variant.id }}{{bid }}" data-pid="{{ product.id }}" data-qty="0"
+            class="color-swatch color-swatch-{{variant.id }}-{{bid }} bg_color_{{color|handle }} {% if forloop.first %}active{% endif %}"
+            data-color="{{ color |handle| escape }}"
+            style="background-color:{{ color | downcase }};background-color:{{color_option.color.value}};{%if color_option.image!=blank%} background-image:url({{color_option.image.value|img_url:'master'}}){%endif %} ">
+          </div>
+          {% assign used_colors = used_colors | append: color | append: ',' %}
+        {% endunless %}
+      {% endfor %}
+    {% endif %}
+    </div>
+
+
+  {%for variant in product.variants %}
+    {% assign id = variant.id  |append:""| append: bid %}
+<div class="act-container {%if forloop.first %}active{%endif %} act-container-{{id }}">
+    {% if variant.available %}
+      {% assign color = variant.options[color_option_index] %}
+ <div class="available-viewBox">
+    <div class="add-to-bunle-btn add-to-bunle-btn-available" data-color="{{ color|handle }}" data-id="{{ id }}" data-img="{{ product.featured_media|img_url:'master' }}" data-vid="{{variant.id }}">
+        Add to bundle
+    </div>
+    <div class="product-quantity-box">
+    <div class="product-quantity">
+      <button class="qty-btn minus" data-color="{{ color|handle }}" data-index="{{index|minus:1 }}" data-id="{{ id }}" data-img="{{ product.featured_media|img_url:'master' }}" data-vid="{{ variant.id }}">
+        {%- render 'icon' with 'minus', width: 12, height: 12, stroke_width: 1 -%}
+      </button>
+        <span class="qty-value qty-value-{{ id }}">1</span> 
+        <button class="qty-btn plus" data-color="{{ color|handle }}" data-index="{{index|minus:1 }}" data-id="{{ id }}" data-img="{{ product.featured_media|img_url:'master' }}" data-vid="{{ variant.id }}">
+          {%- render 'icon' with 'plus', width: 12, height: 12, stroke_width: 1 -%}  
+        </button>
+      </div>
+    </div>
+ </div>
+{%else %}
+ <div class="unavailable-viewBox">
+    <div class="add-to-bunle-btn"  > 
+        {{ 'products.badge.sold_out' | t }}
+    </div>
+ </div>
+ {%endif %}
+</div>
+{%endfor %}
+</div>

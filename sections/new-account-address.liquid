@@ -1,0 +1,98 @@
+<div class="account-page-wrapper" data-customer-addresses>
+  {{ 'button-style.css' | asset_url | stylesheet_tag }}
+  {{ 'drawer.min.css' | asset_url | stylesheet_tag }}
+  {{ 'new-account.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'customer.min.js' | asset_url }}" defer></script>
+  <script src="{{ 'new-account.js' | asset_url }}" defer></script>
+ <div class="common-small--hide common-pad--hide">
+  {% render 'account-sidebar' %}
+  </div>
+  <div class="account-main">
+    <div class="pad-mb-content-header pad-mb-content-header-address">
+      <div class="return-address-btn">
+        {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+      </div>
+      <a href="{{ routes.account_url }}" class="return-back-box">
+        {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+    </a >
+      
+    <h2 class="account-content-title">My Address</h2>
+ 
+    <div class="common-pc--hide">
+      <span></span>
+    </div>
+    <div class="account-view-all account-view-all-add-address"  >
+      {%- render 'icon' with 'plus', width: 16, height: 16, stroke_width: 2 -%}
+      <span>Add new Address</span>
+      
+    </div>
+    </div>
+
+    <div class="account-content-addresses account-cell-box active-box">
+ 
+<div class="account-content">
+  <div class="common-small--hide common-pad--hide">
+  <div class="account-content-header">
+    <h2 class="account-content-title">My Address</h2>
+      <div class="account-view-all account-view-all-add-address"  >
+        <span>Add new Address</span>
+        {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+      </div>
+    </div>
+  </div>
+  
+    <div class="account-address-container">
+      {%- if customer.addresses.size > 0 -%}
+      {%- comment -%} Address list will be rendered here {%- endcomment -%}
+      <div class="account-addresses-list-container" id="account-addresses-list-container">
+        {% render "account-address-list", limit: 10000, show_default: true %}
+        <div class="account-addresses-pagination" style="display: none;"></div>
+      </div>
+    {%- else -%}
+      {% render "account-empty-address-content" %}
+    {%- endif -%}
+  </div>
+</div>
+ 
+    </div>
+
+  {%- comment -%} Add New Address Drawer {%- endcomment -%}
+  <div id="AddAddress" class="t4s-drawer t4s-drawer__right" aria-hidden="true" data-address-drawer>
+    <div class="t4s-drawer__content">
+      <div class="t4s-drawer__header">
+        <h2>Add address</h2>
+        <button class="t4s-drawer__close" data-drawer-close aria-label="{{ 'cart.mini_cart.close_cart' | t }}">
+          <svg class="t4s-iconsvg-close" role="presentation" viewBox="0 0 16 14">
+            <path d="M15 0L1 14m14 0L1 0" stroke="currentColor" fill="none" fill-rule="evenodd"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="t4s-drawer__main c-d-main">
+        {%- form 'customer_address', customer.new_address, id: "AddressForm_New" -%}
+          {%- render 'account-address-form', address: customer.new_address, form_id: 'New', is_new: true, is_default: false -%}
+        {%- endform -%}
+      </div>
+      {%- comment -%} Fixed bottom area {%- endcomment -%}
+      <div class="t4s-drawer__bottom">
+        
+        <button form="AddressForm_New" type="submit" class="account-address-btn account-address-btn-primary t4s-w-100 c-a t4s-btn t4s-btn-base t4s-btn-style-default t4s-btn-color-primary t4s-btn-effect-rectangle-out t4s-w-100 t4s-justify-content-center t4s-truncate already-box">
+          Save address
+        </button>
+      </div>
+    </div>
+  </div>
+     
+  </div>
+</div>
+
+
+  
+    
+{%- schema -%}
+{
+  "name": "New account addresses",
+  "tag": "section",
+  "class": "t4s-section new-t4s-section-addresses t4s-container"
+}
+{% endschema %}

@@ -1,0 +1,290 @@
+{% comment %} 改为article-recommended-products {% endcomment %}
+{{ 'collection-products.css' | asset_url | stylesheet_tag }}
+{{"new-collection-product-card-new.css" | asset_url | stylesheet_tag }}
+{{"component-price.css" | asset_url | stylesheet_tag }}
+<style>
+    .article-recommended-title{
+        font-size:20px;
+        }
+    .t4s-article-recommended-products .swiper-wrapper {
+      height: 325px;
+    }
+    .t4s-article-recommended-products .swiper-wrapper .swiper-slide {
+      height: 98px;
+    }
+    .article-recommended-title-box {
+      display: flex; 
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F2F4F9;
+      margin-bottom: 24px;
+    }
+    .article-recommended-view-all-btn-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 12px;
+    }
+    .article-recommended-view-all-btn-box .swiper-button {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      line-height: 0;
+      cursor: pointer;
+    }
+    .article-recommended-view-all-btn-box .swiper-button.swiper-button-recommended-prev svg {
+      transform: rotate(180deg);
+    }
+    .article-recommended-view-all-btn-box .swiper-button.swiper-button-disabled {
+      color: #C9CACB;
+    }
+    .article-recommended-product-item-image {
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      width: 64px;
+      height:64px;
+      flex-shrink: 0;
+    }
+    .article-recommended-product-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .article-recommended-product-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .article-recommended-product-item-title {
+      font-size: 16px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      margin-bottom: 9px;
+      min-height:45px;
+    }
+    .article-recommended-product-item-content .new-link {
+        display: flex
+        align-items: center;
+            gap: 7px;
+        font-size: 16px;
+    color: var(--color-active);
+    }
+    .article-recommended-product-item-vendor {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #595959;
+      font-size: 14px;
+    }
+    .article-recommended-product-item-price {
+      color: #541597;
+      font-weight: bold;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+    .swiper-pagination-recommended-products{
+        position: static;
+    }
+    .swiper-pagination-recommended-products .swiper-pagination-bullet{
+    width:44px;
+    height:44px;
+    border-radius:6px;
+    display:inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color:transparent;
+    border: 1px solid #D9D9D980;
+color: var(--color-black);
+opacity: 1;
+    }
+    .swiper-pagination-recommended-products .swiper-pagination-bullet-active{
+    color: var(--color-active); 
+    border-color: var(--color-active);
+  font-weight:600;
+    }
+    @media (max-width: 1024px) {    
+    .article-recommended-view-all-btn-box .swiper-button{
+        width: 44px;
+        height: 44px;
+        border: 1px solid #D9D9D980;
+        color: var(--color-black);
+        border-radius: 6px;
+        background: #D9D9D980;
+    }
+    .t4s-article-recommended-products .swiper-wrapper{
+    height:auto!important;
+    }
+    .t4s-article-recommended-products .swiper-wrapper .swiper-slide{
+    height:auto!important;
+    }
+    .t4s-article-recommended-products .new-collection-product-card{
+    padding:0px;
+    }
+    .t4s-article-recommended-products .t4s-product-img::before{
+        padding-top: 100%;
+    }
+    .t4s-article-recommended-products  .t4s-pr-custom{
+    width:100%;
+    }
+    .article-recommended-title-box{
+        padding-bottom: 0px;
+        border-bottom: unset;
+        margin-bottom: 24px;
+   
+    }
+    .article-recommended-title{
+        font-size: 32px;
+    }
+    }
+    @media (max-width: 767px) {
+       .t4s-article-recommended-products{
+background-color:#F8F8F8;
+margin: 0px -24px;
+width: calc(100% + 48px);
+padding: 48px 24px;
+}
+.t4s-article-recommended-products .swiper{
+    margin-right: -24px;
+}
+.article-recommended-title {
+    font-size: 24px;
+}
+    }
+</style>
+
+<div class="t4s-article-recommended-products">
+  <div class="article-recommended-title-box">
+    <h3 class="article-recommended-title">Recommended Products</h3>
+    <div class="common-pad--hide common-small--hide">
+    <div class="article-recommended-view-all-btn-box">
+      <div class="swiper-button-recommended-prev swiper-button swiper-button-prev-recommended-products">
+        {%- render 'icon' with 'btnArrow', width: 9, height: 10, stroke_width: 1 -%}
+      </div>
+      <div class="common-pc--hide common-pad--show">
+        {% comment %} 添加swiper指示点 {% endcomment %}
+        <div class="swiper-pagination swiper-pagination-recommended-products"></div>
+        </div>
+      <div class="swiper-button-recommended-next swiper-button swiper-button-next-recommended-products">
+        {%- render 'icon' with 'btnArrow', width: 9, height: 10, stroke_width: 1 -%}
+      </div>
+    </div>       
+</div>
+  </div>
+  <div class="swiper-container swiper swiper-container-recommended-products">
+    <div class="swiper-wrapper">
+         
+      {% assign recommended_products = article.metafields.custom.recommended_products.value %}                                
+      {% if recommended_products != blank %} 
+        {% for product in recommended_products %}   
+          <div class="swiper-slide">
+            <div class="common-small--hide common-pad--hide">
+            <div class="article-recommended-product-item">
+              <div class="article-recommended-product-item-image">
+                <a href="{{ product.url }}">
+                  <img 
+                    src="{{ product.featured_image | image_url: width: 300 }}" 
+                    alt="{{ product.title | escape }}"
+                    width="98"
+                    height="98"
+                  >
+                </a>
+              </div>
+              <div class="article-recommended-product-item-content">
+                <h4 class="article-recommended-product-item-title">
+                  <a href="{{ product.url }}">{{ product.title }}</a>
+                </h4>
+           
+                <div class="text-bottom-box">
+                    <a href="{{ product.url }}" class="new-link">
+              <span>
+                Learn More
+              </span>
+                {%- render 'icon' with 'btnArrow', width: 10, height: 12, stroke_width: 1 -%}
+                    </a>
+                 
+                </div>
+
+            
+              </div>
+            </div>
+        </div>
+
+        <div class="common-pc--hide common-pad--show">
+            {%- render 'product-grid-item10', product: product, isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false -%}
+                
+        </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div style="padding: 24px; color: #888;">
+          No recommended products found.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="common-pc--hide common-pad--show">
+    <div class="swiper-scrollbar new-swiper-scrollbar swiper-scrollbar-{{section.id}}"></div>
+  </div>
+  <script>
+    const swiperRecommendedProducts = new Swiper('.swiper-container-recommended-products', {
+      spaceBetween : 15,
+      slidesPerView: 1,
+      grid: {
+        fill: 'column',
+        rows: 3,
+      },
+      navigation: {
+        nextEl: '.swiper-button-recommended-next',
+        prevEl: '.swiper-button-recommended-prev',
+      },
+      breakpoints: {
+        320: {
+            spaceBetween : 12,
+            slidesPerView: 1.1,
+            grid: {
+              fill: 'row',
+              rows: 1,
+            },
+        },
+        768: {
+            spaceBetween : 12,
+            slidesPerView: 1.8,
+            grid: {
+              fill: 'row',
+              rows: 1,
+            },
+          },
+        1025: {
+            spaceBetween : 15,
+            slidesPerView: 1,
+            grid: {
+              fill: 'column',
+              rows: 3,
+            },
+        },
+       
+      },
+      scrollbar: {
+        el: '.swiper-scrollbar-{{section.id}}',
+        hide: false,
+        draggable: true
+      },
+           {% comment %} 添加1-n格式的自定义指示点 {% endcomment %}
+           pagination: {
+            el: '.swiper-pagination-recommended-products',
+            clickable: true,
+            renderBullet: function (index, className) {
+              return '<span class="' + className + '">' + (index + 1) + '</span>';
+            }
+        }
+    });
+   
+  </script>
+</div>

@@ -1,0 +1,211 @@
+ 
+<section class="common-section-container   common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %}">
+
+  
+    {%render "common-style",item:section,id:section.id%}
+
+  <div class=" common-single-image   common-single-image-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="{%unless section.settings.full_width %}common-wrapper {%if section.settings.large%}large-common-wrapper{%endif%}{%endunless%}  {%if section.settings.media_page_mb %}common-full-mb{%endif %}">
+        {%style%}
+    {%endstyle%}
+ 
+    <div class="common-single-image-content-box">
+        <div class="image-box">  
+          {%if section.settings.link!=blank%}
+            <a aria-label="{{shop.name}}" href="{{section.settings.link }}">
+            {% endif %}
+            
+            {% render "image-element" ,pc_img:section.settings.image,m_img:section.settings.image_mb ,alt:section.settings.image.alt%}             
+   
+            {%if section.settings.link!=blank%}
+          </a>
+              {% endif %}
+          </div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</section>
+ 
+
+
+{% schema %}
+{
+  "name":"Single image",
+  "settings": [
+  
+  {
+    "type": "checkbox",
+    "id": "full_width",
+    "label": "Full page width",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "large",
+    "label": "Large page width",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "media_page_mb",
+    "label": "Full width for mb",
+    "default": false
+  },
+     {
+        "type": "text",
+        "id": "section_css",
+        "label": "Section css"
+      },
+{ 
+        "type": "color",
+        "id": "bg_color",
+        "label": "Bg color"
+      },
+      {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+        "label": "Padding top",
+        "default":"50;40;20",
+        "info":"Unit:px    PC;Pad;Mb",
+      },
+      {
+        "type": "text",
+        "id": "padding_bottom",
+        "label": "Padding bottom",
+        "default":"50;40;20",
+        "info":"Unit:px    PC;Pad;Mb",
+      },
+      {
+        "type": "select",
+        "id": "header_text_align",
+        "label": "Header text alignment(pc)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "header_mb_text_align",
+        "label": "Header text alignment(mb)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "header_margin_bottom",
+        "label": "Header margin bottom",
+        "default":"80",
+        "info":"unit:px"
+      }, 
+      
+  {
+    "type": "html",
+    "id": "header_left_content",
+    "label": "Header left content"
+  },
+  {
+    "type": "html",
+    "id": "topsubtitle",
+    "label": "Topsubtitle"
+  },
+  {
+    "type": "html",
+    "id": "title",
+    "label": "Title"
+  },
+      {
+        "type": "text",
+        "id": "title_size",
+        "label": "Title size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      },
+
+      { 
+        "type": "color",
+        "id": "title_color",
+        "label": "Title color",
+        "default": "#000"
+      },
+      {
+        "type": "html",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_size",
+        "label": "Subtitle size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      }, 
+      { 
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle color",
+        "default": "#000"
+      } ,
+         
+  {
+    "type": "image_picker",
+    "id": "image",
+    "label": "Image",
+    "info":"600*555px"
+  },
+  {
+    "type": "image_picker",
+    "id": "image_mb",
+    "label": "Image for mb",
+    "info":"500*333px"
+  },
+ 
+  {
+    "type": "url",
+    "id": "link",
+    "label": "Link"
+  }
+  ],
+  
+  "presets": [{
+ "name":"Single image"
+  }
+  ]
+}
+{% endschema %}

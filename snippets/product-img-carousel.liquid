@@ -1,0 +1,65 @@
+{% comment %} 
+                                                                                                                                                                        产品图片轮播图
+{% endcomment %}
+
+<style>
+  .product-img-swiper--{{ product.id }} .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+    background: #C7C7C7;
+  }
+  .product-img-swiper--{{ product.id }}
+  .swiper-pagination-bullet-active {
+    background: #638600; 
+  }
+</style>
+
+<div class="product-img-swiper--{{ product.id }}">
+  <div class="swiper-wrapper">
+    {% for item in product.images %}
+
+      <div class="swiper-slide">
+        {% render "image-element"
+          , pc_img: item.src
+          , m_img: item.src
+          , alt: item.alt %}
+      </div>
+    {% endfor %}
+  </div>
+  <!-- 如果需要分页器 -->
+  <div class="swiper-pagination swiper-pagination--{{ product.id }}"></div>
+
+<!-- 如果需要导航按钮 -->
+{% comment %} <div class="swiper-button-prev swiper-button-prev--{{section.id}}"></div>
+  <div class="swiper-button-next swiper-button-next--{{section.id}}"></div> {% endcomment %}
+</div>
+
+
+<script language="javascript">
+   (function () {
+    let prductsSwiper = new Swiper('.product-img-swiper--{{ product.id }}', {
+      slidesPerView: 1,
+      loop: false,
+      observer: true,
+      observeParents: true,
+      observeSlideChildren: true,
+      // 启用分页器点击功能
+      pagination: {
+        el: '.swiper-pagination--{{ product.id }}'
+      },
+      
+      navigation: {
+        nextEl: '.swiper-button-next--{{ product.id }}',
+        prevEl: '.swiper-button-prev--{{ product.id }}',
+      },
+      
+      // 添加滑动事件监听（用于调试）
+      on: {
+        slideChange: function(e) {
+        
+          
+        }
+      }
+    });
+   })()
+</script>

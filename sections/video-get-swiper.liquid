@@ -1,0 +1,1207 @@
+<div class="common-section-container blog-grid-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  {%- liquid
+    assign swiper_block = section.blocks | where: 'type', 'swiper_js' | first
+    assign article_blocks = section.blocks | where: 'type', 'block'
+    assign source_type = section.settings.source_type | default: 'blocks'
+    assign selected_blog = section.settings.blog
+    assign has_youtube_video = false
+    for block in article_blocks
+      assign block_media_type = block.settings.media_type | default: 'auto'
+      if block.settings.youtube_url != blank and block_media_type != 'image' and block_media_type != 'mp4'
+        assign has_youtube_video = true
+        break
+      endif
+    endfor
+  -%}
+  {%- if has_youtube_video -%}
+    {{ 'plyr.min.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="blog-grid-swiper-{{ section.id }} common-header-layout-{{ section.settings.header_layout }}">
+        <div class="blog-grid-swiper__header">
+          <div class="blog-grid-swiper__heading">
+            {% if section.settings.title != blank %}
+              <h2 class="blog-grid-swiper__title common-title">{{ section.settings.title }}</h2>
+            {% endif %}
+            {% if section.settings.subtitle != blank %}
+              <div class="blog-grid-swiper__subtitle common-subtitle">{{ section.settings.subtitle }}</div>
+            {% endif %}
+          </div>
+        </div>
+<div class="common-box-box">
+        <div class="common-swiper-box">
+        <div class="blog-grid-swiper-container-box swiper swiper-container swiper-{{ section.id }}">
+<div class="swiper-wrapper">
+              {%- if source_type == 'blog' and selected_blog != blank -%}
+                {%- for article in selected_blog.articles limit: section.settings.article_limit -%}
+                  <div class="blog-grid-item swiper-slide">
+                    <div class="blog-grid-meta">
+                      <div class="image-box blog-grid-image-box">
+                        <a aria-label="{{ article.title | escape }}" href="{{ article.url }}">
+                          {% render "image-element", pc_img: article.image, alt: article.title %}
+                        </a>
+                      </div>
+                      <div class="text-box blog-grid-text-box">
+                        <div class="title-box">
+                          {{ article.title }}
+                        </div>
+                        {%- if article.excerpt_or_content != blank -%}
+                          <div class="subtitle-box">
+                            {{ article.excerpt_or_content | strip_html | truncate: 130 }}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                {%- endfor -%}
+              {%- else -%}
+              {%- for block in article_blocks -%}
+                {%- liquid
+                  assign selected_article = block.settings.article
+                  assign item_link = selected_article.url | default: block.settings.btn_link
+                  assign item_image = selected_article.image | default: block.settings.image
+                  assign item_image_mb = selected_article.image | default: block.settings.image_mb | default: item_image
+                  assign item_title = selected_article.title | default: block.settings.title
+                  assign item_subtitle = selected_article.excerpt_or_content | strip_html | truncate: 130
+                  assign item_mp4 = block.settings.mp4_video
+                  assign item_mp4_url = block.settings.mp4_url
+                  assign item_youtube = block.settings.youtube_url
+                  assign item_media_type = block.settings.media_type | default: 'auto'
+                  assign item_title_size = block.settings.item_title_size | default: '18' | strip
+                  assign item_text_size = block.settings.item_text_size | default: '16' | strip
+                  assign item_title_color = block.settings.item_title_color | default: '#FFFFFF'
+                  assign item_text_color = block.settings.item_text_color | default: 'rgba(255, 255, 255, 0.72)'
+                  if selected_article == blank
+                    assign item_subtitle = block.settings.subtitle
+                  endif
+                -%}
+                <div
+                  class="blog-grid-item swiper-slide"
+                  style="--item-title-size: {{ item_title_size }}px; --item-title-color: {{ item_title_color }}; --item-text-size: {{ item_text_size }}px; --item-text-color: {{ item_text_color }};"
+                >
+                  <div class="blog-grid-meta">
+                    <div class="image-box blog-grid-image-box blog-grid-video-box">
+                      {%- if item_media_type == 'youtube' and item_youtube != blank -%}
+                        <div
+                          class="video-get-plyr js-video-get-plyr"
+                          data-plyr-provider="youtube"
+                          data-plyr-embed-id="{{ item_youtube.id }}"
+                        ></div>
+                      {%- elsif item_media_type == 'mp4' and item_mp4 != blank -%}
+                        {{ item_mp4 | video_tag: image_size: '1200x', controls: true, playsinline: true, preload: 'metadata', class: 'video-get-video' }}
+                      {%- elsif item_media_type == 'mp4' and item_mp4_url != blank -%}
+                        <video class="video-get-video" controls playsinline preload="metadata"{% if item_image != blank %} poster="{{ item_image | image_url: width: 1200 }}"{% endif %}>
+                          <source src="{{ item_mp4_url }}" type="video/mp4">
+                        </video>
+                      {%- elsif item_media_type == 'auto' and item_youtube != blank -%}
+                        <div
+                          class="video-get-plyr js-video-get-plyr"
+                          data-plyr-provider="youtube"
+                          data-plyr-embed-id="{{ item_youtube.id }}"
+                        ></div>
+                      {%- elsif item_media_type == 'auto' and item_mp4 != blank -%}
+                        {{ item_mp4 | video_tag: image_size: '1200x', controls: true, playsinline: true, preload: 'metadata', class: 'video-get-video' }}
+                      {%- elsif item_media_type == 'auto' and item_mp4_url != blank -%}
+                        <video class="video-get-video" controls playsinline preload="metadata"{% if item_image != blank %} poster="{{ item_image | image_url: width: 1200 }}"{% endif %}>
+                          <source src="{{ item_mp4_url }}" type="video/mp4">
+                        </video>
+                      {%- elsif item_image != blank -%}
+                        {% if item_link != blank %}
+                          <a aria-label="{{ item_title | strip_html | escape | default: shop.name }}" href="{{ item_link }}">
+                        {% endif %}
+                          {% render "image-element", pc_img: item_image, m_img: item_image_mb, alt: item_title %}
+                        {% if item_link != blank %}
+                          </a>
+                        {% endif %}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </div>
+                    {% if item_title != blank or item_subtitle != blank or item_link !=blank%}
+                    <div class="text-box blog-grid-text-box">
+                       
+                        {% if item_title != blank %}
+                          <div class="title-box">
+                            {{ item_title }}
+                          </div>
+                        {% endif %}
+                        {% if item_subtitle != blank %}
+                          <div class="subtitle-box">
+                            {{ item_subtitle }}
+                          </div>
+                        {% endif %}
+                   
+                        {% if selected_article == blank and block.settings.btn_link !=blank %}
+                        <a aria-label="{{shop.name}}" href="{{block.settings.btn_link}}" class="link-box new-link btn">
+                          <span>
+                            {{ block.settings.btn_label }}
+                        </span>
+                      
+                        </a>
+                      {% endif %}
+                   
+                    </div>
+                  {% endif %}
+                  </div>
+                </div>
+              {%- endfor -%}
+              {%- endif -%}
+            </div>
+            </div>
+            {%- render 'swiper-js',
+              block: swiper_block,
+              section_id: section.id,
+              swiper_id: section.id,
+              swiper_class: 'swiper',
+              wrapper_class: 'swiper-wrapper',
+              gtm_component_label: 'blog_grid_swiper',
+            -%}
+          </div>
+          </div>
+           
+            
+</div>
+    </div>
+  </div>
+  <style>
+   
+      
+      .common-section-container-{{section.id}}{
+        --section-color:#fff;
+        --plyr-color-main: #ff2a1f;
+        background-color: var(--bg-color);
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-swiper__header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 80px;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-swiper__heading{
+        max-width: 720px;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-swiper__title{
+        margin: 0;
+        color: var(--title-color);
+        font-size: var(--title-size);
+        font-weight: 600;
+        line-height: .9;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-swiper__subtitle{
+        margin-top: 18px;
+        color: var(--subtitle-color);
+        font-size: var(--subtitle-size);
+        line-height: 1.4;
+      }
+
+      .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}},
+      .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}} {
+        top: -128px;
+        width: 48px;
+        height: 48px;
+        color: #fff;
+        opacity: 1;
+        transform: none;
+      }
+
+      .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}} {
+        right: 0;
+      }
+
+      .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}} {
+        left: auto;
+        right: 64px;
+      }
+
+      .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}} svg,
+      .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}} svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}} svg {
+        transform: rotate(180deg);
+      }
+
+      .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}}.swiper-button-disabled,
+      .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}}.swiper-button-disabled{
+        opacity: 0.35;
+        pointer-events: none;
+        cursor: default;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-image-box{
+        overflow: hidden;
+        aspect-ratio: 395 / 263;
+        border-radius: 8px;
+        background: #151515;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-image-box a,
+      .common-section-container-{{section.id}} .blog-grid-image-box picture,
+      .common-section-container-{{section.id}} .blog-grid-image-box img,
+      .common-section-container-{{section.id}} .blog-grid-image-box video,
+      .common-section-container-{{section.id}} .blog-grid-image-box iframe,
+      .common-section-container-{{section.id}} .blog-grid-image-box .plyr,
+      .common-section-container-{{section.id}} .blog-grid-image-box .plyr__video-wrapper,
+      .common-section-container-{{section.id}} .blog-grid-image-box .video-get-plyr{
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-image-box img,
+      .common-section-container-{{section.id}} .blog-grid-image-box video{
+        object-fit: cover;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-image-box .plyr__poster{
+        background-size: cover;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-image-box .plyr__control--overlaid{
+        width: 48px;
+        height: 48px;
+        padding: 14px;
+        background: #ff2a1f;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-image-box .plyr__control--overlaid:hover{
+        background: #ff2a1f;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-item::after{
+        display: none;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-item .blog-grid-text-box{
+        margin-top: 18px;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-item .blog-grid-text-box .title-box{
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-transform: none;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-item .blog-grid-text-box .subtitle-box{
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.5;
+        -webkit-line-clamp: 2;
+      }
+
+      .common-section-container-{{section.id}} .blog-grid-item .blog-grid-text-box .subtitle-box p{
+        margin-bottom: 0;
+      }
+
+      .blog-grid-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .blog-grid-swiper-button-box{
+      margin-bottom:50px;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#fff;
+        } 
+     
+        .common-section-container-{{section.id}} .common-header .blog-grid-swiper-button{
+        position:relative;
+        left:unset;
+        right:unset;
+        top:unset;
+        right:unset;
+        transform:unset;
+    transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+        line-height: 0;
+        cursor:pointer;
+        width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 50px;
+    display: flex ;
+    color:#fff;
+    justify-content: center;
+    align-items: center;
+}
+.common-section-container-{{section.id}} .common-header .blog-grid-swiper-button.swiper-button-disabled{
+opacity:0.5;
+}
+.common-section-container-{{section.id}} .common-header .blog-grid-swiper-button svg{
+transition: all 0.3s ease;
+}
+ 
+        .common-section-container-{{section.id}} .common-header .blog-grid-swiper-button:not(.swiper-button-disabled):hover{
+        color:var(--color-black);
+        }
+       
+.common-section-container-{{section.id}} .common-header .blog-grid-swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+      .blog-grid-swiper-container .blog-grid-item .text-box{
+        margin-top: 16px;
+      }
+    
+ 
+      .blog-grid-swiper-container .blog-grid-item .text-box .title-box{
+        font-size: var(--item-title-size, 18px);
+        color: var(--item-title-color, #fff);
+        line-height: 1.55;
+          font-weight: 600;
+          text-transform: uppercase;
+      }
+      .blog-grid-swiper-container .blog-grid-item .text-box .subtitle-box{
+        font-size: var(--item-text-size, 16px);
+        color: var(--item-text-color, rgba(255, 255, 255, 0.72));
+        margin-top: 4px;
+        line-height: 1.5; 
+        font-weight:400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+      }
+      .blog-grid-swiper-container .blog-grid-item .text-box .btn{
+        font-size: 14px;
+        text-transform: uppercase;
+        color:#fff;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+      }
+      .blog-grid-swiper-container .blog-grid-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+    
+      .blog-grid-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:40px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+     
+      .blog-grid-swiper-container .blog-grid-item{
+      position:relative;
+      }
+      .blog-grid-swiper-container .blog-grid-item::after{
+        content: "";
+        position: absolute;
+        width: 1px;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        right: -40px;
+        top: 0px;
+      }
+
+
+      @media (min-width: 768px) {
+        .common-section-container-{{section.id}} .common-header-layout-2 .common-header{
+          display: flex ;
+              justify-content: space-between;
+              align-items: center;
+        }
+        .common-section-container-{{section.id}} .common-header-layout-2 .common-header .common-subtitle{
+        margin-top:0px;
+      
+        line-height: 1.4;
+        }
+        .common-section-container-{{section.id}} .common-header-layout-2 .common-header .common-subtitle p{
+          margin-bottom: 0px;
+          max-width:573px;
+          color:#333;
+          }
+      }
+      @media screen and (min-width:768px) and (max-width:1500px){
+         
+  .common-section-container-{{section.id}} .common-header-layout-2 .common-header .common-subtitle{
+    padding-left:53px;
+    }
+      }
+      @media (max-width: 767px) {
+        .common-section-container-{{section.id}}{
+          border-top: 1px solid var(--color-line);
+        }
+
+        .common-section-container-{{section.id}} .common-wrapper{
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .common-section-container-{{section.id}} .blog-grid-swiper__header{
+     
+          margin-bottom: 30px;
+        
+        }
+
+        .common-section-container-{{section.id}} .blog-grid-swiper__heading{
+          max-width: 100%;
+        }
+
+        .common-section-container-{{section.id}} .blog-grid-swiper__title{
+          font-size: 28px;
+          font-weight: 700;
+          line-height: 1.04;
+        }
+
+        .common-section-container-{{section.id}} .common-swiper-box{
+          padding-bottom: 0px;
+        }
+
+        .common-section-container-{{section.id}} .swiper-wrapper{
+          flex-direction: row;
+          gap: 0;
+        }
+ 
+
+        .common-section-container-{{section.id}} .blog-grid-image-box{
+          aspect-ratio: 361 / 241;
+          border-radius: 4px;
+        }
+
+        .common-section-container-{{section.id}} .blog-grid-item .blog-grid-text-box{
+          margin-top: 17px;
+        }
+        {% if section.settings.grid_layout_mb %}
+        .common-section-container-{{section.id}} .swiper-wrapper{
+          flex-direction: row;
+          gap: 0;
+        }
+        {%endif %}
+
+        .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}},
+        .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}}{
+        display:none;
+        }
+
+        .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}}.swiper-button-disabled,
+        .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}}.swiper-button-disabled{
+          opacity: 0.35;
+          pointer-events: none;
+        }
+
+        .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}}{
+          left: calc(50% - 56px);
+          right: auto;
+        }
+
+        .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}}{
+          left: auto;
+          right: calc(50% - 56px);
+        }
+
+        .common-section-container-{{section.id}} .swiper-button-next.swiper-button-next-{{section.id}} svg,
+        .common-section-container-{{section.id}} .swiper-button-prev.swiper-button-prev-{{section.id}} svg{
+          width: 24px;
+          height: 24px;
+        }
+
+        .blog-grid-swiper-container .common-header{
+          margin-bottom: 23px!important;
+      }
+        .common-section-container-{{section.id}} .blog-grid-item .text-box .title-box {
+          color: #fff;
+          font-size: 18px;
+          font-weight:600;
+          line-height: 1.55;
+          text-transform: none;
+      }
+      .common-section-container-{{section.id}} .blog-grid-item .text-box .subtitle-box{
+        color: rgba(255, 255, 255, 0.72);
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 48px;
+        font-size: 16px;
+        line-height: 1.5;
+        margin-top:4px;
+      }
+      .blog-grid-swiper-container .blog-grid-item .text-box .subtitle-box p{
+      margin-bottom:0px;
+      }
+      .common-section-container-{{section.id}} .blog-grid-item .text-box .btn{
+      display:none;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+  .blog-grid-swiper-container .blog-grid-item::after{
+  display:none;
+  }
+  .blog-grid-swiper-container .swiper-pagination{
+    
+    margin-top:30px;
+    margin-left: 0;
+    gap: 8px;
+ 
+    }
+    .blog-grid-swiper-container .common-swiper-pagination .swiper-pagination-bullet{
+      background: #fff;
+    }
+      }
+  </style>
+  {%- if has_youtube_video -%}
+    <script>
+      (function() {
+        var sectionEl = document.querySelector('.common-section-container-{{ section.id }}');
+        if (!sectionEl) return;
+
+        function initPlayers() {
+          if (!window.Plyr) {
+            window.setTimeout(initPlayers, 120);
+            return;
+          }
+
+          sectionEl.querySelectorAll('.js-video-get-plyr').forEach(function(playerEl) {
+            if (playerEl.dataset.plyrReady === 'true') return;
+
+            playerEl.dataset.plyrReady = 'true';
+            new Plyr(playerEl, {
+              controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],
+              ratio: '3:2'
+            });
+          });
+        }
+
+        function loadPlyr() {
+          if (window.Plyr) {
+            initPlayers();
+            return;
+          }
+
+          var scriptSrc = {{ 'plyr.min.js' | asset_url | json }};
+          var existingScript = document.querySelector('script[data-video-get-plyr]');
+          if (existingScript) {
+            existingScript.addEventListener('load', initPlayers, { once: true });
+            return;
+          }
+
+          var script = document.createElement('script');
+          script.src = scriptSrc;
+          script.defer = true;
+          script.dataset.videoGetPlyr = 'true';
+          script.addEventListener('load', initPlayers, { once: true });
+          document.head.appendChild(script);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', loadPlyr);
+        } else {
+          loadPlyr();
+        }
+      })();
+    </script>
+  {%- endif -%}
+  <script>
+    (function() {
+      var sectionEl = document.querySelector('.common-section-container-{{ section.id }}');
+      if (!sectionEl) return;
+
+      var swiperEl = sectionEl.querySelector('.swiper-{{ section.id }}');
+      var nextButton = sectionEl.querySelector('.swiper-button-next-{{ section.id }}');
+      var prevButton = sectionEl.querySelector('.swiper-button-prev-{{ section.id }}');
+      if (!swiperEl || !nextButton || !prevButton || nextButton.dataset.blogMobileBound === 'true') return;
+
+      function getSwiper() {
+        return swiperEl.swiper;
+      }
+
+      function updateButtonState(swiper) {
+        if (!swiper) return;
+        var isLoop = Boolean(swiper.params && swiper.params.loop);
+        var disablePrev = !isLoop && (swiper.isBeginning || swiper.isLocked);
+        var disableNext = !isLoop && (swiper.isEnd || swiper.isLocked);
+
+        prevButton.classList.toggle('swiper-button-disabled', disablePrev);
+        nextButton.classList.toggle('swiper-button-disabled', disableNext);
+        prevButton.setAttribute('aria-disabled', disablePrev ? 'true' : 'false');
+        nextButton.setAttribute('aria-disabled', disableNext ? 'true' : 'false');
+        prevButton.setAttribute('tabindex', disablePrev ? '-1' : '0');
+        nextButton.setAttribute('tabindex', disableNext ? '-1' : '0');
+      }
+
+      function bindSwiperState() {
+        var swiper = getSwiper();
+        if (!swiper) {
+          window.setTimeout(bindSwiperState, 120);
+          return;
+        }
+        updateButtonState(swiper);
+        swiper.on('slideChange transitionEnd reachBeginning reachEnd fromEdge toEdge resize breakpoint observerUpdate lock unlock', function() {
+          updateButtonState(swiper);
+        });
+      }
+
+      nextButton.dataset.blogMobileBound = 'true';
+      prevButton.dataset.blogMobileBound = 'true';
+
+      nextButton.addEventListener('click', function(event) {
+        var swiper = getSwiper();
+        if (!swiper) return;
+        updateButtonState(swiper);
+        if (nextButton.classList.contains('swiper-button-disabled')) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (window.innerWidth > 767) return;
+        event.preventDefault();
+        swiper.slideNext();
+        updateButtonState(swiper);
+      });
+
+      prevButton.addEventListener('click', function(event) {
+        var swiper = getSwiper();
+        if (!swiper) return;
+        updateButtonState(swiper);
+        if (prevButton.classList.contains('swiper-button-disabled')) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (window.innerWidth > 767) return;
+        event.preventDefault();
+        swiper.slidePrev();
+        updateButtonState(swiper);
+      });
+
+      bindSwiperState();
+    })();
+  </script>
+</div>
+
+{% schema %}
+{
+   "name": "Video get swiper",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_top",
+      "label": "Show top border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_bottom",
+      "label": "Show bottom border",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color",
+      "default": "#000000"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image PC"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_pad",
+      "label": "Background Image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mb",
+      "label": "Background Image(mb)"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "80;56;40",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "80;56;40",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_layout",
+      "label": "Button layout",
+      "default": "1",
+      "options": [
+        {
+          "label": "Layout 1",
+          "value": "1"
+        },
+        {
+          "label": "Layout 2",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "80",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "SHOW THE POWER"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "42;36;28",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#FFFFFF"
+    } 
+  ],
+  "blocks": [
+    {
+      "type": "swiper_js",
+      "name": "Swiper Settings",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "PC Settings"
+        },
+        {
+          "type": "range",
+          "id": "big_pc_slides_per_view",
+          "label": "Big PC: Slides per view",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pc_slides_per_view",
+          "label": "PC: Slides per view",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pc_space_between",
+          "label": "PC: Space between",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "pc_padding",
+          "label": "PC: Padding",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Settings"
+        },
+        {
+          "type": "range",
+          "id": "mb_slides_per_view",
+          "label": "Mobile: Slides per view",
+          "min": 1,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.1
+        },
+        {
+          "type": "range",
+          "id": "mb_space_between",
+          "label": "Mobile: Space between",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mb_padding",
+          "label": "Mobile: Padding",
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Display Options"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_navigation",
+          "label": "Show navigation arrows",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "show_navigation_on",
+          "label": "Show navigation on",
+          "default": "pc",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pagination",
+          "label": "Show pagination dots",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "show_pagination_on",
+          "label": "Show pagination on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_scrollbar",
+          "label": "Show scrollbar",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "overflow_visible",
+          "label": "Overflow visible",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "overflow_visible_on",
+          "label": "Overflow visible on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "centered",
+          "label": "Center slides",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "centered_on",
+          "label": "Center slides on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "loop",
+          "label": "Loop slides",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "loop_on",
+          "label": "Loop slides on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media type",
+          "default": "image",
+          "options": [
+            {
+              "value": "image",
+              "label": "Image"
+            },
+            {
+              "value": "mp4",
+              "label": "MP4 video"
+            },
+            {
+              "value": "youtube",
+              "label": "YouTube"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cover image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Cover image mobile"
+        },
+        {
+          "type": "video",
+          "id": "mp4_video",
+          "label": "MP4 video"
+        },
+        {
+          "type": "url",
+          "id": "mp4_url",
+          "label": "MP4 URL"
+        },
+        {
+          "type": "video_url",
+          "id": "youtube_url",
+          "label": "YouTube URL",
+          "accept": [
+            "youtube"
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "High-performance ride showcase"
+        },
+        {
+          "type": "text",
+          "id": "item_title_size",
+          "label": "Title size",
+          "default": "18",
+          "info": "Unit:px"
+        },
+        {
+          "type": "color",
+          "id": "item_title_color",
+          "label": "Title color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "textarea",
+          "id": "subtitle",
+          "label": "Text",
+          "default": "Add a short video description here."
+        },
+        {
+          "type": "text",
+          "id": "item_text_size",
+          "label": "Text size",
+          "default": "16",
+          "info": "Unit:px"
+        },
+        {
+          "type": "color",
+          "id": "item_text_color",
+          "label": "Text color",
+          "default": "#B8B8B8"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video get swiper"
+    }
+  ]
+}
+{% endschema %}

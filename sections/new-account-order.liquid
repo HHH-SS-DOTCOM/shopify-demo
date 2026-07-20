@@ -1,0 +1,23 @@
+<div class="account-page-wrapper">
+{{ 'new-account.css' | asset_url | stylesheet_tag }}
+  {{ 'new-account.js' | asset_url | script_tag }}
+    {% render 'account-sidebar' %}
+    <div class="account-main">
+    
+      <div class="account-content-order-details account-cell-box active-box">
+
+        {% render 'account-order-detail' %}
+      </div>
+   
+    </div>
+  </div>
+  
+   
+      
+  {%- schema -%}
+  {
+    "name": "New account order",
+    "tag": "section",
+    "class": "t4s-section new-t4s-section-order t4s-container"
+  }
+  {% endschema %}

@@ -1,0 +1,1006 @@
+ 
+<section data-target="{{section.settings.title|handle}}" class="common-section-container tabbar-item tabbar-item-{{section.settings.title|handle}} common-section-container-{{section.id}}-{{section.settings.layout}} common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %}">
+  {%- liquid 
+    assign se_blocks = section.blocks
+    assign stt_layout = section.settings.layout
+    assign stt_image_bg = section.settings.image_bg
+    if stt_layout == 't4s-se-container' 
+      assign html_layout = '<div class="t4s-container">__</div></div>' | split: '__'
+    elsif stt_layout == 't4s-container-wrap'
+      assign html_layout = '<div class="t4s-container">__</div>' | split: '__'
+    else
+      assign html_layout = '__' | split: '__'
+    endif
+    assign layout_des = section.settings.layout_des
+    assign image_ratio = section.settings.image_ratio
+    if image_ratio == "ratioadapt"
+      assign imgatt = ''
+     else 
+      assign imgatt = 'data-'
+    endif
+    assign se_id=section.id
+    assign use_pagination = section.settings.use_pagination 
+    assign sett_equal = section.settings.use_eq_height
+    assign show_vendor = section.settings.show_vendor
+    assign use_link_vendor = settings.use_link_vendor
+    assign enable_rating = settings.enable_rating
+    assign inc_pr = section.settings.pr_des
+    assign limit = section.settings.limit
+    assign product_des = section.settings.product_des
+    assign placeholder_img = settings.placeholder_img
+    
+    assign show_img = settings.show_img
+    assign isGrowaveWishlist = false
+    if settings.wishlist_mode == "3" and shop.customer_accounts_enabled
+      assign isGrowaveWishlist = true
+    endif
+    assign enable_pr_size = settings.enable_pr_size
+    assign pr_size_pos = settings.pr_size_pos
+    assign show_size_type = settings.show_size_type
+    assign size_ck = settings.size_ck | append: ',size,sizes,Größe' 
+    assign get_size = size_ck | downcase | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+  
+    assign enable_pr_color = settings.enable_pr_color
+    assign show_cl_type = settings.show_color_type
+    assign color_ck = settings.color_ck | append: ',color,colors,couleur,colour'
+    assign get_color = color_ck | downcase | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+  
+    assign price_varies_style = settings.price_varies_style
+    assign app_review = settings.app_review
+    assign use_countdown = section.settings.use_cdt
+    
+    assign txt_cd = 'products.grid_items.offer_end_in' | t
+    
+    assign enable_bar_lm = section.settings.enable_bar_lm
+    assign results_count = collection.products_count
+  
+    assign isLoadmore = false
+    if layout_des != "2"
+      if use_pagination == "load-more"  or use_pagination == "infinite" 
+        assign isLoadmore = true
+        assign typeAjax = 'LmDefault'
+      else
+        assign typeAjax = 'AjaxDefault'
+      endif
+    else
+       if use_pagination == "load-more" or use_pagination == "infinite" 
+        assign isLoadmore = true
+        assign typeAjax = 'LmIsotope'
+      else
+        assign typeAjax = 'AjaxIsotope'
+      endif
+    endif
+  
+    assign enable_listing = section.settings.enable_listing
+    assign enable_listing_default = section.settings.enable_listing_default
+    assign show_list_btns = false
+    if enable_listing and settings.enable_atc or settings.enable_quickview 
+    assign show_list_btns = true
+    endif
+    if enable_listing and enable_listing_default
+     assign class_listview = 'is--listview'
+    endif
+    assign col_mobile = section.settings.col_mb
+    assign col_tablet = section.settings.col_tb
+    assign col_desktop = section.settings.col_dk 
+    assign cart_collection_items_per_row = cart.attributes.collection_items_per_row
+    assign collection_items_per_row = cart_collection_items_per_row | split: '.'
+    assign cl_des = collection.description
+    assign type_filters = section.settings.type_filters
+    assign se_blocks_type = section.blocks | map: "type"
+  -%}
+    {%render "common-style",item:section,id:section.id%}
+
+  <div class=" common-product-scene common-product-scene-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="{%unless section.settings.full_width %}common-wrapper {%if section.settings.large%}large-common-wrapper{%endif%}{%endunless%}  {%if section.settings.media_page_mb %}common-full-mb{%endif %}">
+        {%style%}
+    {%endstyle%}
+ <div class="mb-lookbook-img-product-container-box mb-lookbook-img-product-container-box-{{ section.id }}">
+  <div class="mb-lookbook-img-product-container-header">
+   <div class="mb-lookbook-img-product-container-header-left-box">
+    In This Look
+    </div>
+    <div class="mb-lookbook-img-product-container-header-right-box">
+      {%- render 'icon' with 'close', width: 11, height: 11, stroke_width: 1 -%}
+    </div>
+  </div>
+  <div class="mb-lookbook-img-product-container-content">
+    {% for block in section.blocks %}
+  {%render "pr_lb7",product:block.settings.product %}
+      {%endfor %}
+  </div>
+    </div>
+    <div class="common-product-scene-content-box  ">
+      <div class="content-left-box">
+        {% for block in section.blocks %}
+          {% assign product=block.settings.product %}
+          <div class="product-item t4s_{{ image_ratio }} {% if forloop.first %}first-product-item active{% endif %} product-item-t4s_{{ se_id }}{{block.id }}">
+            {%render 'product-grid-item3' product:product ,prefix_url:prefix_url,isGrowaveWishlist:isGrowaveWishlist,show_img: show_img,show_vendor:show_vendor,use_link_vendor:use_link_vendor,enable_pr_color:enable_pr_color,show_cl_type:show_cl_type,get_color:get_color,enable_pr_size:enable_pr_size,pr_size_pos:pr_size_pos,get_size:get_size,show_size_type:show_size_type,price_varies_style:price_varies_style,app_review:app_review,enable_rating:enable_rating,use_countdown:use_countdown,imgatt:imgatt,show_list_btns:show_list_btns, placeholder_img:placeholder_img %}
+          </div>
+          {%endfor %}
+      </div>
+      <div class="content-right-box">
+
+      <div class="content-box">
+        <div class="media-box">
+          <div class="common-pc--hide"> 
+  <div class="show-more-product-btn show-more-product-btn-{{section.id }}">
+    <div class="icon-box">
+      {%- render 'icon' with 'eye', width: 18, height: 18, stroke_width: 1 -%}
+    </div>
+    <span>
+      show all product
+    </span>
+  </div>
+  
+</div>
+          <div class="image-box">  
+            {%if section.settings.link!=blank%}
+              <a aria-label="{{shop.name}}" href="{{section.settings.link }}">
+              {% endif %}
+              {% render "image-element" ,pc_img:section.settings.image,m_img:section.settings.image_mb ,alt:section.settings.image.alt%}     
+              {%if section.settings.link!=blank%}
+            </a>
+                {% endif %}
+            </div>
+            <div class="points-box">
+              {% for block in section.blocks %}
+                <style>
+                  span[data-bid="t4s_{{ se_id }}{{ block.id }}"]{
+                    --btn-color: 146, 171, 77;
+    --bg-pin: #FF801F;
+    --cl-pin: #ffffff;
+                    --ps-top: {{ block.settings.cv_pos }}%;
+                    --ps-left: {{ block.settings.ch_pos }}%;
+ 
+                
+  }
+  @media screen and (max-width:767px){
+    span[data-bid="t4s_{{ se_id }}{{ block.id }}"]{
+      --ps-top:{{ block.settings.cv_pos_mb }}%;
+      --ps-left:{{ block.settings.ch_pos_mb }}%;
+      }
+  }
+                </style>
+             
+                <span data-bid="t4s_{{ se_id }}{{ block.id }}" class="t4s-lookbook-pin pin__size--small pin_ic_2 t4s-lookbook-pin-{{ section.id }}-{{forloop.index }} is-type__pr pin__size--{{ bk_stts.pos_size }} pin_ic_{{ bk_stts.type }} pin__type_{{ block.id }}" {{ block.shopify_attributes }}  >
+                  <span class="t4s-zoompin" ></span>
+                  <span class="t4s-pin-tt">
+                    <i class="t4s-nav-link-icon"></i>
+      
+                  </span>
+                </span>
+             
+                {%endfor %}
+            </div>
+
+        </div>
+        
+          {% if section.settings.title != blank or  section.settings.subtitle != blank or section.settings.btn_link !=blank%}
+            <div class="text-box">
+              <div class="text-inner-box">
+        
+                {% if section.settings.title != blank %}
+                  <h2 class="title-box">
+                    {{ section.settings.title }}
+                  </h2>
+                {% endif %}
+                {% if section.settings.subtitle != blank %}
+                  <div class="subtitle-box">
+                    {{ section.settings.subtitle }}
+                  </div>
+                {% endif %}
+           
+                {% if section.settings.btn_link !=blank %}
+                <a aria-label="{{shop.name}}" href="{{section.settings.btn_link}}" class="link-box new-link btn">
+                  <span>
+                    {{ section.settings.btn_label }}
+                </span>
+             
+                </a>
+            
+              {% endif %}  
+            </div>   
+            </div>
+          {% endif %}
+      </div>
+               
+      </div>
+
+        
+
+</div>
+</div>
+
+</div>
+</div>
+<style>
+  .common-section-container-{{section.id}} .content-left-box{
+    flex-shrink: 0;
+    max-width: 335px;
+    text-align: center;
+    width: 100%;
+  }
+  .common-section-container-{{section.id}} .common-wrapper{
+    max-width: calc(100% - calc(calc(100% - 1520px) / 2));
+    box-sizing: border-box;
+  }
+  .common-section-container-{{section.id}}-2 .common-wrapper{
+    margin-right: auto;
+    margin-left: 0;
+    padding-right: 40px;
+    padding-left:0px!important;
+  }
+  .common-section-container-{{section.id}}-1 .common-wrapper{
+    margin-left: auto;
+    margin-right: 0;
+    padding-left: 40px;
+    padding-right:0px!important;
+  }
+  .common-section-container-{{section.id}}-2 .common-wrapper{
+    margin-right: auto;
+    margin-left: 0;
+    padding-right: 40px;
+    padding-left:0px!important;
+  }
+  .common-section-container-{{section.id}} .content-right-box{
+  width:100%;
+  position:relative;
+  }
+ 
+  .common-section-container-{{section.id}}-1 .content-right-box::after{
+    border-radius: 24px 0px 0px 24px;
+  }
+  .common-section-container-{{section.id}}-2 .content-right-box::after{
+    border-radius:  0px 24px 0px 24px;
+  }
+  .common-section-container-{{section.id}} .media-box{
+  position:relative;
+  }
+  .common-section-container-{{section.id}} .content-right-box .text-box{
+    padding: 30px 50px;
+  }
+  .common-section-container-{{section.id}} .content-right-box .title-box{
+    font-size: 36px;
+    letter-spacing: -0.8px;
+    margin-bottom: 20px;
+    font-weight:500;
+  }
+  .common-section-container-{{section.id}} .points-box .t4s-lookbook-pin{
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    z-index:3;
+  }
+  .common-section-container-{{section.id}} .first-product-item{
+  position:relative;
+
+    top: 0px;
+    left: 0px;
+
+    transition: all 0.3s ease;
+  }
+  .common-section-container-{{section.id}} .product-item:not(.active){
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .common-section-container-{{section.id}} .content-right-box .text-box .btn{
+    font-size: 12px;
+    letter-spacing: 0.24px;
+    text-transform: uppercase;
+  }
+  .common-section-container-{{section.id}} .content-right-box .text-inner-box{
+  max-width:520px;
+  padding-bottom:5px;
+  }
+  .common-section-container-{{section.id}} .content-right-box .subtitle-box{
+    font-size: 19px;
+    margin-bottom:10px;
+  }
+  .common-section-container-{{section.id}}-1 .content-right-box .content-box{
+    border-radius: 24px 0 0 24px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  .common-section-container-{{section.id}}-2 .content-right-box .content-box{
+    border-radius: 0 24px 24px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  mmon-section-container-{{section.id}} .content-left-box .product-item{
+  
+  }
+  .common-section-container-{{section.id}} .content-left-box .product-item{
+  text-align: center;
+  }
+ 
+  .common-section-container-{{section.id}} .content-left-box .t4s-product-price{
+    justify-content: center;
+  }
+  .common-section-container-{{section.id}} .common-product-scene-content-box{
+    display: flex;
+    gap:65px;
+  }
+  .common-section-container-{{section.id}}-2 .common-product-scene-content-box{
+    flex-direction: row-reverse;
+  }
+  .mb-lookbook-img-product-container-box{
+  display:none;
+  }
+  @media screen and (max-width:1500px){
+    .common-section-container-{{section.id}} .content-left-box{
+      max-width: 255px;
+    }
+    .product-scene-fourth .media-box::after,
+    .common-section-container-{{section.id}} .content-right-box::after{
+    height:70vw;
+    }
+  }
+  @media screen and (max-width:999px){
+    .mb-lookbook-img-product-container-box{
+      display:block;
+      }
+    .loop-product-image{
+      width: 56px;
+    
+      object-fit: cover;
+    }
+    .loop-product-image img{
+      height: 100%;
+      object-fit: contain;
+      width: 100%;
+    }
+    .loop-product-info{
+      margin-left: 15px;
+      max-width:150px;
+    }
+    .loop-product-title{
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .loop-product-info .t4s-product-price{
+      display: flex;
+          align-items: center;
+          flex-direction: row-reverse;
+          gap: 2px;
+          font-size: 14px;
+          align-items: center;
+          justify-content: flex-end;
+          color:#000;
+    }
+    .loop-product-info .t4s-product-price del{
+    font-size:11px;
+    color:#999999;
+    }
+    .loop-product-info .t4s-product-price ins{
+      font-size: 14px;
+      color:#000;
+    }
+    .loop-product-left-box{
+      display: flex;
+          align-items: center;
+    }
+    .loop-product-right-box a{
+      width: 24px;
+      height: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50px;
+      color:#000;
+      transition: all 0.3s ease;
+    }
+    .loop-product-card{
+      min-height: 95px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    opacity:0;
+      border-radius: 12px;
+      padding: 15px 10px;
+      background-color:#fff;
+      transition: all 0.3s ease;
+    }
+     
+    .loop-product-right-box a:hover{
+    background-color: var(--color-primary);
+    color:#fff;
+    }
+    .common-section-container-{{section.id}} .content-left-box{
+    display:none;
+    }
+      .t4s-lookbook-wrapper div[data-pin-popup]{
+       pointer-events: none;
+       }
+       .t4s-lb__wrapper-7{
+       width:100%;
+     }
+     .mb-lookbook-img-product-container-content{
+       max-height: 385px;
+         overflow: auto;
+     }
+       .mb-lookbook-img-product-container-box{
+         border-radius: 12px 12px 0px 0px;
+         position: fixed;
+         background: #fff;
+         bottom: 0px;
+         left: 0px;
+         width: 100%;
+         z-index: 477;
+         padding: 25px 24px;
+         pointer-events: none;
+         transform: translateY(100%);
+         padding-bottom:0px;
+         transition: all 0.3s ease;
+       }
+       .mb-lookbook-img-product-container-box.show-box{
+         pointer-events: auto;
+         transform: translateY(0%);
+       }
+       .mb-lookbook-img-product-container-header-left-box{
+         font-size: 24px;
+         color: #000;
+         font-weight: 600;
+       }
+       .mb-lookbook-img-product-container-header-right-box{
+         width: 32px;
+         height: 32px;
+         line-height: 0;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+       }
+       .mb-lookbook-img-product-container-header-right-box svg{
+         width: 15px;
+         height: 15px;
+         color: #000;
+       }
+       .mb-lookbook-img-product-container-header{
+         display: flex;
+             justify-content: space-between;
+             align-items: center;
+             padding-bottom: 20px;
+             border-bottom: 1px solid var(--color-line);
+       }
+       .t4s_nt_se_{{ sid }}{
+       position:relative;
+       }
+       
+      
+       
+      .mb-lookbook-img-product-container-box  div[data-pin-wrapper]
+       {
+       display:block;
+       display: block;
+       position: static;
+       opacity: 1;
+       visibility: visible;
+       transform: translateY(0px);
+       pointer-events: all;
+       transform: unset !important;
+       }
+       .mb-lookbook-img-product-container-box .loop-product-card{
+         padding: 24px 0px;
+         border-radius: 0px;
+         opacity:1;
+       }
+       .mb-lookbook-img-product-container-box .t4s-lb-pr-wrapper+.t4s-lb-pr-wrapper .loop-product-card{
+         border-top: 1px solid var(--color-line);
+       }
+       .show-more-product-btn{
+         text-transform: capitalize;
+         position: absolute;
+         bottom: 10px;
+         left: 10px;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         color: #fff;
+         font-size: 13px;
+         gap: 5px;
+         padding: 5px 12px;
+         background: #00000066;
+         border-radius: 50px;
+         z-index:4;
+       }
+       .show-more-product-btn .icon-box{
+         line-height:0;
+       }
+       .loop-product-info{
+       max-width:200px;
+       }
+      .common-section-container-{{section.id}} .common-wrapper{
+      padding:0px;
+      padding-left: 0px !important;
+      }
+      .common-section-container-{{section.id}} .content-right-box::after{
+      display:none;
+      }
+      .product-scene-first .content-right-box .content-box{
+        border-radius: 0px;
+      }
+      .common-section-container-{{section.id}} .content-right-box .text-box {
+        padding: 24px;
+    }
+    .common-section-container-{{section.id}} .content-right-box .title-box{
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .common-section-container-{{section.id}} .content-right-box .subtitle-box{
+    font-size:12px;
+    }
+    .product-scene-first .content-right-box{
+    background-color:#F7F9ED;
+    }
+    .product-scene-second .common-wrapper{
+    padding-left:24px!important;
+    }
+    .product-scene-second .content-box,.product-scene-second .content-right-box .media-box{
+      border-radius: 16px !important;
+    }
+    .product-scene-second .content-right-box .text-box{
+    padding:24px 0px;
+    padding-bottom:0px;
+    }
+    .product-scene-third .content-right-box .content-box{
+      border-radius: 0px;
+    }
+    .product-scene-third .content-right-box{
+      background-color:#F7F9ED;
+      }
+      
+      .product-scene-fourth .common-wrapper{
+        padding-left:24px!important;
+        }
+        .product-scene-fourth .content-box,.product-scene-fourth .content-right-box .media-box{
+          border-radius: 16px !important;
+        }
+        .product-scene-fourth .content-right-box .text-box{
+        padding:24px 0px;
+        padding-bottom:0px;
+        }
+        .product-scene-fourth .image-box{
+          border-radius: 16px !important;
+        }
+        .product-scene-fivth .content-right-box .content-box{
+          border-radius: 0px;
+        }
+        .product-scene-fivth .content-right-box{
+          background-color:#F7F9ED;
+          }
+          .product-scene-sixth .common-wrapper{
+            padding-left:24px!important;
+            }
+            .product-scene-sixth  .content-box,    .product-scene-sixth .content-right-box .media-box{
+              border-radius: 16px !important;
+            }
+            .product-scene-sixth .content-right-box .text-box{
+            padding:24px 0px;
+            padding-bottom:0px;
+            }
+            .product-scene-sixth .image-box{
+              border-radius: 16px !important;
+            }
+     }
+</style>
+<script>
+  $(".common-section-container-{{section.id}} .t4s-lookbook-pin").click(function(){
+  let bid=$(this).data("bid");
+ 
+  $(`.common-section-container-{{section.id}} .product-item-${bid}`).addClass("active").siblings().removeClass("active");
+  })
+
+
+$(".show-more-product-btn-{{section.id }}").click(function(){
+  
+  $(".custom-t4s-close-overlay").addClass("is--visible");
+  
+  $(".mb-lookbook-img-product-container-box-{{ section.id }}").addClass("show-box");
+})
+$(".mb-lookbook-img-product-container-box-{{section.id }} .mb-lookbook-img-product-container-header-right-box").click(function(){
+  $(".custom-t4s-close-overlay").removeClass("is--visible");
+    $(".mb-lookbook-img-product-container-box-{{ section.id }}").removeClass("show-box");
+})
+
+</script>
+</section>
+ 
+
+
+{% schema %}
+{
+"name":"Product scene",
+  "settings": [
+  
+  {
+    "type": "checkbox",
+    "id": "full_width",
+    "label": "Full page width",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "large",
+    "label": "Large page width",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "media_page_mb",
+    "label": "Full width for mb",
+    "default": false
+  },
+     {
+        "type": "text",
+        "id": "section_css",
+        "label": "Section css"
+      },
+{ 
+        "type": "color",
+        "id": "bg_color",
+        "label": "Bg color"
+      },
+      {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+        "label": "Padding top",
+        "default":"50;40;20",
+        "info":"Unit:px    PC;Pad;Mb",
+      },
+      {
+        "type": "text",
+        "id": "padding_bottom",
+        "label": "Padding bottom",
+        "default":"50;40;20",
+        "info":"Unit:px    PC;Pad;Mb",
+      },
+      {
+        "type": "select",
+        "id": "header_text_align",
+        "label": "Header text alignment(pc)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "header_mb_text_align",
+        "label": "Header text alignment(mb)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "header_margin_bottom",
+        "label": "Header margin bottom",
+        "default":"80",
+        "info":"unit:px"
+      }, 
+   
+  {
+    "type": "image_picker",
+    "id": "image",
+    "label": "Image",
+    "info":"600*555px"
+  },
+  {
+    "type": "image_picker",
+    "id": "image_mb",
+    "label": "Image for mb",
+    "info":"500*333px"
+  },
+ 
+  {
+    "type": "text",
+    "id": "title",
+    "label": "Title"
+  },
+  {
+    "type": "text",
+    "id": "subtitle",
+    "label": "Subtitle"
+  },
+  {
+    "type": "text",
+    "id": "btn_label",
+    "label": "Button label",
+    "default": "Learn More"
+  },
+  {
+    "type": "url",
+    "id": "btn_link",
+    "label": "Button link"
+  },
+  {
+    "type": "select",
+    "id": "layout",
+    "label": "Layout",
+    "default": "1",
+    "options": [
+     
+      {
+        "value": "1",
+        "label": "Content in left"
+      },
+      {
+        "value": "2",
+        "label": "Content in right"
+      } 
+    ]
+  },
+  {
+    "type": "header",
+    "content": "+ Options image products"
+  },
+  {
+    "type": "select",
+    "id": "image_ratio",
+    "label": "Image ratio",
+    "default": "rationt",
+    "info": "Aspect ratio custom will settings in general panel",
+    "options": [
+      {
+        "group": "Natural",
+        "value": "ratioadapt",
+        "label": "Adapt to image"
+      },
+      {
+        "group": "Landscape",
+        "value": "ratio2_1",
+        "label": "2:1"
+      },
+      {
+        "group": "Landscape",
+        "value": "ratio16_9",
+        "label": "16:9"
+      },
+      {
+        "group": "Landscape",
+        "value": "ratio8_5",
+        "label": "8:5"
+      },
+      {
+        "group": "Landscape",
+        "value": "ratio3_2",
+        "label": "3:2"
+      },
+      {
+        "group": "Landscape",
+        "value": "ratio4_3",
+        "label": "4:3"
+      },
+      {
+        "group": "Landscape",
+        "value": "rationt",
+        "label": "Ratio ASOS"
+      },
+      {
+        "group": "Squared",
+        "value": "ratio1_1",
+        "label": "1:1"
+      },
+      {
+        "group": "Portrait",
+        "value": "ratio2_3",
+        "label": "2:3"
+      },
+      {
+        "group": "Portrait",
+        "value": "ratio1_2",
+        "label": "1:2"
+      },
+      {
+        "group": "Custom",
+        "value": "ratiocus1",
+        "label": "Ratio custom 1"
+      },
+      {
+        "group": "Custom",
+        "value": "ratiocus2",
+        "label": "Ratio custom 2"
+      },
+      {
+        "group": "Custom",
+        "value": "ratio_us3",
+        "label": "Ratio custom 3"
+      },
+      {
+        "group": "Custom",
+        "value": "ratiocus4",
+        "label": "Ratio custom 4"
+      }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "image_size",
+    "label": "Image size",
+    "default": "cover",
+    "info": "This settings apply only if the image ratio is not set to 'Adapt to image'",
+    "options": [
+      {
+        "value": "cover",
+        "label": "Full"
+      },
+      {
+        "value": "contain",
+        "label": "Auto"
+      }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "image_position",
+    "info": "The first value is the horizontal position and the second value is the vertical. This settings apply only if the image ratio is not set to 'Adapt to image'",
+    "options": [
+      {
+        "value": "default",
+        "label": "Default"
+      },
+      {
+        "value": "1",
+        "label": "Left top"
+      },
+      {
+        "value": "2",
+        "label": "Left center"
+      },
+      {
+        "value": "3",
+        "label": "Left bottom"
+      },
+      {
+        "value": "4",
+        "label": "Right top"
+      },
+      {
+        "value": "5",
+        "label": "Right center"
+      },
+      {
+        "value": "6",
+        "label": "Right bottom"
+      },
+      {
+        "value": "7",
+        "label": "Center top"
+      },
+      {
+        "value": "8",
+        "label": "Center center"
+      },
+      {
+        "value": "9",
+        "label": "Center bottom"
+      }
+    ],
+    "label": "Image position",
+    "default": "8"
+  },
+  {
+    "type": "select",
+    "id": "content_align",
+    "label": "Product content align",
+    "default": "default",
+    "options": [
+      {
+        "label": "Default",
+        "value": "default"
+      },
+      {
+        "label": "Center",
+        "value": "center"
+      }
+    ]
+  }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+
+
+      {
+        "type": "product",
+        "id": "product",
+        "label": "Product"
+      },
+      {
+        "type": "header",
+        "content": "--Content position options--"
+      }, {
+        "type": "paragraph",
+        "content": "Warning: \"Content horizontal position\" options doesn't work when using \"Content width\" is 'Container'"
+      }, {
+        "type": "range",
+        "id": "cv_pos",
+        "label": "Content vertical position",
+        "info": " <= 50: Top position , > 50 bottom position",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "%",
+        "default": 50
+      }, {
+        "type": "range",
+        "id": "ch_pos",
+        "label": "Content horizontal position",
+        "info": " <= 50: Left position , > 50 right position",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "%",
+        "default": 50
+      }, {
+        "type": "header",
+        "content": "--Content position options (Mobile)--"
+      }, {
+        "type": "range",
+        "id": "cv_pos_mb",
+        "label": "Content vertical position",
+        "info": " <= 50: Top position , > 50 bottom position",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "%",
+        "default": 50
+      }, {
+        "type": "range",
+        "id": "ch_pos_mb",
+        "label": "Content horizontal position",
+        "info": " <= 50: Left position , > 50 right position",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "%",
+        "default": 50
+      }
+     
+      ]
+    }
+  ],
+  "presets": [{
+ "name":"Product scene"
+  }
+  ]
+}
+{% endschema %}

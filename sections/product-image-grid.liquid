@@ -1,0 +1,433 @@
+<section class="common-section-container-{{ section.id}} common-section-container product-image-grid product-image-grid-{{ section.id }} {% if section.settings.section_css contains "type-" %}lifestyle-type type-{{ section.settings.section_css | split: "type-" | last | handle }}{% else %}{{ section.settings.section_css }}{% endif %}">
+  {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+  <style>
+    .product-image-grid-{{ section.id }} .common-header {
+      margin-bottom: var(--margin-bottom);
+    }
+    .product-image-grid-{{ section.id }} .common-box-outer {
+      max-width: 1234px;
+      margin: 0 auto;
+    }
+    .product-image-grid-{{ section.id }} .common-title {
+      font-size: var(--title-size);
+      line-height: 1.075;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: capitalize;
+    }
+    .product-image-grid-{{ section.id }} .product-image-grid__media {
+      position: relative;
+      display: flex;
+    justify-content: center;
+    }
+    
+    .product-image-grid-{{ section.id }} .product-image-grid__captions {
+      overflow: hidden;
+      border-radius: 24px;
+ 
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 411px));
+     
+      gap: 0px;
+      color: #fff;
+      text-align: center;
+ 
+    }
+    .product-image-grid-{{ section.id }} .product-image-grid__caption {
+      position:relative;
+      max-width: 100%;
+    }
+    .product-image-grid-{{ section.id }} .product-image-grid-text-box{
+      position: absolute;
+    bottom: 16px;
+    max-width: 320px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    }
+    .product-image-grid-{{ section.id }} .product-image-grid__caption h3 {
+      margin: 0 0 10px;
+      color: currentColor;
+      font-family: "Exo 2", var(--font-family-1);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    .product-image-grid-{{ section.id }} .product-image-grid__caption-content {
+      color: currentColor;
+      font-size: 16px;
+    
+      line-height: 1.3;
+      color:#BABABA;
+    }
+    .product-image-grid-{{ section.id }} .product-image-grid__caption-content p {
+      margin: 0;
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1024px) {
+      .product-image-grid-{{ section.id }} .product-image-grid__media {
+        height: auto;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__captions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption h3 {
+        font-size: 16px;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption-content {
+        font-size: 14px;
+      }
+    }
+
+    @media screen and (min-width: 1025px) and (max-width: 1280px) {
+      .product-image-grid-{{ section.id }} .common-box-outer {
+        max-width: 1080px;
+      }
+
+      .product-image-grid-{{ section.id }} .product-image-grid__caption h3 {
+        font-size: 18px;
+      }
+
+      .product-image-grid-{{ section.id }} .product-image-grid__caption-content {
+        font-size: 14px;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .product-image-grid-{{ section.id }} .common-header {
+        margin-bottom: 24px;
+      }
+
+      .product-image-grid-{{ section.id }} .common-title {
+        max-width: 240px;
+        color: #fff;
+        text-align: left;
+        line-height: .95;
+      }
+
+      .product-image-grid-{{ section.id }} .common-box-outer {
+        overflow: hidden;
+      }
+
+      .product-image-grid-{{ section.id }} .product-image-grid__media {
+        border-radius: 16px;
+        height: auto;
+        justify-content: flex-start;
+        overflow: visible;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__captions {
+        display: flex;
+        gap: 0;
+        width: calc(100% + 180px);
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-radius: 0;
+        color: #fff;
+        text-align: left;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__captions::-webkit-scrollbar {
+        display: none;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption {
+        position: relative;
+        flex: 0 0 min(361px, 100%);
+        width: min(361px, 100%);
+        scroll-snap-align: start;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption .image-box,
+      .product-image-grid-{{ section.id }} .product-image-grid__caption .feature-row__image-wrapper,
+      .product-image-grid-{{ section.id }} .product-image-grid__caption .feature-row__image-wrapper > div,
+      .product-image-grid-{{ section.id }} .product-image-grid__caption .feature-row__image,
+      .product-image-grid-{{ section.id }} .product-image-grid__caption picture {
+        width: 100%;
+        height: 241px;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption .feature-row__image-wrapper div[data-image-loading-animation] {
+        padding-top: 0;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption img {
+        display: block;
+        width: 100%;
+        height: 241px;
+        object-fit: cover;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid-text-box {
+        position: static;
+        width: 100%;
+        max-width: 361px;
+        margin-top: 16px;
+        transform: none;
+        color: #fff;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+        line-height: 1.1;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__caption-content {
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .product-image-grid-{{ section.id }} .product-image-grid__media::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -34px;
+        width: 60px;
+        height: 6px;
+        background:
+          linear-gradient(#fff, #fff) 0 0 / 32px 6px no-repeat,
+          radial-gradient(circle, rgba(255, 255, 255, .72) 3px, transparent 3.5px) 40px 0 / 6px 6px no-repeat,
+          radial-gradient(circle, rgba(255, 255, 255, .72) 3px, transparent 3.5px) 54px 0 / 6px 6px no-repeat;
+        border-radius: 999px;
+      }
+    }
+  </style>
+  <div class="common-box-container common-box-container-{{ section.id }}">
+    <div class="common-section-container-inner">
+      <div class="{% unless section.settings.full_width %}common-wrapper{% endunless %} {% if section.settings.large %}large-common-wrapper{% endif %}">
+        <div class="common-box-outer">
+          <div>
+            {% render "common-header", title: section.settings.title, subtitle: section.settings.subtitle, header_text_align: section.settings.header_text_align, header_mb_text_align: section.settings.header_mb_text_align, header_margin_bottom: section.settings.header_margin_bottom %}
+          </div>
+
+          <div class="product-image-grid__media">
+           
+
+            {%- if section.blocks.size > 0 -%}
+              <div class="product-image-grid__captions">
+                {%- for block in section.blocks limit: 3 -%}
+                  <div class="product-image-grid__caption" {{ block.shopify_attributes }}>
+                    {%- liquid
+                      assign caption_image = block.settings.image | default: section.settings.bg_image
+                      assign caption_image_pad = block.settings.image_pad | default: section.settings.bg_image_pad | default: caption_image
+                      assign caption_image_mb = block.settings.image_mb | default: section.settings.bg_image_mb | default: caption_image_pad
+                    -%}
+                    <div class="image-box">
+                      {%- if caption_image != blank -%}
+                        {% render "image-element" ,id:block.id,pc_img:caption_image,pad_img:caption_image_pad,m_img:caption_image_mb ,alt:caption_image.alt %}
+                      {%- endif -%}
+                  
+                    </div>
+                    <div class="product-image-grid-text-box">
+                      {%- if block.settings.title != blank -%}
+                        <h3>{{ block.settings.title }}</h3>
+                      {%- endif -%}
+                      {%- if block.settings.content != blank -%}
+                        <div class="product-image-grid__caption-content">{{ block.settings.content }}</div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Product image grid",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_pad",
+      "label": "Background image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mb",
+      "label": "Background image mobile"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "auto;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "0;0;0",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "80;48;32",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "44",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "Built For Every Terrain"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "40;36;30",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "16;16;14",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "caption",
+      "name": "Caption",
+      "limit": 3,
+      "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_pad",
+      "label": "Tablet image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mb",
+      "label": "Mobile image" 
+    },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "RV & Camping"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Take it anywhere your next adventure begins.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product image grid",
+      "blocks": [
+        { 
+          "type": "caption",
+          "settings": {
+            "title": "RV & Camping",
+            "content": "<p>Take it anywhere your next adventure begins.</p>"
+          }
+        },
+        {
+          "type": "caption",
+          "settings": {
+            "title": "Off-Road Adventure",
+            "content": "<p>Conquer gravel, dirt roads, and rough terrain with confidence.</p>"
+          }
+        },
+        {
+          "type": "caption",
+          "settings": {
+            "title": "Urban Cruising",
+            "content": "<p>Smooth, stable, and comfortable for everyday riding.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

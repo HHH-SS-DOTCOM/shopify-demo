@@ -1,0 +1,381 @@
+<div class="common-section-container collection-switch-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+ <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+      <div class="collection-switch-swiper-{{ section.id }}">
+      <div class="common-wrapper">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+          </div> 
+<div class="common-box-box">
+<div class="common-box-box-inner">
+
+        <div class="collection-switch-container-box swiper swiper-container">
+<div class="swiper-wrapper">
+              {%- for block in section.blocks -%}
+                <div data-href="{{ block.settings.link }}" class="collection-switch-item   collection-switch-item-{{ forloop.index }} swiper-slide">
+                  <a href="{{ block.settings.link }}">
+                  <div class="collection-switch-meta">
+                    <div class="text-box"> 
+                      <div class="title-box">
+                        {{ block.settings.title }}
+                      </div>         
+                    </div>
+                  </div>
+                     </a>
+                </div>
+              {%- endfor -%}
+            </div>
+ </div>
+ <div class="common-swiper-btn-box"> 
+
+              <div class="swiper-button-next swiper-button swiper-button-next-{{ section.id }}">
+                {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                </div>
+              <div class="swiper-button-prev swiper-button swiper-button-prev-{{ section.id }}">
+                {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                </div>
+  
+ </div>
+            
+  
+          </div>
+            
+</div> 
+            
+</div>
+    </div>
+  </div>
+  <style>
+ 
+  .collection-switch-item a{
+    text-align: center;
+    font-size: 16px;
+font-weight: 500;
+    padding: 20px 10px;
+    display:block;
+    border-bottom: 3px solid transparent;
+  }
+    .collection-switch-item.active a{
+      color:var(--color-active);
+      border-bottom: 3px solid currentColor;
+    }
+  .collection-switch-item:after{
+    content:"";
+    position:absolute;
+    right:0;
+    top:50%;
+    transform:translateY(-50%);
+    width:1px;
+    height:32px;
+    background-color:#E5E7EB;
+    transition:transform 0.3s ease;
+  }
+  .collection-switch-item:hover a:after{
+    transform:scaleX(1);
+  }
+     .collection-switch-meta .title-box{
+        transition: all 0.3s ease;
+    }
+    .common-section-container-{{section.id}} .common-box-box-inner{
+    position: relative;
+    }
+   .common-section-container-{{section.id}} .swiper-button{
+         width: 20px;
+    height: 20px;
+    background: transparent;
+    color: #101010;
+    padding: 0px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 0px;
+    }
+    .common-section-container-{{section.id}} .swiper-button-prev{
+     left: -44px;
+    }
+     .common-section-container-{{section.id}} .swiper-button-prev svg{
+    transform: rotate(180deg);
+    }
+     .common-section-container-{{section.id}} .swiper-button-next{
+     right: -44px;
+    }
+   
+    @media screen and (max-width: 1024px) {
+         .common-section-container-{{section.id}} .common-swiper-btn-box{
+    display:none;
+    }
+      .collection-switch-item{
+           width: auto; 
+           margin-right:40px;
+      }
+      .collection-switch-item:after{
+      display:none;
+      }
+      .collection-switch-item a{
+      padding:10px;
+      font-size:14px;
+      }
+    }
+    @media screen and (max-width: 767px) {
+ 
+   .collection-switch-item{
+        width: auto; 
+        margin-right:10px;
+   }
+  }
+  </style>
+ 
+    <script>
+    // Ensure swiper instance is accessible and uniquely named for this section
+    window['swiper_{{ section.id | replace: '-', "_" }}'] = null;
+
+    $(document).ready(function() {
+      // Init Swiper and assign to window for global scope
+      var swiperInstance = new Swiper(".common-section-container-{{section.id}} .swiper", {
+        observer: true,
+        observeParents: true,
+        observeSlideChildren: true,
+        slidesPerView: 1.2,
+        spaceBetween: 9.404,
+        navigation: {
+          nextEl: '.swiper-button-next-{{section.id}}',
+          prevEl: '.swiper-button-prev-{{section.id}}',
+        }, 
+        breakpoints: {
+          320: {
+            slidesPerView: "auto",
+            spaceBetween: 0,
+          },
+          1025: {
+            slidesPerView: 5,
+            spaceBetween: 0,
+          },
+          1500: {
+            slidesPerView: {{ section.settings.pre_show }},
+            spaceBetween: {{ section.settings.gap }},
+          }
+        },
+      });
+
+      // Store the swiper instance globally for later access
+      window['swiper_{{ section.id | replace: '-', "_" }}'] = swiperInstance;
+
+      // Highlight correct item based on current URL and move swiper to it
+      var currentUrl = window.location.origin + window.location.pathname;
+      var matched = false;
+      var $items = $('.common-section-container-{{section.id}} .collection-switch-item');
+      $items.each(function(index){
+        var link = $(this).attr('data-href');
+        var tmp = document.createElement('a');
+        tmp.href = link;
+        var linkAbs = tmp.origin + tmp.pathname;
+        if(linkAbs === currentUrl) {
+          swiperInstance.slideTo(index, 0);
+          $(this).addClass('active');
+          matched = true;
+          return false; // break
+        }
+      });
+      // If not matched, show the first item as active and move swiper to the first slide
+      if(!matched && $items.length > 0){
+        swiperInstance.slideTo(0, 0);
+        $items.eq(0).addClass('active');
+      }
+    });
+    </script>
+      
+</div>
+
+{% schema %}
+  {
+    "name": "Collection switch swiper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 3
+        },
+      
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link" 
+        },
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Collection switch swiper"
+      }
+    ]
+  }
+{% endschema %}

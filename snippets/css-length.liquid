@@ -1,0 +1,16 @@
+{%- liquid
+  assign raw = raw_value | default: '' | strip
+  assign fallback = default_value | default: 'auto' | strip
+
+  if raw == blank
+    assign normalized = fallback
+  elsif raw == 'auto' or raw == 'none' or raw == 'inherit' or raw == 'initial' or raw == 'unset' or raw == 'fit-content' or raw == 'max-content' or raw == 'min-content'
+    assign normalized = raw
+  elsif raw contains 'px' or raw contains '%' or raw contains 'vh' or raw contains 'vw' or raw contains 'rem' or raw contains 'em' or raw contains 'clamp(' or raw contains 'calc(' or raw contains 'min(' or raw contains 'max('
+    assign normalized = raw
+  else
+    assign normalized = raw | append: 'px'
+  endif
+
+  echo normalized
+-%}

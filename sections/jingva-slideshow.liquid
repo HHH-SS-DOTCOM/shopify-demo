@@ -1,0 +1,1824 @@
+{% liquid
+  assign page_width = "page-width row t4s-container container section section--page-width"
+  assign sid = section.id
+  assign se_stts = section.settings
+  assign margin_top      = se_stts.margin_top      | split: ";" 
+  assign margin_bottom   = se_stts.margin_bottom   | split: ";" 
+  assign padding_top     = se_stts.padding_top     | split: ";" 
+  assign padding_bottom  = se_stts.padding_bottom  | split: ";" 
+  assign color           = se_stts.color
+  assign color_mb        = se_stts.color_mb | default: color
+  assign css             = se_stts.css
+  assign use_custom_css  = se_stts.use_custom_css
+  assign width_type      = se_stts.width_type
+  assign section_type    = se_stts.section_type
+  assign slide_height    = se_stts.slide_height
+  assign slide_height_pad = se_stts.slide_height_pad
+  assign slide_height_mb = se_stts.slide_height_mb
+  assign autoplay        = se_stts.autoplay
+  assign default_duration= se_stts.default_duration
+  assign show_arrows     = se_stts.show_arrows
+  assign show_dots       = se_stts.show_dots
+  if section.blocks.size <= 1
+    assign show_dots = false
+  endif
+  assign dot_style   = se_stts.dot_style
+  assign dot_align   = se_stts.dot_align
+  assign aspect_ratio    = "100vh"
+  assign aspect_ratio_mb = "100vh"
+  if slide_height == "adapt_image"
+    assign aspect_ratio    = 1 | divided_by: section.blocks[0].settings.image.aspect_ratio    | times: 100 | append: "%"
+     assign aspect_ratio_pad    = 1 | divided_by: section.blocks[0].settings.image_pad.aspect_ratio    | times: 100 | append: "%"
+    assign aspect_ratio_mb = 1 | divided_by: section.blocks[0].settings.image_mb.aspect_ratio | times: 100 | append: "%"
+  elsif slide_height == "full_screen"
+    assign aspect_ratio    = 100 | append: "vh"
+    assign aspect_ratio_mb = 100 | append: "vh"
+  else
+    assign aspect_ratio    = slide_height    | append: "px"
+     assign aspect_ratio_pad = slide_height_pad | append: "px"
+    assign aspect_ratio_mb = slide_height_mb | append: "px"
+  endif
+%}
+{% capture default_sid %}.jingva-section-container-{{ sid }}{% endcapture %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Inter:wght@400;500&display=swap">
+
+<section class="jingva-section-container  jingva-section-container-{{sid}} {{section.settings.section_css}} jingva-carousel-section">
+  {% style %}
+  {{ default_sid }} {
+    --margin-top: {{ margin_top[0] }};
+    --margin-bottom: {{ margin_bottom[0] }};
+    --padding-top: {{ padding_top[0] }};
+    --padding-bottom: {{ padding_bottom[0] }};
+    --background-color: {{ color }};
+    --slide-height: {{ aspect_ratio }};
+    --default-duration: {{ default_duration }}s;
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    background-color: var(--background-color);
+    position: relative;
+    overflow: hidden;
+  }
+  {{ default_sid }} .page-width {
+    max-width: 1440px;
+  }
+  {{ default_sid }} .jingva-slide-content .page-width {
+    padding-left: clamp(32px, 7.78vw, 112px);
+    padding-right: clamp(32px, 7.78vw, 112px);
+  }
+  .jingva-wrapper.page-width .page-width {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+  .jingva-wrapper.page-width .jingva-box {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  {{ default_sid }} .media-box {
+    position: relative;
+    padding-top: var(--slide-height);
+  }
+  {{ default_sid }} .media-box .media-box-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  {{ default_sid }} .media-box .media-box-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: linear-gradient(180.42deg, rgba(0, 0, 0, 0) 82.354%, #000 94.637%), linear-gradient(71.37deg, rgba(0, 0, 0, 0) 85.265%, rgba(0, 0, 0, .687) 91.271%, #000 99.498%), linear-gradient(264.31deg, rgba(0, 0, 0, 0) 54.793%, rgba(0, 0, 0, .687) 65.94%, #000 81.209%);
+  }
+  {{ default_sid }} .media-box .media-box-wrapper .image-box,
+  {{ default_sid }} .media-box .media-box-wrapper .image-box img,
+  {{ default_sid }} .media-box .media-box-wrapper video,
+  {{ default_sid }} .media-box .media-box-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  {{ default_sid }} .jingva-slide-wrapper {
+    position: relative;
+  }
+  {{ default_sid }} .jingva-slide-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    text-decoration: none;
+  }
+  {{ default_sid }} .jingva-slide-content .page-width,
+  {{ default_sid }} .jingva-slide-content .jingva-slide-content-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+  {{ default_sid }} .jingva-slide-content .plyr__video-wrapper {
+    aspect-ratio: unset;
+  }
+  {{ default_sid }} .jingva-slide-content-wrapper {
+    display: flex;
+    box-sizing: border-box;
+    padding: 112px 0;
+  }
+  {{ default_sid }} .jingva-slide-content-wrapper-inner {
+    flex: 1;
+    line-height: 1.4;
+  }
+  {{ default_sid }} .jingva-slide-topsubtitle {
+    margin: 0 0 15px;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  {{ default_sid }} .jingva-slide-title {
+    margin: 0;
+    font-family: "Exo 2", "Inter", Arial, sans-serif;
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -.04em;
+    text-transform: uppercase;
+  }
+  {{ default_sid }} .jingva-slide-subtitle {
+    margin-top: 32px;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  {{ default_sid }} .jingva-slide-btn-box,
+  {{ default_sid }} .jingva-slide-btn-box-free {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  {{ default_sid }} .jingva-slide-btn-box {
+    margin-top: 32px;
+  }
+  {{ default_sid }} .jingva-slide-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 47px;
+    padding: 12px 32px;
+    border: 1px solid transparent;
+    border-radius: 60px;
+    font-family: "Inter", Arial, sans-serif !important;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all .3s;
+  }
+  {{ default_sid }} .jingva-slide-btn--primary {
+    min-width: 135px;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  {{ default_sid }} .jingva-slide-btn--secondary {
+    min-width: 190px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, .10) !important;
+    border-color: rgba(255, 255, 255, .24) !important;
+  }
+ {{ default_sid }} .jingva-slide-btn--primary:hover {
+    background: var(--accent-color) !important;
+    color: var(--t4s-light-color) !important;
+  }
+{{ default_sid }} .jingva-slide-btn--primary:hover {
+    background: rgba(255, 0, 0, 0.84) !important;
+    color: #ffffff !important;
+}
+{{ default_sid }} .jingva-slide-btn--secondary:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+  {% if dot_align == "left" %}
+    {% assign dotAlign = "flex-start" %}
+  {% elsif dot_align == "center" %}
+    {% assign dotAlign = "center" %}
+  {% elsif dot_align == "right" %}
+    {% assign dotAlign = "flex-end" %}
+  {% endif %}
+  {{ default_sid }} .swiper {
+    margin-bottom: 0;
+  }
+  {{ default_sid }} .dots-box {
+    position: absolute;
+    left: 0;
+    bottom: 48px;
+    z-index: 2;
+    width: 100%;
+  }
+  {{ default_sid }} .swiper-pagination {
+    position: static;
+    display: flex;
+    justify-content: {{ dotAlign }};
+  }
+  {% unless show_dots %}
+    {{ default_sid }} .swiper-pagination { display: none !important; }
+  {% endunless %}
+  {{ default_sid }} .dots-box.style-1 .swiper-pagination-bullet {
+    width: 33px;
+    height: 33px;
+    margin: 0 4px;
+    background: transparent;
+    opacity: 1;
+  }
+  {{ default_sid }} .dots-box.style-1 .custom-dot,
+  {{ default_sid }} .dots-box.style-2 .custom-dot {
+    position: relative;
+    color: #fff;
+  }
+  {{ default_sid }} .dots-box.style-1 .custom-dot {
+    width: 33px;
+    height: 33px;
+  }
+  {{ default_sid }} .dots-box.style-1 .swiper-pagination-bullet span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  {{ default_sid }} .dots-box.style-1 .custom-dot circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: butt;
+    stroke-opacity: .3;
+    stroke-width: 2px;
+    transform-origin: 50% 50%;
+  }
+  {{ default_sid }} .dots-box.style-1 .swiper-pagination-bullet-active .custom-dot .fr {
+    stroke-opacity: 1;
+    {% if autoplay %}animation: draw var(--default-duration) ease-out forwards;{% else %}stroke-dasharray: 100px 100px;{% endif %}
+  }
+  {{ default_sid }} .dots-box.style-2 .swiper-pagination-bullet {
+    width: 18px;
+    height: 18px;
+    margin: 0 4px;
+    background: transparent;
+    opacity: 1;
+  }
+  {{ default_sid }} .dots-box.style-2 .custom-dot {
+    width: 18px;
+    height: 18px;
+  }
+  {{ default_sid }} .dots-box.style-2 .custom-dot svg,
+  {{ default_sid }} .dots-box.style-2 .custom-dot span,
+  {{ default_sid }} .dots-box.style-3 .custom-dot svg,
+  {{ default_sid }} .dots-box.style-3 .custom-dot span {
+    display: none;
+  }
+  {{ default_sid }} .dots-box.style-2 .custom-dot::before {
+    display: block;
+    width: 18px;
+    height: 18px;
+    color: #fff;
+    font-size: 11px;
+  }
+  {{ default_sid }} .dots-box.style-3 .swiper-pagination-bullet {
+    width: 40px;
+    height: 3px;
+    margin: 0 4px;
+    border-radius: 50px;
+    background: transparent;
+    opacity: 1;
+  }
+  {{ default_sid }} .dots-box.style-3 .swiper-pagination-bullet-active {
+    width: 80px !important;
+  }
+  {{ default_sid }} .dots-box.style-3 .custom-dot {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .3);
+  }
+  {{ default_sid }} .dots-box.style-3 .custom-dot::before {
+    content: "" !important;
+    display: block;
+    width: 0;
+    height: 3px;
+    border-radius: 50px;
+    background: var(--color-primary);
+  }
+  {{ default_sid }} .dots-box.style-3 .swiper-pagination-bullet-active .custom-dot::before {
+    {% if autoplay %}animation: width var(--default-duration) ease-out forwards;{% else %}width: 100%;{% endif %}
+  }
+  {{ default_sid }} .jingva-swiper-nav {
+    position: absolute;
+    right: max(32px, calc((100vw - 1216px) / 2));
+    bottom: 112px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  {{ default_sid }} .swiper-button-next,
+  {{ default_sid }} .swiper-button-prev {
+    position: static;
+    inset: auto;
+    margin: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    opacity: 1;
+    transition: opacity .3s ease;
+    transform: none;
+  }
+  {{ default_sid }} .swiper-button-next:hover,
+  {{ default_sid }} .swiper-button-prev:hover {
+    color: red;
+  }
+  {{ default_sid }} .swiper-button-next::after,
+  {{ default_sid }} .swiper-button-prev::after {
+    display: none;
+  }
+  {{ default_sid }} .swiper-button-prev svg {
+    transform: rotate(180deg);
+  }
+  {{ default_sid }} .swiper-button-next svg,
+  {{ default_sid }} .swiper-button-prev svg {
+    width: 24px;
+    height: 24px;
+  }
+  .jingva-small--hidden {}
+  .jingva-large--hidden {
+    display: none;
+  }
+  .jingva-carousel-{{ sid }}[data-type="slideshow"] .jingva-slide:not(.jingva-slide-1) {
+    display: none;
+  }
+  .jingva-carousel-{{ sid }}[data-type="slideshow"] .swiper-wrapper .jingva-slide {
+    display: block;
+  }
+  .jingva-carousel-{{ sid }}[data-widthType="page"] .jingva-slide {
+    margin-right: 30px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .jingva-carousel-{{ sid }}[data-widthType="page"] .jingva-swiper-nav {
+    right: clamp(32px, calc(10vw + 32px), 240px);
+    bottom: 56px;
+  }
+  @keyframes draw {
+    from { stroke-dasharray: 0px 100px; }
+    to { stroke-dasharray: 100px 100px; }
+  }
+  @keyframes width {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @media screen and (min-width: 768px) and (max-width: 1280px) {
+    {{ default_sid }} {
+      --margin-top: {{ margin_top[1] }};
+      --margin-bottom: {{ margin_bottom[1] }};
+      --padding-top: {{ padding_top[1] }};
+      --padding-bottom: {{ padding_bottom[1] }};
+    }
+    {{ default_sid }} .dots-box {
+      bottom: 32px !important;
+    }
+  }
+  @media screen and (min-width: 768px) and (max-width: 1280px) {
+    {{ default_sid }} {
+      --slide-height: {{ aspect_ratio_pad }};
+    }
+    {{ default_sid }} .jingva-slide-content .page-width {
+      padding-left: clamp(48px, 6.25vw, 80px);
+      padding-right: clamp(48px, 6.25vw, 80px);
+    }
+    {{ default_sid }} .jingva-slide-content-wrapper {
+      padding: 64px 0;
+    }
+    {{ default_sid }} .jingva-slide-content-wrapper-inner {
+      max-width: min(var(--max-width), 560px) !important;
+    }
+    {{ default_sid }} .jingva-slide-title {
+      font-size: clamp(36px, 4.2vw, 52px) !important;
+      line-height: .95;
+    }
+    {{ default_sid }} .jingva-slide-subtitle {
+      font-size: clamp(16px, 2vw, 22px) !important;
+      line-height: 1.3;
+    }
+    {{ default_sid }} .jingva-swiper-nav {
+      right: 48px;
+      bottom: 64px;
+    }
+    {{ default_sid }} .jingva-slide-subtitle,
+    {{ default_sid }} .jingva-slide-btn-box {
+      margin-top: 24px;
+    }
+    {{ default_sid }} .jingva-slide-btn-box,
+    {{ default_sid }} .jingva-slide-btn-box-free {
+      display: inline-flex !important;
+      gap: 12px;
+    }
+    {{ default_sid }} .jingva-slide-btn {
+      min-height: 43px;
+      padding: 10px 22px;
+      font-size: 16px !important;
+    }
+    {{ default_sid }} .jingva-slide-btn--primary {
+      min-width: 128px;
+    }
+    {{ default_sid }} .jingva-slide-btn--secondary {
+      min-width: 177px;
+    }
+  }
+  @media screen and (min-width: 768px) and (max-width: 1280px) and (max-height: 820px) {
+    {{ default_sid }} .jingva-slide-content-wrapper {
+      padding: 40px 0;
+    }
+    {{ default_sid }} .jingva-slide-title {
+      font-size: clamp(34px, 4vw, 48px) !important;
+    }
+    {{ default_sid }} .jingva-slide-subtitle,
+    {{ default_sid }} .jingva-slide-btn-box {
+      margin-top: 18px;
+    }
+  }
+  @media screen and (min-width: 768px) and (max-width: 999px) {
+    .jingva-medium--hidden {
+      display: block;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    {{ default_sid }} {
+      --margin-top: {{ margin_top[2] }};
+      --margin-bottom: {{ margin_bottom[2] }};
+      --padding-top: {{ padding_top[2] }};
+      --padding-bottom: {{ padding_bottom[2] }};
+      --background-color: {{ color_mb }};
+      --slide-height: {{ aspect_ratio_mb }};
+    }
+    .jingva-small--hidden {
+      display: none;
+    }
+    .jingva-medium--hidden {
+      display: block;
+    }
+    .jingva-carousel-{{ sid }}[data-widthType="page"] .jingva-slide {
+      margin-right: 10px;
+    }
+    {{ default_sid }} .dots-box {
+      bottom: 32px;
+    }
+    {{ default_sid }} .swiper-pagination {
+      justify-content: center;
+    }
+    {{ default_sid }} .dots-box.style-2 .custom-dot,
+    {{ default_sid }} .dots-box.style-2 .swiper-pagination-bullet,
+    {{ default_sid }} .dots-box.style-2 .custom-dot::before {
+      width: 11px;
+      height: 11px;
+    }
+    {{ default_sid }} .dots-box.style-2 .custom-dot::before {
+      font-size: 8px;
+    }
+    {{ default_sid }} .jingva-swiper-nav {
+      display: none !important;
+    }
+    {{ default_sid }} .jingva-slide-content .page-width {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+    {{ default_sid }} .jingva-slide-content-wrapper {
+      
+      padding: 72px 0 41px;
+    }
+    {{ default_sid }} .jingva-slide-content-wrapper-inner {
+      margin: 0 auto;
+      max-width: min(var(--max-width), 313px) !important;
+    }
+    {{ default_sid }} .jingva-slide-title {
+      font-size: 34px !important;
+      line-height: .94;
+      letter-spacing: -1.36px;
+    }
+    {{ default_sid }} .jingva-slide-subtitle {
+      margin-top: 18px;
+      line-height: 18px;
+    }
+    {{ default_sid }} .jingva-slide-btn-box,
+    {{ default_sid }} .jingva-slide-btn-box-free {
+      gap: 16px;
+    }
+    {{ default_sid }} .jingva-slide-btn-box {
+      margin-top: 28px;
+      flex-direction: row;
+      flex-wrap: nowrap;
+    }
+    {{ default_sid }} .jingva-slide-btn {
+      min-height: 45px;
+      padding: 10px 22px;
+      font-size: 16px;
+    }
+    {{ default_sid }} .jingva-slide-btn--primary {
+      min-width: 128px;
+    }
+    {{ default_sid }} .jingva-slide-btn--secondary {
+      min-width: 177px;
+    }
+    {{ default_sid }} .jingva-slide-topsubtitle,
+    {{ default_sid }} .jingva-slide-title,
+    {{ default_sid }} .jingva-slide-subtitle {
+      margin-bottom: 10px;
+    }
+    {{ default_sid }} .jingva-slide-title {
+      margin-top: 0;
+    }
+  }
+  {% if use_custom_css %}
+    {{ css | replace: ".sectionID", default_sid }}
+  {% endif %}
+  {% endstyle %}
+
+  <div class="jingva-section-container-inner">
+    <div class="jingva-wrapper  {% if section_type== "slideshow" and width_type == "container" %}{{page_width}}{% endif %}">
+      <div class="jingva-box">
+        <div class="jingva-carousel-{{sid}} swiper" id="jingvaCarousel{{sid}}" data-widthType="{{ width_type }}" data-type="{{ section_type }}" data-duration="{{ block.settings.slide_duration | default: default_duration }}">
+          <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% liquid
+              assign bid                  = block.id
+              assign bk_stts              = block.settings
+              assign type                 = bk_stts.type
+              assign image                = bk_stts.image
+              assign image_pad            = bk_stts.image_pad
+              assign image_mb             = bk_stts.image_mb
+              assign video_mp4            = bk_stts.video_mp4
+              assign video_mp4_mb         = bk_stts.video_mp4_mb
+              assign video_link           = bk_stts.video_link
+              assign video_link_mb        = bk_stts.video_link_mb
+              assign content_layout       = bk_stts.content_layout
+              assign content_position     = bk_stts.content_position
+              assign top_range            = bk_stts.top_range
+              assign left_range           = bk_stts.left_range
+              assign content_position_mb  = bk_stts.content_position_mb
+              assign top_range_mb         = bk_stts.top_range_mb
+              assign left_range_mb        = bk_stts.left_range_mb
+              assign max_width            = bk_stts.max_width| split: ";"
+              assign topsubtitle          = bk_stts.topsubtitle
+              assign topsubtitle_size     = bk_stts.topsubtitle_size | split: ";" 
+              assign topsubtitle_color    = bk_stts.topsubtitle_color
+              assign topsubtitle_color_mb = bk_stts.topsubtitle_color_mb | default: topsubtitle_color
+              assign title                = bk_stts.title
+              assign title_size           = bk_stts.title_size | split: ";" 
+              assign title_color          = bk_stts.title_color
+              assign title_color_mb       = bk_stts.title_color_mb | default: title_color
+              assign subtitle             = bk_stts.subtitle
+              assign subtitle_size        = bk_stts.subtitle_size | split: ";" 
+              assign subtitle_color       = bk_stts.subtitle_color
+              assign subtitle_color_mb    = bk_stts.subtitle_color_mb | default: subtitle_color
+              assign btn_text             = bk_stts.btn_text
+              assign link_type            = bk_stts.link_type
+              assign btn_link             = bk_stts.btn_link
+              assign btn_text_2           = bk_stts.btn_text_2
+              assign btn_link_2           = bk_stts.btn_link_2
+              assign has_buttons          = false
+              if btn_text != blank or btn_text_2 != blank
+                assign has_buttons = true
+              endif
+              assign btn_layout           = bk_stts.btn_layout
+              assign btn_top_range        = bk_stts.btn_top_range
+              assign btn_left_range       = bk_stts.btn_left_range
+              assign btn_top_range_mb     = bk_stts.btn_top_range_mb
+              assign btn_left_range_mb    = bk_stts.btn_left_range_mb
+              assign btn_bg_color         = bk_stts.btn_bg_color
+              assign btn_bg_color_mb      = bk_stts.btn_bg_color_mb | default: btn_bg_color
+              assign btn_text_color       = bk_stts.btn_text_color
+              assign btn_text_color_mb    = bk_stts.btn_text_color_mb | default: btn_text_color
+              assign btn_border_radius    = bk_stts.btn_border_radius
+              assign show_overlay         = bk_stts.show_overlay
+              assign overlay_color        = bk_stts.overlay_color
+              assign overlay_opacity      = bk_stts.overlay_opacity
+            %}
+            {% capture _bid %}.jingva-slide-{{bid}}{% endcapture %}
+            <div class="jingva-slide swiper-slide jingva-slide-{{ link_type }} jingva-slide-{{ forloop.index }} jingva-slide-{{bid}}" data-block-id="{{ block.id }}">
+              {% style %}
+                {{ _bid }} {
+                  --max-width: {{ max_width[0]  }};
+                  --topsubtitle-size: {{ topsubtitle_size[0] }};
+                  --topsubtitle-color: {{ topsubtitle_color }};
+                  --title-size: {{ title_size[0] }};
+                  --title-color: {{ title_color }};
+                  --subtitle-size: {{ subtitle_size[0] }};
+                  --subtitle-color: {{ subtitle_color }};
+                  --btn-bg-color: {{ btn_bg_color }};
+                  --btn-text-color: {{ btn_text_color }};
+                  --btn-border-radius: {{ btn_border_radius }}px;
+                  --position: {{ content_position | split: " " | first }};
+                  --alignment: {{ content_position | split: " " | last }};
+                }
+                @media screen and (min-width: 768px) and (max-width: 1280px) {
+                  {{ _bid }} .jingva-slide-btn {
+                    font-size: 16px;
+                    padding: 10px 24px;
+                    min-height: 43px;
+                  }
+                  {{ _bid }} {
+                    --max-width: {{ max_width[1]  }};
+                    --topsubtitle-size: {{ topsubtitle_size[1] | default: topsubtitle_size[0] }};
+                    --title-size: {{ title_size[1] | default: title_size[0] }};
+                    --subtitle-size: {{ subtitle_size[1] | default: subtitle_size[0] }};
+                  }
+                }
+                @media screen and (max-width: 767px) {
+                  {{ _bid }} {
+                    --max-width: {{ max_width[2] }};
+                    --topsubtitle-color: {{ topsubtitle_color_mb }};
+                    --title-color: {{ title_color_mb }};
+                    --subtitle-color: {{ subtitle_color_mb }};
+                    --btn-bg-color: {{ btn_bg_color_mb }};
+                    --btn-text-color: {{ btn_text_color_mb }};
+                    --topsubtitle-size: {{ topsubtitle_size[2] | default: topsubtitle_size[0] }};
+                    --title-size: {{ title_size[2] | default: title_size[0] }};
+                    --subtitle-size: {{ subtitle_size[2] | default: subtitle_size[0] }};
+                    --position: {{ content_position_mb | split: " " | first }};
+                    --alignment: {{ content_position_mb | split: " " | last }};
+                  }
+                }
+                {{ _bid }} .jingva-slide-content-wrapper {
+                  align-items: var(--position);
+                  text-align: var(--alignment);
+                  justify-content: var(--alignment);
+                }
+                {{ _bid }} .jingva-slide-content-wrapper-inner {
+                  max-width: var(--max-width);
+                }
+                {{ _bid }} .jingva-slide-topsubtitle {
+                  font-size: var(--topsubtitle-size);
+                  color: var(--topsubtitle-color);
+                }
+                {{ _bid }} .jingva-slide-title {
+                  font-size: var(--title-size);
+                  color: var(--title-color);
+                }
+                {{ _bid }} .jingva-slide-subtitle {
+                  font-size: var(--subtitle-size);
+                  color: var(--subtitle-color);
+                }
+                {{ _bid }} .jingva-slide-btn {
+                  color: var(--btn-text-color);
+                  background-color: var(--btn-bg-color);
+                }
+                {% if show_overlay %}
+                  {{ _bid }} .jingva-slide-content {
+                    background-color: rgba({{ overlay_color.red }},{{ overlay_color.green }},{{ overlay_color.blue }},{{ overlay_opacity }});
+                  }
+                {% endif %}
+                {% if content_layout == "2" %}
+                  {{ _bid }} .jingva-slide-content-wrapper {
+                    display: block;
+                    position: relative;
+                  }
+                  {{ _bid }} .jingva-slide-content-wrapper-inner {
+                    position: absolute;
+                    top: {{ top_range | append: "%" }};
+                    left: {{ left_range | append: "%" }};
+                  }
+                  @media screen and (max-width: 767px) {
+                    {{ _bid }} .jingva-slide-content-wrapper-inner {
+                      top: {{ top_range_mb | append: "%" }};
+                      left: {{ left_range_mb | append: "%" }};
+                    }
+                  }
+                {% endif %}
+                {{ _bid }} .jingva-slide-btn-box-free {
+                  position: absolute;
+                  top: {{ btn_top_range | append: "%" }};
+                  left: {{ btn_left_range | append: "%" }};
+                  transform: translate(-50%,-50%);
+                  z-index: 10;
+                  display: inline-block;
+                }
+                @media screen and (max-width: 767px) {
+                  {{ _bid }} .jingva-slide-btn-box-free {
+                    top: {{ btn_top_range_mb | append: "%" }};
+                    left: {{ btn_left_range_mb | append: "%" }};
+                  }
+                }
+              {% endstyle %}
+              <div class="jingva-slide-wrapper">
+              <!-- Background -->
+              <div class="media-box">
+              <div class="media-box-wrapper">
+                {% case type %}
+                {% when 'image' %}
+                  {% if image %}
+                    <div class="image-box">
+                      <picture>
+                        {% if image_mb != blank %}
+                        <source srcset="{{ image_mb | img_url: '750x' }}"  media="(max-width: 767px)">
+                         {% if image_pad == blank %}
+                        <source srcset="{{ image_mb | img_url: '1160x' }}" media="(max-width: 1000px)" >
+                         {% endif %}
+                       {% endif %}
+                        {% if image_pad != blank %}
+                        <source srcset="{{ image_pad | img_url: '1160x' }}" media="(max-width: 1024px)" >
+                       {% endif %}
+                        <img fetchpriority="high"  src="{{ image | img_url: '2400x' }}"  alt="{{ image.alt }}" {%unless forloop.first%}loading="lazy"{% endunless %} width="auto" height="100%">
+                      </picture>
+                    </div>   
+                  {% else %}
+                      {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                {% when 'mp4' %}
+                  {% if  video_mp4 %}
+                    <div class="{% if video_mp4_mb %}jingva-small--hidden{% endif %}">
+                      {{ video_mp4  | video_tag: image_size: '1920x', autoplay: true, loop:true, muted: true  }}
+                    </div>
+                  {% endif %}
+                  {% if  video_mp4_mb %}
+                  <div class="jingva-medium--hidden jingva-large--hidden">
+                    {{ video_mp4_mb  | video_tag: image_size: '768x', autoplay: true, loop:true, muted: true  }}
+                  </div>
+                {% endif %}
+                {% when 'external' %}
+                    {% liquid
+                      assign video_id = ''
+                      assign video_provider = ''
+                      if video_link contains "youtube.com" or video_link contains "youtu.be"
+                        assign video_provider = "youtube"
+                        if video_link contains "youtu.be"
+                          assign video_id = video_link | split: "/" | last
+                        elsif video_link contains "watch?v="
+                          assign video_id = video_link | split: "v=" | last | split: "&" | first
+                        endif
+                      elsif video_link contains "vimeo.com"
+                        assign video_provider = "vimeo"
+                        assign video_id = video_link | split: "/" | last
+                      endif
+                    %}
+                      {% if  video_link %}
+                        <div class="{% if video_link_mb %}jingva-small--hidden{% endif %}">
+                          <div
+                            class="plyr-video"
+                            data-plyr-provider="{{ video_link.type }}" 
+                            data-plyr-embed-id="{{ video_link.id }}"
+                            data-slide-video
+                          ></div>
+                        </div>
+                      {% endif %}
+                      {% if  video_link_mb %}
+                      <div class="jingva-medium--hidden jingva-large--hidden">
+                        <div
+                          class="plyr-video"
+                          data-plyr-provider="{{ video_link_mb.type }}" 
+                          data-plyr-embed-id="{{ video_link_mb.id }}"
+                          data-slide-video
+                        ></div>
+                      </div>
+                    {% endif %}
+                {% endcase %}
+              </div>
+              </div>    
+              <!-- Content -->
+              {% if link_type == "2" %}
+                <a href="{{ btn_link | default: '#' }}" class="jingva-slide-content">
+              {% else %}
+                <div class="jingva-slide-content">
+              {% endif %}
+                <div class="page-width row t4s-container container section section--page-width">
+                <div class="jingva-slide-content-wrapper">
+           <div class="jingva-slide-content-wrapper-inner">
+            {% if topsubtitle != blank %}
+              <div class="jingva-slide-topsubtitle">{{ topsubtitle }}</div>
+            {% endif %}
+            {% if title != blank %}
+              <h2 class="jingva-slide-title">{{ title }}</h2>
+            {% endif %}
+            
+            {% if subtitle != blank %}
+              <div class="jingva-slide-subtitle">{{ subtitle }}</div>
+            {% endif %}
+            
+            {% if btn_layout != "2" and has_buttons %}
+            <div class="jingva-slide-btn-box"> 
+              {% if btn_text != blank %}
+                {% if link_type  == "1" %}
+                  <a href="{{ btn_link | default: '#' }}" class="jingva-slide-btn jingva-slide-btn--primary">{{ btn_text }}</a>
+                {% else %}
+                  <div class="jingva-slide-btn jingva-slide-btn--primary">{{ btn_text }}</div>
+                {% endif %}
+              {% endif %}
+              {% if btn_text_2 != blank %}
+                {% if link_type  == "1" %}
+                  <a href="{{ btn_link_2 | default: '#' }}" class="jingva-slide-btn jingva-slide-btn--secondary">{{ btn_text_2 }}</a>
+                {% else %}
+                  <div class="jingva-slide-btn jingva-slide-btn--secondary">{{ btn_text_2 }}</div>
+                {% endif %}
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+                </div>  
+                </div>
+                
+                {% if btn_layout == "2" and has_buttons %}
+                <div class="jingva-slide-btn-box-free"> 
+                  {% if btn_text != blank %}
+                    {% if link_type  == "1" %}
+                      <a href="{{ btn_link | default: '#' }}" class="jingva-slide-btn jingva-slide-btn--primary">{{ btn_text }}</a>
+                    {% else %}
+                      <div class="jingva-slide-btn jingva-slide-btn--primary">{{ btn_text }}</div>
+                    {% endif %}
+                  {% endif %}
+                  {% if btn_text_2 != blank %}
+                    {% if link_type  == "1" %}
+                      <a href="{{ btn_link_2 | default: '#' }}" class="jingva-slide-btn jingva-slide-btn--secondary">{{ btn_text_2 }}</a>
+                    {% else %}
+                      <div class="jingva-slide-btn jingva-slide-btn--secondary">{{ btn_text_2 }}</div>
+                    {% endif %}
+                  {% endif %}
+                </div>
+                {% endif %}
+                
+                {% if link_type == "2" %}
+                  </a>
+                {% else %}
+                  </div>
+                {% endif %}   
+              </div>
+            </div>
+          {% endfor %}
+          </div>
+          {% if section_type == "slideshow" %}
+            <!-- Swiper Navigation -->
+            {% if show_arrows %}
+              <div class="jingva-swiper-nav">
+                <div class="swiper-button-prev swiper-button-prev-{{ section.id }}">
+                  {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                </div>
+                <div class="swiper-button-next swiper-button-next-{{ section.id }}">
+                  {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                </div>
+              </div>
+            {% endif %}
+            <!-- Swiper Pagination -->
+            {% if show_dots %}
+              <div class="dots-box style-{{ dot_style }}">
+                <div class="dots-wrapper {{ page_width }}">
+                  <div class="swiper-pagination swiper-pagination-{{ section.id }}"></div>
+                </div>
+              </div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+   
+
+ 
+  <script>
+    // 加载 Swiper JS
+    if (typeof Swiper === 'undefined') {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+      script.onload = initJingvaSlideshow;
+      document.head.appendChild(script);
+    } else {
+      initJingvaSlideshow();
+    }
+
+    function initJingvaSlideshow() {
+      const carouselId = 'jingvaCarousel{{ sid }}';
+      const carousel = document.getElementById(carouselId);
+      if (!carousel) return;
+    
+      let players = [];
+      let currentSlideIndex = 0;
+      let autoplayTimer = null;
+      let isTransitioning = false;
+      let isMobile = window.innerWidth <= 767;
+      const autoplay = {{ autoplay | json }};
+      const showDots = {{ show_dots | json }};
+      const showArrows = {{ show_arrows | json }};
+      const defaultDuration = {{ default_duration | times:1000 }};
+      const dotStyle = {{ dot_style | json }};
+      const isPage = {% if width_type == "page" %}true{% else %}false{% endif %};
+      let swiper = null;
+    
+      // 初始化播放器
+      function initializePlayers() {
+        const slides = carousel.querySelectorAll('.jingva-slide');
+        players.forEach(p => p && p.destroy && p.destroy());
+        players = [];
+      
+        slides.forEach((slide, index) => {
+          slide.setAttribute('data-slide-index', index);
+          const videoElement = slide.querySelector('.plyr-video[data-slide-video]');
+          if (!videoElement) {
+            players[index] = null;
+            return;
+          }
+      
+          try {
+            const player = new Plyr(videoElement, {
+              controls: [],
+              muted: true,      
+              loop: { active: true },
+              autoplay: true,
+              hideControls: true,
+              clickToPlay: false,
+              keyboard: { focused: false, global: false }
+            });
+            players[index] = player;
+            if(isPage){
+              player.play();
+            }
+            // 自动播放失败也不阻塞
+            try {
+              const playResult = player.play();
+              if (playResult && typeof playResult.catch === "function") {
+                playResult.catch(err => console.warn("播放失败不阻塞", err));
+              }
+            } catch(e) { console.warn("播放触发异常", e); }
+      
+          } catch (e) {
+            console.error(`创建播放器 ${index} 失败`, e);
+            players[index] = null;
+          }
+        });
+      }
+      
+      // 获取视频时长
+      function getVideoDuration(index) {
+        if (isPage) return Promise.resolve(defaultDuration);
+        const player = players[index];
+        const slide = carousel.querySelectorAll('.jingva-slide')[index];
+        if (player && player.duration) return Promise.resolve(player.duration*1000);
+        const customDuration = slide ? slide.getAttribute('data-duration') : null;
+        return Promise.resolve(customDuration ? Number(customDuration)*1000 : defaultDuration);
+      }
+    
+      // 非 page 模式自动播放逻辑
+      function startAutoplay() {
+        if (!autoplay || isTransitioning || isPage || !swiper) return;
+        clearTimeout(autoplayTimer);
+        getVideoDuration(currentSlideIndex).then(duration => {
+          autoplayTimer = setTimeout(() => {
+            if (!isTransitioning && swiper) {
+              swiper.slideNext();
+            }
+          }, duration);
+        });
+      }
+      function stopAutoplay() { clearTimeout(autoplayTimer); autoplayTimer = null; }
+    
+      // 控制视频播放
+      function manageVideoPlayback(realIndex) {
+        if (isPage) return; // page 模式下全部自动循环
+        const totalSlides = carousel.querySelectorAll('.jingva-slide').length;
+        realIndex = (realIndex === -1 || isNaN(realIndex)) ? 0 : realIndex % totalSlides;
+    
+        players.forEach((player, index) => {
+          if (!player) return;
+          if (index === realIndex) {
+            if (player.muted !== undefined) player.muted = true; else player.mute && player.mute();
+            player.off('timeupdate'); player.off('ended');
+    
+            if (autoplay) {
+              let moved = false;
+              player.on('timeupdate', () => { 
+                if (moved) return; 
+                const d = player.duration || 0, t = player.currentTime || 0; 
+                if(d>0 && t>=d-0.5){ moved=true; if(swiper) swiper.slideNext(); } 
+              });
+              player.on('ended', () => { if(!moved){ moved=true; if(swiper) swiper.slideNext(); }});
+            }
+    
+            try { const r=player.play(); r && typeof r.catch==='function' && r.catch(()=>{}); } catch(e){}
+          } else { player.pause(); player.off('timeupdate'); player.off('ended'); }
+        });
+      }
+    
+      // 创建自定义分页
+      function createCustomPagination() {
+        if (!showDots || {{ section.blocks.size }} <= 1) return;
+        
+        const pagination = carousel.querySelector('.swiper-pagination');
+        if (!pagination) return;
+        
+        pagination.innerHTML = '';
+        for (let i = 0; i < {{ section.blocks.size }}; i++) {
+          const bullet = document.createElement('div');
+          bullet.className = 'swiper-pagination-bullet';
+          bullet.innerHTML = `
+            <div class="custom-dot">
+              <svg width="100%" height="100%" style="--percent:0">
+                <circle cx="50%" cy="50%" r="15"></circle>
+                <circle cx="50%" class="fr" cy="50%" r="15" style="stroke-dasharray:0px 0px;"></circle>
+              </svg>
+              <span>${i+1}</span>
+            </div>
+          `;
+          pagination.appendChild(bullet);
+        }
+      }
+    
+      // 响应式
+      window.addEventListener('resize', () => {
+        const wasMobile = isMobile;
+        isMobile = window.innerWidth <= 767;
+          
+        if (wasMobile !== isMobile && swiper) {
+          stopAutoplay();
+          swiper.destroy(true, true);
+          setTimeout(() => { 
+            initializeSwiper();
+          }, 100);
+        }
+      });
+    
+      // 初始化 Swiper
+      function initializeSwiper() {
+        if (swiper) {
+          swiper.destroy(true, true);
+        }
+        
+        initializePlayers();
+        createCustomPagination();
+        
+        const swiperConfig = {
+          {% if section_type == "slideshow" %}
+          loop: true,
+          speed: 500,
+          autoplay: false,
+          {% if width_type == "page" %}
+          centeredSlides: true,
+          slidesPerView: 1,
+          spaceBetween: 30,
+          {% else %}
+          effect: 'fade',
+          fadeEffect: {
+            crossFade: true
+          },
+          {% endif %} 
+          pagination: {
+            el: '.swiper-pagination-{{ section.id }}',
+            clickable: true,
+            renderBullet: function (index, className) {
+              return `<div class="${className}"><div class="custom-dot"><svg width="100%" height="100%" style="--percent:0"><circle cx="50%" cy="50%" r="15"></circle><circle cx="50%" class="fr" cy="50%" r="15" style="stroke-dasharray:0px 0px;"></circle></svg><span>${index + 1}</span></div></div>`;
+            }
+          },
+          navigation: {
+            nextEl: '.swiper-button-next-{{ section.id }}',
+            prevEl: '.swiper-button-prev-{{ section.id }}',
+          },
+          on: {
+            slideChange: function() {
+              isTransitioning = true;
+              stopAutoplay();
+              currentSlideIndex = this.realIndex;
+            },
+            slideChangeTransitionEnd: function() {
+              isTransitioning = false;
+              currentSlideIndex = this.realIndex;
+              manageVideoPlayback(this.realIndex);
+              startAutoplay();
+            }
+          }
+          {% else %}
+          enabled: false
+          {% endif %}
+        };
+        
+        swiper = new Swiper(carousel, swiperConfig);
+        
+        // 鼠标悬停控制
+        if (autoplay) {
+          carousel.addEventListener('mouseenter', stopAutoplay);
+          carousel.addEventListener('mouseleave', startAutoplay);
+        }
+        
+        // 初始化视频播放
+        if (!isPage) {
+          setTimeout(() => {
+            manageVideoPlayback(0);
+            startAutoplay();
+          }, 500);
+        }
+      }
+    
+      {% if section_type == "slideshow" %}
+        initializeSwiper();
+      {% else %}
+        initializePlayers();
+      {% endif %}
+    }
+    
+    document.addEventListener('DOMContentLoaded', initJingvaSlideshow);
+    if(window.Shopify && Shopify.designMode){
+      document.addEventListener('shopify:section:unload', initJingvaSlideshow);
+      document.addEventListener('shopify:section:load', initJingvaSlideshow);
+    }
+    
+  </script>
+     
+
+  
+</section>
+
+{% schema %}
+{ 
+  "name": "幻灯片（Jingva）",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "支持图片/MP4/YouTube/Vimeo背景的英雄轮播图模块"
+    },
+    {
+      "type": "header",
+      "content": "轮播设置"
+    },
+    {
+      "type": "select",
+      "id": "section_type",
+      "options": [
+        {
+          "value": "slideshow",
+          "label": "幻灯片轮播图模式"
+        },
+        {
+          "value": "single",
+          "label": "单图片模式，往下排列"
+        }
+      ],
+      "default": "slideshow",
+      "label": "模块模式"
+    },
+    {
+      "type": "select",
+      "id": "width_type",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "全屏模式"
+        },
+        {
+          "value": "container",
+          "label": "盒子模式"
+        },
+        {
+          "value": "page",
+          "label": "多页模式"
+        }
+      ],
+      "default": "full_width",
+      "label": "轮播图类型",
+      "info":"类型切换仅限于幻灯片轮播图模式" 
+    },
+    
+    {
+      "type": "select",
+      "id": "slide_height",
+      "options": [
+        {
+          "value": "adapt_image",
+          "label": "自适应"
+        },
+        {
+          "value": "full_screen",
+          "label": "全屏"
+        },
+        {
+          "value": "560",
+          "label": "560px"
+        },
+        {
+          "value": "720",
+          "label": "720px"
+        },
+        {
+          "value": "980",
+          "label": "980px"
+        }
+      ],
+      "default": "adapt_image",
+      "label": "轮播图高度",
+      "info":"单图片模式下，只有自适应和全屏有效"
+    },
+    {
+      "type": "select",
+      "id": "slide_height_mb",
+      "options": [
+        {
+          "value": "adapt_image",
+          "label": "自适应"
+        },
+        {
+          "value": "full_screen",
+          "label": "全屏"
+        },
+        {
+          "value": "420",
+          "label": "420px"
+        },
+        {
+          "value": "580",
+          "label": "580px"
+        },
+        {
+          "value": "700",
+          "label": "700px"
+        }
+      ],
+      "default": "adapt_image",
+      "label": "轮播图高度（移动端）",
+      "info":"单图片模式下，只有自适应和全屏有效"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "自动播放",
+      "default": true,
+      "info": "视频会根据时长自动切换，图片使用默认时长"
+    },
+    {
+      "type": "range",
+      "id": "default_duration",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "label": "默认切换时长",
+      "default": 5,
+      "info": "图片背景的默认显示时长（毫秒）"
+    },
+   
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "显示箭头",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "==== 指示点设置 ===="
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "显示指示点",
+      "default": true
+    },
+    {
+			"type": "text_alignment",
+			"id": "dot_align",
+			"label": "指示点位置",
+			"default": "center"
+		},
+    {
+      "type": "select",
+      "id": "dot_style",
+      "options": [
+        {
+          "value": "1",
+          "label": "样式1"
+        },
+        {
+          "value": "2",
+          "label": "样式2"
+        },
+        {
+          "value": "3",
+          "label": "样式3"
+        }
+      ],
+      "default": "1",
+      "label": "指示点样式"
+    },
+    {
+      "type": "header",
+      "content": "通用设置",
+      "info": "有疑问请邮件联系[info@jingva.com](mailto:info@jingva.com)"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "全屏",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "背景颜色"
+    },
+    {
+      "type": "color",
+      "id": "color_mb",
+      "label": "背景颜色（移动端）",
+      "info": "留空则使用电脑端颜色"
+    },
+   
+    {
+      "type": "text",
+      "id": "margin_top",
+      "label": "顶部外边距间距",
+      "default": "0px;0px;0px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+    },
+    {
+      "type": "text",
+      "id": "margin_bottom",
+      "label": "底部外边距间距",
+      "default": "0px;0px;0px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "顶部内边距间距",
+      "default": "0px;0px;0px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "底部内边距间距",
+      "default": "0px;0px;0px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+    },
+    {
+      "type": "header",
+      "content": "CSS设置"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_css",
+      "label": "使用自定义CSS",
+      "default": true
+    },
+    {
+      "type": "liquid",
+      "id": "css",
+      "label": "自定义CSS",
+      "info": "使用.sectionID增加本模块父元素类名",
+      "default": ".sectionID .jingva-slide h1 {\n  /* 自定义标题样式 */\n}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "轮播图片",
+      "settings": [
+        {
+          "type": "header",
+          "content": "背景设置"
+        },
+       
+        {
+          "type": "select",
+          "id": "type",
+          "label": "背景类型",
+          "options": [
+            {
+              "value": "image",
+              "label": "图片"
+            },
+            {
+              "value": "mp4",
+              "label": "MP4 视频"
+            },
+            {
+              "value": "external",
+              "label": "链接视频（支持Youtube/Vimeo）"
+            } 
+          ],
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "背景图片",
+          "info": "推荐尺寸: 1920x980px" 
+        }, 
+         {
+          "type": "image_picker",
+          "id": "image_pad",
+          "label": "背景图片（Ipad端）",
+          "info": "推荐尺寸: 1920x980px，若不设置，则沿用电脑端"  
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "背景图片（移动端）",
+          "info": "推荐尺寸: 768*1080px，若不设置，则沿用电脑端" 
+        },
+        {
+          "type": "video",
+          "id": "video_mp4",
+          "label": "MP4 视频链接",
+          "info": "输入完整的MP4视频URL" 
+        }, {
+          "type": "video",
+          "id": "video_mp4_mb",
+          "label": "MP4 视频链接（移动端）",
+          "info": "输入完整的MP4视频URL如果不设置，则沿用电脑端" 
+        },
+        {
+          "id": "video_link",
+          "type": "video_url", 
+          "label": "外部视频链接",
+          "accept": ["youtube", "vimeo"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+        {
+          "id": "video_link_mb",
+          "type": "video_url",
+          "label": "外部视频链接（移动端）",
+          "accept": ["youtube", "vimeo"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+        {
+          "type": "header",
+          "content": "内容设置"
+        },
+        {
+          "type": "paragraph",
+          "content": "==== 内容位置 ===="
+        },
+        {
+          "type": "select",
+          "id": "content_layout",
+          "options": [
+            { "value": "1", "label": "九宫格模式" },
+            { "value": "2", "label": "自由模式" }
+          ],
+          "default": "1",
+          "label": "文本位置模式",
+          "info":"九宫格模式：可以设置下面的内容位置；自由模式：可以设置下面的位置范围"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "options": [
+            { "value": "flex-start left", "label": "上左" },
+            { "value": "flex-start center", "label": "上中" },
+            { "value": "flex-start right", "label": "上右" },
+            { "value": "center left", "label": "中左" },
+            { "value": "center center", "label": "居中" },
+            { "value": "center right", "label": "中右" },
+            { "value": "flex-end left", "label": "下左" },
+            { "value": "flex-end center", "label": "下中" },
+            { "value": "flex-end right", "label": "下右" }
+          ],
+          "default": "center center",
+          "label": "内容位置"
+        },
+        {
+          "type": "range",
+          "id": "top_range",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "label": "距离顶部"
+        },
+        {
+          "type": "range",
+          "id": "left_range",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "label": "距离左边"
+        },
+       
+        {
+          "type": "select",
+          "id": "content_position_mb",
+            "options": [
+              { "value": "flex-start left", "label": "上左" },
+              { "value": "flex-start center", "label": "上中" },
+              { "value": "flex-start right", "label": "上右" },
+              { "value": "center left", "label": "中左" },
+              { "value": "center center", "label": "居中" },
+              { "value": "center right", "label": "中右" },
+              { "value": "flex-end left", "label": "下左" },
+              { "value": "flex-end center", "label": "下中" },
+              { "value": "flex-end right", "label": "下右" }
+            ],
+            "default": "center center",
+          "label": "内容位置（移动端）"
+        },
+        {
+          "type": "range",
+          "id": "top_range_mb",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "label": "距离顶部（移动端）"
+        },
+        {
+          "type": "range",
+          "id": "left_range_mb",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "label": "距离左边（移动端）"
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 10,
+          "max": 100,
+          "step": 10,
+          "unit": "%",
+          "label": "文本最大宽度",
+          "default": 70
+        },
+        {
+          "type": "paragraph",
+          "content": "==== 内容 ===="
+        },
+        {
+          "type": "text",
+          "id": "topsubtitle",
+          "label": "副标题",
+          "default": "jingva topsubtitle"
+        },
+        {
+          "type": "text",
+          "id": "topsubtitle_size",
+          "label": "副标题字体大小",
+          "default": "16px;14px;12px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+        },
+        {
+          "type": "color",
+          "id": "topsubtitle_color",
+          "label": "副标题颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "topsubtitle_color_mb",
+          "label": "副标题颜色（移动端）",
+          "info": "留空则使用电脑端颜色"
+        },
+        {
+          "type": "liquid",
+          "id": "title",
+          "label": "标题",
+          "default": "jingva Title"
+        },
+        {
+          "type": "text",
+          "id": "title_size",
+          "label": "标题字体大小",
+          "default": "48px;33px;24px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "标题颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "title_color_mb",
+          "label": "标题颜色（移动端）",
+          "info": "留空则使用电脑端颜色"
+        },
+        {
+          "type": "textarea",
+          "id": "subtitle",
+          "label": "描述文字",
+          "default": "Your compelling jingva description goes here."
+        },
+        {
+          "type": "text",
+          "id": "subtitle_size",
+          "label": "描述字体大小",
+          "default": "16px;14px;12px",
+      "info": "单位：可用px/rem/vw | 使用;分割电脑端/Pad端/移动端"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "描述颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color_mb",
+          "label": "描述颜色（移动端）",
+          "info": "留空则使用电脑端颜色"
+        },
+        {
+          "type": "text",
+          "id": "btn_text",
+          "label": "按钮文字",
+          "default":"立即购买"
+        },
+        {
+          "type": "select",
+          "id": "link_type",
+          "label": "背景类型",
+          "options": [
+            {
+              "value": "1",
+              "label": "按钮链接"
+            },
+            {
+              "value": "2",
+              "label": "全屏链接"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "链接"
+        },
+        {
+          "type": "text",
+          "id": "btn_text_2",
+          "label": "第二个按钮文字",
+          "default": "Shop JL86 Pro"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_2",
+          "label": "第二个按钮链接"
+        },
+        {
+          "type": "paragraph",
+          "content": "==== 按钮位置 ===="
+        },
+        {
+          "type": "select",
+          "id": "btn_layout",
+          "options": [
+            { "value": "1", "label": "跟随文本模式" },
+            { "value": "2", "label": "自由模式" }
+          ],
+          "default": "1",
+          "label": "按钮位置模式",
+          "info":"跟随文本模式：按钮跟随文本内容；自由模式：可以独立设置按钮位置"
+        },
+        
+        {
+          "type": "range",
+          "id": "btn_top_range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 80,
+          "label": "按钮距离顶部",
+          "info":"自由模式下有效"
+        },
+        {
+          "type": "range",
+          "id": "btn_left_range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "label": "按钮距离左边",
+          "info":"自由模式下有效"
+        },
+        
+        {
+          "type": "range",
+          "id": "btn_top_range_mb",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 80,
+          "label": "按钮距离顶部（移动端）",
+          "info":"自由模式下有效"
+        },
+        {
+          "type": "range",
+          "id": "btn_left_range_mb",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "label": "按钮距离左边（移动端）",
+          "info":"自由模式下有效"
+        },
+        {
+          "type": "paragraph",
+          "content": "==== 按钮样式 ===="
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color",
+          "label": "按钮字体颜色",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color_mb",
+          "label": "按钮字体颜色（移动端）",
+          "info": "留空则使用电脑端颜色"
+        },
+        {
+          "type": "color",
+          "id": "btn_bg_color",
+          "label": "按钮背景颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "btn_bg_color_mb",
+          "label": "按钮背景颜色（移动端）",
+          "info": "留空则使用电脑端颜色"
+        },
+       {
+          "type": "header",
+          "content": "遮罩设置"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_overlay",
+          "label": "显示遮罩",
+          "default": false,
+          "info": "在背景上添加半透明遮罩，提高文字可读性"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "遮罩颜色",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+            "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "label": "遮罩透明度",
+          "default": 0.3,
+          "info": "0为完全透明，1为不透明"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "幻灯片（Jingva）",
+      "category": "Homepage",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "type": "image",
+            "title": "Welcome to Our Store",
+            "subtitle": "Discover amazing products and exceptional service",
+            "btn_text": "Shop Now"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "type": "image",
+            "title": "New Collection",
+            "subtitle": "Check out our latest arrivals",
+            "btn_text": "View Collection"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

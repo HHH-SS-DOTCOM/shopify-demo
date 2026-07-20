@@ -1,0 +1,1785 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "brc-nav-product",
+      "disabled": true,
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "#ffffff",
+        "cl_link": "#222222"
+      }
+    },
+    "product_tabbar_8RywNh": {
+      "type": "product-tabbar",
+      "blocks": {
+        "item_yNVNrc": {
+          "type": "item",
+          "settings": {
+            "name": "Overview"
+          }
+        },
+        "item_VrUgr7": {
+          "type": "item",
+          "settings": {
+            "name": "Features"
+          }
+        },
+        "item_7w97yJ": {
+          "type": "item",
+          "settings": {
+            "name": "Reviews"
+          }
+        },
+        "item_QbMWnw": {
+          "type": "item",
+          "settings": {
+            "name": "FAQ"
+          }
+        }
+      },
+      "block_order": [
+        "item_yNVNrc",
+        "item_VrUgr7",
+        "item_7w97yJ",
+        "item_QbMWnw"
+      ],
+      "name": "Product tabbar",
+      "settings": {
+        "css_name": "",
+        "show_section": true,
+        "title": "",
+        "background_color": "#ffffff"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "activity_sale": {
+          "type": "activity",
+          "settings": {
+            "bg_image": "shopify:\/\/shop_images\/Rectangle_96.png",
+            "bg_color": "#2b1428",
+            "text_color": "#ffffff",
+            "button_label": "",
+            "copy_text": "",
+            "button_bg_color": "#ff6600",
+            "button_text_color": "#ffffff"
+          }
+        },
+        "custom_liquid_RDLHdz": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"main-product-subtitle\">{{product.metafields.custom.subtitle}}<\/div>"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "txt_tr_pr": "none",
+            "fnt_df_pr": "1",
+            "size_pr": 32,
+            "fw_pr": 700,
+            "lh_pr": 0,
+            "ls_pr": 0,
+            "pr_title_color": "#000000"
+          }
+        },
+        "judge_me_reviews_preview_badge_NBgmQ3": {
+          "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/preview_badge\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price_review": {
+          "type": "price_review",
+          "settings": {
+            "price": "0",
+            "type_sale": "2",
+            "tax_ship": false,
+            "rating": false,
+            "review_liquid": "",
+            "size_price_pr": 20,
+            "fw_price_pr": 600,
+            "price_color": "#000000",
+            "price_sale_color": "#000"
+          }
+        },
+        "form": {
+          "type": "form",
+          "settings": {
+            "selector_mode": "circle",
+            "color_mode": "color is-sw-cl__round",
+            "enable_fit_ratio_img": true,
+            "color_size": "large",
+            "view_material_label": "View Material",
+            "show_qty": false,
+            "enable_wishlist": false,
+            "enable_compare": false,
+            "btn_atc_full": true,
+            "pr_btn_round": 40,
+            "ani": "none",
+            "time": 6,
+            "btn_txt": "3",
+            "btn_icon": false,
+            "button_style": "default",
+            "button_color": "primary",
+            "button_effect": "default",
+            "wishlist_color": "#222222",
+            "wishlist_color_hover": "#92ab4d",
+            "wishlist_color_active": "#e81e1e",
+            "compare_color": "#222222",
+            "compare_color_hover": "#92ab4d",
+            "compare_color_active": "#222222",
+            "show_dynamic_checkout": true,
+            "btn_txt2": "3",
+            "button_color_payment": "dark",
+            "show_gift_card_recipient": true,
+            "product_list": [],
+            "show_product_current": true,
+            "qty_val": "0",
+            "advance_label": "Choose style",
+            "advance_pr_list": [
+              "mens-long-sleeve-rash-guard",
+              "combat-hoodie",
+              "combat-long-sleeve-rashguard"
+            ]
+          }
+        },
+        "quick_add_expand": {
+          "type": "quick_add_expand",
+          "settings": {
+            "title": "Quick Add to Expand",
+            "product_list": [
+              "electric-scooter-tires",
+              "60v-50a-controller"
+            ],
+            "limit": 2
+          }
+        },
+        "23551ebc-3be1-40d6-81b2-30f03478cccb": {
+          "type": "img",
+          "settings": {
+            "al": "start",
+            "mess": "",
+            "size": 13,
+            "source": "2",
+            "wimg": 70,
+            "svg": "visa,paypal,maestro,american_express,google_pay,apple_pay,master",
+            "height": 30
+          }
+        },
+        "collage_n4Pn3g": {
+          "type": "collage",
+          "settings": {
+            "title": "Fast & Free U.S. Shipping",
+            "content": "<p>⚡Ships from California, in stock & ready to ship.<\/p><p>🚚Order early to avoid holiday shipping delays.<\/p><p>📦U.S. orders typically deliver within 2–6 business days.<\/p><p>* We prioritize early shipping to help reduce the risk of holiday delays.<\/p>",
+            "open": true
+          }
+        },
+        "collage_support": {
+          "type": "collage",
+          "settings": {
+            "title": "U.S.-Based Support & Warranty",
+            "content": "<p>Our support team is based in the U.S. and ready to help with product questions, setup, warranty and replacement parts.<\/p>",
+            "open": false
+          }
+        },
+        "collage_returns": {
+          "type": "collage",
+          "settings": {
+            "title": "14-Day Ride Trial & 30-Day Returns",
+            "content": "<p>Try your scooter for 14 days. Eligible products can be returned within 30 days according to our return policy.<\/p>",
+            "open": false
+          }
+        },
+        "collage_specs": {
+          "type": "collage",
+          "settings": {
+            "title": "TECHNICAL SPECIFICATIONS",
+            "content": "<table class=\"product-specs-table\"><tbody><tr><th>Battery Type<\/th><td>60V 40Ah Lithium-ion Battery<\/td><\/tr><tr><th>Total Capacity<\/th><td>2400Wh<br>Up to 2,500 charge cycles<br>Removable quick-release battery system<\/td><\/tr><tr><th>Motor<\/th><td>Dual hub motors<\/td><\/tr><tr><th>Rated Power<\/th><td>2 × 5000W<\/td><\/tr><tr><th>Charger<\/th><td>67.2V 5A Fast Charger<\/td><\/tr><tr><th>Charging Time<\/th><td>7–8 hours (full charge)<\/td><\/tr><tr><th>Brakes<\/th><td>Front & Rear Hydraulic Disc Brakes<br>Four-piston KETE hydraulic calipers<br>3mm thick brake rotors<br>Visible brake fluid reservoir<\/td><\/tr><tr><th>Tires<\/th><td>13-inch All-Terrain Vacuum Tires<\/td><\/tr><tr><th>Temp. Range<\/th><td>-4°F to 212°F (-20°C to 100°C)<\/td><\/tr><tr><th>Shocks<\/th><td>Full hydraulic suspension system (front & rear)<\/td><\/tr><\/tbody><\/table><a class=\"product-specs-table__link\" href=\"#product-specs\">Detailed Specs &gt;<\/a>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "activity_sale",
+        "custom_liquid_RDLHdz",
+        "title",
+        "judge_me_reviews_preview_badge_NBgmQ3",
+        "price_review",
+        "form",
+        "quick_add_expand",
+        "23551ebc-3be1-40d6-81b2-30f03478cccb",
+        "collage_n4Pn3g",
+        "collage_support",
+        "collage_returns",
+        "collage_specs"
+      ],
+      "settings": {
+        "full_width": false,
+        "section_css": "",
+        "bg_color": "",
+        "section_height": "785px;auto;auto",
+        "padding_top": "64;0;0",
+        "padding_bottom": "48;24;24",
+        "pr_layout": "default",
+        "enable_sticky_info": true,
+        "media_layout": "thumbnails_left",
+        "media_size": "small",
+        "thumb_lr_size": "medium",
+        "image_ratio": "ratio1_1",
+        "image_size": "cover",
+        "image_position": "8",
+        "main_click": "pswp",
+        "zoom_tp": "external",
+        "enable_zoom_icon": false,
+        "enable_zoom_click_mb": true,
+        "enable_video_looping": false,
+        "enable_video_muting": true,
+        "enable_video_autoplaying": true,
+        "eff": "fade",
+        "nav_btn": true,
+        "btn_vi": "always",
+        "btn_owl": "outline",
+        "btn_shape": "round",
+        "btn_cl": "dark",
+        "btn_size": "large",
+        "btn_hidden_mobile": true,
+        "nav_dot": true,
+        "dot_owl": "default",
+        "dots_cl": "custom1",
+        "dots_round": true,
+        "dots_space": 8,
+        "dots_hidden_mobile": false,
+        "tabs_design": "tab",
+        "tabs_design_mb": "accordion",
+        "tabs_position": "external",
+        "enable_first_tab": false,
+        "tabs_layout_fix": "full",
+        "bg": "#f6f6f8",
+        "bg_mb": "#ffffff",
+        "product_list": [
+          "55up130-55-inch-4k-ultra-hd-roku-smart-led-tv",
+          "55-ku6470-6-series-uhd-crystal-colour-hdr-smart-tv",
+          "65uf850t-super-ultra-slim-hd-4k-cinema"
+        ],
+        "sticky_mode": "2",
+        "sticky_show": "1",
+        "sticky_layout_mb": "minimal",
+        "enable_select": false,
+        "ani": "none",
+        "time": 3
+      }
+    },
+    "sidebar": {
+      "type": "sidebar-product",
+      "blocks": {
+        "f01b181b-62ee-4735-8e25-32cb71ccfaba": {
+          "type": "category",
+          "settings": {
+            "title_category": "Product Categories",
+            "cat_source": "1",
+            "cat_link_list": "",
+            "count": true
+          }
+        },
+        "f65f464b-9487-43be-9c91-8688a098bb6f": {
+          "type": "collection",
+          "settings": {
+            "title_fea_pr": "Sale Products",
+            "collection": "frontpage",
+            "limit_pr": 5,
+            "image_ratio": "t4s_ratioadapt",
+            "image_size": "t4s_cover",
+            "image_position": "t4s_position_8"
+          }
+        },
+        "83340bb8-58d2-4148-89e2-a4c7a01cf792": {
+          "type": "instagram",
+          "settings": {
+            "title_ins": "Instagram",
+            "mode": "2",
+            "acc": "",
+            "limit": 12,
+            "open_link": "_blank",
+            "round": 0,
+            "col_dk": "3",
+            "space_item": "6"
+          }
+        },
+        "9ce9ded8-1cef-4e32-b98b-47364ffa328c": {
+          "type": "shipping",
+          "settings": {
+            "title": "Shipping & Delivery",
+            "shipping_1": "las la-truck,FREE SHIPPING,Free shipping for all US order",
+            "shipping_2": "las la-headset,SUPPORT 24\/7,We support 24 hours a day",
+            "shipping_3": "las la-exchange-alt,30 DAYS RETURN,You have 30 days to return",
+            "shipping_4": "",
+            "shipping_5": "",
+            "shipping_6": ""
+          }
+        },
+        "4a9c6ae8-f3b4-4192-a6d1-82d01670bce6": {
+          "type": "image",
+          "settings": {
+            "b_link": "",
+            "open_link": "_self",
+            "img_effect": "none",
+            "date": "2022\/12\/26",
+            "content_align": "center",
+            "cdt_des": "2",
+            "countdown_pos": "2",
+            "cdt_size": "medium",
+            "box_bdr": 0,
+            "bd_width": 0,
+            "space_item": 10,
+            "number_cl": "#ffffff",
+            "text_cl": "#ffffff",
+            "border_cl": "#000000",
+            "bg_cl": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "f01b181b-62ee-4735-8e25-32cb71ccfaba",
+        "f65f464b-9487-43be-9c91-8688a098bb6f",
+        "83340bb8-58d2-4148-89e2-a4c7a01cf792",
+        "9ce9ded8-1cef-4e32-b98b-47364ffa328c",
+        "4a9c6ae8-f3b4-4192-a6d1-82d01670bce6"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_drawer": true,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "page_tabbar_item_Q6mjUh": {
+      "type": "page-tabbar-item",
+      "name": "Page tabbar item",
+      "settings": {
+        "title": "Features"
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently_viewed",
+      "disabled": true,
+      "settings": {
+        "show": true,
+        "design_heading": "1",
+        "heading_align": "t4s-text-center",
+        "top_heading": "Recently viewed products",
+        "icon_heading": "las la-gem",
+        "top_subheading": "",
+        "tophead_mb": 30,
+        "product_des": "1",
+        "show_vendor": false,
+        "use_cdt": false,
+        "limit": 14,
+        "sortby": "1",
+        "unavailable_prs": "show",
+        "image_ratio": "rationt",
+        "image_size": "cover",
+        "image_position": "8",
+        "content_align": "default",
+        "col_dk": "4",
+        "col_tb": "2",
+        "col_mb": "2",
+        "space_h_item": "30",
+        "space_v_item": "30",
+        "space_h_item_mb": "10",
+        "space_v_item_mb": "10",
+        "layout_des": "2",
+        "loop": true,
+        "au_time": 0,
+        "au_hover": true,
+        "nav_btn": true,
+        "btn_vi": "always",
+        "btn_owl": "outline",
+        "btn_shape": "round",
+        "btn_cl": "dark",
+        "btn_size": "small",
+        "btn_hidden_mobile": true,
+        "nav_dot": false,
+        "dot_owl": "default",
+        "dots_cl": "dark",
+        "dots_round": true,
+        "dots_space": 10,
+        "dots_hidden_mobile": false,
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "75px,,50px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "page_tabbar_item_RCCCfa": {
+      "type": "page-tabbar-item",
+      "name": "Page tabbar item",
+      "settings": {
+        "title": "Reviews"
+      }
+    },
+    "custom_review_jpCgyY": {
+      "type": "custom-review",
+      "disabled": true,
+      "name": "Custom review",
+      "settings": {
+        "full_width": false,
+        "section_css": "",
+        "bg_color": "",
+        "section_height": "785px;auto;auto",
+        "padding_top": "96;15;12",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "24",
+        "title": "Customer Reviews",
+        "title_size": "24;24;24",
+        "title_color": "#333333",
+        "subtitle": "",
+        "subtitle_size": "52;30;24",
+        "subtitle_color": "#000000"
+      }
+    },
+    "product_media_featured_nfadmp": {
+      "type": "product-media-featured",
+      "blocks": {
+        "feature_qP6RQe": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Line-Arrow-Reload-Horizontal-2--Streamline-Sharp-Gradient-Free_1.png",
+            "title": "Powerful for Commuting",
+            "title_color": "#ffffff",
+            "title_gradient": "",
+            "text": "Easily handle a 22-mile round trip with plenty of power and reliable range",
+            "link_label": "Learn More >",
+            "link": "shopify:\/\/products\/junling-jl86-pro-electric-scooter"
+          }
+        },
+        "feature_mPNbMh": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/User-Protection-1--Streamline-Sharp-Gradient-Free_1.png",
+            "title": "Explore with Freedom",
+            "title_color": "#ffffff",
+            "title_gradient": "",
+            "text": "Go wherever you want and discover new places with friends or your partner",
+            "link_label": "Learn More >",
+            "link": "shopify:\/\/blogs\/news"
+          }
+        },
+        "feature_NqUmba": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Union.png",
+            "title": "Ride on a Whim",
+            "title_color": "#ffffff",
+            "title_gradient": "",
+            "text": "Easy for beginners to pick up and ride right away",
+            "link_label": "Learn More >",
+            "link": "shopify:\/\/blogs\/news"
+          }
+        },
+        "swiper_js_hJaeJz": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 3,
+            "pc_space_between": 14,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1.1,
+            "mb_space_between": 12,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "pc",
+            "show_pagination": false,
+            "show_pagination_on": "all",
+            "show_scrollbar": true,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "feature_qP6RQe",
+        "feature_mPNbMh",
+        "feature_NqUmba",
+        "swiper_js_hJaeJz"
+      ],
+      "name": "Product media featured",
+      "settings": {
+        "show_section": true,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "section_height": "600px;600px;auto",
+        "padding_top": "18;40;32",
+        "padding_bottom": "80;40;32",
+        "image": "shopify:\/\/shop_images\/de2c026e11eb5c6282bd48acd8eb7b2e2e864d2d.png",
+        "text_color": "#ffffff",
+        "topsubtitle": "",
+        "topsubtitle_size": "18;18;18",
+        "topsubtitle_color": "#ffffff",
+        "title": "More than a scooter.<br>A repairable machine.",
+        "title_size": "44;38;34",
+        "title_color": "#ffffff",
+        "subtitle": "Most scooters are designed to be replaced.<br>JL86 is designed to be maintained.",
+        "subtitle_size": "16;16;15",
+        "subtitle_color": "#ffffff",
+        "btn_label": "View Our Story",
+        "link": "",
+        "custom_css": ""
+      }
+    },
+    "image_unlimited_carousel_gigVbE": {
+      "type": "image-unlimited-carousel",
+      "blocks": {
+        "block_gWjK8z": {
+          "type": "block",
+          "settings": {
+            "top_text": "DISCOVER",
+            "image": "shopify:\/\/shop_images\/Rectangle_133.png",
+            "bottom_text": "GLIDEZONE"
+          }
+        },
+        "block_fHfw7H": {
+          "type": "block",
+          "settings": {
+            "top_text": "DISCOVER",
+            "image": "shopify:\/\/shop_images\/Rectangle_134.png",
+            "bottom_text": "GLIDEZONE"
+          }
+        },
+        "block_bqDtpw": {
+          "type": "block",
+          "settings": {
+            "top_text": "DISCOVER",
+            "image": "shopify:\/\/shop_images\/Rectangle_135.png",
+            "bottom_text": "GLIDEZONE"
+          }
+        }
+      },
+      "block_order": [
+        "block_gWjK8z",
+        "block_fHfw7H",
+        "block_bqDtpw"
+      ],
+      "name": "Image unlimited carousel",
+      "settings": {
+        "section_css": "",
+        "bg_color": "#000000",
+        "text_color": "#ffffff",
+        "section_height": "auto;auto;auto",
+        "padding_top": "35;35;35",
+        "padding_bottom": "35;35;35",
+        "title": "Unlimited carousel",
+        "speed": 80,
+        "item_width": 380,
+        "item_width_mb": 220,
+        "item_gap": 0,
+        "item_gap_mb": 0,
+        "image_height": 380,
+        "image_height_mb": 170,
+        "top_text_size": 18,
+        "top_text_size_mb": 14,
+        "top_text_weight": "600",
+        "top_text_color": "#ffffff",
+        "top_text_gap": 64,
+        "bottom_text_size": 18,
+        "bottom_text_size_mb": 14,
+        "bottom_text_weight": "600",
+        "bottom_text_color": "#ffffff",
+        "bottom_text_gap": 64,
+        "custom_css": ""
+      }
+    },
+    "video_get_swiper_Ke3k6n": {
+      "type": "video-get-swiper",
+      "blocks": {
+        "block_eWcRLj": {
+          "type": "block",
+          "settings": {
+            "media_type": "mp4",
+            "mp4_video": "shopify:\/\/files\/videos\/instagram-video_d5aad2ae-4754-43d6-9cb0-77022254b9ca.mp4",
+            "mp4_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "title": "How to Choose the Right Electric Scooter for Your Riding Style",
+            "item_title_size": "18",
+            "item_title_color": "#ffffff",
+            "subtitle": "From daily commutes to off-road adventures, find the perfect scooter for the way you ride.",
+            "item_text_size": "16",
+            "item_text_color": "#b8b8b8",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_bbwyTR": {
+          "type": "block",
+          "settings": {
+            "media_type": "mp4",
+            "mp4_video": "shopify:\/\/files\/videos\/instagram-video_d5aad2ae-4754-43d6-9cb0-77022254b9ca.mp4",
+            "mp4_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "title": "How to Choose the Right Electric Scooter for Your Riding Style",
+            "item_title_size": "18",
+            "item_title_color": "#ffffff",
+            "subtitle": "From daily commutes to off-road adventures, find the perfect scooter for the way you ride.",
+            "item_text_size": "16",
+            "item_text_color": "#b8b8b8",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_7aVQeL": {
+          "type": "block",
+          "settings": {
+            "media_type": "mp4",
+            "mp4_video": "shopify:\/\/files\/videos\/instagram-video_d5aad2ae-4754-43d6-9cb0-77022254b9ca.mp4",
+            "mp4_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "title": "How to Choose the Right Electric Scooter for Your Riding Style",
+            "item_title_size": "18",
+            "item_title_color": "#ffffff",
+            "subtitle": "From daily commutes to off-road adventures, find the perfect scooter for the way you ride.",
+            "item_text_size": "16",
+            "item_text_color": "#b8b8b8",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_w6fYY7": {
+          "type": "block",
+          "settings": {
+            "media_type": "mp4",
+            "mp4_video": "shopify:\/\/files\/videos\/instagram-video_d5aad2ae-4754-43d6-9cb0-77022254b9ca.mp4",
+            "mp4_url": "",
+            "youtube_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "title": "How to Choose the Right Electric Scooter for Your Riding Style",
+            "item_title_size": "18",
+            "item_title_color": "#ffffff",
+            "subtitle": "From daily commutes to off-road adventures, find the perfect scooter for the way you ride.",
+            "item_text_size": "16",
+            "item_text_color": "#b8b8b8",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "swiper_js_PrPhT3": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 3,
+            "pc_space_between": 16,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1,
+            "mb_space_between": 12,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "pc",
+            "show_pagination": true,
+            "show_pagination_on": "mobile",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "block_eWcRLj",
+        "block_bbwyTR",
+        "block_7aVQeL",
+        "block_w6fYY7",
+        "swiper_js_PrPhT3"
+      ],
+      "name": "Video get swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "bg_color": "",
+        "background_gradient": "",
+        "bg_image": "shopify:\/\/shop_images\/Frame_306.png",
+        "section_height": "auto;auto;auto",
+        "padding_top": "115;64;64",
+        "padding_bottom": "80;64;64",
+        "header_layout": "1",
+        "header_text_align": "left",
+        "header_mb_text_align": "left",
+        "header_margin_bottom": "60",
+        "title": "Show tHE POWER",
+        "title_size": "42;30;24",
+        "title_color": "#ffffff",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000"
+      }
+    },
+    "product_image_grid_TMHnUX": {
+      "type": "product-image-grid",
+      "blocks": {
+        "caption_63DfCV": {
+          "type": "caption",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Slice_1.png",
+            "title": "RV & Camping",
+            "content": "<p>Take it anywhere your next adventure begins.<\/p>"
+          }
+        },
+        "caption_mA6pnR": {
+          "type": "caption",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Slice_2.png",
+            "title": "Off-Road Adventure",
+            "content": "<p>Conquer gravel, dirt roads, and rough terrain with confidence.<\/p>"
+          }
+        },
+        "caption_kCqrVa": {
+          "type": "caption",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Slice_3.png",
+            "title": "Urban Cruising",
+            "content": "<p>Smooth, stable, and comfortable for everyday riding.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "caption_63DfCV",
+        "caption_mA6pnR",
+        "caption_kCqrVa"
+      ],
+      "name": "Product image grid",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#000000",
+        "section_height": "auto;auto;auto",
+        "padding_top": "80;64;64",
+        "padding_bottom": "40;48;32",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "44",
+        "title": "Built For Every Terrain",
+        "title_size": "48;36;24",
+        "title_color": "#FFFFFF",
+        "subtitle": "",
+        "subtitle_size": "16;16;14",
+        "subtitle_color": "#000000"
+      }
+    },
+    "product_tab_product_zhKEyx": {
+      "type": "product-tab-product",
+      "blocks": {
+        "product_tab_9hAVQm": {
+          "type": "product_tab",
+          "settings": {
+            "tab_title": "Junling Series",
+            "product": "gd83-off-road-electric-scooter-5600w-dual-motor-60mph-top-speed-60v-30ah-battery-62-mile-range",
+            "image": "shopify:\/\/shop_images\/0d79882cef0ef97d9bc606f413b35f978a1de87e.png",
+            "product_name": "GlideZone JL86 Pro 50MPH All-Terrain Vehicle"
+          }
+        },
+        "product_tab_ertf7p": {
+          "type": "product_tab",
+          "settings": {
+            "tab_title": "Ruitoo Series",
+            "product": "",
+            "image": "shopify:\/\/shop_images\/0d79882cef0ef97d9bc606f413b35f978a1de87e.png",
+            "product_name": "GlideZone JL86 Pro 50MPH All-Terrain Vehicle"
+          }
+        }
+      },
+      "block_order": [
+        "product_tab_9hAVQm",
+        "product_tab_ertf7p"
+      ],
+      "name": "Product tab product",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "bg_color": "#0d0006",
+        "background_gradient": "",
+        "section_height": "auto;auto;auto",
+        "padding_top": "40;48;32",
+        "padding_bottom": "70;56;48",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "32",
+        "title": "Swap a Motor Like a Battery",
+        "title_size": "42;38;32",
+        "title_color": "#ffffff",
+        "subtitle": "Our quick-connect structure simplifies everything. Just unscrew the two main outer nuts, and you can replace a tire or motor in under 3 minutes-entirely on your own, with no specialized shop required.",
+        "subtitle_size": "16;15;14",
+        "subtitle_color": "#ffffff",
+        "custom_css": ""
+      }
+    },
+    "common_media_eKd7cL": {
+      "type": "common-media",
+      "blocks": {
+        "image_XCAqzx": {
+          "type": "image",
+          "settings": {
+            "block_css": "",
+            "full_width": false,
+            "bg_color": "#000000",
+            "section_height": "auto;auto;auto",
+            "padding_top": "0;0;0",
+            "padding_bottom": "0;0;0",
+            "text_color": "#000000",
+            "slide_height": "adapt_image",
+            "media_page": false,
+            "media_page_mb": false,
+            "text_where": "into",
+            "text_align": "left",
+            "text_align_mb": "center",
+            "text_alignment": "vertical-top horizontal-left",
+            "text_alignment_mb": "mb-vertical-top mb-horizontal-left",
+            "text_width": "50%",
+            "text_width_mb": 100,
+            "text_position_mb": true,
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/20260608-153927_1_bda893bb-070c-4c38-947d-2893a86d0f30.png",
+            "image_mb": "shopify:\/\/shop_images\/20260608-153927_1_bef69dde-81ff-4718-b305-46e9c36a7351.png",
+            "video_url": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "36;30;24",
+            "topsubtitle_color": "#000",
+            "title": "SWAP A MOTOR LIKE<br class=\"common-small--hide\"> A BATTERY",
+            "title_size": "42;30;24",
+            "title_color": "#ffffff",
+            "subtitle": "Our quick-connect structure simplifies everything. Just unscrew the two main outer nuts, and you can replace a tire or motor in under 3 minutes—entirely on your own, with no specialized shop required.",
+            "subtitle_size": "16;14;14",
+            "subtitle_color": "#ffffff",
+            "btn_label": "",
+            "link": "",
+            "transparent_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "image_XCAqzx"
+      ],
+      "custom_css": [
+        ".bg-text-wrapper-inner {max-width: 390px;}",
+        "@media screen and (max-width: 767px) {.bg-text-container, .prtext-wrapper {position: relative; }}"
+      ],
+      "name": "Common media",
+      "settings": {
+        "show_section": true,
+        "section_css": ""
+      }
+    },
+    "image_text_swiper_RjaRAz": {
+      "type": "image-text-swiper",
+      "blocks": {
+        "block_GKNJYc": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_33_ff27755e-cc72-428d-abe2-91804060dbfe.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_8cP3cR": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_33_ff27755e-cc72-428d-abe2-91804060dbfe.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_QteGmW": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_33_ff27755e-cc72-428d-abe2-91804060dbfe.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_e9GaWL": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_33_ff27755e-cc72-428d-abe2-91804060dbfe.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "swiper_js_nPrg9b": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 3,
+            "pc_space_between": 14,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1,
+            "mb_space_between": 12,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "pc",
+            "show_pagination": true,
+            "show_pagination_on": "mobile",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "block_GKNJYc",
+        "block_8cP3cR",
+        "block_QteGmW",
+        "block_e9GaWL",
+        "swiper_js_nPrg9b"
+      ],
+      "name": "Image text swiper",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#000000",
+        "section_height": "auto;auto;auto",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "60",
+        "title": "Swap a Motor Like a Battery",
+        "title_size": "42;30;24",
+        "title_color": "#ffffff",
+        "subtitle": "Our quick-connect structure simplifies everything. Just unscrew the two main outer nuts, and you can replace a tire or motor in under 3 minutes—entirely on your own, with no specialized shop required.",
+        "subtitle_size": "16;14;14",
+        "subtitle_color": "#ffffff",
+        "title_bold": false,
+        "image_ratio": "ratioadapt"
+      }
+    },
+    "product_media_featured_2_Aamg6a": {
+      "type": "product-media-featured-2",
+      "blocks": {
+        "feature_yHLJ6B": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Bluetooth--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "BLUETOOTH<br>\nCONNECTION"
+          }
+        },
+        "feature_GfmrLR": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Phone-Personal-Hotspot--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "NFC KEY"
+          }
+        },
+        "feature_QwhBEK": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Battery-Medium-3--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "BATTERY INDICATOR"
+          }
+        },
+        "feature_AzgnkN": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Dashboard-Gauge-2--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "SPEED DISPLAY"
+          }
+        },
+        "feature_TcMDT8": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Padlock-Square-1--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "ANTI-THEFTLOCK"
+          }
+        },
+        "feature_grRxjd": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Line-Arrow-Triangle-Loop--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "CRUISE CONTROL"
+          }
+        },
+        "feature_6Bqzre": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Graph-Dot--Streamline-Sharp-Gradient-Free_1.png",
+            "text": "RIDING MILEAGE"
+          }
+        }
+      },
+      "block_order": [
+        "feature_yHLJ6B",
+        "feature_GfmrLR",
+        "feature_QwhBEK",
+        "feature_AzgnkN",
+        "feature_TcMDT8",
+        "feature_grRxjd",
+        "feature_6Bqzre"
+      ],
+      "name": "Product media featured 2",
+      "settings": {
+        "show_section": true,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "section_height": "780px;780px;auto",
+        "padding_top": "18;40;32",
+        "padding_bottom": "80;40;32",
+        "bg_image": "shopify:\/\/shop_images\/2_3dc0748f-4cc5-4d03-9fae-24e36e8efb7b.png",
+        "bg_image_mb": "shopify:\/\/shop_images\/c45d1a3bc5d628b2c51eb2dfd3de6685.png",
+        "text_color": "#ffffff",
+        "topsubtitle": "",
+        "topsubtitle_size": "18;18;18",
+        "topsubtitle_color": "#ffffff",
+        "title": "Adjustable Speed System\n11 to 50 mph",
+        "title_size": "44;38;34",
+        "title_color": "#ffffff",
+        "subtitle": "The scooter starts in Energy-Saving Mode, limiting speed to 11 mph for safe and efficient riding.Switch to Sport Mode to unlock three performance levels:<br>\n<b>18 mph (1st Gear)<\/b><br>\n<b>30 mph (2nd Gear)<\/b><br>\n<b>50 mph (3rd Gear)<\/b><br>\nDesigned to adapt from city cruising to extreme off-road riding.",
+        "subtitle_size": "16;16;15",
+        "subtitle_color": "#ffffff",
+        "btn_label": "View Our Story",
+        "link": "",
+        "custom_css": "",
+        "image": "shopify:\/\/shop_images\/123_124.png",
+        "image_mb": "shopify:\/\/shop_images\/058f42641700d5316c5904a7164b587724772fa5.png"
+      }
+    },
+    "common_image_text_67HBxK": {
+      "type": "common-image-text",
+      "blocks": {
+        "block_aGKhCn": {
+          "type": "block",
+          "settings": {
+            "layout": "left",
+            "layout_mb": "top",
+            "vertical_align": "space-between",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Rectangle_102.png",
+            "video_url": "",
+            "video_url_mb": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "24;18;18",
+            "topsubtitle_color": "#1e1e1e",
+            "title": "Four-Piston Hydraulic Brakes — 3mm Rotors",
+            "title_size": "42;30;24",
+            "title_color": "#000000",
+            "subtitle": "<p>Most e-scooters rely on basic 2-piston brakes that \"fade\" and lose grip as they heat up. The JL86 Pro changes the game with a professional-grade Four-Piston Hydraulic System.<br\/>By doubling the gripping surface, you get instantaneous stopping power with zero effort. We’ve paired this with 3mm ultra-thick rotors—nearly 50% thicker than the industry standard. This massive heat-sink design dissipates heat rapidly, ensuring your braking stays razor-sharp and consistent, even after repeated high-speed stops from 50 MPH.<\/p>",
+            "subtitle_size": "16;14;14",
+            "subtitle_color": "#666666",
+            "content": "",
+            "section_btn": "Shop all",
+            "link": "",
+            "set_animate": true
+          }
+        },
+        "block_bUfr8C": {
+          "type": "block",
+          "settings": {
+            "layout": "right",
+            "layout_mb": "top",
+            "vertical_align": "space-between",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Rectangle_129.png",
+            "video_url": "",
+            "video_url_mb": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "24;18;18",
+            "topsubtitle_color": "#1e1e1e",
+            "title": "Full Hydraulic Suspension — Absorbs ~80% of Impact",
+            "title_size": "42;30;24",
+            "title_color": "#000000",
+            "subtitle": "<p>A full hydraulic suspension system absorbs approximately 80% of road vibrations and bumps, providing a smoother and more stable ride across uneven terrain.Built for aggressive off-road conditions without sacrificing comfort.<\/p>",
+            "subtitle_size": "16;14;14",
+            "subtitle_color": "#666666",
+            "content": "",
+            "section_btn": "Shop all",
+            "link": "",
+            "set_animate": true
+          }
+        },
+        "block_gYHxDp": {
+          "type": "block",
+          "settings": {
+            "layout": "left",
+            "layout_mb": "top",
+            "vertical_align": "space-between",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Rectangle_128.png",
+            "video_url": "",
+            "video_url_mb": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "24;18;18",
+            "topsubtitle_color": "#1e1e1e",
+            "title": "13” All-Terrain Off-Road Tires — Extreme Temperature Ready",
+            "title_size": "42;30;24",
+            "title_color": "#000000",
+            "subtitle": "<p>Oversized 13-inch off-road vacuum tires deliver superior traction on dirt, gravel, sand, and uneven terrain.Designed to operate reliably in temperatures ranging from -4°F to 212°F (-20°C to 100°C).<\/p>",
+            "subtitle_size": "16;14;14",
+            "subtitle_color": "#666666",
+            "content": "",
+            "section_btn": "Shop all",
+            "link": "",
+            "set_animate": true
+          }
+        }
+      },
+      "block_order": [
+        "block_aGKhCn",
+        "block_bUfr8C",
+        "block_gYHxDp"
+      ],
+      "name": "Common image with text",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "60;60;60",
+        "padding_bottom": "60;60;60",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "topsubtitle": "",
+        "topsubtitle_size": "36;30;24",
+        "topsubtitle_color": "#1e1e1e",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000"
+      }
+    },
+    "common_media_cJNAKm": {
+      "type": "common-media",
+      "blocks": {
+        "image_FtR6ef": {
+          "type": "image",
+          "settings": {
+            "block_css": "",
+            "full_width": false,
+            "bg_color": "#000000",
+            "section_height": "auto;auto;auto",
+            "padding_top": "0;0;0",
+            "padding_bottom": "0;0;0",
+            "text_color": "#000000",
+            "slide_height": "adapt_image",
+            "media_page": false,
+            "media_page_mb": false,
+            "text_where": "into",
+            "text_align": "left",
+            "text_align_mb": "left",
+            "text_alignment": "vertical-center horizontal-right",
+            "text_alignment_mb": "mb-vertical-top mb-horizontal-left",
+            "text_width": "50%",
+            "text_width_mb": 100,
+            "text_position_mb": false,
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/2_eff9b3c7-bc4e-4a33-ab09-46e6b202529b.png",
+            "image_mb": "shopify:\/\/shop_images\/IMG_04222249_1_c60f2f7c-951a-4a31-8412-184109ed1387.png",
+            "video_url": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "36;30;24",
+            "topsubtitle_color": "#000",
+            "title": "Luxury Superb Headlights &amp; Bluetooth Speaker — IP60 Rated",
+            "title_size": "44;38;34",
+            "title_color": "#ffffff",
+            "subtitle": "The JL86 Pro is equipped with a quad-beam smart headlight system, providing powerful illumination for superior night visibility。The built-in high-volume Bluetooth speaker delivers immersive sound for your ride, while an IP60-rated chassis ensures reliable resistance against dust and splashes。",
+            "subtitle_size": "16;14;14",
+            "subtitle_color": "#ffffff",
+            "btn_label": "",
+            "link": "",
+            "transparent_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "image_FtR6ef"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 767px) {.common-media-inner-box {display: flex; flex-direction: column-reverse; } .bg-text-container, .prtext-wrapper {position: relative; } .bg-text-wrapper-inner {max-width: 100%; } .common-media-item .bg-text-wrapper {padding-bottom: 60px; }}"
+      ],
+      "name": "Common media",
+      "settings": {
+        "show_section": true,
+        "section_css": ""
+      }
+    },
+    "product_media_tab_ec4zL8": {
+      "type": "product-media-tab",
+      "blocks": {
+        "feature_tq8L6J": {
+          "type": "feature",
+          "settings": {
+            "tab_label": "Fold",
+            "media_image": "shopify:\/\/shop_images\/1.png"
+          }
+        },
+        "feature_PNjHK6": {
+          "type": "feature",
+          "settings": {
+            "tab_label": "Unfold",
+            "media_image": "shopify:\/\/shop_images\/1.png"
+          }
+        }
+      },
+      "block_order": [
+        "feature_tq8L6J",
+        "feature_PNjHK6"
+      ],
+      "name": "Product media tab",
+      "settings": {
+        "show_section": true,
+        "section_css": "",
+        "show_border_top": false,
+        "show_border_bottom": false,
+        "section_height": "618px;600px;auto",
+        "padding_top": "30;20;18",
+        "padding_bottom": "60;60;60",
+        "image": "shopify:\/\/shop_images\/2_76c560fa-f574-4f33-a4f6-1f6ebe9c317d.png",
+        "text_color": "#ffffff",
+        "topsubtitle": "",
+        "topsubtitle_size": "18;18;18",
+        "topsubtitle_color": "#ffffff",
+        "title": "Reinforced Frame with Folding Design — 56.4 kg Net Weight",
+        "title_size": "44;38;34",
+        "title_color": "#ffffff",
+        "subtitle": "The JL86 Pro’s reinforced iron and aluminum alloy frame is engineered for both strength and safety, supporting a 200 kg (440 lb) payload。The 56.4 kg (124 lb) net weight acts as a stabilizer, ensuring the chassis remains grounded and vibration-free during high-speed performance。Despite its heavy-duty construction, the quick-folding mechanism ensures it remains portable enough for storage in your trunk or RV。",
+        "subtitle_size": "16;16;15",
+        "subtitle_color": "#ffffff",
+        "btn_label": "View Our Story",
+        "link": "",
+        "custom_css": ""
+      }
+    },
+    "common_header_2_V67AUD": {
+      "type": "common-header-2",
+      "name": "Common header 2",
+      "settings": {
+        "full_width": false,
+        "wrapper": "normal",
+        "section_css": "",
+        "css": "",
+        "bg_color": "",
+        "section_height": "auto;auto;auto",
+        "padding_top": "100;40;30",
+        "padding_bottom": "34;20;20",
+        "title": "redefine adventure",
+        "title_size": "42;36;28",
+        "title_color": "#000000",
+        "subtitle": "It's all about the journey.",
+        "subtitle_size": "16;14;14",
+        "subtitle_color": "#000000",
+        "content": "We are dedicated to inspiring adventures, big and small, in all terrains of life.Whether it's on mountain trails or rolling through urban neighborhoods. It'sthat simple. Take the ride that moves you.",
+        "content_size": "16;14;14",
+        "content_color": "#000000"
+      }
+    },
+    "common_media_VPKkty": {
+      "type": "common-media",
+      "blocks": {
+        "image_7HnVpw": {
+          "type": "image",
+          "settings": {
+            "block_css": "",
+            "full_width": false,
+            "bg_color": "",
+            "section_height": "auto;auto;auto",
+            "padding_top": "30;30;30",
+            "padding_bottom": "50;40;40",
+            "text_color": "#000000",
+            "slide_height": "adapt_image",
+            "media_page": true,
+            "media_page_mb": true,
+            "text_where": "into",
+            "text_align": "left",
+            "text_align_mb": "center",
+            "text_alignment": "vertical-center horizontal-left",
+            "text_alignment_mb": "mb-vertical-top mb-horizontal-center",
+            "text_width": "50%",
+            "text_width_mb": 100,
+            "text_position_mb": false,
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Frame_106.png",
+            "image_mb": "shopify:\/\/shop_images\/Frame_1171278515.png",
+            "video_url": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "36;30;24",
+            "topsubtitle_color": "#000",
+            "title": "find your ride",
+            "title_size": "44;38;34",
+            "title_color": "#ffffff",
+            "subtitle": "",
+            "subtitle_size": "16;14;14",
+            "subtitle_color": "#ffffff",
+            "btn_label": "Learn More",
+            "link": "shopify:\/\/blogs\/news\/this-a-article",
+            "transparent_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "image_7HnVpw"
+      ],
+      "name": "Common media",
+      "settings": {
+        "show_section": true,
+        "section_css": ""
+      }
+    },
+    "media_grid_CeygBD": {
+      "type": "media-grid",
+      "blocks": {
+        "media_z7BGwT": {
+          "type": "media",
+          "settings": {
+            "media_type": "text",
+            "image": "shopify:\/\/shop_images\/Team_member_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 3,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#ffffff",
+            "text_color": "#000000"
+          }
+        },
+        "media_JnGpkP": {
+          "type": "media",
+          "settings": {
+            "media_type": "text",
+            "video_url": "",
+            "title": "Lily-Rose Chedjou",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 4,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 11,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_hxXzkr": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Team_member_wrap_2.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 4,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 11,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_QCmm8L": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Team_mxxxember_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 3,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_yVUhEz": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/e8455ebad94dd0ed64e646f8197efcf38999ff97.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "media_phXBy3": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/e8455ebad94dd0ed64e646f8197efcf38999ff97.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#000000",
+            "text_color": "#000000"
+          }
+        },
+        "media_8rDaqf": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Team_mxxxember_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 3,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_mLxBMX": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/ddd_member_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_U6YAzH": {
+          "type": "media",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/ddd_member_wrap.png",
+            "video_url": "",
+            "title": "Tell your story win free",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 2,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 9,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        },
+        "media_KFneTE": {
+          "type": "media",
+          "settings": {
+            "media_type": "text",
+            "image": "shopify:\/\/shop_images\/Team_member_wrap_2.png",
+            "video_url": "",
+            "title": "Lily-Rose Chedjou",
+            "content": "",
+            "button_label": "Join Now",
+            "link": "",
+            "column_span": 3,
+            "row_span": 4,
+            "column_span_pad": 6,
+            "row_span_pad": 3,
+            "row_span_mb": 11,
+            "bg_color": "#f5f3fb",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "media_z7BGwT",
+        "media_JnGpkP",
+        "media_hxXzkr",
+        "media_QCmm8L",
+        "media_yVUhEz",
+        "media_phXBy3",
+        "media_8rDaqf",
+        "media_mLxBMX",
+        "media_U6YAzH",
+        "media_KFneTE"
+      ],
+      "name": "Media grid",
+      "settings": {
+        "full_width": false,
+        "large": false,
+        "section_css": "",
+        "bg_color": "#ffffff",
+        "section_height": "785px;auto;auto",
+        "padding_top": "40;20;16",
+        "padding_bottom": "80;60;40",
+        "header_text_align": "left",
+        "header_mb_text_align": "left",
+        "header_margin_bottom": "64",
+        "title": "REAL RIDERS. REAL<br>STORIES.",
+        "title_size": "48;36;32",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "18;18;16",
+        "subtitle_color": "#000000",
+        "grid_columns": "12",
+        "grid_gap": 16,
+        "grid_gap_pad": 16,
+        "grid_gap_mb": 16,
+        "row_height": 98,
+        "row_height_pad": 88,
+        "row_height_mb": 92,
+        "card_radius": 8,
+        "show_view_more": true,
+        "view_more_label": "View More",
+        "view_more_link": "",
+        "view_more_bg": "#000000",
+        "view_more_color": "#ffffff",
+        "view_more_margin_top": 24,
+        "bottom_fade": true,
+        "fade_color": "#ffffff",
+        "view_more_overlap": 72
+      }
+    },
+    "common_faq_Kh6XpF": {
+      "type": "common-faq",
+      "blocks": {
+        "block_c69bHX": {
+          "type": "block",
+          "settings": {
+            "title": "Is there a free trial available?",
+            "content": "<p>Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.<\/p>"
+          }
+        },
+        "block_YwpeN6": {
+          "type": "block",
+          "settings": {
+            "title": "Can I change my plan later?",
+            "content": "<p>Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.<\/p>"
+          }
+        },
+        "block_aCJLCr": {
+          "type": "block",
+          "settings": {
+            "title": "What is your cancellation policy?",
+            "content": "<p>Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.<\/p>"
+          }
+        },
+        "block_9PWQqB": {
+          "type": "block",
+          "settings": {
+            "title": "Can other info be added to an invoice?",
+            "content": "<p>Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.<\/p>"
+          }
+        },
+        "block_GTHPKx": {
+          "type": "block",
+          "settings": {
+            "title": "How does billing work?",
+            "content": "<p>Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.<\/p>"
+          }
+        },
+        "block_F8XqQX": {
+          "type": "block",
+          "settings": {
+            "title": "How do I change my account email?",
+            "content": "<p>Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_c69bHX",
+        "block_YwpeN6",
+        "block_aCJLCr",
+        "block_9PWQqB",
+        "block_GTHPKx",
+        "block_F8XqQX"
+      ],
+      "name": "Common faq",
+      "settings": {
+        "full_width": false,
+        "section_css": "",
+        "bg_color": "",
+        "section_height": "auto;auto;auto",
+        "padding_top": "60;30;30",
+        "padding_bottom": "60;60;60",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "FAQs",
+        "title_size": "48;36;32",
+        "title_color": "#000",
+        "subtitle": "Everything you need to know about the product and billing. Can’t find the answer you’re looking for?",
+        "subtitle_size": "16;14;18",
+        "subtitle_color": "#000"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "blocks": {
+        "swiper_js_FAjQtq": {
+          "type": "swiper_js",
+          "settings": {
+            "big_pc_slides_per_view": 3,
+            "pc_slides_per_view": 4,
+            "pc_space_between": 11,
+            "pc_padding": 0,
+            "mb_slides_per_view": 1,
+            "mb_space_between": 12,
+            "mb_padding": 0,
+            "show_navigation": true,
+            "show_navigation_on": "pc",
+            "show_pagination": true,
+            "show_pagination_on": "all",
+            "show_scrollbar": false,
+            "overflow_visible": false,
+            "overflow_visible_on": "all",
+            "centered": false,
+            "centered_on": "all",
+            "loop": false,
+            "loop_on": "all"
+          }
+        }
+      },
+      "block_order": [
+        "swiper_js_FAjQtq"
+      ],
+      "settings": {
+        "show": true,
+        "product_des": "new_collection_2",
+        "heading_align": "t4s-text-start",
+        "top_heading": "Frequently Bought Together",
+        "icon_heading": "las la-gem",
+        "top_subheading": "",
+        "tophead_mb": 48,
+        "show_vendor": false,
+        "use_cdt": false,
+        "limit": 12,
+        "display_type": "3",
+        "collection": "",
+        "image_ratio": "ratio1_1",
+        "image_size": "cover",
+        "image_position": "8",
+        "content_align": "center",
+        "col_dk": "4",
+        "col_tb": "2",
+        "col_mb": "2",
+        "space_h_item": "20",
+        "space_v_item": "20",
+        "space_h_item_mb": "10",
+        "space_v_item_mb": "10",
+        "layout_des": "2",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "#ffffff",
+        "cl_bg_gradient": "",
+        "mg": "",
+        "pd": "96px,,96px,",
+        "mg_tb": "",
+        "pd_tb": "60px,,60px,",
+        "mg_mb": "",
+        "pd_mb": "60px,,60px,"
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "product_tabbar_8RywNh",
+    "main",
+    "sidebar",
+    "page_tabbar_item_Q6mjUh",
+    "recently-viewed-products",
+    "page_tabbar_item_RCCCfa",
+    "custom_review_jpCgyY",
+    "product_media_featured_nfadmp",
+    "image_unlimited_carousel_gigVbE",
+    "video_get_swiper_Ke3k6n",
+    "product_image_grid_TMHnUX",
+    "product_tab_product_zhKEyx",
+    "common_media_eKd7cL",
+    "image_text_swiper_RjaRAz",
+    "product_media_featured_2_Aamg6a",
+    "common_image_text_67HBxK",
+    "common_media_cJNAKm",
+    "product_media_tab_ec4zL8",
+    "common_header_2_V67AUD",
+    "common_media_VPKkty",
+    "media_grid_CeygBD",
+    "common_faq_Kh6XpF",
+    "product-recommendations"
+  ]
+}

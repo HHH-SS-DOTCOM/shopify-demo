@@ -1,0 +1,234 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "1_KRPM6G": {
+          "type": "1",
+          "settings": {
+            "heading": "",
+            "fontf": "1",
+            "text_cl": "#000000",
+            "text_fs": 32,
+            "text_lh": 0,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 0,
+            "hidden_mobile": false,
+            "text_fs_mb": 24,
+            "text_lh_mb": 0,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "1_KRPM6G"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": false,
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#ffffff",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "24px,,60px,",
+        "pd": "",
+        "mg_tb": "0,,30px,",
+        "pd_tb": "",
+        "mg_mb": "0,,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "blocks": {
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08": {
+          "type": "blog_cate",
+          "settings": {
+            "title": "Blog categories",
+            "cat_link_list": "",
+            "count": true
+          }
+        }
+      },
+      "block_order": [
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_drawer": false,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "common_media_9xW869": {
+      "type": "common-media",
+      "blocks": {
+        "image_AfwBTT": {
+          "type": "image",
+          "settings": {
+            "block_css": "track-my-order-banner",
+            "full_width": false,
+            "bg_color": "",
+            "padding_top": "0;0;0",
+            "padding_bottom": "50;40;20",
+            "text_color": "#000000",
+            "slide_height": "adapt_image",
+            "media_page": false,
+            "media_page_mb": false,
+            "text_where": "into",
+            "text_align": "center",
+            "text_align_mb": "center",
+            "text_alignment": "vertical-top horizontal-center",
+            "text_alignment_mb": "mb-vertical-top mb-horizontal-left",
+            "text_width": "",
+            "text_width_mb": 100,
+            "text_position_mb": false,
+            "media_type": "image",
+            "image": "shopify://shop_images/Group_348.png",
+            "image_pad": "shopify://shop_images/Group_500.png",
+            "image_mb": "shopify://shop_images/Group_498.png",
+            "video_url": "",
+            "youtube_video": "",
+            "topsubtitle": "",
+            "topsubtitle_size": "36;30;20",
+            "topsubtitle_color": "#000000",
+            "title": "Track Your order information",
+            "title_size": "36;32;20",
+            "title_color": "#000000",
+            "subtitle": "Logistics companies sometimes delay updating information, Please rest assured, \nanything can feel free to contact us!",
+            "subtitle_size": "16;16;14",
+            "subtitle_color": "#101010",
+            "btn_label": "",
+            "link": "",
+            "transparent_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "image_AfwBTT"
+      ],
+      "name": "Common media",
+      "settings": {
+        "show_section": true,
+        "section_css": ""
+      }
+    },
+    "custom_liquid_APRzwq": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"track-my-order-box\">\n   \n     \n        <div class=\"track-my-order-box-outer\">\n\n            <div class=\"tabbar-item-box\">\n<div class=\"tabbar-item active\" data-target=\"order-number\">\nOrder Number\n</div>\n<div class=\"tabbar-item\" data-target=\"tracking-number\">\nTracking Number\n</div>\n            </div>\n\n            <div class=\"item-box order-number-item-box\">\n\n       \n            <div class=\"track-my-order-box-inner\">     \n \n                <div class=\"input-filed\">\n                    <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                        <path d=\"M18.5 4H5.5C4.94772 4 4.5 4.44772 4.5 5V21C4.5 21.5523 4.94772 22 5.5 22H18.5C19.0523 22 19.5 21.5523 19.5 21V5C19.5 4.44772 19.0523 4 18.5 4Z\" stroke=\"#C5C8CA\" stroke-width=\"1.5\"/>\n                        <path d=\"M9 2V5\" stroke=\"#C5C8CA\" stroke-width=\"1.5\"/>\n                        <path d=\"M15 2V5\" stroke=\"#C5C8CA\" stroke-width=\"1.5\"/>\n                        <path d=\"M8 9.5H16\" stroke=\"#C5C8CA\" stroke-width=\"1.5\"/>\n                        <path d=\"M8 13.5H14\" stroke=\"#C5C8CA\" stroke-width=\"1.5\"/>\n                        <path d=\"M8 17.5H12\" stroke=\"#C5C8CA\" stroke-width=\"1.5\"/>\n                        </svg>\n                        <input type=\"text\" id=\"YQNum\" maxlength=\"200\" placeholder=\"Enter Your Order Number\" > \n                </div>\n  \n    <input class=\"new-button\" type=\"button\" value=\"Track\"> \n \n</div>\n</div>\n<div class=\"item-box tracking-number-item-box\" style=\"display:none;\">\n</div>\n<div id=\"YQContainer\"></div>\n<!--Script code can be put in the bottom of the page, wait until the page is loaded then execute.-->\n <script type=\"text/javascript\" src=\"//www.17track.net/externalcall.js\"></script> <script type=\"text/javascript\">\nfunction doTrack() {\n    var num = document.getElementById(\"YQNum\").value;\n    if(num===\"\"){\n        alert(\"Enter your number.\"); \n        return;\n    }\n    YQV5.trackSingle({\n        //Required, Specify the container ID of the carrier content.\n        YQ_ContainerId:\"YQContainer\",\n        //Optional, specify tracking result height, max height 800px, default is 560px.\n        YQ_Height:560,\n        //Optional, select carrier, default to auto identify.\n        YQ_Fc:\"0\",\n        //Optional, specify UI language, default language is automatically detected based on the browser settings.\n        YQ_Lang:\"en\",\n        //Required, specify the number needed to be tracked.\n        YQ_Num:num\n    });\n}\n</script> \n\n<script>    \n    $(document).ready(function(){\n        $('.tabbar-item').click(function(){\n            var target = $(this).data('target');\n            $('.item-box').hide();\n            $(`.item-box.${target}-item-box`).show();\n        });\n    });\n</script>\n</div>\n</div>\n</div>",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": "",
+        "pd_mb": ""
+      }
+    },
+    "common_faq_EEeFCK": {
+      "type": "common-faq",
+      "blocks": {
+        "block_ciLJL9": {
+          "type": "block",
+          "settings": {
+            "title": "Q1:  How do you ship your product?",
+            "content": "<p>We partner with UPS, FedEx and DHL, GLS, and DHL or other logistics companies to provide the most reliable and efficient shipping solutions to our clients across the nation and around the world.</p>"
+          }
+        },
+        "block_tNJb98": {
+          "type": "block",
+          "settings": {
+            "title": "Q2:  How long will it take for my order to arrive?",
+            "content": "<p>We partner with UPS, FedEx and DHL, GLS, and DHL or other logistics companies to provide the most reliable and efficient shipping solutions to our clients across the nation and around the world.</p>"
+          }
+        },
+        "block_nnXf9M": {
+          "type": "block",
+          "settings": {
+            "title": "Q3:  What is your return policy?",
+            "content": "<p>We partner with UPS, FedEx and DHL, GLS, and DHL or other logistics companies to provide the most reliable and efficient shipping solutions to our clients across the nation and around the world.</p>"
+          }
+        },
+        "block_EkWTWk": {
+          "type": "block",
+          "settings": {
+            "title": "Q4:  Why my PECRON is not charging through solar panel?",
+            "content": "<p>We partner with UPS, FedEx and DHL, GLS, and DHL or other logistics companies to provide the most reliable and efficient shipping solutions to our clients across the nation and around the world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_ciLJL9",
+        "block_tNJb98",
+        "block_nnXf9M",
+        "block_EkWTWk"
+      ],
+      "name": "Common faq",
+      "settings": {
+        "full_width": false,
+        "section_css": "track-my-order-faqs",
+        "bg_color": "",
+        "padding_top": "100;64;48",
+        "padding_bottom": "50;40;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "48",
+        "title": "FAQs",
+        "title_size": "24;24;24",
+        "title_color": "#333333",
+        "subtitle": "",
+        "subtitle_size": "52;30;24",
+        "subtitle_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "common_media_9xW869",
+    "custom_liquid_APRzwq",
+    "common_faq_EEeFCK"
+  ]
+}

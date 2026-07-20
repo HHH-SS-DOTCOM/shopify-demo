@@ -1,0 +1,463 @@
+<style>
+  #x70-image-text-{{ section.id }}.x70-image-text-main {
+    background: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  #x70-image-text-{{ section.id }} .x70-image-text-wrapper {
+    margin: 0 auto;
+    max-width: {{ section.settings.pc_image_width }}px;
+  }
+
+  #x70-image-text-{{ section.id }} .x70-image-text-title {
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: 600;
+    color: {{ section.settings.title_color }};
+    text-align: {{ section.settings.title_align }};
+    margin:0 auto {{ section.settings.title_margin_bottom }}px;
+    max-width: 1600px;
+  }
+
+  #x70-image-text-{{ section.id }} .x70-image-text-subtitle {
+    font-size: {{ section.settings.subtitle_size }}px;
+    font-weight: 400;
+    color: {{ section.settings.subtitle_color }};
+    text-align: {{ section.settings.subtitle_align }};
+    margin:0 auto {{ section.settings.subtitle_margin_bottom }}px;
+     max-width: 1600px;
+  }
+
+  #x70-image-text-{{ section.id }} .x70-image-text-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    margin-top: {{ section.settings.image_margin_top }}px;
+  }
+
+   #x70-image-text-{{ section.id }} .x70-image-mobile-only{
+        display: none;
+   }
+   #x70-image-text-{{ section.id }} .x70-video-upload-box{
+    width: 100%;
+  }
+    #x70-image-text-{{ section.id }} .x70-video{
+        width: 100%;
+        height: {{ section.settings.video_height_pc }}px;
+    }
+     #x70-image-text-{{ section.id }} .x70-video iframe{
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+  /* 1440 响应 */
+  @media(max-width:1441px) {
+    #x70-image-text-{{ section.id }}.x70-image-text-main {
+        padding-top: calc({{ section.settings.padding_top }}px / 1.33);
+        padding-bottom: calc({{ section.settings.padding_bottom }}px / 1.33);
+    }
+
+  #x70-image-text-{{ section.id }} .x70-image-text-wrapper {
+    max-width: calc({{ section.settings.pc_image_width }}px / 1.33);
+  }
+
+    #x70-image-text-{{ section.id }} .x70-image-text-title {
+      font-size: calc({{ section.settings.title_size }}px / 1.33);
+      margin-bottom: calc({{ section.settings.title_margin_bottom }}px / 1.33);
+      max-width: 1200px;
+    }
+    #x70-image-text-{{ section.id }} .x70-image-text-subtitle {
+      font-size: calc({{ section.settings.subtitle_size }}px / 1.33);
+      margin-bottom: calc({{ section.settings.subtitle_margin_bottom }}px / 1.33);
+      max-width: 1200px;
+    }
+    #x70-image-text-{{ section.id }} .x70-image-text-img {
+      margin-top: calc({{ section.settings.image_margin_top }}px / 1.33);
+    }
+     #x70-image-text-{{ section.id }} .x70-video{
+        height: calc({{ section.settings.video_height_pc }}px / 1.33);
+    }
+  }
+
+  /* 移动端 */
+  @media(max-width:769px) {
+    #x70-image-text-{{ section.id }} .x70-image-pc-only{
+        display: none;
+    }
+    #x70-image-text-{{ section.id }} .x70-image-mobile-only{
+         display: block;
+    }
+    #x70-image-text-{{ section.id }}.x70-image-text-main {
+        background: {{ section.settings.background_color_mobile }};
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    #x70-image-text-{{ section.id }} .x70-image-text-wrapper {
+      margin: 0 auto;
+      max-width: 100%;
+      width:{{ section.settings.mobile_image_width }} ;
+
+    }
+    #x70-image-text-{{ section.id }} .x70-image-text-title {
+      font-size: {{ section.settings.title_size_mobile }}px;
+      margin-bottom: {{ section.settings.title_margin_bottom_mobile }}px;
+          {% if section.settings.mobile_image_width == '100%' %}
+      padding: 0 18px;
+    {% endif %}
+    }
+    #x70-image-text-{{ section.id }} .x70-image-text-subtitle {
+      font-size: {{ section.settings.subtitle_size_mobile }}px;
+      margin-bottom: {{ section.settings.subtitle_margin_bottom_mobile }}px;
+      {% if section.settings.mobile_image_width == '100%' %}
+      padding: 0 18px;
+    {% endif %}
+    }
+    #x70-image-text-{{ section.id }} .x70-image-text-img {
+      margin-top: {{ section.settings.image_margin_top_mobile }}px;
+    }
+     #x70-image-text-{{ section.id }} .x70-video{
+        height: {{ section.settings.video_height_mobile }}px;
+    }
+  }
+</style>
+
+
+<section id="x70-image-text-{{ section.id }}" class="x70-image-text-main {{ section.settings.section_css }} tabbar-item tabbar-item-{{ section.settings.section_css | handle }}">
+  <div class="x70-image-text-wrapper">
+    <div class="x70-image-text-title">{{ section.settings.title }}</div>
+    <div class="x70-image-text-subtitle">{{ section.settings.subtitle }}</div>
+
+    {% if section.settings.media_type == 'image' %}
+      {% if section.settings.image %}
+        <img 
+          src="{{ section.settings.image | image_url: width: section.settings.pc_image_width }}" 
+          alt="{{ section.settings.title }}"
+          class="x70-image-text-img x70-image-pc-only"
+        >
+      {% endif %}
+      {% if section.settings.image_mobile %}
+        <img 
+          src="{{ section.settings.image_mobile | image_url: width: 800 }}" 
+          alt="{{ section.settings.title }}"
+          class="x70-image-text-img x70-image-mobile-only"
+        >
+      {% endif %}
+
+{% elsif section.settings.media_type == 'video' %}
+  {% if section.settings.video_url %}
+    <!-- 本地上传的视频 -->
+    <video
+      tabindex="-1"
+      aria-hidden="true"
+      class="x70-video-upload-box"
+      webkit-playsinline
+      playsinline
+      controlslist="nodownload"
+      src="{{ section.settings.video_url }}"
+      poster="{{ section.settings.poster_image | img_url: 'master' }}"
+      id="dolby_video_desktop"
+      muted
+      autoplay
+      loop
+    ></video>
+  {% else %}
+    <!-- YouTube iframe 视频 -->
+    <div class="x70-video" data-video-id="{{ section.settings.video_id }}">
+      {% if section.settings.poster_image %}
+        <img class="x70-video-poster" src="{{ section.settings.poster_image | img_url: 'master' }}" alt="Video poster">
+      {% endif %}
+      <iframe 
+        class="x70-video-iframe" 
+        src="https://www.youtube.com/embed/{{ section.settings.video_id }}?autoplay=1&mute=1&controls=1&loop=1&playlist={{ section.settings.video_id }}" 
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen
+        onload="this.parentElement.querySelector('.x70-video-poster').style.display='none'">
+      </iframe>
+    </div>
+  {% endif %}
+{% endif %}
+
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "X70 Image Text Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section CSS"
+    },
+    {
+      "type": "header",
+      "content": "整体样式设置"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景色",
+      "default": "#161616"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "padding-top",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "padding-bottom",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color_mobile",
+      "label": "背景色(mb)",
+      "default": "#161616"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "padding-top(mb)",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "padding-bottom(mb)",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "主标题样式设置"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "主标题"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "主标题字体颜色",
+      "default":"#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "主标题字体大小(PC)",
+      "min": 12,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "主标题字体大小(Mobile)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "主标题对齐方式",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "居左" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "居右" }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "title_margin_bottom",
+      "label": "主标题 margin-bottom (px)",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "title_margin_bottom_mobile",
+      "label": "主标题 margin-bottom (mb)",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "副标题样式设置"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "副标题字体颜色",
+      "default":"#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "副标题字体大小(PC)",
+      "min": 12,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+        "default":24,
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_mobile",
+      "label": "副标题字体大小(Mobile)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+     "default": 20,
+    },
+    {
+      "type": "select",
+      "id": "subtitle_align",
+      "label": "副标题对齐方式",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "居左" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "居右" }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "subtitle_margin_bottom",
+      "label": "副标题 margin-bottom (px)",
+      "default": 100
+    },
+    {
+      "type": "number",
+      "id": "subtitle_margin_bottom_mobile",
+      "label": "副标题 margin-bottom (mb)",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "媒体类型选择"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "媒体类型",
+      "default": "image",
+      "options": [
+        { "value": "image", "label": "图片" },
+        { "value": "video", "label": "视频" }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "pc_image_width",
+      "label": "图片/视频 最大宽度 (px)",
+      "default": 1600
+    },
+
+    {
+      "type": "text",
+      "id": "mobile_image_width",
+      "label": "图片/视频 最大宽度 (mobile)",
+      "default": "90%"
+    },
+    {
+      "type": "header",
+      "content": "图片设置（PC）"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "上传图片(PC)"
+    },
+    {
+      "type": "number",
+      "id": "image_margin_top",
+      "label": "图片 margin-top (px)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "图片设置（Mobile）"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "上传图片(Mobile)"
+    },
+    {
+      "type": "number",
+      "id": "image_margin_top_mobile",
+      "label": "图片 margin-top (mb)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "视频设置（当媒体类型为视频时显示）"
+    },
+      {
+      "type": "url",
+      "id": "video_url",
+      "label": "视频URL(pc)",
+    },
+    {
+      "type": "text",
+      "id": "video_id",
+      "label": "YouTube视频ID",
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "视频封面图片"
+    },
+    {
+      "type": "number",
+      "id": "video_height_pc",
+      "label": "视频高度(PC)",
+      "default": 800,
+    },
+    {
+      "type": "number",
+      "id": "video_height_mobile",
+      "label": "视频高度(Mobile)",
+      "default": 320,
+    }
+  ],
+  "presets": [
+    {
+      "name": "X70 Image Text Section",
+      "category": "Custom_x70"
+    }
+  ]
+}
+{% endschema %}

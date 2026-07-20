@@ -1,0 +1,1227 @@
+
+<div class="common-section-container new-media-and-slide-container  common-section-container-{{section.id}} {{section.settings.css_name}} 
+tabbar-item tabbar-item-{{  section.settings.section_css | handle }}  ">
+    <div class="common-section-container-inner">
+  
+    {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+  {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+  
+  {%render "new-slide-style"%}
+ 
+  
+  <div class="{% if section.settings.layout == 'grid' %} page-width common-wrapper {% endif %}">
+  
+  <div class="slideshow-container slideshow-container-{{ section.settings.slide_height }}  slider-mobile-gutter {% if section.settings.show_text_below %} mobile-text-below{% endif %}" role="region" aria-roledescription="{{ 'sections.slideshow.carousel' | t }}" aria-label="{{ section.settings.accessibility_info | escape }}">
+    
+  
+    <div class=" banner banner--{{ section.settings.slide_height }}  slider  {% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.blocks.first.settings.image == blank %} slideshow--placeholder{% endif %}"
+      id="new-Slider-{{ section.id }}"
+      aria-live="polite"
+      aria-atomic="true"
+      data-autoplay="{{ section.settings.auto_rotate }}"
+      data-speed="{{ section.settings.change_slides_speed }}"
+    >
+ 
+      {%- for block in section.blocks -%}
+   
+        <div class="slideshow__slide Slide-{{section.id}}-{{ forloop.index0 }}  swiper-slide Slide-{{ block.id }} {{block.settings.css_name}}    slider__slide"
+          id="Slide-{{ section.id }}-{{ forloop.index }}"
+          {{ block.shopify_attributes }}
+          role="group"
+          aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
+          aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+          tabindex="-1"
+        >
+  
+        {%style%}
+        .Slide-{{ block.id }}{
+          background-color:{{block.settings.bg_color}};
+        }
+        {{block.settings.css_html}}
+        {%endstyle%}
+        {%- if block.settings.link != blank and block.settings.button_label == blank-%}
+        <a  href="{{ block.settings.link }}"></a>
+          {%endif%}
+        <style>
+           #Slide-{{ section.id }}-{{ forloop.index }} .link-btn {
+            color:{{block.settings.btn_color}};
+            border-color:{{block.settings.btn_bg_color}};
+            background-color:{{block.settings.btn_bg_color}};
+           }
+           .Slide-{{section.id}}-{{ forloop.index0 }} .link-btn.tra_btn{
+            background-color:transparent!important;
+  }  
+        </style>
+  <script>
+    
+ 
+    </script>
+        {%render "common-style",item:block,el:"Slide-",id:block.id%}
+        <div class="slideshow__media {% if block.settings.image == blank %} placeholder{% endif %}">
+          {%if block.settings.media_type=="image"%}   
+          <div class="image-box">  
+            {%- if block.settings.image != blank -%}
+            <div class="pc-image  {% if block.settings.image_mb != blank %}common-small--hide{% endif %} {%- if block.settings.image_pad != blank -%} common-small--hide{% endif %}">
+              {%render "image-element",image:block.settings.image,class:"noFadeUp"%}
+            </div>
+                    {%- endif -%}   
+                    {%- if block.settings.image_pad != blank -%}
+                    <div class="common-pad--show">
+                      {%render "image-element",image:block.settings.image_pad,class:"noFadeUp"%}      
+                    </div>
+                    {%- endif -%}   
+            {%- if block.settings.image_mb != blank -%}
+          <div class="common-pc--hide">
+                {%render "image-element",image:block.settings.image_mb,class:"noFadeUp"%}
+          </div>
+          {%- endif -%}  
+         
+        </div>
+          {%endif%}
+          {%if block.settings.media_type != "image"%}
+          <div class="video-box">
+            <div class=" pc-image {%if block.settings.video_url_mb!=blank%}common-small--hide{%endif%}">
+              <video class="video-{{block.id|replace:'-','_'}} video-element" {%if forloop.first%}autoplay{%endif%}  playsinline="" data-video-element="" data-html5-video=""  {%if forloop.frist%}autoplay="autoplay"{%endif%} muted {%if section.settings.loop%}loop="loop"{%endif%}  draggable="true"> 
+                <source src="{{block.settings.video_url}}" type="video/mp4">
+                <source src="{{block.settings.video_url}}" type="video/webm"> 
+              </video>
+            </div>
+            {%if block.settings.video_url_mb!=blank%}
+            <div class="common-pc--hide">
+              <video class="video-{{block.id|replace:'-','_'}} video-element" {%if forloop.first%}autoplay{%endif%}  playsinline="" data-video-element="" data-html5-video=""  {%if forloop.frist%}autoplay="autoplay"{%endif%} muted {%if section.settings.loop%}loop="loop"{%endif%}  draggable="true"> 
+                <source src="{{block.settings.video_url_mb}}" type="video/mp4">
+                <source src="{{block.settings.video_url_mb}}" type="video/webm"> 
+              </video>
+            </div>
+              {%endif%}
+        </div>
+        {%endif%}
+           </div>
+           <div class="slideshow__text-wrapper-outer-box">
+  
+            <div class="slideshow__text-wrapper">
+              {% for i in (1..5)  %}
+                {% capture title %}title_{{i}}{% endcapture %}
+                {% capture title_size %}title_size_{{i}}{% endcapture %}
+                {% capture title_color %}title_color_{{i}}{% endcapture %}
+                {% capture subtitle %}subtitle_{{i}}{% endcapture %}
+                {% capture subtitle_size %}subtitle_size_{{i}}{% endcapture %}
+                {% capture subtitle_color %}subtitle_color_{{i}}{% endcapture %}
+                {% capture button_label %}button_label_{{i}}{% endcapture %}
+                {% capture link %}link_{{i}}{% endcapture %}
+                {% capture button_style_secondary %}button_style_secondary_{{i}}{% endcapture %}
+                {% capture btn_color %}btn_color_{{i}}{% endcapture %}
+                {% capture btn_bg_color %}btn_bg_color_{{i}}{% endcapture %}
+                {% capture text_width %}text_width_{{i}}{% endcapture %}
+                {% capture topsubtitle %}topsubtitle_{{i}}{% endcapture %}
+                {% capture topsubtitle_size %}topsubtitle_size_{{i}}{% endcapture %}
+                {% capture topsubtitle_color %}topsubtitle_color_{{i}}{% endcapture %}
+                {% capture position %}position_{{i}}{% endcapture %}
+                {% capture text_align %}text_align_{{i}}{% endcapture %}
+         
+                {%assign title=block.settings[title]%}
+                {%assign title_size=block.settings[title_size]%}
+                {%assign title_color=block.settings[title_color]%}
+                {%assign subtitle=block.settings[subtitle]%}
+                {%assign subtitle_size=block.settings[subtitle_size]%}
+                {%assign subtitle_color=block.settings[subtitle_color]%}
+                {%assign button_label=block.settings[button_label]%}
+                {%assign link=block.settings[link]%}
+                {%assign button_style_secondary=block.settings[button_style_secondary]%}
+                {%assign btn_color=block.settings[btn_color]%}
+                {%assign btn_bg_color=block.settings[btn_bg_color]%}
+                {%assign text_width=block.settings[text_width]%}
+                {%assign topsubtitle=block.settings[topsubtitle]%}
+                {%assign topsubtitle_size=block.settings[topsubtitle_size]%}
+                {%assign topsubtitle_color=block.settings[topsubtitle_color]%}
+                {%assign position=block.settings[position]%}
+                {%assign text_align=block.settings[text_align]%}
+            
+                {% if title!= blank %}
+                <div class="text-box-item text-box-item-{{block.id}}-{{i}}">
+                
+                  <div class="text-box-item-inner">
+                    <div class="text-box-item-inner-title">
+                      {{ title }}
+                    </div>
+                    <div class="text-box-item-inner-subtitle">
+                      {{ subtitle }}
+                    </div>
+                    {% if link != blank %}
+                    <div class="text-box-item-inner-button">
+                    
+                      <a href="{{ link }}" class="text-box-item-inner-button-link btn">
+                        {{ button_label }}
+                      </a>
+                    </div>
+                    {% endif %}
+                  </div>
+                  <style>
+                   
+    
+                    {% assign positions = position | split: '|' %}
+                    {% assign text_aligns = text_align | split: '|' %}
+                    {% if positions.size > 0 %}
+                      .text-box-item-{{block.id}}-{{i}} {
+                        {{ positions[0] }};
+                      }
+                    {% endif %}
+                    {% if positions.size > 1 %}
+                      @media (max-width: 999px) and (min-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}} {
+                          {{ positions[1] }};
+                        }
+                      }
+                    {% endif %}
+                    {% if positions.size > 2 %}
+                      @media (max-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}} {
+                        {{ positions[2] }};
+                        }
+                      }
+                    {% endif %} 
+                    {% if text_align %}
+                      .text-box-item-{{block.id}}-{{i}}  {
+                        text-align: {{ text_aligns[0] }};
+                      }
+                    {% endif %}
+                    {% if text_aligns.size > 1 %}
+                      @media (max-width: 999px) and (min-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}}   {
+                          text-align: {{ text_aligns[1] }};
+                        }
+                      }
+                    {% endif %} 
+                    {% if text_aligns.size > 2 %}
+                      @media (max-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}}   {
+                          text-align: {{ text_aligns[2] }};
+                        }
+                      }
+                    {% endif %}
+                 
+               
+                  
+                    {% if title_size %}
+                      {% assign title_sizes = title_size | split: '|' %}
+                      {% assign title_colors = title_color | split: '|' %}
+                      {% if title_sizes.size > 0 %}
+                        @media (min-width: 2560px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                            font-size: {{ title_sizes[0] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if title_sizes.size > 1 %}
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                          font-size: {{ title_sizes[1] }};
+                        }
+                      {% endif %}
+                      @media screen and (min-width: 820px) and (max-width: 1500px) {
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                            font-size: calc({{title_sizes[1]}} - 5px);
+                        }
+                    }
+                      
+                      {% if title_sizes.size > 2 %}
+                        @media (max-width: 999px) and (min-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                            font-size: {{ title_sizes[2] }};
+                          }
+                        }
+                      {% endif %}
+                 
+    
+    
+                      {% if title_sizes.size > 3 %}
+                        @media (max-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                            font-size: {{ title_sizes[3] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if title_colors.size > 0 %}
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                          color: {{ title_colors[0] }};
+                        }
+                      {% endif %}
+                      {% if title_colors.size > 1 %}
+                        @media (max-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-title {
+                            color: {{ title_colors[1] }};
+                          }
+                        }
+                      {% endif %}
+    
+                    {% endif %}
+    
+    
+    
+                    {% if subtitle_size %}
+                      {% assign subtitle_sizes = subtitle_size | split: '|' %}
+                      {% assign subtitle_colors = subtitle_color | split: '|' %}
+                      {% if subtitle_sizes.size > 0 %}
+                        @media (min-width: 2560px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                            font-size: {{ subtitle_sizes[0] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if subtitle_sizes.size > 1 %}
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                          font-size: {{ subtitle_sizes[1] }};
+                        }
+                      {% endif %}
+                      @media screen and (min-width: 820px) and (max-width: 1500px) {
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                            font-size: calc({{subtitle_sizes[1]}} - 3px);
+                        }
+                    }
+                      
+                      {% if subtitle_sizes.size > 2 %}
+                        @media (max-width: 999px) and (min-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                            font-size: {{ subtitle_sizes[2] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if subtitle_sizes.size > 3 %}
+                        @media (max-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                            font-size: {{ subtitle_sizes[3] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if subtitle_colors.size > 0 %}
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                          color: {{ subtitle_colors[0] }};
+                        }
+                      {% endif %}
+                      {% if subtitle_colors.size > 1 %}
+                        @media (max-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-subtitle {
+                            color: {{ subtitle_colors[1] }};
+                          }
+                        }
+                      {% endif %}
+                    {% endif %}
+    
+                    {% if topsubtitle_size %}
+                      {% assign topsubtitle_sizes = topsubtitle_size | split: '|' %}
+                      {% assign topsubtitle_colors = topsubtitle_color | split: '|' %}
+                      {% if topsubtitle_sizes.size > 0 %}
+                        @media (min-width: 2560px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-topsubtitle {
+                            font-size: {{ topsubtitle_sizes[0] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if topsubtitle_sizes.size > 1 %}
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-topsubtitle {
+                          font-size: {{ topsubtitle_sizes[1] }};
+                        }
+                      {% endif %}
+                      {% if topsubtitle_sizes.size > 2 %}
+                        @media (max-width: 999px) and (min-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-topsubtitle {
+                            font-size: {{ topsubtitle_sizes[2] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if topsubtitle_sizes.size > 3 %}
+                        @media (max-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-topsubtitle {
+                            font-size: {{ topsubtitle_sizes[3] }};
+                          }
+                        }
+                      {% endif %}
+                      {% if topsubtitle_colors.size > 0 %}
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-topsubtitle {
+                          color: {{ topsubtitle_colors[0] }};
+                        }
+                      {% endif %}
+                      {% if topsubtitle_colors.size > 1 %}
+                        @media (max-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-topsubtitle {
+                            color: {{ topsubtitle_colors[1] }};
+                          }
+                        }
+                      {% endif %}
+                    {% endif %}
+                
+                
+    
+                    {%assign btn_colors=btn_color|split:'|'%}
+                    {%assign btn_bg_colors=btn_bg_color|split:'|'%}
+                
+                    {% if btn_colors.size > 0 %}
+                      .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-button-link {
+                        color: {{ btn_colors[0] }};
+                      }
+                    {% endif %}
+                    {% if btn_colors.size > 1 %}
+                      @media (max-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-button-link {
+                     color: {{ btn_colors[1] }};
+                        }
+                      }
+                    {% endif %}
+     
+                    {% if btn_bg_colors.size > 0 %}
+                      .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-button-link{
+                        background-color: {{ btn_bg_colors[0] }};
+                      }
+                      {% endif %} 
+    
+                    {% if btn_bg_colors.size > 1 %}
+                      @media (max-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}} .text-box-item-inner-button-link {
+                          background-color: {{ btn_bg_colors[1] }};
+                        }
+                      }
+                    {% endif %}
+    
+                  
+                    
+    
+    
+                    {% assign text_widths = text_width | split: '|' %}
+                  
+                    {% if text_widths.size > 0 %}
+                      .text-box-item-{{block.id}}-{{i}}    {
+                         width: {{ text_widths[0] }};
+                      }
+                    {% endif %}
+                    {% if text_widths.size > 1 %}
+                        @media (max-width: 999px) and (min-width: 589px) {
+                          .text-box-item-{{block.id}}-{{i}}  { 
+                             width: {{ text_widths[1] }};
+                          }
+                        }
+                    {% endif %}
+                    {% if text_widths.size > 2 %}
+                      @media (max-width: 589px) {
+                        .text-box-item-{{block.id}}-{{i}}  { 
+                             width: {{ text_widths[2] }};
+                        }
+                      }
+                    {% endif %}
+    
+    
+                    html.shopify-design-mode .common-section-container-{{section.id}} .text-box-item .text-box-item-inner{
+                      background-color:rgba(0,0,0,{{forloop.index |times:0.1}});
+                      }
+                </style>
+                </div>
+             {% endif %}
+            {%endfor %}
+            
+  
+        
+          </div>
+           </div>
+        
+        </div>
+      {%- endfor -%}
+    
+    </div>
+  
+  
+  
+    {%if section.settings.show_controls%}
+    {%- if section.blocks.size > 1   -%}
+      <div class="slideshow__controls slider-buttons no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
+       {%if section.settings.show_arrow%}
+        <button type="button" class="slider-button slider-button--prev slider-button--prev-{{section.id}}" name="previous" aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}" aria-controls="Slider-{{ section.id }}">{% render 'icon-caret' %}</button>
+       
+        <button type="button" class="slider-button slider-button--next slider-button--next-{{section.id}}" name="next" aria-label="{{ 'sections.slideshow.next_slideshow' | t }}" aria-controls="Slider-{{ section.id }}">{% render 'icon-caret' %}</button>
+       {%endif%}
+        <div class="swiper-pagination-box">
+          <div class="page-width">
+            <div class="swiper-pagination slideshow__swiper-pagination slideshow__swiper-pagination-{{section.id}}"></div>
+        
+          </div>
+        </div>
+      
+      </div>
+    
+    {%- endif -%}
+    {%- endif -%}
+  </div>
+  
+  </div> 
+   
+  
+  <style>
+    .new-media-and-slide-container .banner{
+    display: block;
+    }
+    .common-section-container-{{section.id}} .text-box-item-inner-subtitle{
+      margin-top:15px;
+    }
+    .common-section-container-{{section.id}} .text-box-item-inner-button{
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 45rem;
+      word-break: break-word;
+      margin-top: 45px;
+    }
+    .common-section-container-{{section.id}} .text-box-item-inner-button-link{
+      display: table;
+      border-radius: 50px;
+      text-decoration: none;
+      line-height: 1.2;
+   
+      font-size: 16px;
+      padding: 10px 24px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+   
+    .common-section-container-{{section.id}} .slideshow__text-wrapper-outer-box .common-wrapper,
+    .common-section-container-{{section.id}} .slideshow__text-wrapper-outer-box .slideshow__text-wrapper{
+      height:100%;
+      position:relative;
+    }
+    .common-section-container-{{section.id}} .text-box-item{ 
+  position:absolute;
+    } 
+     
+    @media (max-width: 589px) {
+      .common-section-container-{{section.id}} .text-box-item-inner-subtitle{
+        margin-top:10px;
+      }
+      .common-section-container-{{section.id}} .text-box-item-inner-button-link {
+        padding: 6px 16px;
+        font-size: 12px;
+      }
+      .common-section-container-{{section.id}} .text-box-item-inner-button{
+        margin-top:26px;
+      }
+    
+      {% if section.settings.mobile_layout %}
+        .common-section-container-{{section.id}} .slideshow__text-wrapper-outer-box{
+          position: relative;
+          background-color: #ffffff;
+          padding: 20px;
+        }
+        .common-section-container-{{section.id}} .text-box-item{
+          position: relative;
+        }
+        .common-section-container-{{section.id}} .slideshow-container{
+          padding: 0px 18px;
+          border-radius:6px;
+
+        }
+        .common-section-container-{{section.id}} .common-wrapper{
+        padding:0px;
+        }
+        .common-section-container-{{section.id}}  .text-box-item-inner-button {
+          margin-top: 15px;
+      }
+      .common-section-container-{{section.id}}  .text-box-item-inner-button-link{
+        padding: 6px 32px;
+        font-weight:600;
+      }
+        
+      {% endif %}
+    }
+    
+  </style>
+  
+  
+  
+  {%- if request.design_mode -%}
+    <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+  
+   
+  
+  </div>
+  </div>
+  {% schema %}
+  {
+    "name":"New common media",
+    "tag": "section",
+    "class": "section slideshow-container",
+    "settings": [
+    
+             {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+    ],
+    "blocks": [
+      {
+        "type": "item", 
+        "name": "Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "block_css",
+            "label": "Block css"
+          },
+          {
+            "type": "liquid",
+            "id": "custom_html_css",
+            "label": "Custom css"
+          },
+          {
+            "type": "color",
+            "id": "section_bg_color",
+            "label": "Bg color"
+          },
+          {
+              "type": "range",
+              "id": "padding_top",
+              "label": "Padding top",
+              "default": 50,
+              "min": 0,
+              "max": 200,
+              "step": 5,
+              "unit": "px"
+            },
+            {
+              "type": "range",
+              "id": "padding_bottom",
+              "label": "Padding bottom",
+              "default": 50,
+              "min": 0,
+              "max": 200,
+              "step": 5,
+              "unit": "px"
+            },{
+              "type": "range",
+              "id": "padding_top_pad",
+              "label": "Padding top(pad)",
+              "default": 50,
+              "min": 0,
+              "max": 200,
+              "step": 5,
+              "unit": "px"
+            },
+            {
+              "type": "range",
+              "id": "padding_bottom_pad",
+              "label": "Padding bottom(Pad)",
+              "default": 50,
+              "min": 0,
+              "max": 200,
+              "step": 5,
+              "unit": "px"
+            },
+            {
+              "type": "range",
+              "id": "padding_top_mb",
+              "label": "Padding top(Mb)",
+              "default": 20,
+              "min": 0,
+              "max": 80,
+              "step": 1,
+              "unit": "px"
+            },
+            {
+              "type": "range",
+              "id": "padding_bottom_mb",
+              "label": "Padding bottom(Mb)",
+              "default": 20,
+              "min": 0,
+              "max": 80,
+              "step": 1,
+              "unit": "px"
+            },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media type",
+          "default": "image",
+          "options": [
+          {
+            "value": "image",
+            "label": "Image"
+          },
+            {
+              "value": "video",
+              "label": "Video"
+            },
+            {
+              "value": "youtube_video",
+              "label": "Youtube Video"
+            }
+          ]
+        },
+        
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_pad",
+            "label": "Image pad",
+            "info": "Size: 1000px*550px"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_mb",
+            "label": "Image Mobile",
+            "info": "Size: 1000px*550px"
+          },
+          {
+            "type": "textarea",
+            "id": "video_url",
+            "label": "Video url"
+          },
+          {
+            "type": "textarea",
+            "id": "video_url_mb",
+            "label": "Video url for mb"
+          },
+          {
+            "type": "header",
+            "content": "Content 1"
+          },
+         
+          {
+            "type": "textarea",
+            "id": "position_1",
+            "label": "Position",
+            "info": "案例：top:10%;left:10%;|top:10%;right:10%;|bottom:10%;left:10%;"
+          },
+          {
+            "type": "text",
+            "id": "text_align_1",
+            "label": "Text align",
+            "info": "案例：left;center;right|left;center;right|left;center;right"
+          },
+          {
+            "type": "text",
+            "id": "text_width_1",
+            "label": "Text width 1",
+            "info": "案例：100%|100%|100%，Pc端/Pad端/Mb端"
+          },
+           
+          {
+            "type": "html",
+            "id": "topsubtitle_1",
+            "label": "Topsubtitle 1"
+          },
+          {
+            "type": "text",
+            "id": "topsubtitle_size_1",
+            "label": "Topsubtitle size 1",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          { 
+            "type": "text",
+            "id": "topsubtitle_color_1",
+            "label": "Topsubtitle color 1",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          
+          {
+            "type": "html",
+            "id": "title_1",
+            "label": "Title 1"
+          },
+          {
+            "type": "text", 
+            "id": "title_size_1",
+            "label": "Title size 1",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "title_color_1",
+            "label": "Title color 1",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "html",
+            "id": "subtitle_1",
+            "label": "Subtitle 1"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size_1", 
+            "label": "Subtitle size 1",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_color_1",
+            "label": "Subtitle color 1",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "button_label_1",
+            "default": "Button label",
+            "label": "Button label 1" 
+          },
+          {
+            "type": "url",
+            "id": "link_1",
+            "label": "Link 1"
+          },
+       
+          {
+            "type": "text",
+            "id": "btn_color_1",
+            "label": "Btn text color 1",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#000"
+          },
+          {
+            "type": "text", 
+            "id": "btn_bg_color_1",
+            "label": "Btn background color 1",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#fff"
+          },
+  
+         
+          {
+            "type": "header",
+            "content": "Content 2"
+          },
+          {
+            "type": "textarea",
+            "id": "position_2",
+            "label": "Position",
+            "info": "案例：top:10%;left:10%;|top:10%;right:10%;|bottom:10%;left:10%;"
+          },
+          {
+            "type": "text",
+            "id": "text_align_2",
+            "label": "Text align",
+            "info": "案例：left;center;right|left;center;right|left;center;right"
+          },
+          {
+            "type": "text",
+            "id": "text_width_2",
+            "label": "Text width 2",
+            "info": "案例：100%|100%|100%，Pc端/Pad端/Mb端"
+          },
+           
+          {
+            "type": "html",
+            "id": "topsubtitle_2",
+            "label": "Topsubtitle 2"
+          },
+          {
+            "type": "text",
+            "id": "topsubtitle_size_2",
+            "label": "Topsubtitle size 2",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          { 
+            "type": "text",
+            "id": "topsubtitle_color_2",
+            "label": "Topsubtitle color 2",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          
+          {
+            "type": "html",
+            "id": "title_2",
+            "label": "Title 2"
+          },
+          {
+            "type": "text", 
+            "id": "title_size_2",
+            "label": "Title size 2",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "title_color_2",
+            "label": "Title color 2",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "html",
+            "id": "subtitle_2",
+            "label": "Subtitle 2"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size_2", 
+            "label": "Subtitle size 2",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_color_2",
+            "label": "Subtitle color 2",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "button_label_2",
+            "default": "Button label",
+            "label": "Button label 2" 
+          },
+          {
+            "type": "url",
+            "id": "link_2",
+            "label": "Link 2"
+          },
+          {
+            "type": "checkbox",
+            "id": "button_style_secondary_2",
+            "label": "Use outline button style 2",
+            "default": false
+          },
+          {
+            "type": "text",
+            "id": "btn_color_2",
+            "label": "Btn text color 2",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#000"
+          },
+          {
+            "type": "text", 
+            "id": "btn_bg_color_2",
+            "label": "Btn background color 2",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#fff"
+          },
+          {
+            "type": "header",
+            "content": "Content 3"
+          },
+          {
+            "type": "textarea",
+            "id": "position_3",
+            "label": "Position",
+            "info": "案例：top:10%;left:10%;|top:10%;right:10%;|bottom:10%;left:10%;"
+          },
+          {
+            "type": "text",
+            "id": "text_align_3",
+            "label": "Text align",
+            "info": "案例：left;center;right|left;center;right|left;center;right"
+          },
+          
+          {
+            "type": "text",
+            "id": "text_width_3",
+            "label": "Text width 3",
+            "info": "案例：100%|100%|100%，Pc端/Pad端/Mb端"
+          },
+           
+          {
+            "type": "html",
+            "id": "topsubtitle_3",
+            "label": "Topsubtitle 3"
+          },
+          {
+            "type": "text",
+            "id": "topsubtitle_size_3",
+            "label": "Topsubtitle size 3",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          { 
+            "type": "text",
+            "id": "topsubtitle_color_3",
+            "label": "Topsubtitle color 3",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          
+          {
+            "type": "html",
+            "id": "title_3",
+            "label": "Title 3"
+          },
+          {
+            "type": "text", 
+            "id": "title_size_3",
+            "label": "Title size 3",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "title_color_3",
+            "label": "Title color 3",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "html",
+            "id": "subtitle_3",
+            "label": "Subtitle 3"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size_3", 
+            "label": "Subtitle size 3",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_color_3",
+            "label": "Subtitle color 3",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "button_label_3",
+            "default": "Button label",
+            "label": "Button label 3" 
+          },
+          {
+            "type": "url",
+            "id": "link_3",
+            "label": "Link 3"
+          },
+          {
+            "type": "checkbox",
+            "id": "button_style_secondary_3",
+            "label": "Use outline button style 3",
+            "default": false
+          },
+          {
+            "type": "text",
+            "id": "btn_color_3",
+            "label": "Btn text color 3",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#000"
+          },
+          {
+            "type": "text", 
+            "id": "btn_bg_color_3",
+            "label": "Btn background color 3",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#fff"
+          },
+          {
+            "type": "header",
+            "content": "Content 4"
+          },
+          {
+            "type": "textarea",
+            "id": "position_4",
+            "label": "Position",
+            "info": "案例：top:10%;left:10%;|top:10%;right:10%;|bottom:10%;left:10%;"
+          },
+          {
+            "type": "text",
+            "id": "text_align_4",
+            "label": "Text align",
+            "info": "案例：left;center;right|left;center;right|left;center;right"
+          },
+         
+          {
+            "type": "text",
+            "id": "text_width_4",
+            "label": "Text width 4",
+            "info": "案例：100%|100%|100%，Pc端/Pad端/Mb端"
+          },
+           
+          {
+            "type": "html",
+            "id": "topsubtitle_4",
+            "label": "Topsubtitle 4"
+          },
+          {
+            "type": "text",
+            "id": "topsubtitle_size_4",
+            "label": "Topsubtitle size 4",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          { 
+            "type": "text",
+            "id": "topsubtitle_color_4",
+            "label": "Topsubtitle color 4",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          
+          {
+            "type": "html",
+            "id": "title_4",
+            "label": "Title 4"
+          },
+          {
+            "type": "text", 
+            "id": "title_size_4",
+            "label": "Title size 4",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "title_color_4",
+            "label": "Title color 4",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "html",
+            "id": "subtitle_4",
+            "label": "Subtitle 4"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size_4", 
+            "label": "Subtitle size 4",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_color_4",
+            "label": "Subtitle color 4",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "button_label_4",
+            "default": "Button label",
+            "label": "Button label 4" 
+          },
+          {
+            "type": "url",
+            "id": "link_4",
+            "label": "Link 4"
+          },
+          {
+            "type": "checkbox",
+            "id": "button_style_secondary_4",
+            "label": "Use outline button style 4",
+            "default": false
+          },
+          {
+            "type": "text",
+            "id": "btn_color_4",
+            "label": "Btn text color 4",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#000"
+          },
+          {
+            "type": "text", 
+            "id": "btn_bg_color_4",
+            "label": "Btn background color 4",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#fff"
+          },
+          {
+            "type": "header",
+            "content": "Content 5"
+          },
+          {
+            "type": "textarea",
+            "id": "position_5",
+            "label": "Position",
+            "info": "案例：top:10%;left:10%;|top:10%;right:10%;|bottom:10%;left:10%;"
+          },
+          {
+            "type": "text",
+            "id": "text_align_5",
+            "label": "Text align",
+            "info": "案例：left;center;right|left;center;right|left;center;right"
+          },
+         
+          {
+            "type": "text",
+            "id": "text_width_5",
+            "label": "Text width 5",
+            "info": "案例：100%|100%|100%，Pc端/Pad端/Mb端"
+          },
+           
+          {
+            "type": "html",
+            "id": "topsubtitle_5",
+            "label": "Topsubtitle 5"
+          },
+          {
+            "type": "text",
+            "id": "topsubtitle_size_5",
+            "label": "Topsubtitle size 5",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          { 
+            "type": "text",
+            "id": "topsubtitle_color_5",
+            "label": "Topsubtitle color 5",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          
+          {
+            "type": "html",
+            "id": "title_5",
+            "label": "Title 5"
+          },
+          {
+            "type": "text", 
+            "id": "title_size_5",
+            "label": "Title size 5",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "title_color_5",
+            "label": "Title color 5",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "html",
+            "id": "subtitle_5",
+            "label": "Subtitle 5"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size_5", 
+            "label": "Subtitle size 5",
+            "info": "案例：100px|50px|40px|24px，Max pc端/Pc端/Pad端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_color_5",
+            "label": "Subtitle color 5",
+            "info": "案例：#000|#000，Pc端/Mb端"
+          },
+          {
+            "type": "text",
+            "id": "button_label_5",
+            "default": "Button label",
+            "label": "Button label 5" 
+          },
+          {
+            "type": "url",
+            "id": "link_5",
+            "label": "Link 5"
+          },
+          {
+            "type": "checkbox",
+            "id": "button_style_secondary_5",
+            "label": "Use outline button style 5",
+            "default": false
+          },
+          {
+            "type": "text",
+            "id": "btn_color_5",
+            "label": "Btn text color 5",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#000"
+          },
+          {
+            "type": "text", 
+            "id": "btn_bg_color_5",
+            "label": "Btn background color 5",
+            "info": "案例：#000|#000，Pc端/Mb端",
+            "default": "#fff"
+          }
+        
+        ]
+      }
+    ],
+    "presets": [
+      {
+      "name":"New common media"
+      
+      }
+    ]
+  }
+  {% endschema %}
+   

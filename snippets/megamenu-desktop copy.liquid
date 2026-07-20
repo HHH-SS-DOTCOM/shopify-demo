@@ -1,0 +1,406 @@
+{% if link.title contains "|"%}
+  {%assign link_title=link.title|split:"|" |first%}
+  {%endif %}
+{%assign partitle=link_title|handle %}
+
+{%if block_type == "mega_menu"%}
+<div class="site-nav__dropdown site-nav__dropdown-{{ block.settings.first_title |handle }} megamenu text-left">
+    <div class="common-wrapper">
+      <div class="megamenu__wrapper">
+        <div class="megamenu__cols">
+         
+          <div class="megamenu__col ">
+            {%assign num=0%}
+         
+
+            {%- for childlink in link.links -%}
+              {%- liquid 
+                assign childindex=forloop.index
+                assign create_new_column = false
+
+                if childlink.levels > 0 and forloop.index != 1 
+                  assign create_new_column = true
+                endif
+
+                if childlink.levels == 0 and previous_column_type == 'full'
+                  assign create_new_column = true
+                endif
+              -%}
+          
+
+              {%assign has_image=false%}
+              {%assign childlink_title=childlink.title|handle%}
+             
+               {%assign third_title=""%}
+              {%for block in section.blocks%}
+            
+              {%assign block_handle=block.settings.title| handle | strip%}
+              {%assign block_first_title_handle=block.settings.first_title| handle | strip%}
+        
+              {%if block_first_title_handle==partitle%}
+             
+              {%if block_handle==childlink_title%}
+                {%assign third_title=""%}
+              {%assign num=num|plus:1%}          
+{%assign has_image=true%}
+{%endif%}
+{%endif%}
+{%endfor%}
+              {%- if create_new_column -%}
+                {%- assign columns = columns | plus: 1 -%}
+                </div><div class="megamenu__col appear-animation appear-delay-{{ parindex }}">
+              {%- endif -%}
+
+              <div  class="megamenu__col-title {% if  childlink.links != blank%}has-childlink{% endif %}  megamenu-has-image {%if forloop.first%}has-childlink-active{%endif%}  ">
+                <div data-parname="{{partitle|handle}}" data-childname="{{ childlink_title |handle}}"  data-grandchildname="{{grandchildlink.title|handle|prepend:"_"}}" class="site-nav__dropdown-link {%if forloop.first%}active{%endif%}  site-nav__dropdown-link--top-level site-nav__dropdown-link--mega">
+                  <span class="megamenu__link-label">
+              {%- if childlink.title contains '|' -%}
+            {%- assign title_parts = childlink.title | split: '|' -%}
+            {{ title_parts[0] | strip }}<span class="t4s-menu-sale-badge t4s-ml__5">{{ title_parts[1] | strip }}</span>
+          {%- else -%}
+            {{ childlink.title }}
+          {%- endif -%}
+                  </span>
+             {% if  childlink.links != blank%}
+              <div class="icon-box">
+    {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div>
+             {% endif %}
+                </div>
+             
+                   {% if  childlink.links != blank%}
+                <div class="site-nav__dropdown-grandchildlink-box">
+              {% for grandchildlink in childlink.links %}
+                 <div data-parname="{{partitle|handle}}" data-childname="{{ childlink_title |handle}}"  data-grandchildname="{{grandchildlink.title|handle|prepend:"_"}}" data-childindex="{{childindex}}" class="megamenu__col-grandchildlink-title  megamenu-has-image {%if childindex==1%}active{%endif%} ">
+                <div  class="site-nav__dropdown-grandchildlink-link  site-nav__dropdown-link--subtop-level site-nav__dropdown-grandchildlink-link--mega">
+                  <span class="megamenu__link-label">
+                   {%- if grandchildlink.title contains '|' -%}
+            {%- assign title_parts = grandchildlink.title | split: '|' -%}
+            {{ title_parts[0] | strip }}<span class="t4s-menu-sale-badge t4s-ml__5">{{ title_parts[1] | strip }}</span>
+          {%- else -%}
+            {{ grandchildlink.title }}
+          {%- endif -%}
+                  </span>        
+                </div>
+              </div>
+    {%- endfor -%}
+                </div>
+  {% endif %}
+              </div>
+           
+            {%- endfor -%}
+          </div>
+        </div>
+        {%assign num=0%}
+      
+       <div class="megamenu__right-box">
+       
+        {%- for block in section.blocks -%}
+        {%assign num=num|plus:1%}
+        {%assign childlink_title=childlink.title|handle%}
+        <div class="item-box item-box-{{block.settings.first_title| handle | strip}}_{{block.settings.name| handle | strip}}_{{block.settings.third_title| handle | strip}} {%if num==1%}active{%endif%}">
+<div class="item-box-inner">
+ 
+<div class="nav-text-box">
+<div class="common-title">
+  {% if block.settings.third_title != blank %}
+  {{ block.settings.third_title}}
+  {% else %}
+  {{ block.settings.name}}
+  {% endif %}
+</div>
+<div class="nav-more-link-box">
+<a href="{{ childlink.url }}" class="nav-more-link">
+<span>
+View All
+</span> 
+       {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%} 
+</a>
+</div>
+</div>
+ 
+<div class="swiper-outer">
+<div class="list-box">
+
+ 	{%assign menu_title=childlink.title|handle%}
+		{% assign cover_image = "" %}
+		{% assign serial_number = "" %}
+		{% assign product = "" %}
+		{% assign view_all_link_show = false %}
+			 
+		{%- assign product_new = childlink.object -%}
+		{% assign title =product_new.title %}
+	 
+		 
+		 
+			{% assign view_all_link_show = block.settings.view_all_link_show %}
+			{%- assign item_count = 0 -%}
+			{% comment %} Sort products by 'Sort' value ascending and render them {% endcomment %}
+			{% assign product_list = "" %}
+			{% for i in (1..8) %}
+			  {% capture product_key %}product_{{i}}{% endcapture %}
+			  {% capture cover_image_key %}cover_image_{{i}}{% endcapture %}
+			  {% capture title_key %}title_{{i}}{% endcapture %}
+			  {% capture subtitle_key %}subtitle_{{i}}{% endcapture %}
+			  {% capture sort_key %}sort_{{i}}{% endcapture %}
+			  {% assign product = block.settings[product_key] %}
+			  {% assign subtitle = block.settings[subtitle_key] %}
+			  {% assign title_ = block.settings[title_key] %}
+			  {% assign cover = block.settings[cover_image_key] %}
+			  {% assign sort_value = block.settings[sort_key] | default: 9999 %}
+			  {% assign title = title_%}
+{% assign product_price = product.price  %}
+ {% assign sell_point_title_1 = "" %} 
+  {% assign sell_point_title_2 = "" %} 
+  {% assign sell_point_title_3 = "" %} 
+  {% assign sell_point_title_4 = "" %} 
+{% assign product_compare_price = product.compare_at_price  %}
+  {% for text in product.metafields.custom.sell_point.value %}
+ {% if forloop.index ==1 %}
+  {% assign sell_point_title_1 = text.title %} 
+ {% elsif forloop.index ==2 %}
+  {% assign sell_point_title_2 = text.title %} 
+ {% elsif forloop.index ==3 %}
+  {% assign sell_point_title_3 = text.title %} 
+ {% elsif forloop.index ==4 %}
+  {% assign sell_point_title_4 = text.title %} 
+ {% endif %}
+  {% endfor %}
+    
+			  {% assign title_handle = title_ | handle %}
+			  {% if product != blank %}
+{% capture product_item %}{"index": {{i}},"sort": {{ sort_value | plus: 0 }},"product_url": "{{ product.url }}","cover": "{{ cover| img_url:'master' }}","product_image": "{{ product.featured_media.preview_image | img_url: 'master' }}","title": {{ title_ | json }},"product_price": "{{ product_price }}","product_compare_price": "{{ product_compare_price }}","subtitle": {{ subtitle | json }},"sell_point_title_1": "{{ sell_point_title_1 }}","sell_point_title_2": "{{ sell_point_title_2 }}","sell_point_title_3": "{{ sell_point_title_3 }}","sell_point_title_4": "{{ sell_point_title_4 }}"}{% endcapture %}
+				{% assign product_list = product_list | append: product_item | append: '|||' %}
+			  {% endif %}
+			{% endfor %}
+ 
+			{% assign product_array = product_list | split: '|||' %}
+			{% assign sorted_products = '' %}
+			{% assign sort_map = '' %}
+			{% for item in product_array %}
+			  {% if item contains '{' %}
+				{% assign sort_val = item | split: '"sort": ' | last | split: ',' | first | plus: 0 %}
+				{% assign sort_map = sort_map | append: sort_val | append: '::' | append: forloop.index0 | append: '||' %}
+			  {% endif %}
+			{% endfor %}
+			{% assign sort_map = sort_map | split: '||' | sort %}
+			{% for pair in sort_map %}
+			  {% unless pair == '' %}
+				{% assign idx = pair | split: '::' | last | plus: 0 %}
+				{% assign product_json = product_array[idx] %}
+				{% if product_json contains '{' %}
+				{%- capture product_url -%}{%- assign _url = product_json | split: '"product_url": "' | last | split: '"' | first -%}{{ _url | default: "" }}{%- endcapture -%}
+{%- capture cover -%}{%- assign _cover = product_json | split: '"cover": "' | last | split: '"' | first -%}{{ _cover | default: "" }}{%- endcapture -%}
+{%- capture product_image -%}{%- assign _img = product_json | split: '"product_image": "' | last | split: '"' | first -%}{{ _img | default: "" }}{%- endcapture -%}
+{%- capture title -%}{%- assign _title = product_json | split: '"title":' | last | split: ',"product_price":' | first | strip -%}{{ _title | remove: '"' | default: "" }}{%- endcapture -%}
+{%- capture subtitle -%}{%- assign _subtitle = product_json | split: '"subtitle":' | last | split: ',"sell_point_title_1":' | first | strip -%}{{ _subtitle | remove: '"' | default: "" }}{%- endcapture -%}
+{%- capture product_price -%}{%- assign _price = product_json | split: '"product_price": "' | last | split: '"' | first -%}{{ _price | default: "" }}{%- endcapture -%}
+{%- capture product_compare_price -%}{%- assign _compare_price = product_json | split: '"product_compare_price": "' | last | split: '"' | first -%}{{ _compare_price | default: "" }}{%- endcapture -%}
+{%- capture sell_point_title_1 -%}{%- assign _s1 = product_json | split: '"sell_point_title_1": "' | last | split: '"' | first -%}{{ _s1 | default: "" }}{%- endcapture -%}
+{%- capture sell_point_title_2 -%}{%- assign _s2 = product_json | split: '"sell_point_title_2": "' | last | split: '"' | first -%}{{ _s2 | default: "" }}{%- endcapture -%}
+{%- capture sell_point_title_3 -%}{%- assign _s3 = product_json | split: '"sell_point_title_3": "' | last | split: '"' | first -%}{{ _s3 | default: "" }}{%- endcapture -%}
+{%- capture sell_point_title_4 -%}{%- assign _s4 = product_json | split: '"sell_point_title_4": "' | last | split: '"' | first -%}{{ _s4 | default: "" }}{%- endcapture -%}
+  <a href="{{ product_url }}" class="cell">
+					{% assign img_src = product_image %}
+         
+         
+					{% if cover != blank %}
+            {% unless cover contains "gif" %}
+					  {% assign img_src = cover %}
+            {% endunless %}
+					{% endif %}
+					{% if img_src != blank %}
+					  <div class="image-box">
+						<img src="{{ img_src }}" alt="{{ shop.name }}" width="300" height="300">
+				   {% if product_price != product_compare_price %}        
+      <div class="product-tag-box">
+            {% if product_compare_price > product_price%}
+              <div class="product-tag-item product-tag-sale">
+                 {{ product_compare_price | minus: product_price | money_without_trailing_zeros }}  off
+              </div>
+            {% endif %}
+            
+           
+        </div>
+      {% endif %}
+          </div>
+					{% endif %}
+					<div class="menu-item-text-box">
+					
+					  <div class="title">
+						{{ title }}
+					  </div>
+              <div class="subtitle-box">
+						{{ subtitle }}
+					  </div>
+<div class="sell-point-box">
+  {% if sell_point_title_1 != blank %}
+    <div class="sell-point-item">{{ sell_point_title_1 }}</div>
+  {% endif %}
+  {% if sell_point_title_2 != blank %}
+    <div class="sell-point-item">{{ sell_point_title_2 }}</div>
+  {% endif %}
+  {% if sell_point_title_3 != blank %}
+    <div class="sell-point-item">{{ sell_point_title_3 }}</div>
+  {% endif %}
+  {% if sell_point_title_4 != blank %}
+    <div class="sell-point-item">{{ sell_point_title_4 }}</div>
+  {% endif %}
+</div>
+					</div>
+				  </a>
+				{% endif %}
+			  {% endunless %}
+			{% endfor %}
+ 
+ 
+
+ 
+
+</div>
+
+
+
+</div>
+
+</div>
+
+        </div>
+      
+       
+
+        {%endfor%}
+       </div>
+      </div>
+    </div>
+  </div>
+  {%elsif block_type == "banner"%}
+    
+  <div class="site-nav__dropdown site-nav__dropdown-{{ block.settings.first_title |handle }} megamenu megamenu-banner text-left">
+    <div class="common-wrapper {%if section.settings.narrow%}narrow{%endif%}">
+      <div class="megamenu__wrapper  ">
+         {%assign num=0%}
+         {%assign parindex=forloop.index%}
+        {%- for block in section.blocks -%}
+        {%assign first_title = block.settings.first_title | handle | strip%}
+        
+       
+        {%- assign item_count = 0 -%}
+        
+   
+    {%for i in (1..10)%}
+     
+
+      {% for j in (1..10) %}
+        {% capture number_%}number_{{j}}{%endcapture %}
+        {%assign number_=block.settings[number_] |times:1%}
+       
+      {% if i == number_ %}
+        {% capture cover_image_%}cover_image_{{j}}{%endcapture %}
+     
+        {% capture title_%}title_{{j}}{%endcapture %}
+        {% capture link_%}link_{{j}}{%endcapture %}
+        {%assign title=block.settings[title_]%}
+        {%assign title_handle=title_|handle%}
+          {%assign cover_image=block.settings[cover_image_]%}
+          {%assign link=block.settings[link_]%}
+{%if title != blank%}
+  {%- assign item_count = item_count | plus: 1 -%}
+  <div class="cell ">
+      <a class="cell-box" href="{{link}}">
+        {%if cover_image!=blank%}
+        <div class="image-box">  
+          <div class="mask-box"></div>
+         {% render "image-element" ,pc_img:cover_image,m_img:"" ,alt:cover_image.alt%}     
+        </div>
+        {%endif%}
+        <div class="title-box">
+          <h3>{{title }}</h3>
+             {%- render 'icon' with 'btnArrow', width: 6, height: 12, stroke_width: 1 -%}
+        </div>
+      </a> 
+  </div>
+  {%endif%}
+      {% endif %}
+      {% endfor %}
+ 
+{%- endfor -%}      
+ 
+
+      
+
+
+ 
+  
+        {%endfor%}
+       
+     
+      </div>
+    </div>
+  </div>
+    {%elsif block_type == "full_banner"%}
+ <div class="site-nav__dropdown site-nav__dropdown-{{ block.settings.first_title |handle }} megamenu megamenu-banner text-left">
+    
+      <div class="megamenu__wrapper item-box-{{partitle}}">
+         {%assign num=0%}
+         {%assign parindex=forloop.index%}
+        {%- for block in section.blocks -%}
+        {%assign first_title = block.settings.first_title | handle | strip%}
+        
+       
+        {%- assign item_count = 0 -%}
+        
+   
+    {%for i in (1..10)%}
+     
+
+      {% for j in (1..10) %}
+        {% capture number_%}number_{{j}}{%endcapture %}
+        {%assign number_=block.settings[number_] |times:1%}
+       
+      {% if i == number_ %}
+        {% capture cover_image_%}cover_image_{{j}}{%endcapture %}
+      {% capture topsubtitle_%}topsubtitle_{{j}}{%endcapture %}
+        
+        {% capture title_%}title_{{j}}{%endcapture %}
+        {% capture link_%}link_{{j}}{%endcapture %}
+            {% capture link_label_%}link_label_{{j}}{%endcapture %} 
+        {%assign title=block.settings[title_]%}
+          {%assign title=block.settings[title_]%}
+        {%assign title_handle=title_|handle%}
+          {%assign cover_image=block.settings[cover_image_]%}
+          {%assign link=block.settings[link_]%}
+                    {%assign link_label=block.settings[link_label_]%}
+{%if title != blank%}
+  {%- assign item_count = item_count | plus: 1 -%}
+  <div class="cell ">
+      <a class="cell-box" href="{{link}}">
+        {%if cover_image!=blank%}
+        <div class="image-box">    
+         {% render "image-element" ,pc_img:cover_image,m_img:"" ,alt:cover_image.alt%}     
+        </div>
+        {%endif%}
+        <div class="text-box"> 
+        <div class="common-wrapper ">
+        <div class="text-inner-box">
+          <div class="topsubtitle-box">
+            {{ topsubtitle }}
+          </div>
+          <h3>{{title }}</h3>
+          <div class="new-button">
+             {{link_label}} 
+          </div>
+        </div>        
+        </div>
+               </div>
+      </a> 
+  </div>
+  {%endif%}
+      {% endif %}
+      {% endfor %}
+{%- endfor -%}      
+        {%endfor%}
+      </div>
+     
+  </div>
+{%endif%}

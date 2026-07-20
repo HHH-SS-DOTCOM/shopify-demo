@@ -1,0 +1,16 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <script src="{{ 'jquery.min.js' | asset_url }}"  ></script>
+    <script src="{{ 'swiper-bundle.min.js' | asset_url }}" rel="preload"  ></script>
+    <script src="{{ 'plyr.min.js' | asset_url }}" ></script>
+    <script src="{{ 'new-js.js' | asset_url }}"  ></script>
+    <script src="{{ 'slick.min.js' | asset_url }}" ></script>
+
+    {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {{ 'plyr.min.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'common-media.css' | asset_url | stylesheet_tag }}
+    {{ 'common.css' | asset_url | stylesheet_tag }}
+     {{ 'new-css.css' | asset_url | stylesheet_tag }} 
+    

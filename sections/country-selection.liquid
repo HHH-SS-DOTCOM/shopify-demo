@@ -1,0 +1,1279 @@
+
+ 
+<div class="country-selection-modal" style="opacity: 0; visibility: hidden; pointer-events: none;" id="country-selection-modal">
+    <div class="country-modal-content">
+      <div class="common-pc--hide common-pad--show">
+  <div class="site-nav-mb-header-box"> 
+              <div class="icon-box">  
+                   {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div>
+              <span>Select Your Country/Region</span>
+              </div>
+      </div>
+         
+      <div class="country-modal-header">
+        {%- assign country_modal_title = section.settings.title -%}
+        {%- if country_modal_title == blank or country_modal_title == 'Country selection' -%}
+          {%- assign country_modal_title = 'Choose Your Region' -%}
+        {%- endif -%}
+        <h2>{{ country_modal_title }}</h2>
+        <div class="country-modal-close" onclick="closeCountryModal()">
+           {%- render 'icon' with 'close', width: 16, height: 16, stroke_width: 1 -%}
+        </div>
+      </div>
+      
+     <div class="country-modal-body">
+    {% assign group_open = false %}
+   
+    {% for block in section.blocks %} 
+      {% if block.type == 'name' %}
+        {% if group_open %}
+          </div> <!-- close .country-group-content -->
+        </div> <!-- close .country-name-block -->
+        {% endif %}
+  
+        <div class="country-name-block" id="country-group-{{ forloop.index }}">
+          <h3>{{ block.settings.title }}</h3>
+          <div class="country-group-content">
+        {% assign group_open = true %}
+  
+      {% elsif block.type == 'block' %}
+        {%- assign country_iso = block.settings.iso_code | upcase -%}
+        {%- assign country_flag = '' -%}
+        {%- case country_iso -%}
+          {%- when 'US' -%}{%- assign country_flag = '🇺🇸' -%}
+          {%- when 'CA' -%}{%- assign country_flag = '🇨🇦' -%}
+          {%- when 'UK' -%}{%- assign country_flag = '🇬🇧' -%}
+          {%- when 'ES' -%}{%- assign country_flag = '🇪🇸' -%}
+          {%- when 'FR' -%}{%- assign country_flag = '🇫🇷' -%}
+          {%- when 'DE' -%}{%- assign country_flag = '🇩🇪' -%}
+          {%- when 'IT' -%}{%- assign country_flag = '🇮🇹' -%}
+          {%- when 'EU' -%}{%- assign country_flag = '🇪🇺' -%}
+          {%- when 'JP' -%}{%- assign country_flag = '🇯🇵' -%}
+        {%- endcase -%}
+        <a href="{{ block.settings.url }}?local={{ block.settings.iso_code }}" class="country-block-item" aria-label="{{ block.settings.title | escape }}">
+          <div class="country-info-left-box">
+            {% if block.settings.logo != blank %}
+              <img src="{{ block.settings.logo | img_url: 'master' }}"
+                   alt="{{ block.settings.title | default: shop.name }}"
+                   class="country-logo"
+                   width="40" height="40">
+            {% elsif country_flag != blank %}
+              <span class="country-flag-emoji" aria-hidden="true">{{ country_flag }}</span>
+            {% endif %}
+            <div class="country-info-left-box-title">
+              <span class="country-title-full">{{ block.settings.title }}</span>
+              <span class="country-title-code">{{ country_iso | default: block.settings.title }}</span>
+            </div>
+          </div>
+          <div class="country-info-right-box">
+            {{ block.settings.currency }}
+          </div>
+        </a>
+      {% endif %}
+  
+      {% if forloop.last and group_open %}
+          </div> <!-- close .country-group-content -->
+        </div> <!-- close .country-name-block -->
+      {% endif %}
+    {% endfor %}
+  </div>
+  
+    </div>
+  </div>
+   
+  
+  
+  {% assign is_redirect = false %}
+  {%- if template.name == 'index' -%}
+    {% assign is_redirect = true %}
+  {%- endif -%}
+  {%- if request.design_mode -%}
+    {% assign is_redirect = false %}
+  {%- endif -%}
+  {%- comment -%} IP 跳转弹窗 {%- endcomment -%}
+  {%- if  is_redirect -%}
+  {%- if section.settings.enable_ip_redirect -%}
+  <div id="ip-redirect-modal" class="ip-redirect-modal" style="display: none;">
+    <div class="ip-redirect-overlay"></div>
+    <div class="ip-redirect-content">
+      <div class="ip-redirect-header">
+        <div class="ip-redirect-close" onclick="closeIpRedirectModal()">
+        {%- render 'icon' with 'close', width: 16, height: 16, stroke_width: 1 -%}
+        </div>
+      </div>
+      <div class="ip-redirect-body">
+        <p class="ip-redirect-message">
+          {{ section.settings.popup_message | default: "It seems you're in" }}
+          <span class="ip-redirect-flag-container">
+            <img id="detected-country-flag" class="ip-redirect-flag" src="" alt="" width="24" height="18" style="display: none;">
+          </span>
+          <span id="detected-location" class="detected-location-text"></span>
+        </p>
+        <p class="ip-redirect-question">
+          {{ section.settings.redirect_question | default: 'Redirect to' }} 
+          <span id="redirect-store-name" class="redirect-store-name"></span>?
+        </p>
+        {%- if section.settings.auto_redirect == true -%}
+        <div class="ip-redirect-countdown">
+          <span class="countdown-text">Redirecting in</span>
+          <span id="countdown-number" class="countdown-number">5</span>
+          <span class="countdown-text">seconds</span>
+        </div>
+        {%- endif -%}
+        <div class="ip-redirect-actions">
+          {%- if section.settings.auto_redirect == false -%}
+          <button id="confirm-redirect-btn" class="ip-redirect-btn ip-redirect-btn-primary">
+            {{ section.settings.confirm_button_text | default: 'Yes, please' }}
+          </button>
+          <button id="cancel-redirect-btn" class="ip-redirect-btn ip-redirect-btn-secondary">
+            {{ section.settings.cancel_button_text | default: 'No, thanks' }}
+          </button>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+  {%- endif -%}
+  
+  
+  
+  <style>
+    .country-selection-modal-container{
+        position: relative;
+      z-index: 222;
+    }
+  .country-selection-modal {
+    position: fixed;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.35);
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all .3s ease;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .country-selection-modal.active {
+    opacity: 1!important;
+    visibility: visible!important;
+    pointer-events: auto!important;
+  }
+  
+  .country-modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 72px 28px 64px;
+    max-width: 360px;
+    width: calc(100% - 30px);
+    min-height: 256px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    position: relative;
+    box-shadow: none;
+  }
+
+  .country-modal-content>.common-pc--hide.common-pad--show{
+    display: none!important;
+  }
+  
+  .country-modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 34px;
+  }
+  
+  .country-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .country-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    color: #666666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .country-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .country-name-block {
+    text-align: center;
+    width: 100%;
+  }
+  .country-name-block+.country-name-block{
+    margin-top: 0;
+  }
+  .country-name-block h3 {
+      display: none;
+  }
+  .country-group-content{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+  }
+  .country-block-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 60px;
+      transition: all 0.3s ease;
+      background: #ECECF0;
+      justify-content: center;
+      min-height: 48px;
+      color: #666666;
+  }
+  .country-info-left-box{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 400;
+  }
+  .country-info-right-box{
+      display: none;
+  }
+  .country-logo{
+      width: 26px;
+      height: 26px;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+  .country-flag-emoji{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    overflow: hidden;
+    border-radius: 50%;
+    font-size: 25px;
+    line-height: 1;
+  }
+  .country-title-code{
+    display: inline;
+  }
+  .country-title-full{
+    display: none;
+  }
+  
+  .country-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+  }
+  
+  .country-info p {
+    margin: 0 0 10px 0;
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .country-link {
+    background: #007bff;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+  }
+  
+  .country-link:hover {
+    background: #0056b3;
+  }
+  #shopify-section-country-selection{
+      position: relative;
+      z-index: 461;
+  }
+  
+  @media (max-width: 1024px) {
+    .country-selection-modal{
+      position: fixed;
+      top: 0;
+      height: 100%;
+      transition: all 0.3s ease;
+      transform: none;
+      padding-top: 0;
+      border-top: unset;
+      left: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  .country-selection-modal.active {
+      transform: none;
+  }
+  #shopify-section-country-selection{
+  position: static;
+  }
+  .country-modal-content{
+      width: calc(100% - 30px);
+      padding: 72px 28px 64px;
+      max-width: 360px;
+      min-height: 256px;
+      height: auto;
+      overflow-y: auto;
+      max-height: calc(100vh - 48px);
+  }
+  .country-modal-body{
+      overflow: visible;
+      max-height: none;
+  }
+  .country-modal-header{
+    display:flex;
+  }
+  .country-modal-body{
+    padding-top: 0;
+  }
+  .country-name-block h3{
+    display: none;
+  }
+  .country-block-item{
+    padding: 11px;
+  }
+  .country-group-content{
+    gap: 12px;
+  }
+  .country-name-block+.country-name-block{
+  margin-top: 0px;
+  }
+  }
+  
+  {%- if  is_redirect -%}
+    /* IP 跳转弹窗样式 */
+  .ip-redirect-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .ip-redirect-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #00000059;
+  }
+  
+  .ip-redirect-content {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  
+  
+  .ip-redirect-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 24px 24px 24px 24px;
+    position: relative;
+  }
+  
+  .ip-redirect-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #101010;
+    transition: opacity 0.2s ease;
+    width: 24px;
+    height: 24px;
+  }
+  
+  .ip-redirect-close:hover {
+    opacity: 0.7;
+  }
+  
+  .ip-redirect-body {
+    padding: 0 24px 24px 24px;
+    text-align: center;
+  }
+  
+  .ip-redirect-message {
+    font-size: 16px;
+    font-weight: 400;
+    color: #101010;
+    line-height: 1.5;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .ip-redirect-flag-container {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 4px;
+  }
+  
+  .ip-redirect-flag {
+    width: 24px;
+    height:24px;
+    object-fit: cover;
+    border-radius: 2px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  
+  .detected-location-text {
+    font-weight: 600;
+    color: #101010;
+  }
+  
+  .ip-redirect-question {
+    font-size: 16px;
+    font-weight: 400;
+    color: #101010;
+    line-height: 1.5;
+    margin: 0 0 24px 0;
+  }
+  
+  .redirect-store-name {
+    text-decoration: underline;
+    font-weight: 400;
+  }
+  
+  .ip-redirect-countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0;
+    padding: 16px;
+    background: #F5F5F5;
+    border-radius: 8px;
+  }
+  
+   
+  .ip-redirect-countdown {
+    display: none;
+  }
+   
+  
+  .countdown-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: #595959;
+  }
+  
+  .countdown-number {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+    min-width: 32px;
+    text-align: center;
+  }
+  
+  .ip-redirect-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    align-items: stretch;
+  }
+  
+  .ip-redirect-btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    width: 100%;
+    color: #FFFFFF;
+  }
+  
+  .ip-redirect-btn-primary {
+    background: var(--color-primary);
+    color: #FFFFFF;
+  }
+  
+  .ip-redirect-btn-primary:hover {
+    background:var(--color-active);
+  }
+  
+  .ip-redirect-btn-secondary {
+    background: #F5F5F7;
+    color: #101010;
+  }
+  
+  .ip-redirect-btn-secondary:hover {
+    background: #E5E5E7;
+    color:#101010;
+  }
+  
+  @media (max-width: 767px) {
+    .ip-redirect-content {
+      width: 95%;
+      max-width: 95%;
+    }
+    
+    .ip-redirect-header,
+    .ip-redirect-body {
+      padding: 20px;
+    }
+    
+    .ip-redirect-actions {
+      flex-direction: column;
+    }
+    
+    .ip-redirect-btn {
+      width: 100%;
+    }
+  }
+  {%- endif -%}
+  </style>
+  
+  
+  <script>
+  // 生成国家和域名映射表
+  let countryList = [
+    {% for block in section.blocks %}
+      {% if block.type == 'block' %}
+        {
+          "logo": "{{ block.settings.logo | img_url: 'master' }}",
+          "title": "{{ block.settings.title }}",
+          "currency": "{{ block.settings.currency }}",
+          "iso_code": "{{ block.settings.iso_code }}",
+          "domains": ["{{ block.settings.url | strip }}"]
+        }{% unless forloop.last %},{% endunless %}
+      {% endif %}
+    {% endfor %}
+  ];
+  {% comment %} 只循环遍历一次就好了，优化如下： {% endcomment %}
+  function setCurrentCountryLogo() {
+    const urlObj = new URL(window.location.href);
+    const localParamRaw = urlObj.searchParams.get('local') || urlObj.searchParams.get('locale');
+    const localParam = localParamRaw ? localParamRaw.toLowerCase() : '';
+    let matchedCountry = null;
+  
+    if (localParam) {
+      for (let i = 0; i < countryList.length; i++) {
+        const item = countryList[i];
+        if (item.iso_code && item.iso_code.toLowerCase() === localParam) {
+          matchedCountry = item;
+          break;
+        }
+      }
+    }
+    
+    if (!matchedCountry) {
+      const currentUrl = window.location.href.toLowerCase();
+      for (let i = 0; i < countryList.length; i++) {
+        const item = countryList[i];
+        if (item.domains && item.domains.length) {
+          if (
+            item.domains.some(function(domain) {
+              let checkDomain = domain.toLowerCase();
+              return checkDomain && currentUrl.indexOf(checkDomain) !== -1;
+            })
+          ) {
+            matchedCountry = item;
+            break;
+          }
+        }
+      }
+    }
+  
+    if (!matchedCountry && countryList.length > 0) {
+      matchedCountry = countryList[0];
+    }
+  
+    if (matchedCountry && matchedCountry.logo) {
+      $(".t4s-site-nav__icon.t4s-site-nav__country .img-box, .country-list-inner-left-box .img-box, #t4s-site-nav__country-mb .img-box").css({"background-image": `url(${matchedCountry.logo})`});
+    }
+    {% if section.settings.default_img %}
+    if (!matchedCountry || !matchedCountry.logo) {
+      $(".t4s-site-nav__icon.t4s-site-nav__country .img-box, .country-list-inner-left-box .img-box, #t4s-site-nav__country-mb .img-box").css({"background-image": `url({{ section.settings.default_img |img_url:'master'}})`});
+    }
+    {% endif %}
+    
+    if (localParam) {
+      urlObj.searchParams.delete('local');
+      urlObj.searchParams.delete('locale');
+      history.replaceState(null, '', urlObj.toString());
+    }
+  }
+  
+   
+  
+  $(document).ready(function () {
+    setCurrentCountryLogo();
+    if ($(window).width() < 1024) {
+      $(".country-selection-modal-container").appendTo($("body"));
+    }
+  });
+  
+  function openCountryModal() {
+    $('#country-selection-modal').addClass('active');
+  }
+  
+  function closeCountryModal() {
+    $('#country-selection-modal').removeClass('active');
+  }
+  
+  // 打开国家选择弹窗
+  $('#t4s-site-nav__country-pc .img-box,.mb-country-list-inner-box').on('click', function(e) {
+    openCountryModal();
+  });
+  
+  // 点击弹窗蒙层关闭
+  $('#country-selection-modal').on('click', function(e) {
+    if (e.target === this) {
+      closeCountryModal();
+    }
+  });
+  
+  $(".country-selection-modal-container .site-nav-mb-header-box").click(function(){
+    closeCountryModal();
+  });
+  </script>
+  
+  {% comment %} 只要一级国家，且"香港"和"台湾"也要包含在国家级别选择中 {% endcomment %}
+  {%- if  is_redirect -%}
+  {%- if section.settings.enable_ip_redirect -%}
+  <script>
+    (function () {
+      var noMatchingUrl = '{{ section.settings.no_matching_url | default: "https://www.pecron.cn" | escape }}';
+  
+      // sessionStorage 配置
+      const STORAGE_KEY = 'ipRedirectData';
+      const STORAGE_DISMISSED_KEY = 'ipRedirectDismissed'; // 用户取消后的标记
+      const STORAGE_MODAL_CLOSED_KEY = 'ipRedirectModalClosed'; // 弹窗关闭后的标记
+      const STORAGE_EXPIRY = {{ section.settings.redirect_expiry }} * 60 * 60 * 1000;
+      const MODAL_CLOSED_EXPIRY = 24 * 60 * 60 * 1000; // 1天（弹窗关闭后1天不再显示） 
+      const ip_api_key = "9n5NZ0nK4BV9yCgmefqaX2pBmar4DARr3awLVuibq5wvRq9gKN";
+       // 收集一级国家 & 香港/台湾
+       const countryUrlMap = {}; // 国家名称 -> URL
+       const isoCodeUrlMap = {}; // ISO code -> URL
+       {% for block in section.blocks %}
+         {% if block.type == 'block' %}
+           {% assign country_title = block.settings.title | downcase | escape %}
+           countryUrlMap['{{ country_title }}'] = '{{ block.settings.url | escape }}';
+           {% if block.settings.iso_code != blank %}
+             isoCodeUrlMap['{{ block.settings.iso_code | upcase | escape }}'] = '{{ block.settings.url | escape }}';
+           {% endif %}
+         {% endif %}
+       {% endfor %}
+  
+      // 统一域名格式
+      function normalizeDomain(domain) {
+        if (!domain) return '';
+        return domain.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+      }
+  
+      function getCurrentDomain() {
+        return normalizeDomain(window.location.hostname);
+      }
+  
+      function extractDomain(url) {
+        try {
+          return normalizeDomain(new URL(url).hostname);
+        } catch (e) {
+          return normalizeDomain(url);
+        }
+      }
+  
+      // 检查用户是否已取消（在有效期内）
+      function isDismissed() {
+        try {
+          const dismissed = sessionStorage.getItem(STORAGE_DISMISSED_KEY);
+          if (!dismissed) return false;
+          
+          const data = JSON.parse(dismissed);
+          const now = Date.now();
+          
+          if (now - data.timestamp > STORAGE_EXPIRY) {
+            sessionStorage.removeItem(STORAGE_DISMISSED_KEY);
+            return false;
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      
+      // 保存取消标记
+      function saveDismissed() {
+        try {
+          const data = {
+            timestamp: Date.now()
+          };
+          sessionStorage.setItem(STORAGE_DISMISSED_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.error('Error saving dismissed flag:', e);
+        }
+      }
+      
+      // 检查弹窗是否已关闭（在有效期内）
+      function isModalClosed() {
+        try {
+          const closed = sessionStorage.getItem(STORAGE_MODAL_CLOSED_KEY);
+          if (!closed) return false;
+          
+          const data = JSON.parse(closed);
+          const now = Date.now();
+          
+          if (now - data.timestamp > MODAL_CLOSED_EXPIRY) {
+            sessionStorage.removeItem(STORAGE_MODAL_CLOSED_KEY);
+            return false;
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      
+      // 保存弹窗关闭标记
+      function saveModalClosed() {
+        try {
+          const data = {
+            timestamp: Date.now()
+          };
+          sessionStorage.setItem(STORAGE_MODAL_CLOSED_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.error('Error saving modal closed flag:', e);
+        }
+      }
+  
+      // sessionStorage 读取
+      function getStoredIpData() {
+        try {
+          const stored = sessionStorage.getItem(STORAGE_KEY);
+          if (!stored) return null;
+  
+          const data = JSON.parse(stored);
+          const now = Date.now();
+  
+          if (now - data.timestamp > STORAGE_EXPIRY) {
+            sessionStorage.removeItem(STORAGE_KEY);
+            return null;
+          }
+          return data;
+  
+        } catch (e) {
+          return null;
+        }
+      }
+  
+      // sessionStorage 写入（只写必要字段）
+      function saveIpData(locationText, countryName, matchedUrl, ipData) {
+        const data = {
+          locationText,
+          countryName,
+          matchedUrl,
+          timestamp: Date.now(),
+          ipData: {
+            country: ipData?.country_name,
+            city: ipData?.city
+          }
+        };
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+  
+      // 判断是否已在目标站点
+      function isAlreadyOnCorrectSite(matchedUrl) {
+        const current = getCurrentDomain();
+  
+        if (!matchedUrl) {
+          const noMatch = extractDomain(noMatchingUrl);
+          return current === noMatch;
+        }
+  
+        return current === extractDomain(matchedUrl);
+      }
+  
+      // 一级国家 & 香港/台湾 匹配 → 返回 URL
+      function findMatchingCountryUrl(countryName, countryCode) {
+        if (!countryName && !countryCode) return null;
+        
+        // 优先使用 ISO code 匹配（最准确）
+        if (countryCode) {
+          const isoUpper = countryCode.toUpperCase();
+          if (isoCodeUrlMap[isoUpper]) {
+            return isoCodeUrlMap[isoUpper];
+          }
+        }
+        
+        // 如果没有 ISO code 或 ISO code 匹配失败，使用国家名称匹配
+        if (!countryName) return null;
+        
+        const lower = countryName.toLowerCase();
+  
+        // 先查标准国家映射
+        if (countryUrlMap[lower]) return countryUrlMap[lower];
+  
+        // 覆盖"香港"和"台湾"的各种写法
+        const hkNames = ['hong kong', '中国香港', '香港', 'hk'];
+        const twNames = ['taiwan', '中国台湾', '台湾'];
+  
+        if (hkNames.includes(lower)) {
+          for (const hkName of hkNames) {
+            if (countryUrlMap[hkName]) return countryUrlMap[hkName];
+          }
+        }
+        if (twNames.includes(lower)) {
+          for (const twName of twNames) {
+            if (countryUrlMap[twName]) return countryUrlMap[twName];
+          }
+        }
+  
+        // 当API返回特殊香港、台湾名称，则也包含
+        if (lower === 'hong kong sar' || lower === 'hong kong special administrative region') {
+          for (const hkName of hkNames) {
+            if (countryUrlMap[hkName]) return countryUrlMap[hkName];
+          }
+        }
+        if (lower === 'taiwan, province of china' || lower === 'taiwan province') {
+          for (const twName of twNames) {
+            if (countryUrlMap[twName]) return countryUrlMap[twName];
+          }
+        }
+  
+        // fallback: 部分包含也可
+        for (const key in countryUrlMap) {
+          if (lower.includes(key) || key.includes(lower)) {
+            return countryUrlMap[key];
+          }
+        }
+        return null;
+      }
+  
+      // modal 控制
+      function showIpRedirectModal(locationText, countryName, ipData, matchedUrl) {
+        const modal = document.getElementById('ip-redirect-modal');
+        const locSpan = document.getElementById('detected-location');
+        const flagImg = document.getElementById('detected-country-flag');
+        const storeNameSpan = document.getElementById('redirect-store-name');
+  
+        if (!modal || !locSpan) {
+          console.error('IP redirect modal or location span not found');
+          return; // 未放 modal 则直接跳过
+        }
+  
+        // 设置位置文本
+        locSpan.textContent = locationText;
+        
+        // 查找匹配的国家并设置国旗和商店名称
+        let matchedCountry = null;
+        if (matchedUrl) {
+          for (let i = 0; i < countryList.length; i++) {
+            const item = countryList[i];
+            if (item.domains && item.domains.some(function(domain) {
+              return domain.toLowerCase().indexOf(extractDomain(matchedUrl).toLowerCase()) !== -1;
+            })) {
+              matchedCountry = item;
+              break;
+            }
+          }
+        }
+        
+        // 如果没有通过 URL 匹配到，尝试通过国家名称匹配
+        if (!matchedCountry && countryName) {
+          const lowerCountryName = countryName.toLowerCase();
+          for (let i = 0; i < countryList.length; i++) {
+            const item = countryList[i];
+            if (item.title && item.title.toLowerCase() === lowerCountryName) {
+              matchedCountry = item;
+              break;
+            }
+          }
+        }
+        
+        // 设置国旗图片
+        if (flagImg && matchedCountry && matchedCountry.logo) {
+          flagImg.src = matchedCountry.logo;
+          flagImg.alt = matchedCountry.title || locationText;
+          flagImg.style.display = 'inline-block';
+        } else if (flagImg) {
+          flagImg.style.display = 'none';
+        }
+        
+        // 设置商店名称
+        if (storeNameSpan && matchedCountry && matchedCountry.title) {
+          storeNameSpan.textContent = matchedCountry.title + ' store';
+        } else if (storeNameSpan) {
+          storeNameSpan.textContent = locationText + ' store';
+        }
+        
+        // 显示弹窗
+        modal.style.display = 'flex';
+        modal.style.opacity = '1';
+        modal.style.visibility = 'visible';
+        modal.style.pointerEvents = 'auto';
+  
+        {% if section.settings.auto_redirect %}
+          // 自动跳转模式：显示倒计时并跳转
+          var countdownElement = document.getElementById('countdown-number');
+          var redirectUrl = matchedUrl || noMatchingUrl;
+        
+          // 隐藏按钮区域
+          var actionsDiv = document.querySelector('.ip-redirect-actions');
+          if (actionsDiv) {
+            actionsDiv.style.display = 'none';
+          }
+        
+          // 显示倒计时区域
+          var countdownDiv = document.querySelector('.ip-redirect-countdown');
+          if (countdownDiv) {
+            countdownDiv.style.display = 'flex';
+          } else {
+            console.error('Countdown div not found');
+          }
+        
+          // 设置倒计时
+          var countdown = 5;
+          if (countdownElement) {
+            countdownElement.textContent = countdown;
+          } else {
+            console.error('Countdown element not found');
+          }
+        
+          // 倒计时函数
+          var countdownInterval = setInterval(function() {
+            countdown--;
+            if (countdownElement) {
+              countdownElement.textContent = countdown;
+            }
+        
+            if (countdown <= 0) {
+              clearInterval(countdownInterval);
+              // 保存弹窗关闭标记（自动跳转完成）
+              saveModalClosed();
+              window.location.href = redirectUrl;
+            }
+          }, 1000);
+        {% else %}
+          // 手动模式：显示按钮
+          var actionsDiv = document.querySelector('.ip-redirect-actions');
+          if (actionsDiv) {
+            actionsDiv.style.display = 'flex';
+          }
+          var countdownDiv = document.querySelector('.ip-redirect-countdown');
+          if (countdownDiv) {
+            countdownDiv.style.display = 'none';
+          }
+          setupManualRedirect(matchedUrl || noMatchingUrl);
+        {% endif %}
+      }
+  
+      function setupManualRedirect(url) {
+        const confirmBtn = document.getElementById('confirm-redirect-btn');
+        const cancelBtn = document.getElementById('cancel-redirect-btn');
+  
+        if (confirmBtn) {
+          confirmBtn.onclick = () => (window.location.href = url);
+        }
+        if (cancelBtn) {
+          cancelBtn.onclick = () => {
+            // 保存取消标记，在有效期内不再显示弹窗
+            saveDismissed();
+            closeIpRedirectModal();
+          };
+        }
+      }
+  
+      function closeIpRedirectModal() {
+        const modal = document.getElementById('ip-redirect-modal');
+        if (modal) {
+          modal.style.display = 'none';
+          // 保存弹窗关闭标记（手动关闭）
+          saveModalClosed();
+        }
+      }
+   
+  
+      // 处理 IP 数据
+      function handleLocationData(data) {
+        if (!data || data.error || data.reason === 'RateLimited' || data.reason === 'Rate limited' || data.status === 429) return;
+        // 始终只用国家级别，并处理香港和台湾
+        let countryName = data.country_name || "Unknown";
+        const countryCode = data.country_code || data.country || null; // ISO code (如 CN, US, HK, TW)
+        const city = data.city || '';
+        
+        // 有些IP提供商会将country_name给成"Hong Kong SAR"之类，这里保持大写做多样性处理以便查找
+        const cn = countryName.toLowerCase();
+        if (
+          cn === "hong kong sar" ||
+          cn === "hong kong special administrative region" ||
+          cn === "hk"
+        ) {
+          countryName = "Hong Kong";
+        }
+        if (
+          cn === "taiwan, province of china" ||
+          cn === "taiwan province"
+        ) {
+          countryName = "Taiwan";
+        }
+  
+        const locationText = countryName;
+        // 优先使用 ISO code 匹配，如果没有则使用国家名称
+        const matchedUrl = findMatchingCountryUrl(countryName, countryCode);
+  
+        saveIpData(locationText, countryName, matchedUrl, data);
+  
+        if (isAlreadyOnCorrectSite(matchedUrl)) return;
+  
+        showIpRedirectModal(locationText, countryName, data, matchedUrl);
+      }
+  
+      // 检测 IP
+      function detectUserLocation() {
+        // 如果弹窗已关闭（在有效期内），不再显示弹窗
+        if (isModalClosed()) {
+          return;
+        }
+        
+        {% if section.settings.auto_redirect == false %}
+        // 手动模式下：如果用户已取消，在有效期内不再显示弹窗
+        if (isDismissed()) {
+          return;
+        }
+        {% endif %}
+        
+        const cached = getStoredIpData();
+  
+        if (cached) {
+          if (!isAlreadyOnCorrectSite(cached.matchedUrl)) {
+            showIpRedirectModal(
+              cached.locationText,
+              cached.countryName,
+              cached.ipData,
+              cached.matchedUrl
+            );
+          }
+          return;
+        }
+  
+        // ⭐ IP API（带 token）
+        fetch(`https://ipapi.co/json/?key=${ip_api_key}`)
+          .then(res => {
+            if (res.status === 429) {
+               console.log('IP detection skipped due to 429 Rate Limit');
+               return null;
+            }
+            return res.json();
+          })
+          .then(data => {
+            if (!data || data.error || data.reason === 'RateLimited' || data.reason === 'Rate limited') {
+               console.log('IP detection skipped (Rate Limited or Error):', data);
+               return;
+            }
+            handleLocationData(data);
+          })
+          .catch(err => console.error('IP detection failed:', err));
+      }
+  
+      // 页面加载后执行
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', detectUserLocation);
+      } else {
+        detectUserLocation();
+      }
+    })();
+    </script>
+  {%- endif -%}
+  {%- endif -%}
+  
+  {% schema %}
+    {
+         "name": "Country selection",
+         "class":"country-selection-modal-container",
+      "settings": [
+           
+        {
+          "type": "checkbox",
+          "id": "show_section",
+          "label": "Show section",
+          "default": true
+        },
+          {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Country selection"
+        },
+        {
+          "type": "image_picker",
+          "id": "default_img",
+          "label": "Default flag" 
+        },
+        {
+          "type": "header",
+          "content": "IP Redirect Settings",
+          "info": "Only work on index page;仅在首页执行"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_ip_redirect",
+          "label": "Enable IP Redirect",
+          "default": false,
+          "info": "Enable automatic location detection and redirect"
+        },
+        {
+          "type": "range",
+          "id": "redirect_expiry",
+          "label": "Redirect Expiry",
+          "default": 1,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "info": "Redirect Expiry in days;多少天更新一次ip数据"
+        },
+        {
+          "type": "text",
+          "id": "popup_title",
+          "label": "Popup Title",
+          "default": "Detected Location"
+        },
+        {
+          "type": "textarea",
+          "id": "popup_message",
+          "label": "Popup Message",
+          "default": "It seems you're in"
+        },
+        {
+          "type": "text",
+          "id": "redirect_question",
+          "label": "Redirect Question",
+          "default": "Redirect to",
+          "info": "Text before store name in redirect question"
+        },
+        {
+          "type": "textarea",
+          "id": "no_matching_url",
+          "label": "No Matching URL",
+          "default": "www.pecron.com",
+          "info": "URL to redirect if no matching country is found"
+        },
+        {
+          "type": "checkbox",
+          "id": "auto_redirect",
+          "label": "Auto Redirect",
+          "default": false,
+          "info": "If enabled, automatically redirects after delay. If disabled, shows buttons for manual redirect."
+        },
+        
+        {
+          "type": "text",
+          "id": "confirm_button_text",
+          "label": "Confirm Button Text",
+          "default": "Continue"
+        },
+        {
+          "type": "text",
+          "id": "cancel_button_text",
+          "label": "Cancel Button Text",
+          "default": "Stay Here"
+        },
+      
+     
+      ],
+      
+      "blocks": [
+            {
+          "type": "name",
+          "name": "Name",
+          "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        } 
+          ]
+        } ,
+        {
+          "type": "block",
+          "name": "Block",
+          "settings": [
+     {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "iso_code",
+          "label": "ISO Code",
+          "info": "ISO code to match with IP data,[check](https://zonos.com/zh/docs/guides/country-guides/country-iso-codes)"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "currency",
+          "label": "Currency"
+      },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL" 
+      }
+          ]
+        } 
+       
+      ], 
+      "presets": [
+        {
+          "name": "Country selection"
+        }
+      ]
+    }
+  {% endschema %}
+  

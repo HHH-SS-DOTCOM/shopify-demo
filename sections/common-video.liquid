@@ -1,0 +1,404 @@
+
+  
+ 
+  <div class="common-media-container common-section {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %}"  >
+    {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+
+  
+    <section class="common-section-container common-section-container-{{section.id}} {{section.settings.block_css}}">
+   <div class="common-section-container-inner">
+        <div class="common-video-item common-video-item-{{section.id}}     {%if section.settings.is_page_banner%}common-banner{%endif%} ">
+          {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+
+   <div class="common-video-inner ">
+
+
+      
+    <div class="{%if section.settings.media_page%} common-wrapper {%endif%} {%unless section.settings.media_page_pad%} common-full-pad {%endunless%} {%unless section.settings.media_page_mb%} common-full-mb {%endunless%}"> 
+   
+   
+ 
+     
+      
+<div class="media-box">
+  {% if section.settings.use_cover %}
+    <div class="image-box">
+        {% render "image-element" ,pc_img:section.settings.image,m_img:section.settings.image_mb ,alt:section.settings.image.alt%}     
+ 
+        <div class="play-btn play-btn-{{section.id|replace:'-','_'}}" data-id="{{section.id|replace:'-','_' }}">
+          {%- render 'icon' with 'play-video', width: 21, height: 28, stroke_width: 1 -%}
+        </div>
+      </div> 
+    {% endif %}
+      
+    {%  assign se_stts = section.settings%}
+<div class="video-box {% if section.settings.image != blank %}has-cover{%endif%}">
+    {%if section.settings.media_type=="video"%}
+
+  <div class=" {%if section.settings.video_url_mb !=blank%}common-pc--hide{%endif %}"> 
+    <video class="video-{{ section.id|replace:'-','_' }}"  loop="loop" controls playsinline="playsinline" preload="metadata" aria-label="{{ se_stts.video_url.alt }}" poster="{{ image | default: se_stts.video_url.preview_image.src | image_url: width: se_stts.video_url.preview_image.width }}" muted {% if autoplay %} autoplay{% endif %}{% if loop %} loop{% endif %}>
+      {%- for media in se_stts.video_url.sources -%}
+          <source src="{{ media.url }}" type="{{ media.mime_type }}">
+      {%- endfor -%}
+     
+  </video>
+  </div>
+  {%if section.settings.video_url_mb !=blank%}
+  <div class="common-pc--hide"> 
+    <video class="video-mb-{{ section.id|replace:'-','_' }}" loop="loop" controls playsinline="playsinline" preload="metadata" aria-label="{{ se_stts.video_mb_url.alt }}" poster="{{ image | default: se_stts.video_mb_url.preview_image.src | image_url: width: se_stts.video_mb_url.preview_image.width }}" muted {% if autoplay %} autoplay{% endif %}{% if loop %} loop{% endif %}>
+      {%- for media in se_stts.video_mb_url.sources -%}
+          <source src="{{ media.url }}" type="{{ media.mime_type }}">
+      {%- endfor -%}
+     
+  </video>
+  </div> 
+  {%endif %}
+      {%elsif section.settings.media_type=="youtube_video"%}
+    
+      {%- assign bg_video_id = section.settings.youtube.id-%}
+      <div  id="player-{{section.id|replace:'-','_'}}" class="plyr__video-embed" data-plyr-provider="youtube" data-plyr-embed-id="{{bg_video_id }}">
+        <iframe
+          src="https://www.youtube.com/embed/{{bg_video_id}}?origin=https://plyr.io&amp;iv_load_policy=3&amp;modestbranding=1&amp;playsinline=1&amp;showinfo=0&amp;rel=0&amp;enablejsapi=1"
+          allowfullscreen
+          allowtransparency
+          allow="autoplay"
+        ></iframe>
+      </div>
+      <script>
+        // This is the bare minimum JavaScript. You can opt to pass no arguments to setup.
+  const bg_player_{{section.id|replace:'-','_'}} = new Plyr('#player-{{section.id|replace:'-','_'}}',{
+     
+      loop: {
+        active: {%if section.settings.loop%}true{%else%}false{%endif%}
+      },
+      
+      muted: false,
+      ratio:"16:9",
+      quality: 
+        { default: 1080, options: [4320, 2880, 2160, 1440, 1080, 720, 576, 480, 360, 240] }
+  });
+  
+  // Expose
+  window.bg_player_{{section.id|replace:'-','_'}} = bg_player_{{section.id|replace:'-','_'}};
+
+
+ 
+
+        </script>
+      {%endif%}
+</div>
+
+
+
+
+  
+</div>
+
+   
+</div> 
+ 
+
+ 
+    
+
+
+
+</div>
+</div>
+</div>
+<style>
+  .common-section-container-{{section.id}} .media-box{
+    position:relative;
+    z-index:1;
+  }
+  .common-section-container-{{section.id}} .image-box{
+  position:relative;
+  z-index:1;
+  }
+  .common-section-container-{{section.id}} .image-box.play{
+    pointer-events: none;
+    opacity: 0;
+    }
+  .common-section-container-{{section.id}} .image-box+.video-box{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+  .common-section-container-{{section.id}} .play-btn{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width:72px;
+    height:72px;
+    background: #00000066;
+display:flex;
+    justify-content: center;
+    align-items: center;
+    border-radius:50px;
+    color: #fff;
+    cursor: pointer;
+  }
+  .common-section-container-{{section.id}} .play-btn svg{
+    transition:all 0.3s ease;
+    transform: translateX(2px);
+  }
+  .common-section-container-{{section.id}} .play-btn:hover svg{
+    transform: translateX(2px) scale(1.2);
+  }
+  .common-section-container-{{section.id}} .video-box>div,
+  .common-section-container-{{section.id}} .video-box video,
+  .common-section-container-{{section.id}} .video-box iframe{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  }
+  @media screen and (max-width:767px){
+    .common-section-container-{{section.id}} .play-btn{
+    width:44px;
+    height:44px;
+    } 
+    .common-section-container-{{section.id}} .play-btn svg{
+      width: 13px;
+      height: 17px;
+    }
+  }
+</style>
+<script>
+  $(".play-btn-{{section.id|replace:'-','_'}}").click(function(){
+    let id=$(this).data('id');
+    
+    $(".common-section-container-{{section.id}} .image-box").addClass("play");
+    {%if section.settings.media_type=="video"%}
+      if($(window).width()>589){
+        $(".video-{{section.id|replace:'-','_'}}")[0].play();
+      }else{
+        $(".video-mb-{{section.id|replace:'-','_'}}")[0].play();   
+       
+      }
+
+    {%else%}
+    bg_player_{{section.id|replace:'-','_'}}.play();
+    {%endif%}
+  })
+</script>
+    </section>
+ 
+  </div>
+  
+  
+  
+  
+  
+
+  {% schema %}
+  {
+    "name": "Common video",
+    "class": "no-margin-section",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "media"
+          }, 
+        
+          {
+            "type": "checkbox",
+            "id": "loop",
+            "default": true,
+            "label": "Loop"
+          },
+          {
+            "type":"checkbox",
+            "id":"use_cover",
+            "label":"Enable cover",
+            "default":false
+          }, 
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Cover",
+            "info": "Size: 1920px*980px"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_mb",
+            "label": "Cover for mb",
+            "info": "Size: 768**980px"
+          },
+          {
+            "type": "select",
+            "id": "media_type",
+            "label": "Media type",
+            "default": "youtube_video",
+            "options": [
+              {
+                "value": "video",
+                "label": "Video"
+              },
+              {
+                "value": "youtube_video",
+                "label": "Youtube Video"
+              }
+            ]
+          },
+          
+          {
+            "type": "video",
+            "id": "video_url",
+            "label": "Upload file",
+            "info": "File video link from uploaded files. File size is smaller 4 mb recommended"
+          },
+          {
+            "type": "video",
+            "id": "video_url_mb",
+            "label": "Upload file for mb",
+            "info": "File video link from uploaded files. File size is smaller 4 mb recommended"
+          },
+          {
+            "id": "youtube",
+            "type": "video_url",
+            "label": "Youtube url",
+            "accept": ["youtube","vimeo"],
+            "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        }
+     
+    ],
+  
+    "presets": [
+      {
+        "name": "Common video",
+        "category": "video"
+  
+      }
+    ]
+  }
+  {% endschema %}
+  

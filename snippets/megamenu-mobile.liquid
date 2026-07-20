@@ -1,0 +1,661 @@
+{% liquid
+  
+  assign partitle_handle=link.title|handle
+ assign menu_links=menu.links
+%}
+
+
+
+<div class="megamenu-box">
+
+<div class="mobile-menu-box"> 
+
+  <div class="mobile-menu-header">
+     <div class="mobile-menu-header-close-btn"> 
+        {%- render 'icon' with 'close', width: 20, height: 20, stroke_width: 1 -%}
+      </div>
+  </div>
+
+
+<div class="first-level-menu">
+
+  {% for link in menu_links %}
+      {% assign link_title=link.title|split:"|"|first|handle %}
+   {%assign has_childlink=false%}
+  {%for block in section.blocks%}
+  {%assign title=block.settings.first_title|split:"|"|first|handle%}
+     
+       {%- if link.title contains '|' -%}
+             {% assign link_title=link.title|split:"|"|first|handle %}
+       {% endif %}
+    {% if link_title == title %}
+    {%assign has_childlink=true%}
+    {% break %}
+    {%endif%}
+    {%endfor%}
+    {% if link.links !=blank %}
+    {%assign has_childlink=true%}
+    {%endif%}
+    
+ 
+   <div class="first-level-menu-item  {% if has_childlink%}has-childlink{%endif%}">  
+        
+    <a href="{{ link.url }}">
+      {%- if link.title contains '|' -%}
+            {%- assign title_parts = link.title | split: '|' -%}
+            {{ title_parts[0] | strip }}<span class="t4s-menu-sale-badge t4s-ml__5">{{ title_parts[1] | strip }}</span>
+          {%- else -%}
+            {{ link.title }}
+          {%- endif -%}
+      </a>
+      {% if has_childlink%}
+        <div class="click-box" data-id="{{link_title}}">
+    <div class="icon-box">
+   {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div>
+        </div>
+    
+        {%endif %}
+     </div>  
+       
+      {%endfor %}
+
+
+      <div class="country-list-box">
+         <div class="country-list-inner-box mb-country-list-inner-box">
+          <div class="country-list-inner-left-box">
+        <div id="t4s-site-nav__country-mb">	
+      <div class="img-box"></div>
+</div>
+<span>
+  Country/Language
+</span>
+      </div>
+         <div class="country-list-inner-right-box">
+          <div class="icon-box">
+   {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+        </div>
+      </div>
+      </div>
+      </div>
+
+      {% if customer %}
+      <a title="Account" class="t4s-pr is--checked-link new-button new-btn" href="{{ routes.account_url }}" data-no-instant{% unless customer or request.page_type contains 'customers' or settings.login_side == false %} data-drawer-delay- data-drawer-options='{ "id":"#t4s-login-sidebar" }' {% endunless %}>
+       {{ 'customer.login.log_in' | t }}
+   </a>
+   {% else %}
+   <a title="Account" class="t4s-pr is--checked-link new-button new-btn" href="{{ routes.account_url }}" data-no-instant{% unless customer or request.page_type contains 'customers' or settings.login_side == false %} data-drawer-delay- data-drawer-options='{ "id":"#t4s-login-sidebar" }' {% endunless %}>
+    {{ 'customer.login.log_in' | t }}
+</a>
+   {% endif %}
+</div>
+
+     {% assign product_layout_num=1 %}
+
+{% comment %} 移动端去重：只处理第一次出现的 first_title {% endcomment %}
+{% assign processed_titles = "" %}
+
+{% for block in section.blocks%}
+  {% assign block_type=block.type %}
+  {% assign current_title=block.settings.first_title |handle%}
+  
+  {% comment %} 检查是否已处理过这个 title {% endcomment %}
+  {% unless processed_titles contains current_title %}
+    {% comment %} 标记为已处理 {% endcomment %}
+    {% assign processed_titles = processed_titles | append: current_title | append: "," %}
+    
+    {% assign title=current_title %}
+ {%  capture product_layout %}
+ <div class="site-nav__dropdown-box">
+<div class="common-wrapper">
+   <div class="site-nav-mb-header-box"> 
+            <div class="icon-box">  
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+            </div>
+            <span>{{ block.settings.first_title }}</span>
+            </div>
+   <div class="site-nav__dropdown-inner-box">
+        <div class="site-nav-product-right-box"> 
+      {% comment %} 收集所有相同 first_title 的 blocks 并按 second_title 分组 {% endcomment %}
+      {% assign processed_second_titles = "" %}
+      
+      {% for inner_block in section.blocks %}
+       {% assign inner_block_title = inner_block.settings.first_title |split:"|"|first|handle %}
+       {% assign inner_second_title = inner_block.settings.second_title |split:"|"|first|handle %}
+       
+       {% if inner_block.type =="product" and inner_block_title == current_title %}
+         {% comment %} 检查这个 second_title 是否已经处理过 {% endcomment %}
+         {% unless processed_second_titles contains inner_second_title %}
+           {% assign processed_second_titles = processed_second_titles | append: inner_second_title | append: "," %}
+           
+           {% comment %} 开始一个新的 second_title 组 {% endcomment %}
+     <div class="site-nav-product-right-item active site-nav-product-right-item-{{ inner_block.settings.first_title|split:"|"|first|handle }}-{{ inner_block.settings.second_title|split:"|"|first|handle }}"> 
+    <div class="site-nav__dropdown-cell-header-box">
+      {%if inner_block.settings.third_title != blank %}
+        {{ inner_block.settings.third_title }}
+      {%else %}
+        {{ inner_block.settings.second_title }}
+      {%endif %}
+    </div>
+    
+    {% comment %} 第一次循环：收集所有相同 second_title 的 third_title tabbar items {% endcomment %}
+    {% comment %} 如果没有 third_title，则隐藏整个 tabbar {% endcomment %}
+    {% assign tabbar_index = 0 %}
+    {% for tabbar_block in section.blocks %}
+      {% assign tabbar_first = tabbar_block.settings.first_title |split:"|"|first|handle %}
+      {% assign tabbar_second = tabbar_block.settings.second_title |split:"|"|first|handle %}
+      {% if tabbar_block.type == "product" and tabbar_first == current_title and tabbar_second == inner_second_title %}
+        {% if tabbar_block.settings.third_title != blank %}
+          {% assign tabbar_index = tabbar_index | plus: 1 %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if tabbar_index > 0 %}
+    <div class="site-nav-product-right-tabbar-item">
+      <div class="site-nav-product-right-tabbar-cell-title-box">
+        {% assign show_tabbar_index = 0 %}
+        {% for tabbar_block in section.blocks %}
+          {% assign tabbar_first = tabbar_block.settings.first_title | handle %}
+          {% assign tabbar_second = tabbar_block.settings.second_title | handle %}
+          {% if tabbar_block.type == "product" and tabbar_first == current_title and tabbar_second == inner_second_title %}
+            {% if tabbar_block.settings.third_title != blank %}
+              {% assign show_tabbar_index = show_tabbar_index | plus: 1 %}
+        <div class="site-nav-product-right-tabbar-cell-title-item site-nav-product-right-tabbar-cell-title-item-{{ tabbar_block.settings.third_title|handle }} {% if show_tabbar_index == 1 %}active-tabbar{% endif %}">
+          <span>
+            {{ tabbar_block.settings.third_title }}
+          </span>
+        </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    
+    {% comment %} 第二次循环：按 third_title 去重并渲染产品内容 {% endcomment %}
+      {% assign processed_third_titles = "" %}
+      {% assign inner_index = 0 %}
+      
+      {% for inner_block in section.blocks %}
+        {% assign inner_first = inner_block.settings.first_title | handle %}
+        {% assign inner_second = inner_block.settings.second_title | handle %}
+        {% assign inner_third = inner_block.settings.third_title | handle %}
+        
+        {% if inner_block.type =="product" and inner_first == current_title and inner_second == inner_second_title %}
+          {% comment %} 如果 third_title 不为空，检查是否已处理；如果为空，每个都渲染 {% endcomment %}
+          {% assign should_render = false %}
+          {% if inner_block.settings.third_title != blank %}
+            {% unless processed_third_titles contains inner_third %}
+              {% assign processed_third_titles = processed_third_titles | append: inner_third | append: "," %}
+              {% assign should_render = true %}
+            {% endunless %}
+          {% else %}
+            {% assign should_render = true %}
+          {% endif %}
+          
+          {% if should_render %}
+            {% assign inner_index = inner_index | plus: 1 %}
+            
+      <div class="site-nav-product-right-item-content site-nav-product-right-item-content-{{ inner_third }} {% if inner_index == 1 %}active{% endif %}">
+        {% comment %} 自动/manual产品选择
+          如果 inner_block.settings.product_type == "auto"
+            如果 third_title 存在且 third_title 对应链接是 collection
+               用三级 collection
+            否则如果 二级 childlink.object 是 collection
+               用二级 collection
+            否则 fallback 到 manual
+        {% endcomment %}
+        {% comment %}
+          注：需要从 menu_links 遍历，找到对应的 childlink (二级导航) 和 grandchildlink (三级导航)
+          并在整个 auto/manual策略逻辑之前执行，不直接用上文 childlink变量。
+        {% endcomment %}
+        {% assign use_auto = false %}
+        {% assign collection_obj = nil %} 
+        {% assign found_childlink = nil %}
+        {% assign found_grandchildlink = nil %}
+        {%- if inner_block.settings.product_type == "auto" -%}
+          {%- assign inner_block_first_title = inner_block.settings.first_title | handle -%}
+          {%- assign inner_block_second_title = inner_block.settings.second_title | handle -%}
+          {%- assign inner_block_third_title = inner_block.settings.third_title | handle -%}
+
+          {%- for link in menu_links -%}
+            {%- assign link_title = link.title |split:"|"|first|handle -%}
+            {%- if link_title == inner_block_first_title -%}
+              {%- for childlink in link.links -%}
+                {%- assign childlink_title = childlink.title |split:"|"|first|handle -%}
+                {%- if childlink_title == inner_block_second_title -%}
+                  {%- assign found_childlink = childlink -%}
+                  {%- if inner_block_third_title != blank -%}
+                    {%- for grandchildlink in childlink.links -%}
+                      {%- assign grandchildlink_title = grandchildlink.title |split:"|"|first|handle -%}
+                      {%- if grandchildlink_title == inner_block_third_title -%}
+                        {%- assign found_grandchildlink = grandchildlink -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- comment -%} 优先查三级 collection {%- endcomment -%}
+          {%- if found_grandchildlink and found_grandchildlink.object   -%}
+            {%- assign collection_obj = found_grandchildlink.object -%}
+            {%- assign use_auto = true -%}
+          {%- elsif found_childlink and found_childlink.object  -%}
+    
+            {%- assign collection_obj = found_childlink.object -%}
+            {%- assign use_auto = true -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {% if use_auto and collection_obj != nil %}
+          {%- assign products = collection_obj.products -%}
+          {% for product in products limit:8 %}
+            {% assign cover_image = product.featured_image %}
+            <div class="site-nav-product-right-item-content-cell">
+              <a href="{{ product.url }}">
+                 {% if product.compare_at_price > product.price  %}
+                  <div class="product-tag-box">
+                    <div class="product-tag-item product-tag-sale">
+                       {% assign savings = product.compare_at_price | minus: product.price %}
+                       {{ savings | money_without_trailing_zeros }}  off
+                    </div>
+                  </div>
+                {% endif %}
+                <div class="image-box">
+                  {% render "image-element" ,pc_img:cover_image,m_img:cover_image ,alt:cover_image.alt %}
+                </div>
+                <div class="title-box">
+                  {%if product.metafields.custom.title!=blank %}
+                    {{product.metafields.custom.title }}
+                  {% else %}
+                    {{ product.title }}
+                  {%endif %}
+                </div>
+                {%if product.metafields.custom.subtitle!=blank %}
+                <div class="subtitle-box">
+                  {{product.metafields.custom.subtitle }}
+                </div>
+                {%endif %}
+                <div class="product-sell-point-box ">
+                 {% render 'sell-point', product: product %}
+                </div>
+              </a>
+            </div>
+          {% endfor %}
+        {% else %}
+          {% comment %} fallback/manual方式：用inner_block.settings里填的产品 {% endcomment %}
+          {% comment %} 遍历所有相同 third_title 的 blocks 的产品（如果 third_title 为空，只渲染当前 block）{% endcomment %}
+          {% for product_block in section.blocks %}
+            {% assign product_first = product_block.settings.first_title | handle %}
+            {% assign product_second = product_block.settings.second_title | handle %}
+            {% assign product_third = product_block.settings.third_title | handle %}
+            
+            {% comment %} 如果有 third_title，匹配相同的；如果没有，只匹配当前 block {% endcomment %}
+            {% assign should_render_product = false %}
+            {% if inner_block.settings.third_title != blank %}
+              {% if product_block.type =="product" and product_first == current_title and product_second == inner_second_title and product_third == inner_third %}
+                {% assign should_render_product = true %}
+              {% endif %}
+            {% else %}
+              {% if product_block.id == inner_block.id %}
+                {% assign should_render_product = true %}
+              {% endif %}
+            {% endif %}
+            
+            {% if should_render_product %}
+              {% for i in (1..8) %}
+                {% assign num=i %}
+                  {% for j in (1..8) %}
+                    {% capture sort_ %}number_{{i}}{% endcapture %}
+                    {% assign sort=product_block.settings[sort_] %}     
+                {% if sort  == j%}
+                {% capture product_ %}product_{{sort}}{% endcapture %}
+                {% capture title_ %}title_{{sort}}{% endcapture %}
+                {% capture subtitle_ %}subtitle_{{sort}}{% endcapture %}
+                {% capture cover_image_ %}cover_image_{{sort}}{% endcapture %}
+                {% assign product=product_block.settings[product_] %}
+                {% assign title=product_block.settings[title_] %}
+                {% assign subtitle=product_block.settings[subtitle_] %}
+                {% assign cover_image=product_block.settings[cover_image_] %}
+                {% if cover_image == blank %}
+                {% assign cover_image= product.featured_image %}
+                {% endif %}
+             {% assign product_price = product.price  %}
+      {% assign product_compare_price = product.compare_at_price  %}
+       
+      {%if product != blank %}
+       <div class="site-nav-product-right-item-content-cell">
+         {% if product.compare_at_price > product.price  %}        
+            <div class="product-tag-box">
+                  {% if product.compare_at_price > product.price %}
+                    <div class="product-tag-item product-tag-sale">
+                       {% assign savings = product.compare_at_price | minus: product.price %}
+                       {{ savings | money_without_trailing_zeros }}  off
+                    </div>
+                  {% endif %}
+                
+              </div>
+            {% endif %}
+        <a href="{{ product.url }}">
+          
+          <div class="image-box">
+      {% render "image-element" ,pc_img:cover_image,m_img:cover_image ,alt:cover_image.alt%} 
+          </div>
+              <div class="title-box"> 
+          {%if product.metafields.custom.title!=blank %}
+                              {{product.metafields.custom.title }}
+                            {% else %}
+                              {{ product.title }}
+                              {%endif %}
+              </div>
+                {%if product.metafields.custom.subtitle!=blank or subtitle!=blank%}
+              <div class="subtitle-box"> 
+            {%if product.metafields.custom.subtitle!=blank %}
+                              {{product.metafields.custom.subtitle }}
+                            {% else %}
+                              {{ subtitle }}
+                              {%endif %}
+              </div>
+       {%endif %}
+       <div class="product-sell-point-box">
+        {% for text in product.metafields.custom.sell_point.value %}
+          {%if text.title!=blank %}
+         <div class="product-sell-point-box-item">
+          <span>
+            {{ text.title }}
+          </span>
+         </div>
+         {%endif %}
+         {% endfor %}
+       </div>
+      
+        </a>
+       </div>
+      
+                {% endif %}
+                 {%endif %}
+                {%endfor %}
+              {%endfor %}
+            {%endif %}
+          {% endfor %}
+        {% endif %}
+        
+        {% comment %} 查找这个 third_title 对应的 view_all_link {% endcomment %}
+        {% if inner_block.settings.view_all_link_show != blank %}
+          {% comment %} 修正了报错写法，避免作用域混乱 {% endcomment %}
+          {%- for link in menu_links -%}
+              {% assign link_title=link.title|split:"|"|first|handle %}
+              {% assign inner_block_first_title = inner_block.settings.first_title|handle %}
+              {% if link_title == inner_block_first_title %}
+              {% for childlink in link.links %}
+                {% assign childlink_title=childlink.title|split:"|"|first|handle %}
+               {% assign inner_block_second_title = inner_block.settings.second_title|handle %}
+                {% if childlink_title == inner_block_second_title %}
+                {% assign view_all_link = childlink.url %}
+                {% if inner_block.settings.third_title != blank %}
+                {% for grandchildlink in childlink.links %}
+                {% assign grandchildlink_title=grandchildlink.title|split:"|"|first|handle %}
+                {% assign inner_block_third_title = inner_block.settings.third_title|handle %}
+                {% if grandchildlink_title == inner_block_third_title %}
+                {% assign view_all_link = grandchildlink.url %}
+                {% break %}
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+                {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {%- endfor -%}
+        
+        <div class="site-nav-product-right-item-header-view-all-content-box">
+          <a href="{{ view_all_link   }}" class="site-nav-product-right-item-header-view-all-box">
+            <span>
+              {{ inner_block.settings.view_all_label }}
+            </span>
+            {%- render 'icon' with 'btnArrow', width: 9, height: 12, stroke_width: 1 -%}
+          </a>
+          </div>
+        {%endif %}
+      </div>
+          {% endif %}
+        {%endif %}
+      {% endfor %}
+     </div>
+         {% endunless %}
+      {%endif %}
+      {% endfor %}
+    </div>
+    </div>
+</div>
+ </div>
+ {%  endcapture %}
+
+
+{% capture banner_layout %}
+  <div class="site-nav__dropdown-box">
+<div class="common-wrapper">
+   <div class="site-nav-mb-header-box" > 
+            <div class="icon-box">  
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+            </div>
+            <span>{{ block.settings.first_title }}</span>
+            </div>
+   <div class="site-nav__dropdown-inner-box">
+      {% for i in (1..4) %}
+          {% assign num=i %}
+            {% for j in (1..4) %}
+              {% capture sort_ %}number_{{i}}{% endcapture %}
+              {% assign sort=block.settings[sort_] %}     
+          {% if sort  == j%}
+        
+          {% capture title_ %}title_{{sort}}{% endcapture %}
+          {% capture cover_image_ %}cover_image_{{sort}}{% endcapture %}
+          {% capture cover_image_pad_ %}cover_image_pad_{{sort}}{% endcapture %}
+   {% capture cover_image_mb_ %}cover_image_mb_{{sort}}{% endcapture %}
+           {% capture link_ %}link_{{sort}}{% endcapture %}
+          {% assign title=block.settings[title_] %}
+          {% assign subtitle=block.settings[subtitle_] %}
+          {% assign cover_image=block.settings[cover_image_] %}
+          {% assign cover_image_pad=block.settings[cover_image_pad_] %}
+             {% assign cover_image_mb=block.settings[cover_image_mb_] %}
+   {% assign link=block.settings[link_] %}
+ <div class="site-nav-banner-cell">
+  <a href="{{ link }}">
+    <div class="image-box">
+      <div class="mask-box"></div>
+{% render "image-element" ,pc_img:cover_image,pad_img:cover_image_pad,m_img:cover_image_mb ,alt:cover_image.alt%} 
+    </div>
+        <div class="title-box"> 
+   <span>
+     {{title }}
+   </span>
+     {%- render 'icon' with 'btnArrow', width: 9, height: 12, stroke_width: 1 -%}
+        </div>
+  </a>
+ </div>
+ 
+           {%endif %}
+          {%endfor %}
+          {%endfor %}
+     </div>
+      </div>
+       </div>
+  {% endcapture %}
+
+ {% capture full_banner_layout %}
+  <div class="site-nav__dropdown-box">
+    <div class="common-wrapper">
+
+    <div class="site-nav-mb-header-box"> 
+            <div class="icon-box">  
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+            </div>
+            <span>{{ block.settings.first_title }}</span>
+            </div>
+    <div class="site-nav__dropdown-inner-box">
+ 
+      {% for i in (1..4) %}
+          {% assign num=i %}
+            {% for j in (1..4) %}
+              {% capture sort_ %}number_{{i}}{% endcapture %}
+              {% assign sort=block.settings[sort_] %}     
+          {% if sort  == j%}
+         {% capture topsubtitle_ %}topsubtitle_{{sort}}{% endcapture %}
+          {% capture title_ %}title_{{sort}}{% endcapture %}
+          {% capture cover_image_ %}cover_image_{{sort}}{% endcapture %}
+          {% capture cover_image_pad_ %}cover_image_pad_{{sort}}{% endcapture %}
+             {% capture cover_image_mb_ %}cover_image_mb_{{sort}}{% endcapture %}
+          {% capture link_ %}link_{{sort}}{% endcapture %}
+             {% capture link_label_ %}link_label_{{sort}}{% endcapture %}
+          {% assign title=block.settings[title_] %}
+          {% assign subtitle=block.settings[subtitle_] %}
+          {% assign topsubtitle=block.settings[topsubtitle_] %}
+          {% assign cover_image=block.settings[cover_image_] %}
+          {% assign cover_image_pad=block.settings[cover_image_pad_] %}
+             {% assign cover_image_mb=block.settings[cover_image_mb_] %}
+   {% assign btn_link=block.settings[link_] %}
+   {% assign link_label=block.settings[link_label_] %}
+   {% if  cover_image != blank%}
+ <div class="site-nav-full-banner-cell">
+  <a href="{{ btn_link }}">
+    <div class="image-box">
+   
+{% render "image-element" ,pc_img:cover_image,pad_img:cover_image_pad,m_img:cover_image_mb ,alt:cover_image.alt%} 
+    </div>
+    <div class="text-outer-box">  
+      <div class="common-wrapper">
+
+  
+    <div class="text-box">
+      {% if  topsubtitle != blank%}
+      <div class="topsubtitle-box">
+        {{ topsubtitle }}
+      </div>
+      {%endif %}
+       {% if  title != blank%}
+ <div class="title-box"> 
+   <span>
+     {{title }}
+   </span>
+        </div>
+        {%endif %}
+          {% if  link_label != blank%}
+ <div class="new-button"> 
+   <span>
+     {{link_label }}
+   </span>
+  </div>
+        {%endif %}
+    </div>
+           </div>
+    </div>
+  </a>
+ </div>
+  {%endif %}
+           {%endif %}
+          {%endfor %}
+          {%endfor %}
+             
+  
+      </div>
+      
+            
+    </div>
+       </div>
+  {% endcapture %}
+
+
+<div  class="site-nav__dropdown-container site-nav__dropdown-container-{{ block_type|handle }}  site-nav__dropdown-container-{{ current_title }} ">
+ {%if block_type == "product"%}
+  {{ product_layout }}
+ {%elsif block_type == "banner"%}
+  {{ banner_layout }}
+   {%elsif block_type == "full_banner"%}
+  {{ full_banner_layout }}
+    {% endif %}
+</div>
+
+  {% endunless %}
+{% endfor %}
+
+
+
+{% for link in menu_links %}
+  {% assign show_this=true %}
+    {% assign link_title=link.title|split:"|"|first|handle %}
+ {% for block in section.blocks %}
+  {% assign title=block.settings.first_title |handle%}
+  {%if title == link_title %}
+      {% assign show_this=false %}
+    {%endif %}
+  {%endfor %}
+
+{%if show_this %}
+  {% assign has_grandchild=false %}
+   {% for childlink in link.links %}
+   {% assign grandchild_links_size = childlink.links.size %}
+   {% if grandchild_links_size > 0 %}
+   {% assign has_grandchild=true %}
+   {% break %}
+   {% endif %}  
+   {% endfor %}
+  
+    {%if has_grandchild  %}
+       <div class="site-nav__dropdown-container site-nav__dropdown-container-more site-nav__dropdown-container-{{ link_title }}    ">
+   <div class="site-nav__dropdown-more-outer-box ">
+    <div class="common-wrapper">  
+       <div class="site-nav-mb-header-box"> 
+            <div class="icon-box">  
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+            </div>
+            <span>{{ link.title }}</span>
+            </div>
+          <div class="site-nav-more-container">
+ {% for childlink in link.links %}
+  <div class="site-nav-more-item">
+<span class="title-box">
+   {{ childlink.title }} 
+</span>
+  <div class="site-nav-more-grandchild-box">
+  {% for grandchildlink in childlink.links %}
+  <div class="site-nav-more-grandchild-item">
+    <a href="{{ grandchildlink.url }}">{{ grandchildlink.title }}</a>
+  </div>
+ {% endfor %}
+</div>
+  </div>
+ {% endfor %}
+ </div>
+    </div>
+
+   </div>
+</div>
+      {%else %}
+ <div class="site-nav__dropdown-container site-nav__dropdown-container-normal site-nav__dropdown-container-{{ link_title }}    ">
+  <div class="site-nav-mb-header-box"> 
+            <div class="icon-box">  
+                 {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+            </div>
+            <span>{{ link.title }}</span>
+            </div>    
+  <div class="site-nav-normal-container">
+ {% for childlink in link.links %}
+<div class="site-nav-normal-item">
+<a href="{{ childlink.url }}">{{ childlink.title }}</a>
+</div>
+ {% endfor %}
+</div>
+</div>
+  {%  endif %}
+
+{% endif %}
+  {% endfor %}
+
+</div>
+</div>

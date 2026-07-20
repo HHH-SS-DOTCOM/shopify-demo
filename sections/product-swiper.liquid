@@ -1,0 +1,778 @@
+<div class="common-section-container product-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  {{ 'collection-products.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign sid = section.id
+  assign se_stts = section.settings
+  assign se_blocks = section.blocks
+  assign stt_layout = se_stts.layout
+  assign stt_image_bg = se_stts.image_bg
+  if stt_layout == 't4s-se-container' 
+    assign html_layout = '<div class="t4s-container">__</div></div>' | split: '__'
+  elsif stt_layout == 't4s-container-wrap'
+    assign html_layout = '<div class="t4s-container">__</div>' | split: '__'
+  else
+    assign html_layout = '__' | split: '__'
+  endif
+  assign layout_des = se_stts.layout_des
+  assign image_ratio = se_stts.image_ratio
+  if image_ratio == "ratioadapt"
+    assign imgatt = ''
+   else 
+    assign imgatt = 'data-'
+  endif
+  assign show_vendor = se_stts.show_vendor
+  assign use_link_vendor = settings.use_link_vendor
+  assign enable_rating = settings.enable_rating
+  assign limit = se_stts.limit
+  assign product_des = se_stts.product_des
+  assign placeholder_img = settings.placeholder_img
+  if se_stts.btn_owl == "outline"
+    assign arrow_icon = 1
+  else
+    assign arrow_icon = 2
+  endif
+
+  assign show_img = settings.show_img
+  assign isGrowaveWishlist = false
+  if settings.wishlist_mode == "3" and shop.customer_accounts_enabled
+    assign isGrowaveWishlist = true
+  endif
+  assign enable_pr_size = settings.enable_pr_size
+  assign pr_size_pos = settings.pr_size_pos
+  assign show_size_type = settings.show_size_type
+  assign size_ck = settings.size_ck | append: ',size,sizes,Größe' 
+  assign get_size = size_ck | downcase | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+
+  assign enable_pr_color = settings.enable_pr_color
+  assign show_cl_type = settings.show_color_type
+  assign color_ck = settings.color_ck | append: ',color,colors,couleur,colour'
+  assign get_color = color_ck | downcase | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+
+  assign price_varies_style = settings.price_varies_style
+  assign app_review = settings.app_review
+  assign use_countdown = se_stts.use_cdt
+
+  assign display_type   = se_stts.display_type
+  assign search_url     = routes.search_url
+  assign search_types   = search.types
+  assign search_terms   = search.terms
+ 
+       assign collection = collections[section.settings.collection]
+       
+  -%}
+
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="product-swiper-{{ section.id }} ">
+        {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+          <div class="common-header {%if section.settings.header_margin_bottom contains '-' %} has_low {%endif%} text-{{section.settings.header_text_align}} small--text-{{section.settings.header_mb_text_align}}">   
+           <div class="common-header-left-box">
+            {%if section.settings.title!=blank%}
+              <h2 class="section-title common-title  do">
+                  <span>
+                    {{section.settings.title}}
+                  </span>
+                
+              </h2>
+             {%endif%}
+             {%if section.settings.subtitle!=blank%}
+             <div class="section-subtitle common-subtitle "> 
+          {{section.settings.subtitle}}
+             </div>
+             {%endif%} 
+           </div>
+            
+           <div class="common-header-right-box">
+            <div class="product-swiper-button-prev-{{section.id}}   product-swiper-button   product-swiper-button-prev">
+              {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div> 
+              <div class="product-swiper-button-next-{{section.id}}    product-swiper-button   product-swiper-button-next">
+                {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+              </div>
+           </div>
+         
+           </div>
+           {%endif%}
+<div class="common-box-box t4s_{{ image_ratio }}">
+
+        <div class="product-container-box swiper swiper-container">
+<div class="swiper-wrapper">
+            
+                {%- if collection != blank -%}
+                
+                  {%- liquid 
+                    case product_des
+                      when '1'
+                        render 'product-grid-item1' for collection.products as product,class:'swiper-slide' isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '2'
+                        render 'product-grid-item2' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '3'
+                        render 'product-grid-item3' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '4'
+                        render 'product-grid-item4' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '5'
+                        render 'product-grid-item5' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '6'
+                        render 'product-grid-item6' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '7'
+                        render 'product-grid-item7' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '8'
+                        render 'product-grid-item8' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '9'
+                        render 'product-grid-item9' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      when '10'
+                      render 'product-grid-item10' for collection.products as product,class:'swiper-slide' , isGrowaveWishlist: isGrowaveWishlist, show_img: show_img, show_vendor: show_vendor, use_link_vendor: use_link_vendor, enable_pr_color: enable_pr_color, show_cl_type: show_cl_type, get_color: get_color, enable_pr_size: enable_pr_size, pr_size_pos: pr_size_pos, get_size: get_size, show_size_type: show_size_type, price_varies_style: price_varies_style, app_review: app_review, enable_rating: enable_rating, use_countdown: use_countdown, imgatt: imgatt, show_list_btns: false
+                      endcase -%}
+                   
+                {%- else -%}
+                  {%- for i in (1..18) limit: limit -%} 
+                    <div class="t4s-col-item t4s-product t4s-pr-grid t4s-pr-style swiper-slide {{ product_des }} t4s-pr-item t4s-pr-des-{{ product_des }}">
+                      <div class="t4s-product-wrapper" data-cacl-slide >
+                        <div class="t4s-product-inner image-hover">
+                          <a class="t4s-d-block" data-cacl-slide href="/admin/products">{%- capture current -%}{%- cycle 1, 2, 3, 4, 5, 6 -%}{%- endcapture -%} 
+                          {{ 'product-' | append: current | placeholder_svg_tag: 't4s-placeholder-svg' }}</a>
+                        </div>
+                        <div class="t4s-product-info">
+                          <div class="t4s-product-info__inner">
+                            <h2 class="t4s-product-title"><a aria-label="{{shop.name}}" href="/admin/products">{{ 'onboarding.product_title' | t }}</a></h2>
+                            <span class="t4s-product-price"><del>$59.00</del><ins>$39.00</ins></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                {%- endif -%} 
+         
+            </div>
+            </div>
+          </div>
+           
+            
+</div>
+    </div>
+  </div>
+  <style>
+   
+      {% comment %} .product-container-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      } {% endcomment %}
+      .product-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .product-swiper-button-box{
+      margin-bottom:50px;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+        .common-section-container-{{section.id}} .common-header{
+          display: flex;
+              justify-content: space-between;
+              align-items: center;
+        }
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+          display: flex;
+              justify-content: center;
+              align-items: center;
+       gap:18.5px;
+        }
+        .common-section-container-{{section.id}} .common-header .product-swiper-button{
+        position:relative;
+        left:unset;
+        right:unset;
+        top:unset;
+        right:unset;
+        transform:unset;
+    transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+        line-height: 0;
+        cursor:pointer;
+        width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 50px;
+    display: flex 
+; 
+    justify-content: center;
+    align-items: center;
+}
+.common-section-container-{{section.id}} .common-header .product-swiper-button.swiper-button-disabled{
+opacity:0.5;
+}
+.common-section-container-{{section.id}} .common-header .product-swiper-button svg{
+transition: all 0.3s ease;
+}
+ 
+        .common-section-container-{{section.id}} .common-header .product-swiper-button:not(.swiper-button-disabled):hover{
+        color:var(--color-black);
+        }
+       
+.common-section-container-{{section.id}} .common-header .product-swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+      .product-swiper-container .product-item .text-box{
+        margin-top: 10px;
+      }
+    
+ 
+      .product-swiper-container .product-item .text-box .title-box{
+        font-size: 15px;
+        color:var(--text-color);
+        line-height: 1.4;
+        font-weight: 400;
+        {% if section.settings.title_bold %}
+          font-weight: 600;
+        {%endif %}
+      }
+      .product-swiper-container .product-item .text-box .subtitle-box{
+        font-size: 13px;
+        color:var(--text-color);
+        margin-top: 6px;
+        line-height: 1.4;
+        font-weight:400;
+      }
+      .product-swiper-container .product-item .text-box .btn{
+        font-size: 14px;
+        color:var(--color-second);
+        margin-top: 24px;
+ 
+      }
+      .product-swiper-container .product-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+      .product-swiper-container .swiper-wrapper{
+      padding-bottom:7px;
+      }
+      .product-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+     
+      @media (max-width: 767px) {
+        .common-section-container-{{section.id}} .common-box-box  {
+margin-right:-24px!important;
+        }
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+        gap:8px;
+        }
+        .product-swiper-container .common-header{
+          margin-bottom: 22.5px;
+      }
+        .product-swiper-container .product-item .text-box .title-box {
+          font-size: 16px;
+          font-weight:600;
+      }
+      .product-swiper-container .product-item .text-box .subtitle-box{
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 37px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+   
+
+      }
+  </style>
+  <script>
+    $(document).ready(function(){
+      
+        var swiper_{{ section.id|replace:'-',"_" }} = new Swiper(".common-section-container-{{section.id}} .swiper", {
+          observer: true,
+          observeParents: true,
+          observeSlideChildren: true,
+          autoHeight: true,
+          slidesPerView: 1.2,
+          spaceBetween: 9.404,
+          navigation: {
+            nextEl: '.product-swiper-button-next-{{section.id}}',
+            prevEl: '.product-swiper-button-prev-{{section.id}}',
+          }, 
+           
+         
+          breakpoints: {
+            320: {
+              slidesPerView: {{ section.settings.pre_show_mb }},
+              spaceBetween: {{ section.settings.gap_mb }},
+            },
+            589: {
+            {%if section.settings.pre_show > 3.5 %}
+              slidesPerView: 3,
+              {%elsif section.settings.pre_show > 2.5 and section.settings.pre_show < 3.5 %}
+                slidesPerView: 2.5,
+                {%else %}
+                  slidesPerView: 2,
+              {%endif %}
+              {%if section.settings.pre_show > 15 %}
+                spaceBetween: 10,
+                {%else %}
+                  spaceBetween: {{ section.settings.gap }},
+              {%endif %}
+             
+            },
+            1200: {
+              slidesPerView: {{ section.settings.pre_show }},
+              spaceBetween: {{ section.settings.gap }},
+            }
+          },
+        });
+    
+    
+      
+      })
+      </script>
+</div>
+
+{% schema %}
+  {
+    "name": "Product swiper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+        {
+          "type": "header",
+          "content": "General options"
+        },
+  
+        {
+            "id": "collection",
+            "type": "collection",
+            "label": "Collection" 
+        },
+        {
+          "type": "select",
+          "id": "product_des",
+          "options": [
+            {
+              "value": "1",
+              "label": "Design 1"
+            },
+            {
+              "value": "2",
+              "label": "Design 2"
+            },
+            {
+              "value": "3",
+              "label": "Design 3"
+            },
+            {
+              "value": "4",
+              "label": "Design 4"
+            },
+            {
+              "value": "5",
+              "label": "Design 5"
+            },
+            {
+              "value": "6",
+              "label": "Design 6"
+            },
+            {
+              "value": "7",
+              "label": "Design 7"
+            },
+            {
+              "value": "8",
+              "label": "Design 8"
+            },
+            {
+              "value": "9",
+              "label": "Design 9"
+            },
+            {
+              "value": "10",
+              "label": "Design 10"
+            }
+          ],
+          "label": "Product item design",
+          "default": "1"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show product vendors",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "use_cdt",
+          "label": "Show product countdown",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "+ Options image products"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "label": "Image ratio",
+          "default": "rationt",
+          "info": "Aspect ratio custom will settings in general panel",
+          "options": [
+            {
+              "group": "Natural",
+              "value": "ratioadapt",
+              "label": "Adapt to image"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio2_1",
+              "label": "2:1"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio16_9",
+              "label": "16:9"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio8_5",
+              "label": "8:5"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio3_2",
+              "label": "3:2"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio4_3",
+              "label": "4:3"
+            },
+            {
+              "group": "Landscape",
+              "value": "rationt",
+              "label": "Ratio ASOS"
+            },
+            {
+              "group": "Squared",
+              "value": "ratio1_1",
+              "label": "1:1"
+            },
+            {
+              "group": "Portrait",
+              "value": "ratio2_3",
+              "label": "2:3"
+            },
+            {
+              "group": "Portrait",
+              "value": "ratio1_2",
+              "label": "1:2"
+            },
+            {
+              "group": "Custom",
+              "value": "ratiocus1",
+              "label": "Ratio custom 1"
+            },
+            {
+              "group": "Custom",
+              "value": "ratiocus2",
+              "label": "Ratio custom 2"
+            },
+            {
+              "group": "Custom",
+              "value": "ratio_us3",
+              "label": "Ratio custom 3"
+            },
+            {
+              "group": "Custom",
+              "value": "ratiocus4",
+              "label": "Ratio custom 4"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "image_size",
+          "label": "Image size",
+          "default": "cover",
+          "info": "This settings apply only if the image ratio is not set to 'Adapt to image'",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Full"
+            },
+            {
+              "value": "contain",
+              "label": "Auto"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "info": "The first value is the horizontal position and the second value is the vertical. This settings apply only if the image ratio is not set to 'Adapt to image'",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "1",
+              "label": "Left top"
+            },
+            {
+              "value": "2",
+              "label": "Left center"
+            },
+            {
+              "value": "3",
+              "label": "Left bottom"
+            },
+            {
+              "value": "4",
+              "label": "Right top"
+            },
+            {
+              "value": "5",
+              "label": "Right center"
+            },
+            {
+              "value": "6",
+              "label": "Right bottom"
+            },
+            {
+              "value": "7",
+              "label": "Center top"
+            },
+            {
+              "value": "8",
+              "label": "Center center"
+            },
+            {
+              "value": "9",
+              "label": "Center bottom"
+            }
+          ],
+          "label": "Image position",
+          "default": "8"
+        },
+        {
+          "type": "select",
+          "id": "content_align",
+          "label": "Product content align",
+          "default": "default",
+          "options": [
+            {
+              "label": "Default",
+              "value": "default"
+            },
+            {
+              "label": "Center",
+              "value": "center"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "label": "Maximum products to show",
+          "default": 8
+        }
+    ],
+ 
+    "presets": [
+      { 
+        "name": "Product swiper"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,378 @@
+<style>
+  .{{ section.id }}-section-partnerships .section-title {
+font-size: {{ section.settings.title_font_size_desktop }}px;
+    text-align: center;
+  margin-bottom: 50px;
+    font-weight: 700;
+}
+
+
+.{{ section.id }}-section-partnerships .partner-logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.partner-logos .feature-row__image-wrapper{
+border-radius: 8px;
+}
+.feature-row__image-wrapper {
+  overflow: hidden;
+}
+
+.feature-row__image {
+  position: relative;
+  width: 100%;
+}
+
+[data-image-loading-animation]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255,255,255,0.7);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+[data-image-loading-animation]:not([style*="none"])::before {
+  animation: fadeOut 1.5s infinite;
+}
+
+.custom-h{height:100%}
+.{{ section.id }}-section-partnerships .custom-link-wrapper{
+
+height: 100%;
+background: #fff;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+@keyframes fadeOut {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+.{{ section.id }}-section-partnerships {
+padding-top: {{ section.settings.padding_top_desktop }}px;
+padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+}
+
+.{{ section.id }}-section-partnerships .padiimg{
+    background: #fff;
+padding: 40px;
+height: 100%;
+}
+
+.{{ section.id }}-section-partnerships .padiimg .feature-row__image{
+position: relative;
+}
+
+.{{ section.id }}-section-partnerships .padiimg .feature-row__image img{
+   object-fit: contain;
+}
+
+.{{ section.id }}-section-partnerships .custom-link-wrapper a{
+
+font-size: {{ section.settings.title_font_size_mobile }}px;
+}
+@media (min-width: 590px) and (max-width: 990px) {
+    .{{ section.id }}-section-partnerships .section-title {
+      font-size: {{ section.settings.title_font_size_tablet }}px;
+      margin-bottom: 30px;
+    }
+   .{{ section.id }}-section-partnerships .section-partnerships {
+  padding-top: {{ section.settings.padding_top_tablet }}px;
+  padding-bottom: {{ section.settings.padding_bottom_tablet }}px;
+}
+  .{{ section.id }}-section-partnerships .custom-link-wrapper a{
+
+font-size: 14px;
+}
+  .{{ section.id }}-section-partnerships .padiimg{
+    background: #fff;
+padding: 20px;
+height: 100%;
+}
+  }
+
+  @media (max-width: 590px) {
+   .{{ section.id }}-section-partnerships  .section-title {
+      font-size: {{ section.settings.title_font_size_mobile }}px;
+      margin-bottom: 15px;
+    }
+
+    .{{ section.id }}-section-partnerships .partner-logos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+      .{{ section.id }}-section-partnerships{
+  padding-top: {{ section.settings.padding_top_mobile }}px;
+  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+}
+  }
+</style>
+<section class="common-section-container common-section-container-{{section.id}} {{section.settings.css_name}} ">
+{%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+
+<div class="{{ section.id }}-section-partnerships ">
+<div class="common-wrapper">
+<div class="SP_sss">
+ <h2 class="section-title">
+   <span style="color: {{ section.settings.title_part1_color }};">
+     {{ section.settings.title_part1 }}
+   </span>
+   <span style="color: {{ section.settings.title_part2_color }};">
+     {{ section.settings.title_part2 }}
+   </span>
+ </h2>
+
+ <div class="partner-logos">
+   {% for block in section.blocks %}
+     <div class="feature-row__image-wrapper">
+       <div class="animate-js d0-{% increment my_counter %} custom-h">
+         {% if block.settings.enable_additional_image %}
+           {% if block.settings.additional_image %}
+             <div class="padiimg">
+               <div class="feature-row__image">
+                 {{
+                   block.settings.additional_image
+                   | image_url: width: 300
+                   | image_tag:
+                     loading: 'lazy',
+                     sizes: '100vw',
+                     widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                 }}
+               </div>
+             </div>
+           {% endif %}
+         {% else %}
+           {% if block.settings.image %}
+             <div
+               style="padding-top:{{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100}}%;"
+               data-image-loading-animation
+             >
+               <div class="feature-row__image">
+                 {{
+                   block.settings.image
+                   | image_url: width: 3840
+                   | image_tag:
+                     loading: 'lazy',
+                     sizes: '100vw',
+                     widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                 }}
+               </div>
+             </div>
+           {% endif %}
+           {% if block.settings.custom_link %}
+             <div class="custom-link-wrapper">
+               <a
+                 href="{{ block.settings.custom_link }}"
+                 style="color: {{ block.settings.link_text_color }}"
+               >
+                 {{ block.settings.link_text }}
+               </a>
+             </div>
+           {% endif %}
+         {% endif %}
+       </div>
+     </div>
+   {% endfor %}
+ </div>
+</div>
+</div>
+</div>
+</section>
+
+{% schema %}
+{
+"name": "我们的技术",
+"max_blocks": 8,
+"blocks": [
+{
+ "type": "image",
+ "name": "合作伙伴图像",
+ "settings": [
+
+   {
+   "type": "checkbox",
+   "id": "enable_additional_image",
+   "label": "启用白色背景(里面是icon)",
+   "default": false
+ },{
+   "type": "image_picker",
+   "id": "additional_image",
+   "label": "额外的图像(icon)"
+ },
+
+   {
+     "type": "image_picker",
+     "id": "image",
+     "label": "图像"
+   },{
+ "type": "text",
+ "id": "link_text",
+ "label": "链接文案",
+ "default": "点击这里"
+},
+{
+ "type": "url",
+ "id": "custom_link",
+ "label": "链接 URL"
+},
+{
+ "type": "color",
+ "id": "link_text_color",
+ "label": "链接文案颜色",
+ "default": "#0000FF"
+},
+{
+ "type": "range",
+ "id": "link_text_font_size",
+ "label": "链接文案字体大小",
+ "min": 12,
+ "max": 48,
+ "default": 16,
+ "step": 1,
+ "unit": "px"
+}
+ ]
+}
+],
+"settings": [
+{
+   "type": "text",
+   "id": "css_name",
+   "label": "Css name" 
+ },
+{
+       "type": "color",
+       "id": "section_bg_color",
+       "label": "Bg color"
+     },   
+{
+ "type": "text",
+ "id": "title_part1",
+ "label": "标题第一部分文本",
+ "default": "Strategic"
+},
+{
+ "type": "color",
+ "id": "title_part1_color",
+ "label": "标题第一部分颜色",
+ "default": "#000000"
+},
+{
+ "type": "text",
+ "id": "title_part2",
+ "label": "标题第二部分文本",
+ "default": "Partnership"
+},
+{
+ "type": "color",
+ "id": "title_part2_color",
+ "label": "标题第二部分颜色",
+ "default": "#CE101F"
+},
+{
+ "type": "range",
+ "id": "title_font_size_desktop",
+ "label": "标题字体大小 (桌面)",
+ "min": 16,
+ "max": 100,
+ "default": 32,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "title_font_size_tablet",
+ "label": "标题字体大小 (平板)",
+ "min": 16,
+ "max": 48,
+ "default": 28,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "title_font_size_mobile",
+ "label": "标题字体大小 (移动端)",
+ "min": 12,
+ "max": 36,
+ "default": 24,
+ "step": 1,
+ "unit": "px"
+},{
+ "type": "range",
+ "id": "padding_top_desktop",
+ "label": "上内边距 (桌面)",
+ "min": 0,
+ "max": 100,
+ "default": 40,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "padding_bottom_desktop",
+ "label": "下内边距 (桌面)",
+ "min": 0,
+ "max": 100,
+ "default": 40,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "padding_top_tablet",
+ "label": "上内边距 (平板)",
+ "min": 0,
+ "max": 100,
+ "default": 30,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "padding_bottom_tablet",
+ "label": "下内边距 (平板)",
+ "min": 0,
+ "max": 100,
+ "default": 30,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "padding_top_mobile",
+ "label": "上内边距 (移动)",
+ "min": 0,
+ "max": 100,
+ "default": 20,
+ "step": 1,
+ "unit": "px"
+},
+{
+ "type": "range",
+ "id": "padding_bottom_mobile",
+ "label": "下内边距 (移动)",
+ "min": 0,
+ "max": 100,
+ "default": 20,
+ "step": 1,
+ "unit": "px"
+}
+
+],
+"presets": [
+{
+ "name": "我们的技术",
+ "category": "图像"
+}
+]
+}
+{% endschema %}

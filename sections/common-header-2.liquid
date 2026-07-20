@@ -1,0 +1,251 @@
+<section class="common-section-container common-section-container-{{ section.id }} {% if section.settings.section_css contains "type-" %}lifestyle-type type-{{ section.settings.section_css | split: "type-" | last | handle }}{% else %}{{ section.settings.section_css }}{% endif %}">
+  {% render "common-style", item: section, id: section.id %}
+
+  {%- liquid
+    assign content_size = section.settings.content_size | split: ';'
+    assign content_size_pc = content_size[0] | default: '16' | strip
+    assign content_size_pad = content_size[1] | default: content_size_pc | strip
+    assign content_size_mb = content_size[2] | default: content_size_pad | strip
+  -%}
+
+  <div class="common-header-2 common-box-container common-box-container-{{ section.id }}">
+    <div class="common-section-container-inner">
+      <div class="{% unless section.settings.full_width %}common-wrapper{% endunless %} {{ section.settings.wrapper }}-common-wrapper">
+        <div class="common-header-2__inner">
+          <div class="common-header-2__main">
+            {% if section.settings.title != blank %}
+              <h2 class="common-header-2__title common-title">{{ section.settings.title }}</h2>
+            {% endif %}
+
+            {% if section.settings.subtitle != blank %}
+              <div class="common-header-2__subtitle common-subtitle">{{ section.settings.subtitle }}</div>
+            {% endif %}
+          </div>
+
+          {% if section.settings.content != blank %}
+            <div class="common-header-2__content">
+              {{ section.settings.content }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    {{ section.settings.css }}
+
+    .common-section-container-{{ section.id }} .common-header-2__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1216px;
+      margin: 0 auto;
+    }
+
+    .common-section-container-{{ section.id }} .common-header-2__main,
+    .common-section-container-{{ section.id }} .common-header-2__content {
+      width: min(520px, 100%);
+    }
+
+    .common-section-container-{{ section.id }} .common-header-2__title {
+      margin: 0;
+      color: var(--title-color);
+      font-size: var(--title-size);
+      line-height: .9;
+      font-family: "Exo 2", var(--font-heading-family);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .common-section-container-{{ section.id }} .common-header-2__subtitle {
+      margin-top: 8px;
+      color: var(--subtitle-color);
+      font-size: var(--subtitle-size);
+      line-height: 1.3;
+      font-weight: 400;
+      opacity: .8;
+    }
+
+    .common-section-container-{{ section.id }} .common-header-2__content {
+      color: {{ section.settings.content_color }};
+      font-size: {{ content_size_pc }}px;
+      line-height: 1.3;
+ 
+      opacity: .8;
+    }
+
+    .common-section-container-{{ section.id }} .common-header-2__content p {
+      margin: 0;
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1280px) {
+      .common-section-container-{{ section.id }} .common-header-2__inner {
+        gap: 32px;
+      }
+
+      .common-section-container-{{ section.id }} .common-header-2__main,
+      .common-section-container-{{ section.id }} .common-header-2__content {
+        width: calc(50% - 16px);
+      }
+
+      .common-section-container-{{ section.id }} .common-header-2__content {
+        font-size: {{ content_size_pad }}px;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .common-section-container-{{ section.id }} .common-header-2__inner {
+        display: block;
+      }
+
+      .common-section-container-{{ section.id }} .common-header-2__main,
+      .common-section-container-{{ section.id }} .common-header-2__content {
+        width: 100%;
+      }
+
+      .common-section-container-{{ section.id }} .common-header-2__title {
+        line-height: 1;
+      }
+
+      .common-section-container-{{ section.id }} .common-header-2__content {
+        margin-top: 20px;
+        font-size: {{ content_size_mb }}px;
+      }
+    }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Common header 2",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "wrapper",
+      "label": "Wrapper layout",
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "liquid",
+      "id": "css",
+      "label": "Css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "auto;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "50;40;30",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "50;40;30",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "liquid",
+      "id": "title",
+      "label": "Title",
+      "default": "redefine adventure"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "42;36;32",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "liquid",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "It's all about the journey."
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "16;16;16",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000000"
+    },
+    {
+      "type": "liquid",
+      "id": "content",
+      "label": "Right content",
+      "default": "We are dedicated to inspiring adventures, big and small, in all terrains of life.Whether it's on mountain trails or rolling through urban neighborhoods. It'sthat simple. Take the ride that moves you."
+    },
+    {
+      "type": "text",
+      "id": "content_size",
+      "label": "Right content size",
+      "default": "16;16;16",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Right content color",
+      "default": "#000000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Common header 2"
+    }
+  ]
+}
+{% endschema %}

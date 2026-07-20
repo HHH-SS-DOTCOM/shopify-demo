@@ -1,0 +1,781 @@
+{%- if section.settings.show_section -%}
+  {%- liquid
+    assign desktop_image = section.settings.image | default: section.settings.bg_image
+    assign tablet_image = section.settings.image_pad | default: section.settings.bg_image_pad | default: desktop_image
+    assign mobile_image = section.settings.image_mb | default: section.settings.bg_image_mb | default: tablet_image
+    assign feature_blocks = section.blocks | where: 'type', 'feature'
+    assign swiper_block = section.blocks | where: 'type', 'swiper_js' | first
+  -%}
+
+  {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+  <style>
+    .common-media-featured-{{ section.id }} {
+      position: relative;
+      overflow: hidden;
+      color: {{ section.settings.text_color }};
+      background-color: #000;
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, .2) 0%, rgba(0, 0, 0, .22) 40%, rgba(0, 0, 0, .86) 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, .6) 100%)
+        {%- if desktop_image != blank -%},
+        url('{{ desktop_image | image_url: width: 2400 }}')
+        {%- endif -%};
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: var(--section-height, auto);
+      padding-top: var(--padding-top, 18px);
+      padding-bottom: var(--padding-bottom, 80px);
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__content {
+      width: min(660px, 100%);
+      margin: 125px auto 0;
+      text-align: center;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__topsubtitle {
+      margin-bottom: 12px;
+      color: var(--topsubtitle-color, {{ section.settings.topsubtitle_color }});
+      font-size: var(--topsubtitle-size, 18px);
+      line-height: 1.1;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__title {
+      margin: 0;
+      color: var(--title-color, {{ section.settings.title_color }});
+      font-size: var(--title-size, 42px);
+      font-weight: 600;
+      line-height: .92;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__subtitle {
+      margin: 26px auto 0;
+      max-width: 500px;
+      color: var(--subtitle-color, {{ section.settings.subtitle_color }});
+      font-size: var(--subtitle-size, 16px);
+      line-height: 1.25;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__button {
+      margin-top: 32px;
+      min-width: 194px;
+      height: 47px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__features-swiper {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__features {
+      align-items: flex-start;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature {
+      height: auto;
+      min-height: 0;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      text-align: center;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature-icon img {
+      display: block;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature-text {
+      margin-top: 8px;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature-title {
+      margin: 0;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature-desc {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, .72);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .common-media-featured-{{ section.id }} .common-media-featured__feature-link {
+      display: inline-block;
+      margin-top: 7px;
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .common-media-featured-{{ section.id }} .common-swiper-pagination {
+      display: none;
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1280px) {
+      .common-media-featured-{{ section.id }} {
+        background-image:
+          linear-gradient(180deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .28) 48%, rgba(0, 0, 0, .86) 100%)
+          {%- if tablet_image != blank -%},
+          url('{{ tablet_image | image_url: width: 1400 }}')
+          {%- endif -%};
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__content {
+        margin-top: 100px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__feature {
+        min-height: 0;
+        padding: 0 10px;
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      .common-media-featured-{{ section.id }} .common-media-featured__features-swiper {
+        margin-top: auto;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .common-media-featured-{{ section.id }} {
+        background-image:
+          linear-gradient(180deg, rgba(0, 0, 0, .1) 0%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .16) 100%)
+          {%- if mobile_image != blank -%},
+          url('{{ mobile_image | image_url: width: 900 }}')
+          {%- endif -%};
+        background-size: cover;
+        background-position: center;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__inner {
+        justify-content: flex-start;
+        padding-top: 0;
+        padding-bottom: 0;
+        overflow: hidden;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__content {
+        width: min(361px, 100%);
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__title {
+        font-size: var(--title-size, 36px);
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__topsubtitle {
+        font-size: var(--topsubtitle-size, 18px);
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__subtitle {
+        margin-top: 16px;
+        max-width: 361px;
+        font-size: var(--subtitle-size, 14px);
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__button {
+        margin-top: 24px;
+        min-width: 180px;
+        height: 45px;
+        font-size: 16px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__features-swiper {
+        width: calc(100% + 32px);
+        margin-top: 209px;
+        margin-left: -16px;
+        padding: 0 16px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__feature {
+        min-height: 176px;
+        padding: 16px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__feature-title {
+        font-size: 18px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-media-featured__feature-desc {
+        font-size: 16px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-swiper-pagination {
+        display: flex;
+        position: static;
+        align-items: center;
+        gap: 8px;
+        
+        margin-top: 40px;
+      }
+
+      .common-media-featured-{{ section.id }} .common-swiper-pagination .swiper-pagination-bullet {
+        width: 6px;
+        height: 6px;
+        margin: 0;
+        border-radius: 50%;
+        background: #fff;
+        opacity: .56;
+      }
+
+      .common-media-featured-{{ section.id }} .common-swiper-pagination .swiper-pagination-bullet-active {
+        width: 32px;
+        border-radius: 80px;
+        opacity: 1;
+      }
+    }
+
+    {{ section.settings.custom_css }}
+  </style>
+  <section class="common-section-container common-media-featured common-section-container-{{ section.id }} common-media-featured-{{ section.id }} {{ section.settings.section_css }}">
+    <div class="common-media-featured__inner common-wrapper">
+      <div class="common-media-featured__content">
+        {%- if section.settings.topsubtitle != blank -%}
+          <div class="common-media-featured__topsubtitle">{{ section.settings.topsubtitle }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="common-media-featured__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.subtitle != blank -%}
+          <div class="common-media-featured__subtitle">{{ section.settings.subtitle }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.btn_label != blank and section.settings.link != blank -%}
+          <a {% if section.settings.link contains 'http' %}target="_blank"{% endif %} href="{{ section.settings.link }}" class="new-button common-media-featured__button">
+            {{ section.settings.btn_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if feature_blocks.size > 0 -%}
+        <div class="common-media-featured__features-swiper swiper swiper-{{ section.id }}">
+          <div class="common-media-featured__features swiper-wrapper">
+          {%- for block in feature_blocks -%}
+            <article class="common-media-featured__feature swiper-slide" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != blank -%}
+                <div class="common-media-featured__feature-icon">
+                  <img
+                    src="{{ block.settings.icon | image_url: width: 80 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                  >
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.title != blank or block.settings.text != blank -%}
+                <div class="common-media-featured__feature-text">
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="common-media-featured__feature-title" style="color: {{ block.settings.title_color }};">{{ block.settings.title }}</h3>
+                  {%- endif -%}
+
+                  {%- if block.settings.text != blank -%}
+                    <div class="common-media-featured__feature-desc">{{ block.settings.text }}</div>
+                  {%- endif -%}
+
+                  {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+                    <a class="common-media-featured__feature-link" href="{{ block.settings.link }}">
+                      {{ block.settings.link_label }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+          </div>
+        </div>
+        {%- render 'swiper-js',
+          block: swiper_block,
+          swiper_id: section.id,
+          swiper_class: 'swiper',
+          wrapper_class: 'swiper-wrapper',
+          section_container_id: section.id,
+          include_section_container_styles: false,
+          gtm_component_label: 'common_media_featured'
+        -%}
+      {%- endif -%}
+    </div>
+  </section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Common media featured",
+  "class": "no-margin-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section?",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_top",
+      "label": "Show top border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_bottom",
+      "label": "Show bottom border",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "600px;600px;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "18;40;32",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "80;40;32",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image PC"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_pad",
+      "label": "Background Image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mb",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "topsubtitle",
+      "label": "Topsubtitle"
+    },
+    {
+      "type": "text",
+      "id": "topsubtitle_size",
+      "label": "Topsubtitle size",
+      "default": "18;18;18",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "topsubtitle_color",
+      "label": "Topsubtitle color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "More than a scooter.<br>A repairable machine."
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "44;38;34",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Most scooters are designed to be replaced.<br>JL86 is designed to be maintained."
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "16;16;15",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Btn label",
+      "default": "View Our Story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Powerful for Commuting"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Easily handle a 22-mile round trip with plenty of power and reliable range"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Learn More >"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "swiper_js",
+      "name": "Swiper Settings",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "PC Settings"
+        },
+        {
+          "type": "range",
+          "id": "big_pc_slides_per_view",
+          "label": "Big PC: Slides per view",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pc_slides_per_view",
+          "label": "PC: Slides per view",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pc_space_between",
+          "label": "PC: Space between",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "pc_padding",
+          "label": "PC: Padding",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Settings"
+        },
+        {
+          "type": "range",
+          "id": "mb_slides_per_view",
+          "label": "Mobile: Slides per view",
+          "min": 1,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.1
+        },
+        {
+          "type": "range",
+          "id": "mb_space_between",
+          "label": "Mobile: Space between",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mb_padding",
+          "label": "Mobile: Padding",
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Display Options"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_navigation",
+          "label": "Show navigation arrows",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "show_navigation_on",
+          "label": "Show navigation on",
+          "default": "pc",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pagination",
+          "label": "Show pagination dots",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "show_pagination_on",
+          "label": "Show pagination on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "show_scrollbar",
+          "label": "Show scrollbar",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "overflow_visible",
+          "label": "Overflow visible",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "overflow_visible_on",
+          "label": "Overflow visible on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "centered",
+          "label": "Center slides",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "centered_on",
+          "label": "Center slides on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "loop",
+          "label": "Loop slides",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "loop_on",
+          "label": "Loop slides on",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "PC & Mobile"
+            },
+            {
+              "value": "pc",
+              "label": "PC only"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile only"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Common media featured",
+      "category": "text",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Powerful for Commuting",
+            "text": "Easily handle a 22-mile round trip with plenty of power and reliable range"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Explore with Freedom",
+            "text": "Go wherever you want and discover new places with friends or your partner"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Ride on a Whim",
+            "text": "Easy for beginners to pick up and ride right away"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "A Celebration of Color",
+            "text": "Dynamic RGB lights add excitement to every ride"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

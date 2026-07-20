@@ -1,0 +1,99 @@
+<div class="tool-tip-trigger__content tool-tip-trigger__content-{{section.id}}" data-tool-tip-content="">
+    <div class="tool-tip-trigger__content-outer-outer">
+    
+    <div class="tool-tip-trigger__content-outer">
+      <button class="tool-tip__close" data-tool-tip-close="">
+        {%- render 'icon' with 'close', width: 24, height: 24, stroke_width: 1 -%}
+        </button>
+      <div class="tool-tip-trigger__content-inner">
+     
+      <div class="video-box">
+      
+        <div class="mp4-box">
+          <video controls="controls" preload="metadata">
+            <source src="" type="video/mp4" />
+          </video>
+        </div>
+        <div class="youtube-box">
+          <div class="plyr__video-embed" id="popupo-player">
+            <iframe
+           src=""
+              allowfullscreen
+              allowtransparency
+              allow="autoplay">
+            </iframe>
+              </div>
+            </div>
+      </div>    
+    </div>
+    </div>
+  </div>
+  </div>
+
+ 
+  <script>
+   
+  // 打开视频弹窗，支持youtube和mp4
+  $(document).off("click", ".common-section-container-{{section.id}} .popup-play-btn").on("click", ".common-section-container-{{section.id}} .popup-play-btn", function(){
+    var $this = $(this);
+    var type = $this.data("type");
+    var videoid = $this.data("videoid");
+    var youtube_videoid = $this.data("youtube-videoid");
+    var $popup = $('.tool-tip-trigger__content-{{section.id}}');
+    var $iframe = $popup.find('.youtube-box iframe');
+    var $video = $popup.find('.mp4-box video');
+    
+    // 先隐藏所有内容
+    $popup.find('.youtube-box').hide();
+    $popup.find('.mp4-box').hide();
+    $iframe.attr('src', '');
+    $video.find('source').attr('src', '');
+    $video[0].pause && $video[0].pause();
+
+    // 销毁旧的Plyr实例
+    if(window.popupPlyr){
+      try { window.popupPlyr.destroy(); } catch(e){}
+      window.popupPlyr = null;
+    }
+
+    if(type=="video"){
+      // 显示mp4盒子
+      $popup.find('.mp4-box').show();
+      $video.find('source').attr('src', videoid);
+      $video[0].load();
+      window.popupPlyr = new Plyr($video[0]);
+      setTimeout(function(){ window.popupPlyr.play(); }, 150);
+    }else if(type=="youtube_video" || type=="youtube"){
+      // 显示youtube盒子
+      $popup.find('.youtube-box').show();
+      $iframe.attr('src', youtube_videoid);
+      window.popupPlyr = new Plyr($iframe[0], {
+        youtube: { rel: 0, showinfo: 0 }
+      });
+      setTimeout(function(){ window.popupPlyr.play(); }, 150);
+    }
+    // 显示弹窗
+    $popup.fadeIn(150);
+  });
+
+  // 弹窗关闭按钮
+  $(".tool-tip-trigger__content-{{section.id}} [data-tool-tip-close]").off("click").on("click", function(){
+    var $popup = $('.tool-tip-trigger__content-{{section.id}}');
+    $popup.fadeOut(120, function(){
+      // 重置播放器
+      var $iframe = $popup.find('.youtube-box iframe');
+      var $video = $popup.find('.mp4-box video');
+      // 销毁Plyr
+      if(window.popupPlyr){
+        try { window.popupPlyr.destroy(); } catch(e){}
+        window.popupPlyr = null;
+      }
+      // 清空video和iframe的src
+      $iframe.attr('src', '');
+      $video.find('source').attr('src', '');
+      $video[0].pause && $video[0].pause();
+    });
+  });
+  
+  </script>
+  

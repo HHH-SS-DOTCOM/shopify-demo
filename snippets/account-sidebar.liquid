@@ -1,0 +1,104 @@
+{%- comment -%}
+  Account Sidebar Navigation
+  Based on Figma design: 个人中心-空概览
+{%- endcomment -%}
+
+<div class="account-sidebar">
+  <div class="common-pc--hide common-pad--show">
+  {% render 'account-header' %}
+  </div>
+  <div class="account-sidebar-inner">
+    <nav class="account-nav ">
+      <ul class="account-nav-list">
+        <li  data-target="index"  class="account-nav-item account-nav-item-overview  ">
+          <a href="{{ routes.account_url }}" class="{% if request.page_type == 'customers/account' %}is-active{% endif %} account-nav-link account-nav-url">
+            <span class="account-nav-text">Overview</span>
+          </a>
+        </li>
+        
+        <li   class="account-nav-item account-nav-item-orders ">
+            <div  class="account-nav-link account-nav-label">
+                <span class="account-nav-text">Orders</span>
+              </div>
+              <ul>
+                <li>
+                    
+                 
+                  <a href="{{ routes.account_url }}?view=orders" class="account-nav-url account-nav-url-orders  {% if request.url contains 'view=orders' %}is-active{% endif %}">
+                    <span class="account-nav-text">My Orders</span>
+                    <div class="common-pc--hide common-pad--show">
+                      <div class="icon-box">
+                        {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+                      </div>
+                    </div>
+                  </a>
+                </li>
+               
+              </ul>
+        </li>
+        
+        <li class="account-nav-item account-nav-item-addresses {% if request.page_type == 'customers/addresses' %}is-active{% endif %}">
+                <div class="account-nav-link  account-nav-label">
+            <span class="account-nav-text">Personal Setting</span>
+          </div>
+          <ul>
+            <li>
+              <a href="{{ routes.account_addresses_url }}" class="account-nav-url {% if request.page_type == 'customers/addresses' %}is-active{% endif %}">
+                <span class="account-nav-text">My Address</span>
+                <div class="common-pc--hide common-pad--show">
+                  <div class="icon-box">
+                    {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li>
+                <a href="{{ routes.account_url }}?view=formbuilder_edit" class="account-nav-url account-nav-url-profile {% if request.url contains 'view=profile' %}is-active{% endif %}">
+                  <span class="account-nav-text">My Profile</span>
+                  <div class="common-pc--hide common-pad--show">
+                    <div class="icon-box">
+                      {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+                    </div>
+                  </div>
+                </a> 
+              </li>
+             
+          </ul>
+        </li>
+        
+        <li class="account-nav-item account-nav-item-profile">
+          <div class="account-nav-link  account-nav-label">
+            <span class="account-nav-text">Customer Service</span>
+          </div>
+          <ul>
+            <li>
+                <a href="{{ routes.account_url }}?view=contact_us" class="account-nav-url account-nav-url-contact-us {% if request.url contains 'view=contact_us' %}is-active{% endif %}">
+                  <span class="account-nav-text">Contact Us</span>
+                  <div class="common-pc--hide common-pad--show">
+                  <div class="icon-box">
+                    {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+                  </div>
+                </div>
+                </a>
+              </li>
+             
+          </ul>
+        </li>
+        
+        
+        
+        <li class="account-nav-item account-nav-item--divider">
+          <div class="account-nav-divider"></div>
+        </li>
+        
+        <li class="account-nav-item account-nav-item-signout">
+          <a href="{{ routes.account_logout_url }}" class="account-nav-link account-nav-url" data-no-instant>
+            <span class="account-nav-text">Sign Out</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+ 

@@ -1,0 +1,549 @@
+<div class="common-section-container culture-of-pecron-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="culture-of-pecron-swiper-{{ section.id }}">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+<div class="common-box-box">
+  <div class="culture-of-pecron-container-box">
+
+<div class="culture-of-pecron-left-box">
+  {%- for block in section.blocks -%}
+    {%- assign index = forloop.index -%}
+    <div class="culture-of-pecron-item {%if forloop.first %}active{%endif%} culture-of-pecron-image-item culture-of-pecron-image-item-{{ block.id }}" data-id="{{ block.id }}">
+      {% render "image-element" id:block.id,pc_img:block.settings.image,pad_img:block.settings.image_pad,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+    </div>
+  {%- endfor -%}
+</div>
+<div class="culture-of-pecron-right-box">
+    {%- for block in section.blocks -%}
+      {%- assign index = forloop.index -%}
+ 
+      <div class="culture-of-pecron-item {%if forloop.first %}active{%endif%} culture-of-pecron-text-item culture-of-pecron-text-item-{{ block.id }}" data-id="{{ block.id }}">
+        
+        <div class="culture-of-pecron-meta">
+          {% if block.settings.logo != blank %}
+            <div class="logo-box">
+            {{ block.settings.logo }}
+            </div>
+          {% endif %}
+         
+          <div class="text-box">      
+            {% if block.settings.title != blank %}
+              <div class="title-box">
+                {{ block.settings.title }}
+              </div>
+            {% endif %}
+            {% if block.settings.subtitle != blank %}
+              <div class="subtitle-box">
+                {{ block.settings.subtitle }}
+              </div>
+            {% endif %}
+       
+            {% if block.settings.btn_link != blank  %}
+              <div class="common-pc--hide">
+  <a aria-label="{{ shop.name }}" href="{{ block.settings.btn_link }}" class="link-box new-link btn">   
+                {%- render 'icon' with 'btnArrow', width: 8, height: 12, stroke_width: 1 -%}
+              </a>
+              </div>
+            
+            {% endif %}
+          </div>
+          
+        </div>
+        
+      </div>
+  
+     
+  
+    {%- endfor -%}
+  </div>
+  </div>
+  
+            </div>
+          </div>        
+</div>
+    </div>
+    <style>
+      .culture-of-pecron-meta{
+       position: relative;
+       display: flex;
+           gap: 22px;
+           padding: 34px 49px;
+    margin-left: -40px;
+    border-radius: 12px;
+   
+     }
+       .culture-of-pecron-container-box {
+         display: flex;
+         align-items: center;
+         gap: 24px; /* 行间距 */
+       }
+       
+     .culture-of-pecron-left-box{
+      flex-shrink: 0;
+      width: 714px;
+      line-height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+       
+   
+           .culture-of-pecron-item .full-link{
+             position: absolute;
+             inset: 0;
+             width: 100%;
+             height: 100%;
+             z-index: 4;
+           }
+           .culture-of-pecron-text-item{
+          cursor:pointer;
+          }
+           .culture-of-pecron-text-item.active {
+          color:#fff;
+          transition: all 0.3s ease;
+          }
+     .culture-of-pecron-text-item.active .culture-of-pecron-meta{
+      background: var(--color-active);
+      transition: all 0.3s ease;
+     }
+     .culture-of-pecron-text-item svg path{
+      stroke: var(--color-active);
+      transition: all 0.3s ease;
+    }
+     .culture-of-pecron-text-item.active svg path{
+      stroke: #fff;
+     }
+         .culture-of-pecron-swiper-button-box-inner{
+           display: flex;
+               justify-content: flex-end;
+               gap: 20px;
+         }
+        
+         .culture-of-pecron-image-item:not(.active){
+        display:none;
+        }
+        .culture-of-pecron-text-item.active .title-box{
+          color: #fff;
+        }
+        .culture-of-pecron-text-item .subtitle-box p{
+          margin-bottom:0px;
+        }
+        .culture-of-pecron-text-item .title-box{
+          color: var(--color-active);
+          font-size: 32px;
+          font-weight: 600;
+          transition: all 0.3s ease;
+        }
+         .culture-of-pecron-swiper-button-box{
+         margin-bottom:50px;
+         }
+        .culture-of-pecron-item .image-box {
+         position: relative;
+         }
+         /* 遮罩层基础样式 */
+         .culture-of-pecron-item .mask-box{
+             position: absolute;
+             inset: 0;
+             width: 100%;
+             height: 100%;
+             z-index: 2;
+             background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60.91%, rgba(0, 0, 0, 0.9) 100%);
+             /* 移除无效的transition,因为background-image/gradient不支持过渡效果 */
+         }
+   
+         /* 使用opacity来实现渐变效果 */
+         .culture-of-pecron-item .mask-box::after {
+             content: '';
+             position: absolute;
+             inset: 0;
+             background: linear-gradient(180deg, rgba(231, 142, 21, 0) 60.91%, rgba(231, 142, 21, 0.9) 100%);
+             opacity: 0;
+             transition: opacity 0.3s ease;
+         }
+   
+         .culture-of-pecron-item:hover .mask-box::after {
+             opacity: 1;
+         }
+         .common-section-container-{{section.id}}{
+           --section-color:#541597;
+           }
+         
+           .common-section-container-{{section.id}} .common-header .common-header-right-box{
+             display: flex;
+                 justify-content: center;
+                 align-items: center;
+          gap:18.5px;
+           }
+           .common-section-container-{{section.id}} .common-header .culture-of-pecron-swiper-button{
+           position:relative;
+           left:unset;
+           right:unset;
+           top:unset;
+           right:unset;
+           transform:unset;
+       transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+           line-height: 0;
+           cursor:pointer;
+           width: 32px;
+       height: 32px;
+       border: 1px solid var(--color-line);
+       border-radius: 50px;
+       display: flex 
+   ; 
+       justify-content: center;
+       align-items: center;
+   }
+   
+   
+          @media screen and (max-width: 1024px) {
+          .culture-of-pecron-container-box {
+          
+           flex-direction: column-reverse;
+         }
+         .culture-of-pecron-left-box{
+          width:100%;
+          }
+         .culture-of-pecron-item-1{
+       flex: 0 1 70%;
+         }
+           .culture-of-pecron-item-2{
+             flex: 0 1 34%;
+         }
+            .culture-of-pecron-container-box .row{
+               
+               gap:12px;
+           }
+         .culture-of-pecron-swiper-container .culture-of-pecron-item .text-box {
+          flex-direction: column;
+          padding: 0px;
+         display: flex;
+       justify-content: space-between;
+       align-items: center;
+       text-align: left;
+    align-items: baseline;
+       }
+     
+           .common-section-container-{{section.id}} .common-header .common-header-right-box{
+           gap:8px;
+           }
+           .culture-of-pecron-swiper-container .common-header{
+             margin-bottom: 22.5px;
+         }
+           .culture-of-pecron-swiper-container .culture-of-pecron-item .text-box .title-box {
+             font-size: 20px;
+         }
+         .culture-of-pecron-swiper-container .culture-of-pecron-item .text-box .btn {
+           margin-top: 0px;
+       }
+         .culture-of-pecron-swiper-container .culture-of-pecron-item .text-box .subtitle-box{
+           font-weight: 400;
+          font-size:18px;
+           min-height: 37px;
+           margin-top:8px;
+         }
+    
+     .common-section-container-{{section.id}} .common-header{
+       margin-bottom: 25px;
+     }
+     .culture-of-pecron-meta{
+      margin-left: 0px;
+      flex-direction: column;
+      padding: 24px 15px;
+      gap:8px;
+    }
+    .culture-of-pecron-right-box{
+      display: flex;
+    }
+    .culture-of-pecron-container-box{
+    gap:22px;
+    }
+    .culture-of-pecron-text-item{
+    flex:1;
+    }
+         }
+         @media (max-width: 767px) {
+          .culture-of-pecron-container-box{
+            align-items: unset;
+          }
+          .culture-of-pecron-right-box {
+            overflow-x: auto;
+            display: flex;
+            padding-bottom: 0px;
+            -webkit-overflow-scrolling: touch;
+            margin-right:calc(var(--common-padding) * -1)!important;
+          }
+          .culture-of-pecron-right-box::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+            background: transparent;
+          }
+         .culture-of-pecron-left-box{
+        width:100%;
+        }
+        .culture-of-pecron-text-item{
+          flex: unset;
+         width:209px;
+         flex-shrink: 0;
+          }
+          .culture-of-pecron-swiper-container .culture-of-pecron-item .text-box .subtitle-box {
+            font-size: 14px;
+          }
+         }
+     </style>
+    <script>
+      $(document).ready(function(){
+        $('.culture-of-pecron-text-item').click(function(){
+          $(this).addClass('active');
+          $(this).siblings().removeClass('active');
+          var id = $(this).data('id');
+          $('.culture-of-pecron-image-item').removeClass('active');
+          $('.culture-of-pecron-image-item[data-id="'+id+'"]').addClass('active');
+        });
+      });
+    </script>
+  </div>
+ 
+ 
+ 
+{% schema %}
+  {
+    "name": "Culture of ecron",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "unit": "pre",
+          "default": 4
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_pad",
+          "label": "Image(pad)"
+        },
+     
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        {
+          "type": "html",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Subtitle"
+        } 
+        
+        ]
+      }
+    ],
+    "presets": [
+      { 
+            "name": "Culture of ecron"
+      }
+    ]
+  }
+{% endschema %}

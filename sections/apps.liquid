@@ -1,0 +1,57 @@
+<div class="{% if section.settings.container_width and section.settings.full_width != true %}common-wrapper{% endif %} {% if section.settings.narrow_width %}narrow_width{% endif %}"{% if settings.animations_reveal_on_scroll %} hdt-reveal="fade-in"{% endif %}>
+  {%- for block in section.blocks -%}
+    {%- render block -%}
+  {%- endfor -%}
+</div>
+
+
+<style>
+@media screen and (min-width: 1920px) {
+  #shopify-section-{{ section.id }} .narrow_width {
+    padding: 0 85px;
+  }
+}
+</style>
+{% schema %}
+{
+  "name": "App",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow_width",
+      "label": "Narrow width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "container_width",
+      "label": "Container width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "default": true,
+      "label": "Make section margins the same as theme"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "App"
+    }
+  ]
+}
+{% endschema %}

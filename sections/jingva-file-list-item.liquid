@@ -1,0 +1,63 @@
+
+<ul class="jingva-file-list-item-box jingva-file-list-item-box-{{section.settings.item_name | handle}}" aria-label="file-{{section.settings.item_name | handle}}">
+    {% for block in section.blocks %}
+        <li class="file-list-item">
+            <img src="{{section.settings.file_image | img_url: 'original'}}" alt="file-icon">
+            <p>{{block.settings.title}}</p>
+            {% comment %} 下载按钮 {% endcomment %}
+            <a href="{{block.settings.download_url}}" class="download-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.2582 17.1581C21.9015 16.0025 22.6061 13.9151 21.9993 12C21.3926 10.0849 19.5345 9.0357 17.5256 9.03725H16.3651C15.6065 6.08065 13.1034 3.89786 10.071 3.5486C7.03862 3.19934 4.10487 4.7559 2.69392 7.46265C1.28297 10.1694 1.68699 13.4659 3.70984 15.7518" stroke="CurrentColor" stroke-width="2"/>
+                    <path d="M12.0042 20.5L12 11.5" stroke="CurrentColor" stroke-width="2"/>
+                    <path d="M15.1824 17.3181L12.0004 20.5001L8.81836 17.3181" stroke="CurrentColor" stroke-width="2"/>
+                </svg>
+                <span>Download</span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+{% schema %}
+{
+  "name": "Jingva file list item",
+  "settings": [
+    {
+      "type": "text", 
+      "id": "item_name",
+      "label": "Item Name"
+    },
+    {
+        "type": "image_picker",
+        "id": "file_image",
+        "label": "File Image"
+
+    }
+  ],
+  "blocks": [
+    {
+       "type": "block",
+        "name": "block",
+        "settings": [
+            {
+                "type": "text",
+                "id": "title",
+                "label": "File Name",
+                "default": "F3000LFP User Manual"
+            },
+            {
+                "type": "url",
+                "id": "download_url",
+                "label": "Download URL"
+            }
+        ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Jingva file list item",
+      "settings": {
+        "item_name": "F3000LFP User Manual"
+      }
+    }
+  ]
+}
+{% endschema %}

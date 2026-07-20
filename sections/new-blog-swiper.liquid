@@ -1,0 +1,624 @@
+
+
+<div class="common-section-container  common-section-container-{{section.id}} {{section.settings.section_css}}" >
+  {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+ <div class="common-section-container-inner overflow-hidden">
+       
+ 
+   
+   <div class="common-wrapper">
+    {%if section.settings.title!=blank or section.settings.subtitle!=blank%}
+         <div class="common-header {%if section.settings.header_margin_bottom contains '-' %} has_low {%endif%} text-{{section.settings.header_text_align}} small--text-{{section.settings.header_mb_text_align}}">   
+          <div class="common-header-left-box">
+           {%if section.settings.title!=blank%}
+             <h2 class="section-title common-title  do">
+                 <span>
+                   {{section.settings.title}}
+                 </span>
+               
+             </h2>
+            {%endif%}
+            {%if section.settings.subtitle!=blank%}
+            <div class="section-subtitle common-subtitle "> 
+         {{section.settings.subtitle}}
+            </div>
+            {%endif%} 
+          </div>
+           
+          <div class="common-header-right-box">
+           <div class="common-small--hide">
+             <a class="new-link" href="{{ section.settings.btn_link }}">
+               <span>{{ section.settings.btn_label }}</span>
+               {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 1 -%}
+             </a>
+       </div>
+          
+          </div>
+        
+          </div>
+          {%endif%}
+      </div>
+       </div>
+         
+<div class="common-main-box">
+ <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.narrow%}narrow{%endif%} ">
+<div class="new-blog-swiper-box">
+ <div class="new-blog-swiper-box-inner">
+
+     <div class="swiper-container new-blog-swiper-container swiper swiper-container-{{section.id}}">
+       <div class="swiper-wrapper">
+         {% if section.settings.data_type == 'blog' %}
+         {% assign list = section.settings.blog.articles %}
+         {% else %}
+                {% assign list = section.blocks %}
+         {% endif %}
+         {%for item in list%}
+{% if section.settings.data_type == 'blog' %}
+ {% assign article = item %}
+{% else %}
+ {% assign article = item.settings.article %}
+{% endif %}
+         <div class="swiper-slide swiper-slide-{{article.id}}">
+ 
+         <div class="new-blog-item-inner">
+       
+          
+             <div class="new-blog-content-top-box">
+               <div class="image-box">  
+                 <a href="{{ article.url }}">
+                      {% render "image-element" ,pc_img:article.image,m_img:article.image_mb ,alt:article.image.alt,aspect_ratio_pc:71.6 %}
+                 </a>
+               </div>
+          
+             </div>
+      
+           <div class="text-box">
+              
+               {%if article.title != blank%}
+                  <a href="{{ article.url }}">
+               <h3 class="text-box-title">{{article.title}}</h3>
+                  </a>
+               {%endif%}
+              
+               <div class="text-box-subtitle">{%- if article.excerpt.size > 0 -%}{{ article.excerpt }}{%- else -%}{{ article.content | strip_html | truncate: 118 }}{%- endif -%}</div>
+               <div class="text-bottom-box">
+                   <a href="{{ article.url }}" class="new-link">
+             <span>
+               {{"blogs.learn_more"|t}}
+             </span>
+               {%- render 'icon' with 'btnArrow', width: 10, height: 12, stroke_width: 1 -%}
+                   </a>
+                
+               </div>
+           </div>
+         </div>
+           </div>
+         {%endfor%}
+       </div>
+     
+
+  
+     </div>
+     
+   
+     </div>
+    <div class="new-blog-swiper-button-box"> 
+<div class="common-wrapper"> 
+ <div class="new-blog-swiper-button-inner-box"> 
+    <div class="  swiper-button-prev new-blog-swiper-button   new-blog-swiper-button-prev">
+          {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+       </div> 
+       <div class=" swiper-button-next  new-blog-swiper-button   new-blog-swiper-button-next">
+    {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+       </div>   
+        </div>
+</div>
+</div>
+
+</div>
+ <div class="common-pc--hide">
+             <a class="new-link" href="{{ section.settings.btn_link }}">
+               <span>{{ section.settings.btn_label }}</span>
+               {%- render 'icon' with 'btnArrow', width: 8, height: 12, stroke_width: 1 -%}
+             </a>
+           </div>
+<style>
+
+ .common-section-container-{{section.id}} .common-header{
+   display: flex;
+       align-items: center;
+       justify-content: space-between;
+ }
+
+   .common-section-container-{{section.id}} .common-header{
+         display: flex;
+             justify-content: space-between;
+             align-items: center;
+       }
+        .common-section-container-{{section.id}} .common-header .new-link{
+           align-items: center;
+   display: flex;
+   justify-content: center;
+       gap: 8px;
+       font-size:16px;
+       color:#6E6E73;
+       font-weight:400;
+       }
+          .common-section-container-{{section.id}} .common-header .new-link svg{
+             width: 7px;
+         }
+      
+ .new-blog-item-inner{
+   border-radius: 16px;
+   overflow: hidden;
+   border: 1px solid #eee;
+
+   display: flex;
+   flex-direction: column;
+   
+   box-shadow: 0px 0px 32px 0px #00000026;
+ }
+ .common-section-container-{{section.id}} .swiper-container{
+   overflow: visible;
+ }
+ .common-section-container-{{section.id}} .swiper-slide {
+   height: 100%;
+}
+.new-blog-item-inner .text-box{
+ display: flex;
+     flex-direction: column;
+     flex: 1 1 0%;
+         padding:24px;
+ }
+.new-blog-item-inner .text-box-title{
+   font-size: 24px;
+   font-weight: 500;
+   line-height: 1.2;
+   margin-bottom: 0px;
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 2;
+   overflow: hidden;
+   min-height:58px;
+ }
+ .new-blog-item-inner .text-box-subtitle{
+   color: #6E6E73;
+   font-weight: 400;
+   text-align: left;
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 2;
+   overflow: hidden;
+    min-height: 48px;
+   margin-top:16px;
+ }
+ .new-blog-item-inner .text-bottom-box{   
+  
+   margin-top: 23px;
+ }
+   .new-blog-item-inner .text-bottom-box a{  
+         display: flex;
+   align-items: center;
+   gap: 10px;
+   font-size: 20px;
+   }
+   .new-blog-item-inner .text-bottom-box .product-image-box{
+   flex: 0 1 64px;
+   flex-shrink: 0;
+ }
+    .new-blog-item-inner .text-bottom-box h3,
+   .new-blog-item-inner .text-bottom-box .product-title-box{
+       font-size: 16px;
+   font-weight: 400;
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 2;
+   overflow: hidden;
+   line-height: 1.5;
+   }
+.new-blog-item-inner:hover .new-blog-item-inner-link{
+ opacity: 1;
+}
+.common-section-container-{{section.id}} .swiper-button-next:hover,
+.common-section-container-{{section.id}} .swiper-button-prev:hover{
+background-color:var(--color-primary);
+}
+.new-blog-item-inner-link{
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: rgba(0, 0, 0, 0.6);
+ border-radius: 16px;
+ z-index: 2;
+ opacity: 0;
+ transition: all 0.3s ease;
+}
+.new-blog-item-inner-link span{
+ display: block;
+ padding: 11px 25px;
+ border-radius: 50px;
+ font-size: 17px;
+ color: #fff;
+ font-weight: 600;
+ background-color: var(--color-primary);
+ line-height: 1.2;
+ opacity: 0;
+ transform: translateY(10px);
+ transition: all 0.3s ease;
+}
+.new-blog-item-inner:hover .new-blog-item-inner-link span{
+ opacity: 1;
+ transform: translateY(0px);
+}
+.new-blog-swiper-button-box{
+       pointer-events: none;
+         position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   z-index: 2;
+   width: 100%;
+   left:0px;
+     } 
+        .new-blog-swiper-button-inner-box{
+         display: flex;
+   justify-content: space-between;
+   align-items: center;
+     }
+   .common-section-container-{{section.id}} .new-blog-swiper-button{
+           pointer-events: all;
+       background: #D9D9D9BF;
+       border-radius:50%;
+       width:56px;
+       height:56px;
+       display:flex;
+       align-items:center;
+       justify-content:center;
+       z-index:2;
+      position: static;
+      color:#fff;
+      transition: all 0.3s ease;
+       }
+   .common-section-container-{{section.id}} .swiper-button-prev{
+         margin-left:-68px;
+         }
+.common-section-container-{{section.id}} .swiper-button-next{
+         margin-right:-68px;
+         }
+           .new-blog-swiper-button-prev svg{
+       transform:rotate(180deg);
+       }
+          .common-section-container-{{section.id}}  .common-main-box{
+       position: relative;
+
+       }
+       @media (max-width:1450px){
+         .common-section-container-{{section.id}} .swiper-button-next{
+           right: 0px;
+           margin-right:0px;
+       }
+       .common-section-container-{{section.id}} .swiper-button-prev{
+           left: 0px;
+           margin-left:0px;
+       }
+       }
+@media screen and (max-width:1024px) {
+      .common-section-container-{{section.id}}  .common-main-box{
+   overflow: hidden;
+       }
+ .new-blog-item-inner{
+   padding: 0px;
+ }
+ .new-blog-item-inner .text-box{
+     padding: 16px;
+ }
+ .new-blog-content-top-box{
+   flex-direction: column;
+   align-items: flex-start;
+   display: flex;
+       align-items: start;
+       width: 100%;
+       justify-content: space-between;
+       
+ }
+ .new-blog-item-inner .text-box-title {
+     font-size: 16px;
+         min-height: 40px;
+ }
+ .new-blog-content-top-box .image-box{
+   aspect-ratio: 3 / 2;
+   width: 100%;
+   height: auto;
+ }
+ .new-blogctb-right-box{
+   width: 100%;
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+ }
+.new-blog-item-inner .text-box-subtitle {
+   color: #6E6E73;
+  
+   min-height: 41px;
+   margin-top: 12px;
+   font-size: 14px;
+}
+ .new-blog-item-inner .text-bottom-box::before{
+ display:none;
+ }
+ .new-blog-item-inner .text-bottom-box a{
+     font-size: 14px;
+   margin-top: 0px;
+       font-weight: 600;
+   color: var(--color-primary);
+ }
+ .new-blog-content-top-box .customer-name{
+ font-size:14px;
+ }
+ .new-blog-content-top-box .customer-review-star svg {
+   width: 14px;
+   height: 14px;
+}
+.new-blog-item-inner .text-box-subtitle p{
+margin-bottom:0px;
+}
+.common-section-container-{{section.id}} .more-review-link{
+ line-height: 1.2;
+ padding: 10px 32px;
+ border-radius: 20px;
+ cursor: pointer;
+ border: 1px solid var(--color-primary);
+ color: var(--color-primary);
+ font-size: clamp(16px, 1vw, 18px);
+ max-width: 150px;
+ margin: 32px auto 0;
+ display: block;
+}
+.new-blog-swiper-button-box{
+display:none;
+}
+.common-section-container-{{section.id}} .new-link{
+       position: relative;
+   left: 50%;
+   transform: translateX(-50%);
+   color: #6E6E73;
+   margin-top: 20px;
+   font-size: 14px;
+   gap: 8px;
+       }
+}
+</style>
+
+ <script>
+   $(document).ready(function(){
+     
+var swiper_{{section.id|replace:"-","_"}}_swiper = new Swiper(".swiper-container-{{section.id}}", {
+observer:true,
+observeParents:true,
+autoHeight: true,
+spaceBetween: 32,
+loop:true,
+slidesPerView: 3.5,
+navigation: {
+                   nextEl: '.new-blog-swiper-button-next',
+                   prevEl: '.new-blog-swiper-button-prev',
+                 },
+pagination: {
+el: '.swiper-pagination-{{section.id}}',
+clickable :true,
+},
+breakpoints: { 
+ 
+ 320: {  
+     slidesPerView: 1.1,
+     spaceBetween: 12,
+   },
+  
+   767: {  
+     slidesPerView: 1.8,
+     spaceBetween: 12,
+   },
+   1025: {  
+     spaceBetween: 24,
+     slidesPerView: 3,
+   }
+},
+
+});
+   });
+
+</script>
+</div>
+</div>
+</div>
+
+{% schema %}
+{
+     "name": "New blog swiper",
+  "settings": [
+{
+       "type": "checkbox",
+       "id": "full_width",
+       "label": "Full page width",
+       "default": false
+     },{
+       "type": "checkbox",
+       "id": "large",
+       "label": "Large page width",
+       "default": false
+     },
+        {
+           "type": "text",
+           "id": "section_css",
+           "label": "Section css"
+         },
+{ 
+           "type": "color",
+           "id": "bg_color",
+           "label": "Bg color"
+         },
+         {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+           "label": "Padding top",
+           "default":"50;40;20",
+           "info":"Unit:px    PC;Pad;Mb",
+         },
+         {
+           "type": "text",
+           "id": "padding_bottom",
+           "label": "Padding bottom",
+           "default":"50;40;20",
+           "info":"Unit:px    PC;Pad;Mb",
+         },
+         {
+           "type": "select",
+           "id": "header_text_align",
+           "label": "Header text alignment(pc)",
+           "default": "center",
+           "options": [
+             {
+               "value": "left",
+               "label": "left"
+             },
+             {
+               "value": "center",
+               "label": "Center"
+             },
+             {
+               "value": "right",
+               "label": "Right"
+             }
+           ]
+         },
+         {
+           "type": "select",
+           "id": "header_mb_text_align",
+           "label": "Header text alignment(mb)",
+           "default": "center",
+           "options": [
+             {
+               "value": "left",
+               "label": "left"
+             },
+             {
+               "value": "center",
+               "label": "Center"
+             },
+             {
+               "value": "right",
+               "label": "Right"
+             }
+           ]
+         },
+         {
+           "type": "text",
+           "id": "header_margin_bottom",
+           "label": "Header margin bottom",
+           "default":"80",
+           "info":"unit:px"
+         }, 
+        
+         {
+           "type": "html",
+           "id": "title",
+           "label": "Title"
+         },
+         {
+           "type": "text",
+           "id": "title_size",
+           "label": "Title size",
+           "default":"36;30;24",
+          "info":"Unit:px    PC;Pad;Mb",
+         },
+   
+         { 
+           "type": "color",
+           "id": "title_color",
+           "label": "Title color",
+           "default": "#000"
+         },
+         {
+           "type": "html",
+           "id": "subtitle",
+           "label": "Subtitle"
+         },
+         {
+           "type": "text",
+           "id": "subtitle_size",
+           "label": "Subtitle size",
+           "default":"36;30;24",
+          "info":"Unit:px    PC;Pad;Mb",
+         }, 
+         { 
+           "type": "color",
+           "id": "subtitle_color",
+           "label": "Subtitle color",
+           "default": "#000"
+         } ,
+         {
+         "type": "text",
+         "id": "btn_label",
+         "label": "Button label",
+         "default": "Learn More"
+       },
+       {
+         "type": "url",
+         "id": "btn_link",
+         "label": "Button link" 
+       },
+          {
+               "type": "select",
+               "id": "data_type",
+               "label": "+ Data type",
+               "default": "article",
+               "options": [
+                   {
+                       "value": "blog",
+                       "label": "Blog"
+                   },
+                   {
+                       "value": "article",
+                       "label": "Article"
+                   }
+               ]
+           },
+          {
+ "type": "blog",
+ "id": "blog",
+ "label": "Blog"
+}
+
+  ],
+
+  "blocks": [
+   {
+     "type": "item", 
+     "name": "Item",
+     "settings": [
+       {
+ "type": "article",
+ "id": "article",
+ "label": "Article"
+}
+
+     ]
+   }
+  ],
+  "presets": [
+    {
+     "name": "New blog swiper"
+    }
+  ]
+}
+{% endschema %}

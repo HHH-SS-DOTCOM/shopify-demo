@@ -1,0 +1,477 @@
+{%- liquid
+  assign selected_product = section.settings.product
+  assign media_title = section.settings.media_title | default: 'JL86 Pro'
+  assign media_subtitle = section.settings.media_subtitle | default: 'Performance Without Limits'
+  assign activity = selected_product.metafields.custom.activity.value | default: selected_product.metafields.custom.activity
+  assign activity_text = activity.title | default: activity
+-%}
+
+<section class="new-image-product common-section-container common-section-container-{{ section.id }} {% if section.settings.section_css contains 'type-' %}lifestyle-type type-{{ section.settings.section_css | split: 'type-' | last | handle }}{% else %}{{ section.settings.section_css }}{% endif %}">
+  {% render 'common-style', item: section, id: section.id %}
+
+  <div class="common-box-container common-box-container-{{ section.id }}">
+    <div class="common-section-container-inner">
+      <div class="{% if section.settings.full_width %}common-wrapper{% endif %}">
+        {% render 'common-header',
+          title: section.settings.title,
+          subtitle: section.settings.subtitle,
+          header_text_align: section.settings.header_text_align,
+          header_mb_text_align: section.settings.header_mb_text_align,
+          header_margin_bottom: section.settings.header_margin_bottom
+        %}
+      </div>
+
+      <div class="common-wrapper">
+        <div class="new-image-product__inner">
+          <div class="new-image-product__media">
+            <div class="new-image-product__image">
+              {%- if section.settings.image != blank -%}
+                {% render 'image-element',
+                  pc_img: section.settings.image,
+                  pad_img: section.settings.image_pad,
+                  m_img: section.settings.image_mb,
+                  alt: section.settings.image.alt
+                %}
+              {%- endif -%}
+            </div>
+            <div class="new-image-product__overlay"></div>
+            <div class="new-image-product__content">
+              {%- if media_title != blank -%}
+                <h2>{{ media_title }}</h2>
+              {%- endif -%}
+              {%- if media_subtitle != blank -%}
+                <div class="new-image-product__subtitle">{{ media_subtitle }}</div>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div class="new-image-product__product">
+            {%- if selected_product != blank -%}
+              {% render 'new-collection-product-card-2', product: selected_product, index: section.id %}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .common-section-container-{{ section.id }} .new-image-product__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 296px;
+      gap: 10px;
+      align-items: stretch;
+      max-width: 1216px;
+      margin: 0 auto;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__media,
+    .common-section-container-{{ section.id }} .new-image-product__product {
+      min-height: 554px;
+      height: 554px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__media {
+      position: relative;
+      background: #e5e7eb;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__image,
+    .common-section-container-{{ section.id }} .new-image-product__image .feature-row__image-wrapper,
+    .common-section-container-{{ section.id }} .new-image-product__image .feature-row__image-wrapper > div,
+    .common-section-container-{{ section.id }} .new-image-product__image picture,
+    .common-section-container-{{ section.id }} .new-image-product__image img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__image img {
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #45464a 0%, rgba(69, 70, 74, 0.82) 0%, rgba(69, 70, 74, 0) 52%);
+      pointer-events: none;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__content {
+      position: absolute;
+      left: 32px;
+      top: 213px;
+      width: min(500px, calc(100% - 64px));
+      color: #fff;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__content h2 {
+      margin: 0 0 32px;
+      color: #fff;
+      font-family: 'Exo 2', var(--font-family-1), sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: .9;
+      letter-spacing: -1.68px;
+      text-transform: uppercase;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__subtitle {
+      color: rgba(255, 255, 255, .8);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__product .new-collection-product-card {
+      width: 296px !important;
+      min-height: 0 !important;
+      height: 554px !important;
+      padding: 0;
+      margin: 0;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-inner {
+      min-height: 554px !important;
+      padding: 16px !important;
+    }
+
+ 
+
+    .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image {
+      margin: 0 auto 16px !important;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__product .product-item-color-swatch {
+      margin: -10px 0 14px;
+    }
+
+    .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-content::before {
+      display: none;
+      content: {{ activity_text | default: 'Glidezone Spring Sale！！' | json }};
+    }
+
+    @media screen and (max-width: 1024px) {
+      .common-section-container-{{ section.id }} .new-image-product__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product {
+        width: 296px;
+        margin: 0 auto;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .common-section-container-{{ section.id }} .common-wrapper {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__inner {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 361px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__media {
+        min-height: auto;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: 6px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product {
+        width: 100%;
+        min-height: 500px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-collection-product-card {
+        width: 100% !important;
+        min-height: 500px !important;
+        height: auto !important;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-inner {
+        min-height: 500px !important;
+        padding: 28.88px !important;
+        border-radius: 6px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-top {
+        position: static;
+        min-height: 26.22px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-tag-item {
+        min-height: 26.22px;
+        padding: 4px 10px;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-image-link {
+        margin-top: -4.56px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image .normal-image-box,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image .swatch-image-box,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image .feature-row__image-wrapper,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image .feature-row__image-wrapper > div,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image picture,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image img {
+        width: 180.5px !important;
+        height: 180.5px !important;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-image {
+        margin: 0 auto 9px !important;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-item-color-swatch {
+        display: none;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-content::before {
+        display: flex;
+        align-items: center;
+        min-height: 30.68px;
+        margin-bottom: 10px;
+        padding: 7px 10.83px;
+        border-radius: 4px;
+        background: #ff5b00;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 18px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-card-title {
+        min-height: 23px;
+        margin: 0 0 19px;
+        font-size: 18px;
+        line-height: 23px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-media-introduce {
+        min-height: 44px;
+        margin-bottom: 15px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-media-introduce .item {
+        padding: 0 19.64px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-media-introduce .item:first-child {
+        padding-left: 0;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-media-introduce .item:last-child {
+        padding-right: 0;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .product-media-introduce .item + .item::before {
+        height: 43.32px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .introduce-info_title {
+        font-size: 14px;
+        line-height: 22px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .introduce-info_remark {
+        font-size: 12px;
+        line-height: 22px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-price-row {
+        min-height: 23px;
+        margin: 0 0 29px;
+        gap: 8px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-price-label,
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-price {
+        font-size: 18px;
+        line-height: 23px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-product-compare {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__product .new-button {
+        min-height: 43.66px;
+        margin-top: 0;
+        font-size: 16px;
+        line-height: 22px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__content {
+        left: 28.88px;
+        top: auto;
+        bottom: 32.49px;
+        width: calc(100% - 57.76px);
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__content h2 {
+        margin-bottom: 9px;
+        font-size: 28px;
+        line-height: .9;
+        letter-spacing: -1.12px;
+      }
+
+      .common-section-container-{{ section.id }} .new-image-product__subtitle {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "New image product",
+  "class": "no-margin-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "auto;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "50;40;20",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "50;40;20",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "32",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_pad",
+      "label": "Image pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mb",
+      "label": "Image mobile"
+    },
+    {
+      "type": "text",
+      "id": "media_title",
+      "label": "Media title",
+      "default": "JL86 Pro"
+    },
+    {
+      "type": "text",
+      "id": "media_subtitle",
+      "label": "Media subtitle",
+      "default": "Performance Without Limits"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New image product"
+    }
+  ]
+}
+{% endschema %}

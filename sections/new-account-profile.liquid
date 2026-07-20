@@ -1,0 +1,30 @@
+<div class="account-page-wrapper" data-customer-profile>
+  {{ 'new-account.css' | asset_url | stylesheet_tag }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  {{ 'flatpickr.js' | asset_url | script_tag }}
+  {{ 'new-account.js' | asset_url | script_tag }}
+  
+  {% render 'account-sidebar' %}
+  <div class="account-main">
+    <div class="account-content-profile account-cell-box active-box">
+      {% render 'account-new-my-profile' %}
+    </div>
+  </div>
+</div>
+
+{%- schema -%}
+{
+  "name": "New account profile",
+  "tag": "section",
+  "class": "t4s-section new-t4s-section-profile t4s-container",
+  "settings": [
+    {
+      "type": "text",
+      "id": "form_code",
+      "label": "Powerful Form Builder Code",
+      "info": "Enter the form code from Powerful Form Builder"
+    }
+  ]
+}
+{% endschema %}
+

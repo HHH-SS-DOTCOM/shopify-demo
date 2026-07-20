@@ -1,0 +1,179 @@
+#t4s-login-sidebar{
+    transform: unset;
+    right: unset;
+    left: 50%;
+    height: 428px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+}
+#t4s-login-sidebar .t4s-drawer__header{
+    font-size: 32px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--color-active);
+    margin-bottom: 0px;
+    padding:36px 0px;
+    border-bottom: unset;
+}
+.psw-option-box{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 14px;
+    cursor: pointer; 
+}
+.psw-option-box svg{
+width:24px;
+height:24px;
+}
+.psw-option-box span{
+    line-height:0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.psw-option-box .psw-option-box-open{
+    display: none;
+}
+.psw-option-box.active .psw-option-box-open{
+    display: block;
+}
+.psw-option-box.active .psw-option-box-close{
+    display: none;
+}
+ 
+#t4s-login-sidebar .t4s-drawer__header > span,
+.t4s-content-login-sidebar {
+	display: none;
+	font-size:32px;
+}
+#t4s-login-sidebar button.t4s-drawer__close{
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: #333;
+}
+#t4s-login-sidebar .t4s-drawer__header > span[aria-hidden=false],
+.t4s-content-login-sidebar[aria-hidden=false] {
+	display: block;
+    -webkit-animation: 1.25s t4s-ani-fadeIn;
+    animation: 1.25s t4s-ani-fadeIn;
+}
+ 
+#t4s-login-sidebar .t4s-drawer__close:hover {
+	background-color: transparent;
+}
+#t4s-login-sidebar .t4s-drawer__close svg {
+	transition: 0.5s ease 0s;
+}
+#t4s-login-sidebar .t4s-drawer__close:not(:hover) > svg {
+    transform: rotate(-180deg);
+}
+/* ------------------------Custom CSS----------------------------- */
+#t4s-login-sidebar .t4s-content-login-sidebar {
+	overflow-x: hidden;
+	overflow-y: auto;
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--text-color);
+}
+#t4s-login-sidebar input.t4s_frm_input{
+    border: 1px solid #C5C8CA;
+    border-radius: 6px;
+    height: 52px;
+    padding: 10px 24px;
+}
+#t4s-login-sidebar a {
+    font-size: 16px;
+    text-decoration: unset;
+    color: #7E7E7E;
+}
+#t4s-login-sidebar input.t4s_frm_input:focus{
+    border-color: var(--color-active);
+}
+#t4s-login-sidebar a[data-login-sidebar="recover"]{
+    text-align: right;
+   
+}
+#t4s-login-sidebar .t4s_btn_submmit{
+    height: 52px;
+    font-size: 16px;
+    font-weight: 400;
+    background: #F3C78A;
+}
+#t4s-login-sidebar .t4s_btn_submmit.already-box{
+    background: var(--button-background-hover);
+    color: var(--button-color-hover);
+}
+#t4s-login-sidebar a:hover {
+	color: #319FFF;
+}
+#t4s-login-sidebar .t4s_btn_submmit::before{
+display:none;
+}
+#t4s-login-sidebar .t4s_btn_submmit:hover,
+#t4s-login-sidebar .t4s-btn:hover:before{
+    background: var(--color-active);
+}
+#t4s-login-sidebar a[data-login-sidebar="create"],
+#t4s-login-sidebar a[data-login-sidebar="login"]{
+    position: relative;
+    left: 50%; 
+    transform: translateX(-50%);
+}
+.t4s-btn-full-width {
+	width: 100%;
+}
+#t4s-login-sidebar .t4s_field  {
+	text-align: inherit;
+}
+#t4s-login-sidebar .t4s_field label {
+
+    position: absolute;
+    top: 0;
+    left: 24px;
+    transform: scale(1);
+    transform-origin: left top;
+    transition: transform .2s ease-in-out;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: #C9CACB;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+
+
+#t4s-login-sidebar .t4s_field input:-webkit-autofill~label,
+#t4s-login-sidebar .t4s_field input:focus~label,
+#t4s-login-sidebar .t4s_field input:not(:placeholder-shown)~label {
+    transform: translateY(-10px) scale(.8);
+    display:none!important;
+}
+#t4s-login-sidebar[data-target="create"]{
+    height: 510px;
+}
+#t4s-login-sidebar .t4s_fieldinput::-webkit-search-cancel-button,
+.t4s_field__input::-webkit-search-cancel-button {
+    display: none
+}
+
+#t4s-login-sidebar .t4s_field input::-webkit-autofill,
+#t4s-login-sidebar .t4s_field input:::autofill {
+    color: inherit
+}
+
+#t4s-login-sidebar .t4s_field input:-webkit-autofill {
+    border-color: rgba(var(--text-color-rgb), .8);
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+    -webkit-text-fill-color: inherit
+}
+
+#t4s-login-sidebar .t4s_field input::placeholder,
+.t4s_field__input::placeholder {
+    opacity: 0
+}
+

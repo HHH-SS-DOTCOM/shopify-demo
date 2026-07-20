@@ -1,0 +1,57 @@
+.t4s-pagination-wrapper {
+ 
+    margin-bottom: 28px;
+    text-align: inherit !important;
+}
+.t4s-has-btn-load-more .t4s-pagination-wrapper,
+.t4s-has-btn-infinite .t4s-pagination-wrapper {
+    padding-top: 40px; 
+}
+
+.t4s-pagination-wrapper .t4s-pagination__list {
+    display: inline-block;
+    list-style: none;
+ margin-bottom:0px;
+}
+.t4s-pagination-wrapper .t4s-pagination__list li {
+    float: left;
+    margin: 0 4px;
+    color: var(--t4s-dark-color);
+}
+.t4s-pagination__item {
+    display: flex;
+    list-style: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #D9D9D980;
+    background-color: #fff;
+    font-size:14px;
+}
+.t4s-pagination__list li a:hover, .t4s-pagination__list .pagination__item--current {
+    color: var(--color-active);
+    border-color: var(--color-active); 
+}
+.pagination__item-arrow{
+background-color: #E9E9E9;
+
+}
+.pagination__item--prev svg{
+    transform: rotate(180deg);
+}
+.t4s-prs-footer .t4s-btn.t4s-loadmore-btn svg.t4s-btn-icon {
+	width: 30px;
+    height: 30px;
+}
+.t4s-pagination-wrapper > a {
+    margin-top: 40px;
+}
+
+@media screen and (max-width: 767px)   {
+    .t4s-pagination__item {
+        width:34px;
+        height:34px;
+    }
+}

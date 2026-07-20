@@ -1,0 +1,57 @@
+{%- comment -%}
+  Account Orders Content Area
+  Based on Figma design: 个人中心-我的订单
+  Right content section only
+{%- endcomment -%}
+
+{%- liquid
+  if request.params.filter != blank
+    assign active_filter = request.params.filter
+  else
+    assign active_filter = 'all'
+  endif
+-%}
+
+<div class="account-orders-content">
+  <div class="account-orders-header">
+    <div class="pad-mb-content-header">
+      <a href="{{ routes.account_url }}" class="return-back-box">
+        {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+    </a >
+      
+    <h2 class="account-content-title">My Orders</h2>
+ 
+   <span></span>
+    </div>
+    <div class="account-orders-filters">
+      <nav class="account-filter-tabs" role="tablist">
+        <a href="javascript:void(0);" class="account-filter-tab {% if active_filter == 'all' %}is-active{% endif %}" data-filter="all" role="tab" aria-selected="{% if active_filter == 'all' %}true{% else %}false{% endif %}">
+          <span>All Orders</span>
+        </a>
+        <a href="javascript:void(0);" class="account-filter-tab {% if active_filter == 'waiting_payment' %}is-active{% endif %}" data-filter="waiting_payment" role="tab" aria-selected="{% if active_filter == 'waiting_payment' %}true{% else %}false{% endif %}">
+          <span>Waiting Payment</span>
+        </a>
+        <a href="javascript:void(0);" class="account-filter-tab {% if active_filter == 'shipped' %}is-active{% endif %}" data-filter="shipped" role="tab" aria-selected="{% if active_filter == 'shipped' %}true{% else %}false{% endif %}">
+          <span>Shipped</span>
+        </a>
+        <a href="javascript:void(0);" class="account-filter-tab {% if active_filter == 'completed' %}is-active{% endif %}" data-filter="completed" role="tab" aria-selected="{% if active_filter == 'completed' %}true{% else %}false{% endif %}">
+          <span>Completed</span>
+        </a>
+        <a href="javascript:void(0);" class="account-filter-tab {% if active_filter == 'cancelled' %}is-active{% endif %}" data-filter="cancelled" role="tab" aria-selected="{% if active_filter == 'cancelled' %}true{% else %}false{% endif %}">
+          <span>Cancelled</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+  
+  <div class="account-orders-list-container" id="account-orders-list-container">
+    {% render "account-order-list",limit: 10000, active_filter: active_filter %}
+    <div class="account-orders-pagination" style="display: none;"></div>  
+</div>
+  
+  {%- comment -%} 分页将在客户端 JavaScript 中动态生成 {%- endcomment -%}
+  
+  {% render "account-empty-order-content" %}
+</div>
+
+  

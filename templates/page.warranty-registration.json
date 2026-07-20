@@ -1,0 +1,199 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "18952756-58af-4afa-a0cc-b1b54300fb8b": {
+          "type": "1",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "fontf": "inherit",
+            "text_cl": "#ffffff",
+            "text_fs": 20,
+            "text_lh": 20,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 15,
+            "hidden_mobile": false,
+            "text_fs_mb": 20,
+            "text_lh_mb": 20,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 10
+          }
+        }
+      },
+      "block_order": [
+        "18952756-58af-4afa-a0cc-b1b54300fb8b"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": true,
+        "image": "shopify:\/\/shop_images\/Rectangle_364_f3b3f130-a91e-4c14-8e0c-6171c9877b20.png",
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#000000",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "disabled": true,
+      "settings": {
+        "enable_drawer": true,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "new_slideshow_dD4AfH": {
+      "type": "new-slideshow",
+      "blocks": {
+        "slide_CqtW7a": {
+          "type": "slide",
+          "settings": {
+            "full_width": false,
+            "section_css": "",
+            "bg_color": "",
+            "css_name": "",
+            "css_html": "",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Warranty_Registration.jpg",
+            "image_pad": "shopify:\/\/shop_images\/Warranty_Registration_fc32c017-523a-4c2b-89a8-a2f982d9f643.jpg",
+            "image_mb": "shopify:\/\/shop_images\/Warranty_Registration_4356e1f6-4f48-47e3-ac4d-9be340a6f7f1.jpg",
+            "video_url": "",
+            "youtube_video": "",
+            "text_width": 100,
+            "show_text_shadow": false,
+            "title": "Warranty Registration",
+            "title_size": "64;36;28",
+            "title_color": "#ffffff",
+            "subtitle": "",
+            "subtitle_size": "36;30;24",
+            "subtitle_color": "#000000",
+            "link_click_type": "link_btn",
+            "button_label": "Button label",
+            "link": "",
+            "button_style_secondary": false,
+            "btn_color": "#000000",
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "box_align_mb": "middle-center",
+            "text_alignment_pad": "center",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_CqtW7a"
+      ],
+      "name": "New slideshow",
+      "settings": {
+        "css_name": "",
+        "padding_top": "0;0;0",
+        "padding_bottom": "0;0;0",
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "arrow_btn_color": "",
+        "show_controls": false,
+        "show_arrow": false,
+        "pagination_position": "center",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "show_text_below": false,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "page_breadcrumb_cfbB3k": {
+      "type": "page-breadcrumb",
+      "custom_css": [
+        "@media screen and (max-width: 1024px) {.t4s-pr_breadcrumbs {display: none; }}"
+      ],
+      "name": "Page breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "rgba(0,0,0,0)",
+        "cl_link": "#ffffff",
+        "url": "",
+        "title": ""
+      }
+    },
+    "custom_liquid_R6Pq8c": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": "<p class=\"sc-ciQpcn fJrRrr pf-19_ pf-text-1\" data-pf-type=\"Paragraph\" style=\"margin-bottom:0px;\"><span data-pf-type=\"Text\" class=\"sc-gwZLmR bKBQrY pf-21_\">We would like express our gratitude to you for being a \"Pecroner\". We value the trust you have put in our products and would like to thank you for making our product thrive in the market! It's always a pleasure serving you and we certainly look forward to doing that in the future.<br><br>Please register your Pecron <span style=\"font-weight: bold;\">within 30 days<\/span> of purchase to activate your extra 1-3 years warranty(<span style=\"font-weight: bold;\">ONLY<\/span> applicable to brand new portable power station and purchase from PECRON'S channel, Note: Accessories, chargers, carts, and solar panels are not covered by the extended warranty.). E1500LFP E3600LFP F3000LFP are extra 3 years. E1000LFP E2400LFP are extra 2 years. <\/span><\/p>",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "20px,0,0,0",
+        "pd": "",
+        "mg_tb": "44px,0,0,0",
+        "pd_tb": "",
+        "mg_mb": "24px,0,0,0",
+        "pd_mb": ""
+      }
+    },
+    "warranty_form_VhnrEE": {
+      "type": "warranty-form",
+      "name": "Warranty Form",
+      "settings": {
+        "padding_top": "96px;44px;24px",
+        "padding_bottom": "96px;44px;24px",
+        "title": "Registration Form",
+        "subtitle": "Fields marked with * are mandatory"
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "new_slideshow_dD4AfH",
+    "page_breadcrumb_cfbB3k",
+    "custom_liquid_R6Pq8c",
+    "warranty_form_VhnrEE"
+  ]
+}

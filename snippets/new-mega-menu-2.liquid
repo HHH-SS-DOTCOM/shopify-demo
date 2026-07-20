@@ -1,0 +1,36 @@
+<div class="new-mega-2-container">
+    <div class="new-mega-2-left-box">
+    <div class="new-mega-2-left-top-box">
+        {{ block.settings.name }}
+    </div>
+        <div class="new-mega-2-left-bottom-box">
+        {{ block.settings.content }}
+    </div>
+    </div>
+    <div class="new-mega-2-right-box">
+        {% for i in (1..5) %}
+            
+    {% capture title_handle %}item_title_{{ i }}{% endcapture %}
+        {% capture image_handle %}item_image_{{ i }}{% endcapture %}
+            {% capture url_handle %}item_url_{{ i }}{% endcapture %}
+        
+{%assign title = block.settings[title_handle]%}
+{%assign image = block.settings[image_handle]%}
+{%assign url = block.settings[url_handle] %}
+{% if image != blank %}
+<div class="new-menu-image-item">
+
+<a aria-label="{{shop.name}}" href="{{ url }}" class="new-menu-image-link">
+<div class="image-box">
+{% render "image-element" ,pc_img:image%}
+</div>
+<div class="name-box">
+{{ title }}
+</div>
+</a>
+</div>
+{% endif %}
+
+        {% endfor %}
+    </div>
+    </div>

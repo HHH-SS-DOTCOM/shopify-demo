@@ -1,0 +1,693 @@
+<div class="common-section-container product-video-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="product-video-swiper-{{ section.id }} ">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+<div class="common-box-box">
+
+        <div class="product-video-container-box swiper swiper-container">
+<div class="swiper-wrapper">
+              {%- for block in section.blocks -%}
+                <div class="product-video-item product-video-item-{{block.id }} swiper-slide">
+                  <div class="product-video-meta">
+                    <div class="play-btn play-btn-{{block.id|replace:'-','_'}}" data-id="{{section.id|replace:'-','_' }}">
+                      {%- render 'icon' with 'play-video', width: 21, height: 28, stroke_width: 1 -%}
+                    </div>
+                    <div class="text-box">
+                      <div class="text-left-box">
+                      {{block.settings.title }}
+                      </div>
+                      <div class="text-right-box">
+                      <a aria-label="{{shop.name}}" href="{{block.settings.btn_link }}">
+                        {%- render 'icon' with 'card_cart', width: 28, height: 28, stroke_width: 1 -%}
+                      </a>
+                      </div>
+                    </div>
+                    <div class="media-box">
+                      {% if block.settings.use_cover %}
+                        <div class="image-box">
+                            {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                     
+                         
+                          </div> 
+                        {% endif %}
+                          
+                        {%  assign se_stts = block.settings%}
+                    <div class="video-box {% if block.settings.image != blank %}has-cover{%endif%}">
+                        {%if block.settings.media_type=="video"%}
+                    
+                      <div class=" {%if block.settings.video_url_mb !=blank%}common-pc--hide{%endif %}"> 
+                        <video class="video-{{ block.id|replace:'-','_' }}"  loop="loop" controls playsinline="playsinline" preload="metadata" aria-label="{{ se_stts.video_url.alt }}" poster="{{ image | default: se_stts.video_url.preview_image.src | image_url: width: se_stts.video_url.preview_image.width }}" muted {% if autoplay %} autoplay{% endif %}{% if loop %} loop{% endif %}>
+                          {%- for media in se_stts.video_url.sources -%}
+                              <source src="{{ media.url }}" type="{{ media.mime_type }}">
+                          {%- endfor -%}
+                         
+                      </video>
+                      </div>
+                      {%if block.settings.video_url_mb !=blank%}
+                      <div class="common-pc--hide"> 
+                        <video class="video-mb-{{ block.id|replace:'-','_' }}" loop="loop" controls playsinline="playsinline" preload="metadata" aria-label="{{ se_stts.video_mb_url.alt }}" poster="{{ image | default: se_stts.video_mb_url.preview_image.src | image_url: width: se_stts.video_mb_url.preview_image.width }}" muted {% if autoplay %} autoplay{% endif %}{% if loop %} loop{% endif %}>
+                          {%- for media in se_stts.video_mb_url.sources -%}
+                              <source src="{{ media.url }}" type="{{ media.mime_type }}">
+                          {%- endfor -%}
+                         
+                      </video>
+                      </div> 
+                      {%endif %}
+                          {%elsif block.settings.media_type=="youtube_video"%}
+                        
+                          {%- assign bg_video_id = block.settings.youtube.id-%}
+                          {% assign video_url= "https://www.youtube.com/embed/"|append:bg_video_id|append:"?autoplay=1&mute=1&enablejsapi=1&playsinline=1&controls=0&modestbranding=1&rel=0&loop=1&playlist="|append:bg_video_id%}
+                          <div id="player-{{block.id|replace:"-","_"}}" class="plyr__video-embed">
+                          <iframe 
+                            title="{{ video_url }}"
+                            src="{{video_url }}"
+                            allowfullscreen
+                allow="autoplay"
+                allowtransparency
+                frameborder="0"
+                          ></iframe>
+                        </div>
+                        
+                          <script>
+                            // This is the bare minimum JavaScript. You can opt to pass no arguments to setup.
+                      const bg_player_{{block.id|replace:'-','_'}} = new Plyr('#player-{{block.id|replace:'-','_'}}',{
+                         
+                          loop: {
+                            active:true
+                          },
+                          muted: true, // autoplay 更容易成功
+                          ratio:"9:16",
+                          quality: 
+                            { default: 1080, options: [4320, 2880, 2160, 1440, 1080, 720, 576, 480, 360, 240] }
+                      });
+                      
+                      // Expose
+                      window.bg_player_{{block.id|replace:'-','_'}} = bg_player_{{block.id|replace:'-','_'}};
+        </script>
+                          {%endif%}
+                    </div>
+
+                    </div>
+                    <script>
+                      $(".play-btn-{{block.id}}").click(function(){
+                   
+                        let id = $(this).data('id');
+                         
+                            $(`.product-video-item-{{block.id}} .product-video-meta`).addClass("play");
+                            
+                            {%if block.settings.media_type=="video"%}
+                              if($(window).width()>767){
+                                $(`.video-{{block.id }}`)[0].play();
+                              }else{
+                                $(`.video-mb-{{block.id }}`)[0].play();   
+                               
+                              }
+                         
+                            {%else%}
+                            setTimeout(function(){
+                                if(bg_player_{{block.id|replace:'-','_'}}) {
+                                  bg_player_{{block.id|replace:'-','_'}}.play();
+                                } else {
+                                    console.error('Player not found');
+                                }
+                            }, 100); // Increased timeout
+                            {%endif%}
+                        
+                    });
+                    
+                   
+                    </script>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+            </div>
+          </div>      
+</div>
+    </div>
+  </div>
+  <style>
+    .common-section-container-{{section.id}} .media-box{
+      position:relative;
+      z-index:1;
+    }
+    .common-section-container-{{section.id}} .media-box:after{
+    content:"";
+    width:100%;
+    height:100%;
+    inset:0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 69.38%, #000000 100%);
+        position: absolute;
+    z-index: 2;
+    }
+    .common-section-container-{{section.id}} .image-box{
+    position:relative;
+    z-index:1;
+    }
+    .common-section-container-{{section.id}} .product-video-meta{
+      position:relative;
+      border-radius: 160px 160px 12px 12px;
+      overflow: hidden;
+    }
+    .common-section-container-{{section.id}} .product-video-meta.play .image-box{
+      pointer-events: none;
+      opacity: 0;
+      }
+      .common-section-container-{{section.id}} .product-video-meta.play .play-btn{
+      display:none;
+      }
+    .common-section-container-{{section.id}} .image-box+.video-box{
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+    }
+    .common-section-container-{{section.id}} .play-btn{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width:40px;
+      height:40px;
+      background: #00000066;
+  display:flex;
+      justify-content: center;
+      align-items: center;
+      border-radius:50px;
+      color: #fff;
+      cursor: pointer;
+      z-index:3;
+    }
+    .common-section-container-{{section.id}} .play-btn svg{
+      transition:all 0.3s ease;
+      transform: translateX(2px);
+      width: 16px;
+      height: 18px;
+    }
+    .common-section-container-{{section.id}} .play-btn:hover svg{
+      transform: translateX(2px) scale(1.2);
+    }
+    .common-section-container-{{section.id}} .video-box>div,
+    .common-section-container-{{section.id}} .video-box video,
+    .common-section-container-{{section.id}} .video-box iframe{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    }
+    @media screen and (max-width:767px){
+      .common-section-container-{{section.id}} .play-btn{
+      width:44px;
+      height:44px;
+      } 
+      .common-section-container-{{section.id}} .play-btn svg{
+        width: 13px;
+        height: 17px;
+      }
+    }
+      .product-video-container-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .product-video-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .product-video-swiper-button-box{
+      margin-bottom:50px;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+ 
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+          display: flex;
+              justify-content: center;
+              align-items: center;
+       gap:18.5px;
+        }
+        .common-section-container-{{section.id}} .common-header .product-video-swiper-button{
+        position:relative;
+        left:unset;
+        right:unset;
+        top:unset;
+        right:unset;
+        transform:unset;
+    transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+        line-height: 0;
+        cursor:pointer;
+        width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 50px;
+    display: flex 
+; 
+    justify-content: center;
+    align-items: center;
+}
+.common-section-container-{{section.id}} .common-header .product-video-swiper-button.swiper-button-disabled{
+opacity:0.5;
+}
+.common-section-container-{{section.id}} .common-header .product-video-swiper-button svg{
+transition: all 0.3s ease;
+}
+ 
+        .common-section-container-{{section.id}} .common-header .product-video-swiper-button:not(.swiper-button-disabled):hover{
+        color:var(--color-black);
+        }
+       
+.common-section-container-{{section.id}} .common-header .product-video-swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+      .product-video-swiper-container .product-video-item .text-box{
+        position: absolute;
+        bottom: 0px;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        padding-left: 20px;
+        font-size: 15px;
+        color: #fff;
+        font-weight: 400;
+      }
+    
+      .product-video-swiper-container .product-video-item .text-box .text-right-box{
+        width: 40px;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0000004D;
+        border-radius: 50px;
+        opacity: 0;
+        transition: all 0.3s ease;
+}
+.product-video-swiper-container .product-video-item .text-box .text-right-box a{
+color:#fff;
+}
+.product-video-swiper-container .product-video-item .text-box .text-right-box:hover a{
+  color:var(--color-primary);
+  }
+.product-video-swiper-container .product-video-item:hover .text-box .text-right-box{
+  opacity: 1;
+}
+      .product-video-swiper-container .product-video-item .text-box .title-box{
+        font-size: 15px;
+        color:var(--text-color);
+        line-height: 1.4;
+        font-weight: 400;
+        {% if block.settings.title_bold %}
+          font-weight: 600;
+        {%endif %}
+      }
+      .product-video-swiper-container .product-video-item .text-box .subtitle-box{
+        font-size: 13px;
+        color:var(--text-color);
+        margin-top: 6px;
+        line-height: 1.4;
+        font-weight:400;
+      }
+      .product-video-swiper-container .product-video-item .text-box .btn{
+        font-size: 14px;
+        color:var(--color-second);
+        margin-top: 24px;
+ 
+      }
+      .product-video-swiper-container .product-video-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+     
+      .product-video-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+     
+      @media (max-width: 767px) {
+        .common-section-container-{{section.id}} .common-box-box{
+          margin-left: -24px;
+          margin-right: -24px; 
+        }
+        .common-section-container-{{section.id}} .common-header .common-header-right-box{
+        gap:8px;
+        }
+        .product-video-swiper-container .common-header{
+          margin-bottom: 22.5px;
+      }
+        .product-video-swiper-container .product-video-item .text-box .title-box {
+          font-size: 16px;
+          font-weight:600;
+      }
+      .product-video-swiper-container .product-video-item .text-box .subtitle-box{
+        font-weight: 400;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        min-height: 37px;
+      }
+ 
+  .common-section-container-{{section.id}} .common-header{
+    margin-bottom: 25px;
+  }
+   
+
+      }
+  </style>
+  <script>
+    $(document).ready(function(){
+      
+        var swiper_{{ section.id|replace:'-',"_" }} = new Swiper(".common-section-container-{{section.id}} .swiper", {
+          observer: true,
+          observeParents: true,
+          observeSlideChildren: true,
+          autoHeight: true,
+          slidesPerView: 1.2,
+          spaceBetween: 9.404,
+          loop:true, 
+          centeredSlides:true,
+          navigation: {
+            nextEl: '.product-video-swiper-button-next-{{section.id}}',
+            prevEl: '.product-video-swiper-button-prev-{{section.id}}',
+          }, 
+           
+         
+          breakpoints: {
+            320: {
+              slidesPerView: {{ section.settings.pre_show_mb }},
+              spaceBetween: {{ section.settings.gap_mb }},
+              loop:true, 
+              centeredSlides:true
+             
+            },
+            589: {
+            {%if section.settings.pre_show > 3.5 %}
+              slidesPerView: 3,
+              {%elsif section.settings.pre_show > 2.5 and section.settings.pre_show < 3.5 %}
+                slidesPerView: 2.5,
+                {%else %}
+                  slidesPerView: 2,
+              {%endif %}
+              {%if section.settings.pre_show > 15 %}
+                spaceBetween: 10,
+                {%else %}
+                  spaceBetween: {{ section.settings.gap }},
+              {%endif %}        
+            },
+            1200: {
+              loop:false, 
+              centeredSlides:false,
+              slidesPerView: {{ section.settings.pre_show }},
+              spaceBetween: {{ section.settings.gap }},
+            }
+          },
+        });
+      })
+ 
+     
+      </script>
+</div>
+
+{% schema %}
+  {
+    "name": "Product video swiper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          {
+            "type": "header",
+            "content": "Swiper settings"
+        },
+        {
+          "type": "range",
+          "id": "pre_show",
+          "label": "Pre show for pc",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "pre_show_mb",
+          "label": "Pre show for mb",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "unit": "pre",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "Gap for pc",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "pre",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "gap_mb",
+          "label": "Gap for mb",
+          "min": 0,
+          "max": 20,
+          "step":1,
+          "unit": "pre",
+          "default": 10
+        },
+          {
+            "type": "header",
+            "content": "Font settings"
+        },
+        { 
+          "type": "checkbox",
+          "id": "title_bold",
+          "label": "Title bold?",
+          "default": false
+        } ,
+
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+     
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+       
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        },
+        {
+          "type":"checkbox",
+          "id":"use_cover",
+          "label":"Enable cover",
+          "default":true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cover",
+          "info": "Size: 1920px*980px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Cover for mb",
+          "info": "Size: 768**980px"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media type",
+          "default": "youtube_video",
+          "options": [
+            {
+              "value": "video",
+              "label": "Video"
+            },
+            {
+              "value": "youtube_video",
+              "label": "Youtube Video"
+            }
+          ]
+        },
+        
+        {
+          "type": "video",
+          "id": "video_url",
+          "label": "Upload file",
+          "info": "File video link from uploaded files. File size is smaller 4 mb recommended"
+        },
+        {
+          "type": "video",
+          "id": "video_url_mb",
+          "label": "Upload file for mb",
+          "info": "File video link from uploaded files. File size is smaller 4 mb recommended"
+        },
+        {
+          "id": "youtube",
+          "type": "video_url",
+          "label": "Youtube url",
+          "accept": ["youtube","vimeo"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+      }
+   
+        ]
+      }
+    ],
+    "presets": [
+      { 
+        "name": "Product video swiper"
+      }
+    ]
+  }
+{% endschema %}

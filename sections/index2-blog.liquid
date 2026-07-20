@@ -1,0 +1,428 @@
+{%- style -%}
+.index2-blog__section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+}
+.index2-blog-main {
+  max-width: 1782px;
+  margin: 0 auto;
+}
+.index2-blog-main .swiper-wrapper{
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.index2-blog-box{
+  display:flex;
+      align-items: center;
+    position: relative;
+}
+  
+.index2-blog-main .swiper-button-next,
+.index2-blog-main .swiper-button-prev{
+  width:46px;
+  height:46px;
+  color: #fff;
+  align-items: center;
+  top: auto;
+  display: none; /* 默认隐藏导航按钮 */
+  justify-content: center;
+  background: #541597;
+  border-radius: 50%;
+}
+.index2-blog-main .swiper-button-prev svg,
+.index2-blog-main .swiper-button-next svg {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 1441px) {
+  .index2-blog__section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .index2-blog-main {
+  max-width: 1362px;
+  margin: 0 auto;
+}
+  .index2-blog-main .swiper-wrapper{
+    max-width: 1200px;
+  }
+}
+.index2-blog__title {
+  font-size: {{ section.settings.title_font_size_desktop }}px;
+  color: {{ section.settings.title_color }};
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+@media (max-width: 1450px) {
+  .index2-blog__title {
+          font-size: calc( {{ section.settings.title_font_size_desktop}}px / 1.33 ) ;
+  }
+}
+
+@media (max-width: 769px) {
+  .index2-blog__title {
+    font-size: {{ section.settings.title_font_size_mobile }}px;
+  }
+}
+
+.index2-blog__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.index2-blog__item a {
+  text-decoration: none;
+      display: block;
+    width: 100%;
+}
+.index2-blog__image {
+  width: 100%;
+  height: 356px;
+  border-radius: 6px;
+      overflow: hidden;
+}
+.index2-blog__image img{
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+    border-radius: 6px;
+}
+.index2-blog__image:hover img{
+  transform: scale(1.02);
+}
+.index2-blog__content {
+  /* padding: 15px; */
+}
+.index2-blog__item-title {
+  font-size: {{ section.settings.blog_title_font_size_desktop }}px;
+  color: {{ section.settings.blog_title_color }};
+  margin: 28px 0 12px;
+    line-height:1.2;
+    font-weight: 600;
+        white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.index2-blog__item-excerpt {
+  font-size: {{ section.settings.blog_excerpt_font_size_desktop }}px;
+  color: {{ section.settings.blog_excerpt_color }};
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height:1.2;
+    font-weight: 500;
+}
+
+@media (max-width: 1441px) {
+    .index2-blog__image{
+      height: 267px;
+    }
+  .index2-blog__item-title {
+    font-size: 22px;
+  }
+  .index2-blog__item-excerpt {
+       font-size: calc( {{ section.settings.blog_excerpt_font_size_desktop}}px / 1.33 ) ;
+  }
+}
+@media (max-width: 769px) {
+  .index2-blog__item-title {
+    font-size: {{ section.settings.blog_title_font_size_mobile }}px;
+  }
+  .index2-blog__item-excerpt {
+    font-size: {{ section.settings.blog_excerpt_font_size_mobile }}px;
+  }
+}
+.index2-blog__swiper-container {
+  width: 100%;
+  padding: 0 20px;
+}
+.index2-blog__item {
+  width: {{ 100 | divided_by: 3 | times: 0.95 }}%;
+}
+
+.index2-blog-main .index2-swiper-button-next.swiper-button-disabled, 
+.index2-blog-main .index2-swiper-button-prev.swiper-button-disabled {
+    background: #0000004D;
+    opacity: 1;
+}
+
+@media (max-width: 769px) {
+  .index2-blog__item {
+    width: 90%;
+  }
+  .index2-blog-main .index2-swiper-button-next,
+  .index2-blog-main .index2-swiper-button-prev{
+    display: none !important;
+    opacity: 0 !important;
+  }
+  .index2-blog__image{
+    height:220px;
+  }
+    .index2-blog-main{
+    max-width: none;
+  }
+  .index2-blog-box{
+    padding-left: 5%;
+  }
+}
+
+{%- endstyle -%}
+
+{{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+{{ 'swiper-bundle.min.js' | asset_url | script_tag }}
+
+<div class="index2-blog-main index2-blog__section-{{ section.id }}-padding">
+  {% if section.settings.title != blank %}
+    <div class="index2-blog__title">{{ section.settings.title }}</div>
+  {% endif %}
+  <div class="index2-blog-box">
+
+    <div class="swiper-container index2-blog__swiper index2-blog__swiper-{{ section.id }}">
+      <div class="swiper-wrapper">
+        {% assign blog_handle = section.settings.blog_selection %}
+        {% assign blog = blogs[blog_handle] %}
+        {% for article in blog.articles limit: section.settings.article_limit %}
+          <div class="swiper-slide index2-blog__item">
+            <a href="{{ article.url }}">
+              <div class="index2-blog__image">
+                {% if article.image %}
+                  <img src="{{ article.image | img_url: '400x' }}" alt="{{ article.title | escape }}" loading="lazy">
+                {% else %}
+                  <img  src="{{ 'placeholder.jpg' | asset_url }}" alt="Placeholder" loading="lazy">
+                {% endif %}
+              </div>
+              <div class="index2-blog__content">
+                <div class="index2-blog__item-title">{{ article.title }}</div>
+                <div class="index2-blog__item-excerpt">{{ article.excerpt_or_content | strip_html | truncate: 200 }}</div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="swiper-button-prev index2-swiper-button-prev">
+        <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 4 L8 12 L16 20" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="swiper-button-next index2-swiper-button-next">
+        <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 4 L16 12 L8 20" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const swiperContainer = document.querySelector('.index2-blog__swiper-{{ section.id }}');
+  
+  if (swiperContainer) {
+    const slideCount = swiperContainer.querySelectorAll('.index2-blog__item').length;
+    const showNavigation = slideCount > 3;
+       
+
+    // 函数：统一所有 .index2-blog__item 的高度
+    function setEqualHeight() {
+      const items = document.querySelectorAll('.index2-blog__item');
+      items.forEach(item => item.style.height = 'auto');
+      let maxHeight = 0;
+      items.forEach(item => {
+        const itemHeight = item.offsetHeight;
+        if (itemHeight > maxHeight) {
+          maxHeight = itemHeight;
+        }
+      });
+  
+      items.forEach(item => item.style.height = maxHeight + 'px'); 
+    }
+
+    const swiper = new Swiper('.index2-blog__swiper-{{ section.id }}', {
+      slidesPerView: 1.2,
+      spaceBetween: 16,
+      freeMode: true,
+      navigation: {
+        nextEl: '.index2-swiper-button-next',
+        prevEl: '.index2-swiper-button-prev',
+        disabledClass: 'swiper-button-disabled'
+      },
+      breakpoints: {
+        769: {
+          slidesPerView: 3, 
+          spaceBetween: 20,
+          freeMode: false
+        }
+      },
+      on: {
+        init: function () {
+
+          if (showNavigation) {
+          
+            document.querySelector('.index2-swiper-button-prev').style.setProperty('display', 'flex', 'important');
+            document.querySelector('.index2-swiper-button-next').style.setProperty('display', 'flex', 'important');
+          } else {
+            document.querySelector('.index2-swiper-button-prev').style.display = 'none';
+            document.querySelector('.index2-swiper-button-next').style.display = 'none';
+          }
+          setEqualHeight();
+          this.update();
+        },
+        resize: function () {
+          setEqualHeight();
+          this.update();
+        },
+        slideChange: function () {
+          setEqualHeight();
+          this.update();
+        }
+      }
+    });
+
+    window.addEventListener('load', setEqualHeight);
+    window.addEventListener('resize', setEqualHeight);
+  } else {
+    console.error('Swiper container not found!');
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Blog Carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Blog Title",
+      "default": "Blogs & Updates"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "min": 16,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size (Desktop)",
+      "default": 46
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "min": 12,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size (Mobile)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "blog",
+      "id": "blog_selection",
+      "label": "Select Blog Type"
+    },
+    {
+      "type": "range",
+      "id": "article_limit",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "label": "Number of Articles",
+      "default": 6
+    },
+
+    {
+      "type": "color",
+      "id": "blog_title_color",
+      "label": "Blog Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "blog_title_font_size_desktop",
+      "min": 12,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Blog Title Font Size (Desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "blog_title_font_size_mobile",
+      "min": 10,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Blog Title Font Size (Mobile)",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "blog_excerpt_color",
+      "label": "Blog Excerpt Color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "blog_excerpt_font_size_desktop",
+      "min": 10,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Blog Excerpt Font Size (Desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "blog_excerpt_font_size_mobile",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Blog Excerpt Font Size (Mobile)",
+      "default": 14
+    }
+  ],
+  "presets": [
+    {
+      "name": "Index2 Blog Updates",
+      "settings": {
+        "title": "Latest Blog Posts",
+        "article_limit": 6,
+      }
+    }
+  ]
+}
+{% endschema %}

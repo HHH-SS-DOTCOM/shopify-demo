@@ -1,0 +1,236 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-template",
+      "blocks": {
+        "1_KRPM6G": {
+          "type": "1",
+          "settings": {
+            "heading": "",
+            "fontf": "1",
+            "text_cl": "#000000",
+            "text_fs": 32,
+            "text_lh": 0,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": false,
+            "text_shadow": false,
+            "text_mgb": 0,
+            "hidden_mobile": false,
+            "text_fs_mb": 24,
+            "text_lh_mb": 0,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "1_KRPM6G"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_fullwidth": false,
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#ffffff",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": "60px,,60px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "sidebar-page": {
+      "type": "sidebar-page",
+      "blocks": {
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08": {
+          "type": "blog_cate",
+          "settings": {
+            "title": "Blog categories",
+            "cat_link_list": "",
+            "count": true
+          }
+        }
+      },
+      "block_order": [
+        "f69681ed-b75e-42de-be58-fdf73b3b7e08"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_drawer": false,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "new_slideshow_QDEYda": {
+      "type": "new-slideshow",
+      "blocks": {
+        "slide_LqpWfR": {
+          "type": "slide",
+          "settings": {
+            "full_width": false,
+            "section_css": "",
+            "bg_color": "",
+            "css_name": "",
+            "css_html": "",
+            "media_type": "image",
+            "image": "shopify:\/\/shop_images\/Rectangle_165_4afe4461-0692-4ddf-b193-403c038cb9d7.png",
+            "image_pad": "shopify:\/\/shop_images\/Rectangle_2_2.png",
+            "image_mb": "shopify:\/\/shop_images\/Rectangle_2_3.png",
+            "video_url": "",
+            "youtube_video": "",
+            "text_width": 100,
+            "show_text_shadow": false,
+            "title": "Contact Us",
+            "title_size": "64;36;28",
+            "title_color": "#ffffff",
+            "subtitle": "",
+            "subtitle_size": "36;30;24",
+            "subtitle_color": "#000000",
+            "link_click_type": "link_btn",
+            "button_label": "Button label",
+            "link": "",
+            "button_style_secondary": false,
+            "btn_color": "#000000",
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "box_align_mb": "middle-center",
+            "text_alignment_pad": "center",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_LqpWfR"
+      ],
+      "name": "New slideshow",
+      "settings": {
+        "css_name": "",
+        "padding_top": "0;0;0",
+        "padding_bottom": "0;0;0",
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "arrow_btn_color": "",
+        "show_controls": false,
+        "show_arrow": false,
+        "pagination_position": "center",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "show_text_below": false,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "page_breadcrumb_gkQQee": {
+      "type": "page-breadcrumb",
+      "custom_css": [
+        "@media (max-width: 1024px) {.breadcrumb_pr_wrap {display: none; }}"
+      ],
+      "name": "Page breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "#ffffff",
+        "cl_link": "#222222",
+        "url": "",
+        "title": ""
+      }
+    },
+    "contact_us_form_DRPjWG": {
+      "type": "contact-us-form",
+      "blocks": {
+        "block_faGqyW": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Group_235.png",
+            "label": "Website Email:",
+            "contact": "support@pecron.com"
+          }
+        },
+        "block_TbWeiX": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Group_236.png",
+            "label": "Amazon Team: ",
+            "contact": "service@pecron.com"
+          }
+        },
+        "block_PLQTrE": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/Group_237.png",
+            "label": "Customer Support:",
+            "contact": "Call Us: +1 888 906 5997<br>\n<span class=\"time\">(9am - 5pm EST, Mon. - Fri.)<\/span>"
+          }
+        }
+      },
+      "block_order": [
+        "block_faGqyW",
+        "block_TbWeiX",
+        "block_PLQTrE"
+      ],
+      "name": "Contact us form",
+      "settings": {
+        "full_width": false,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;40;20",
+        "padding_bottom": "50;40;20",
+        "header_text_align": "left",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "Do you have any question?",
+        "title_size": "28;32;20",
+        "title_color": "#000000",
+        "subtitle": "Please note your order number and platform of purchase, so we can quickly help you check the order info and solve it. Thanks.",
+        "subtitle_size": "16;22;14",
+        "subtitle_color": "#000000",
+        "code_customer": "MTEwMTk5",
+        "code_technical": "MTEwMjA1"
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main",
+    "sidebar-page",
+    "new_slideshow_QDEYda",
+    "page_breadcrumb_gkQQee",
+    "contact_us_form_DRPjWG"
+  ]
+}

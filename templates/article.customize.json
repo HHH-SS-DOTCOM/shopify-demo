@@ -1,0 +1,480 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "heading": {
+      "type": "heading-article",
+      "blocks": {
+        "0dd8a548-e739-4e97-b9d3-1f0c93b3b144": {
+          "type": "1",
+          "settings": {
+            "fontf": "2",
+            "text_cl": "#ffffff",
+            "text_fs": 20,
+            "text_lh": 0,
+            "text_fw": 500,
+            "text_ls": 0,
+            "font_italic": false,
+            "font_uppercase": true,
+            "text_shadow": false,
+            "text_mgb": 10,
+            "hidden_mobile": false,
+            "text_fs_mb": 20,
+            "text_lh_mb": 0,
+            "text_ls_mb": 0,
+            "text_mgb_mobile": 10
+          }
+        },
+        "75a761bc-a254-452a-a9c3-944465384562": {
+          "type": "2",
+          "settings": {
+            "fontf": "3",
+            "font_italic": true
+          }
+        }
+      },
+      "block_order": [
+        "0dd8a548-e739-4e97-b9d3-1f0c93b3b144",
+        "75a761bc-a254-452a-a9c3-944465384562"
+      ],
+      "disabled": true,
+      "settings": {
+        "use_specify_image": true,
+        "parallax": false,
+        "color": "#000000",
+        "overlay": 54,
+        "padding": 50,
+        "paddingmb": 50,
+        "mg_b": 50,
+        "mg_bmb": 50,
+        "content_align": "t4s-text-center",
+        "bg_pos": "center center",
+        "bg_repeat": "no-repeat",
+        "bg_size": "cover",
+        "bg_att": "scroll",
+        "use_cus_css": false,
+        "code_cus_css": ".SectionID {\nbackground-color:red\n}"
+      }
+    },
+    "sidebar": {
+      "type": "sidebar-article",
+      "blocks": {
+        "caa2cee0-01b1-488d-a10e-5e74006f95f4": {
+          "type": "blog_cate",
+          "settings": {
+            "title": "Blog categories",
+            "cat_link_list": "main-menu",
+            "count": true
+          }
+        },
+        "33e93b80-0f24-44e5-adfa-9e2b066b1473": {
+          "type": "tags",
+          "settings": {
+            "title": "Blog tags",
+            "count": true
+          }
+        },
+        "37d3ea69-b6a8-4406-8abd-ae719de8696b": {
+          "type": "collection",
+          "settings": {
+            "title": "Sale Products",
+            "collection": "women",
+            "limit_pr": 3,
+            "image_ratio": "t4s_ratioadapt",
+            "image_size": "t4s_cover",
+            "image_position": "t4s_position_8"
+          }
+        }
+      },
+      "block_order": [
+        "caa2cee0-01b1-488d-a10e-5e74006f95f4",
+        "33e93b80-0f24-44e5-adfa-9e2b066b1473",
+        "37d3ea69-b6a8-4406-8abd-ae719de8696b"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_drawer": true,
+        "space": 50,
+        "size": "medium",
+        "br_style": "none",
+        "brcolor": "#222222",
+        "sidebar_bdr": 5,
+        "sidebar_pd": 10
+      }
+    },
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "c9d358e2-df0b-4360-bd29-d09caded2ea0": {
+          "type": "image",
+          "settings": {
+            "cate_des": "none"
+          }
+        },
+        "5908f252-0a66-4bc2-8069-a8f60d79fb18": {
+          "type": "content",
+          "settings": {}
+        },
+        "e8da95d6-7323-4d99-a68c-16088d24fa34": {
+          "type": "tags",
+          "settings": {}
+        },
+        "d905ad63-1b38-496e-8a7e-38751e0ad0b8": {
+          "type": "socials",
+          "settings": {
+            "social_mode": "2",
+            "social_style": "2",
+            "social_size": "small",
+            "bd_radius": 30,
+            "use_color_set": true,
+            "icon_cl": "#000000",
+            "bg_cl": "#ffffff",
+            "space_h_item": "20",
+            "space_v_item": "5",
+            "space_h_item_mb": "10",
+            "space_v_item_mb": "2"
+          }
+        },
+        "dec42554-02e5-40e5-89ff-f922277dcb34": {
+          "type": "navigation",
+          "settings": {}
+        },
+        "0ae37c6c-16ef-447b-bbbf-31a449c30d2f": {
+          "type": "related",
+          "settings": {
+            "hd_related": "RELATED ARTICLES",
+            "hd_align": "center",
+            "content_align": "center",
+            "cate_des": "none",
+            "show_date": true,
+            "show_auth": false,
+            "limit_related": 8,
+            "date_post_related": "date",
+            "space_h_item": "30",
+            "space_v_item": "30",
+            "space_h_item_mb": "10",
+            "space_v_item_mb": "10",
+            "col_dk": "3",
+            "col_tb": "2",
+            "col_mb": "1",
+            "image_ratio": "ratio4_3",
+            "image_position": "8",
+            "image_size": "cover",
+            "img_effect": "none",
+            "b_effect": "none",
+            "loop": true,
+            "au_time": 0,
+            "au_hover": true,
+            "nav_btn": true,
+            "btn_vi": "hover",
+            "btn_owl": "outline",
+            "btn_shape": "round",
+            "btn_cl": "dark",
+            "btn_size": "small",
+            "btn_hidden_mobile": true,
+            "nav_dot": false,
+            "dot_owl": "default",
+            "dots_cl": "dark",
+            "dots_round": true,
+            "dots_space": 10,
+            "dots_hidden_mobile": false
+          }
+        },
+        "beea360a-ccb1-42b7-a996-ac5af0663be3": {
+          "type": "comments",
+          "settings": {
+            "enable_full_btn": false,
+            "button_style": "outline",
+            "btn_size": "medium",
+            "btn_cl": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "c9d358e2-df0b-4360-bd29-d09caded2ea0",
+        "5908f252-0a66-4bc2-8069-a8f60d79fb18",
+        "e8da95d6-7323-4d99-a68c-16088d24fa34",
+        "d905ad63-1b38-496e-8a7e-38751e0ad0b8",
+        "dec42554-02e5-40e5-89ff-f922277dcb34",
+        "0ae37c6c-16ef-447b-bbbf-31a449c30d2f",
+        "beea360a-ccb1-42b7-a996-ac5af0663be3"
+      ],
+      "disabled": true,
+      "settings": {
+        "layout": "t4s-container-wrap",
+        "cl_bg": "",
+        "cl_bg_gradient": "",
+        "mg": ",,50px,",
+        "pd": "",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": ",,30px,",
+        "pd_mb": ""
+      }
+    },
+    "article_header_Pc73GU": {
+      "type": "article-header",
+      "name": "Article breadcrumb",
+      "settings": {
+        "back_next_pr": false,
+        "cl_bg": "#f8faf1",
+        "cl_link": "#222222"
+      }
+    },
+    "single_image_XwBHrR": {
+      "type": "single-image",
+      "name": "Single image",
+      "settings": {
+        "full_width": false,
+        "large": true,
+        "media_page_mb": true,
+        "section_css": "",
+        "bg_color": "#f8faf1",
+        "padding_top": "0;0;14",
+        "padding_bottom": "50;40;24",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "header_left_content": "",
+        "topsubtitle": "",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "image": "shopify:\/\/shop_images\/Banner-news-3DOD_jpg_685798c5-db16-4fa7-9d2d-3c5df6cab5bc.png",
+        "image_mb": "shopify:\/\/shop_images\/image_162266.png",
+        "link": ""
+      }
+    },
+    "custom_html_37RmGz": {
+      "type": "custom-html",
+      "name": "Custom HTML",
+      "settings": {
+        "code": "From June 18 to 20, Foscarini awaits you at\n3daysofdesign in Copenhagen, set in the evocative\nlocation of Alice Folker Gallery (Esplanaden 14). An\nopportunity to explore the new products unveiled at\nEuroluce, an artistic installation by Bennet Pimpinella,\nand moments of dialogue and inspiration.\n<br>\n<br>\n<a style=\"color:var(--color-primary)\" href=\"\">Where to find us<\/a>",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "#f8faf1",
+        "cl_bg_gradient": "",
+        "mg": "",
+        "pd": "120px,0,60px,0",
+        "mg_tb": "",
+        "pd_tb": "60px,0,40px,0",
+        "mg_mb": "",
+        "pd_mb": "24px,0,40px,0",
+        "use_cus_css": true,
+        "code_cus_css": ".SectionID .t4s-code__html{\n    font-size: 24px;\n    max-width: 614px;\n    transform: translateX(28vw);\n}\n.SectionID .t4s-code__html a{\nfont-size:16px;\n}\n\n@media screen and (min-width:768px) and (max-width:1500px){\n.SectionID  .t4s-code__html {\n    font-size: 18px;\n    max-width: 614px;\n    transform: translateX(11vw);\n}\n}\n\n@media screen and (max-width:767px){\n.SectionID .t4s-code__html {\n    font-size: 13px;\n    max-width: 282px;\n    line-height: 1.8;\n    margin-left: auto;\n    transform: unset;\n}\n.SectionID a{\nmargin-top: -10px;\n    display: table;\n    font-size: 12px;\n}\n}"
+      }
+    },
+    "custom_html_ge7EcF": {
+      "type": "custom-html",
+      "name": "Custom HTML",
+      "settings": {
+        "code": "<big>New Collections<\/big>\n<br><br>\nOn display at 3daysofdesign is the project dedicated to the archetype of the chandelier, reinterpreted in a\ncontemporary key. The protagonists of this formal exploration are ASTERIA, designed by Alberto and\nFrancesco Meda, ALLUMETTE and TILIA by Francesca Lanzavecchia, and ÈTOILE, signed by Dordoni\nStudio: four visions that blend aesthetic research, technical innovation, and the poetry of light. <br><br>\nAlongside these, Foscarini continues its material experimentation with EOLIE, a pioneering project that\nuses recycled lava stone to create lamps with a strong material character, and the new wall version of\nAPLOMB, which reinterprets the iconic concrete model with a sober and essential presence.",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "#f8faf1",
+        "cl_bg_gradient": "",
+        "mg": "",
+        "pd": "60px,0,60px,0",
+        "mg_tb": "",
+        "pd_tb": "40px,0,40px,0",
+        "mg_mb": "",
+        "pd_mb": "40px,0,40px,0",
+        "use_cus_css": true,
+        "code_cus_css": ".SectionIDbig{\nfont-size:24px;\n}\n.SectionID{\nfont-size:16px;\n}\n.SectionID .t4s-code__html{\n    max-width: 765px;\n    margin: 0 auto;\n}\n@media screen and (max-width:767px){\n.SectionID big {\n    font-size: 20px;\n}\n.SectionID .t4s-code__html {\n    max-width: 765px;\n    margin: 0 auto;\n    font-size: 13px;\n    \/* max-width: 282px; *\/\n    line-height: 1.8;\n    margin-left: auto;\n    transform: unset;\n}\n}"
+      }
+    },
+    "article_image_swiper_HEryAw": {
+      "type": "article-image-swiper",
+      "blocks": {
+        "block_WpaXk4": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_162267.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_h6FFUW": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/slider-etoile-04_jpg.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        },
+        "block_frTifB": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/slider-asteria-01_jpg.png",
+            "title": "",
+            "subtitle": "",
+            "btn_label": "Learn More",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_WpaXk4",
+        "block_h6FFUW",
+        "block_frTifB"
+      ],
+      "name": "Article image swiper",
+      "settings": {
+        "full_width": false,
+        "large": true,
+        "section_css": "",
+        "bg_color": "#f8faf1",
+        "padding_top": "60;0;40",
+        "padding_bottom": "50;40;40",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "",
+        "title_size": "36;30;24",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000",
+        "pre_show": 3,
+        "pre_show_mb": 1.4,
+        "gap": 20,
+        "gap_mb": 15,
+        "title_bold": false
+      }
+    },
+    "custom_html_jjNwKi": {
+      "type": "custom-html",
+      "name": "Custom HTML",
+      "settings": {
+        "code": "<big>Events to Inspire<\/big>\n<br><br>\nJune 18 – 19 | 4:30–5:30 PM<br>\nAperitivo with the Artist<br>\nDiscover the visual world of Bennet Pimpinella, creator of the video installation that blends scratched\nanalog film with Foscarini’s light, creating an immersive experience suspended between the digital and\nphysical realms.<br><br>\nJune 20 | 10:30–11:30 AM<br>\nThe Art of Enlightenment<br>\nA morning talk dedicated to reinterpreting a timeless classic: the chandelier. With Matteo Urbinati (Design\nCoordinator &amp; Marketing Director at Foscarini) and Bruun Rasmussen, reflecting on how light can evolve\nbetween memory and innovation.",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "#f8faf1",
+        "cl_bg_gradient": "",
+        "mg": "",
+        "pd": "60px,0,60px,0",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": "",
+        "pd_mb": "40px,0,40px,0",
+        "use_cus_css": true,
+        "code_cus_css": ".SectionID big{\nfont-size:24px;\n}\n.SectionID {\nfont-size:16px;\n}\n.SectionID .t4s-code__html{\n    max-width: 765px;\n    margin: 0 auto;\n}\n\n@media screen and (max-width:767px){\n.SectionID   .t4s-code__html {\n    font-size: 13px;\n    max-width: 282px;\n    line-height: 1.8;\nmargin:0;\n    margin-left: auto;\n    transform: unset;\n}\n.SectionID  a{\nmargin-top: -10px;\n    display: table;\n    font-size: 12px;\n}\n}"
+      }
+    },
+    "article_video_KTGiWW": {
+      "type": "article-video",
+      "name": "Article video",
+      "settings": {
+        "full_width": false,
+        "large": true,
+        "section_css": "",
+        "bg_color": "#f8faf1",
+        "padding_top": "60;40;40",
+        "padding_bottom": "90;40;54",
+        "header_text_align": "left",
+        "header_mb_text_align": "left",
+        "header_margin_bottom": "0",
+        "title": "REFLECTIONS by Foscarini\nat Alice Folker Gallery",
+        "title_size": "24;24;20",
+        "title_color": "#638600",
+        "subtitle": "A morning talk dedicated to reinterpreting a timeless classic: the chandelier. With Matteo Urbinati (Design\nCoordinator &amp; Marketing Director at Foscarini) and Bruun Rasmussen, reflecting on how light can evolve\nbetween memory and innovation.",
+        "subtitle_size": "16;14;13",
+        "subtitle_color": "#000000",
+        "use_cover": true,
+        "image": "shopify:\/\/shop_images\/3DOD-2025.mp4.png",
+        "media_type": "youtube_video",
+        "youtube": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc"
+      }
+    },
+    "custom_html_wdTgUN": {
+      "type": "custom-html",
+      "name": "Custom HTML",
+      "settings": {
+        "code": "<big>New Collections<\/big>\n<br><br>\nOn display at 3daysofdesign is the project dedicated to the archetype of the chandelier, reinterpreted in a\ncontemporary key. The protagonists of this formal exploration are ASTERIA, designed by Alberto and\nFrancesco Meda, ALLUMETTE and TILIA by Francesca Lanzavecchia, and ÈTOILE, signed by Dordoni\nStudio: four visions that blend aesthetic research, technical innovation, and the poetry of light.<br><br>\nAlongside these, Foscarini continues its material experimentation with EOLIE, a pioneering project that\nuses recycled lava stone to create lamps with a strong material character, and the new wall version of\nAPLOMB, which reinterprets the iconic concrete model with a sober and essential presence.",
+        "layout": "t4s-container-wrap",
+        "cl_bg": "#f8faf1",
+        "cl_bg_gradient": "",
+        "mg": "",
+        "pd": "60px,0,60px,0",
+        "mg_tb": "",
+        "pd_tb": "",
+        "mg_mb": "",
+        "pd_mb": "54px,0,54px,0",
+        "use_cus_css": true,
+        "code_cus_css": ".SectionID  big{\nfont-size:24px;\n}\n.SectionID  {\nfont-size:16px;\n}\n.SectionID  .t4s-code__html{\n    max-width: 765px;\n \n}\n\n@media screen and (max-width:767px){\n.SectionID  big {\n    font-size: 20px;\n}\n.SectionID  .t4s-code__html {\n font-size: 13px;\n \n        line-height: 1.8;\n        margin: 0;\n        margin-left: auto;\n        transform: unset;\n}\n}"
+      }
+    },
+    "article_image_content_swiper_UTkT88": {
+      "type": "article-image-content-swiper",
+      "blocks": {
+        "block_RCPj6Q": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_162269.png",
+            "title": "Foscarini at Milan Design Week2025",
+            "subtitle": "Double event with Foscarini at Milan Design Week 2025: join us at Euroluce, Fiera Milano, and explore our showroom Foscarini Spazio Monforte.",
+            "btn_label": "view more",
+            "btn_link": "shopify:\/\/pages\/bulid-your-bundle"
+          }
+        },
+        "block_n64Pad": {
+          "type": "block",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_162269.png",
+            "title": "Foscarini at Milan Design Week2025",
+            "subtitle": "Double event with Foscarini at Milan Design Week 2025: join us at Euroluce, Fiera Milano, and explore our showroom Foscarini Spazio Monforte.",
+            "btn_label": "view more",
+            "btn_link": "shopify:\/\/products\/test-copy"
+          }
+        }
+      },
+      "block_order": [
+        "block_RCPj6Q",
+        "block_n64Pad"
+      ],
+      "name": "Article content swiper",
+      "settings": {
+        "full_width": false,
+        "large": true,
+        "section_css": "",
+        "bg_color": "",
+        "padding_top": "50;50;50",
+        "padding_bottom": "120;50;50",
+        "header_text_align": "center",
+        "header_mb_text_align": "center",
+        "header_margin_bottom": "80",
+        "title": "NEWS CORRELATE",
+        "title_size": "20;20;20",
+        "title_color": "#000000",
+        "subtitle": "",
+        "subtitle_size": "36;30;24",
+        "subtitle_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "sidebar",
+    "main",
+    "article_header_Pc73GU",
+    "single_image_XwBHrR",
+    "custom_html_37RmGz",
+    "custom_html_ge7EcF",
+    "article_image_swiper_HEryAw",
+    "custom_html_jjNwKi",
+    "article_video_KTGiWW",
+    "custom_html_wdTgUN",
+    "article_image_content_swiper_UTkT88"
+  ]
+}

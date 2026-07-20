@@ -1,0 +1,115 @@
+
+<ul class="jingva-video-list-item-box jingva-video-list-item-box-{{section.settings.item_name | handle}}" aria-label="video-{{section.settings.item_name | handle}}">
+    {% for block in section.blocks %}
+        <li class="video-list-item video-list-item-{{ block.id }} video-grid-item-{{ forloop.index }}">
+            <div class="video-grid-meta">
+                {% assign image="" %}
+                {%- assign bg_video_id = block.settings.youtube_video.id -%}
+                {% if bg_video_id %}
+                    {% assign image=block.settings.youtube_video.preview_image %}
+                {% else %}
+                    {% assign image=block.settings.image %}
+                {% endif %}
+                {%- if block.settings.image != blank -%}
+                    <div class="image-box" data-id="{{block.id}}" data-index="{{forloop.index }}">  
+                        <button class="play-btn" aria-label="Play video">
+                            {%- render 'icon' with 'play-video', width: 29, height: 40, stroke_width: 1 -%}
+                        </button>
+                        {%  liquid 
+                          assign aspect_ratio_pc_j = 278.0 | divided_by: 384 | times: 100 | round: 2
+                          assign aspect_ratio_pad_j  =  228.0 | divided_by: 342 | times: 100 | round: 2
+                        %}
+                        {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image ,alt:block.settings.image.alt,aspect_ratio_pc: aspect_ratio_pc_j ,aspect_ratio_pad: aspect_ratio_pad_j,aspect_ratio_mb: aspect_ratio_pad_j %}
+                    </div>
+                {%- endif -%}         
+ 
+                {%- if block.settings.title != blank  or block.settings.subtitle != blank -%}
+                    <div class="text-box">
+                        {%- if block.settings.title != blank -%}
+                            <h2 class="title-box">{{ block.settings.title  }}</h2>
+                        {%- endif -%}
+                        {%- if block.settings.subtitle != blank -%}
+                            <div class="subtitle-box">{{ block.settings.subtitle  }}</div>
+                        {%- endif -%}
+                    </div>
+                {%- endif -%}
+            </div>
+            
+        </li>
+    {% endfor %}
+</ul>
+{% schema %}
+{
+    "name": "Jingva video list item",
+    "settings": [
+        {
+            "type": "text",
+            "id": "item_name",
+            "label": "Item Name"
+        },
+        {
+            "type": "image_picker",
+            "id": "video_image",
+            "label": "Video Image"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "block",
+            "settings": [
+                {
+                  "type": "select",
+                  "id": "media_type",
+                  "label": "Media type",
+                  "options": [
+                    {
+                      "value": "video",
+                      "label": "Video"
+                    },
+                    {
+                      "value": "youtube_video",
+                      "label": "YouTube Video"
+                    }
+                  ],
+                  "default": "video"
+                },
+                
+                {
+                  "type": "image_picker",
+                  "id": "image",
+                  "label": "Cover image" 
+                },
+                {
+                  "type": "textarea",
+                  "id": "video_url",
+                  "label": "Video url"
+                },
+              {
+                "type": "video_url",  
+            "id": "youtube_url",
+                "label": "Youtube video ID",
+                "accept": ["youtube","vimeo"],
+                "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+              },
+              {
+              "type": "text",
+              "id": "title",
+              "label": "Title" 
+            },
+            {
+              "type": "text",
+              "id": "subtitle",
+              "label": "Subtitle" 
+            }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Jingva video list item",
+            "settings": {}
+        }
+    ]
+}
+{% endschema %}

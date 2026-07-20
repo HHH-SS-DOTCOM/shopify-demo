@@ -1,0 +1,588 @@
+<div class="common-section-container overflow-hidden common-section-container-{{section.id}} {{section.settings.section_css}}">
+  <style>
+    .common-product-spec-box .content-title {
+      margin-bottom: 24px;
+    }
+    .common-product-spec-box .content-image {
+      max-width: 788px;
+    }
+    .common-product-spec-box .item {  
+      padding-top: 24px;
+      padding-bottom: 24px;
+      display: block;
+    }
+    .common-product-spec-box .item.item-image-box {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 0px;
+      border-top: unset;
+    }
+    .common-product-spec-box .item.item-image-box .right-box{
+        width: 100%;
+    max-width: 888px;
+    }
+    .common-product-spec-box .item.item-image-box .content-title {
+      font-weight: 600;
+      font-size: 24px;
+      pointer-events: none;
+           display: flex;
+    justify-content: space-between;
+    align-items: center;
+      }
+    .common-product-spec-box .item .left-box {
+          display: flex;
+    justify-content: space-between;
+    align-items: center;
+      padding-right: 0px;
+      pointer-events: none;
+    }
+    .common-product-spec-container .item .right-box li {
+      flex: 0 1 50%;
+      margin-bottom: 15px;
+      max-width: 50%;
+      word-break: break-word;
+    }
+    .common-product-spec-container .item .right-box {
+      max-width: 888px;
+      width: 100%;
+    }
+    .common-product-spec-box .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 48px;
+      padding-bottom: 24px;
+      border-top: 1px solid var(--color-line);
+    }
+    .common-product-spec-container .common-wrapper {
+      max-width: 1314px;
+    }
+    .common-product-spec-container .item .right-box .right-inner-box{
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .common-product-spec-container .item .right-box li {
+      list-style: none;
+      flex: 0 1 33.33333%;
+      margin-bottom: 24px;
+      padding-right: 10px;
+    }
+    .common-product-spec-container .item .right-box li .li-label {
+      color: #7E7E7E;
+      font-size: 16px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .common-product-spec-container .item .right-box li .li-content {
+      font-size: 16px;
+      font-weight:500;
+    }
+    .common-product-spec-box .content-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+    .common-product-spec-box .content-title-inner {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      color: #000000;
+    }
+    .common-product-spec-box .content-title path {
+      stroke: #000000;
+    }
+    .common-product-spec-box .content-title svg {
+      width: 100%;
+      height: 100%;
+    }
+    .common-product-spec-box .content-title .icon-box {
+      transform: rotate(-90deg);
+      width: 15px;
+      height: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .common-product-spec-box .text-box {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+    .common-product-spec-box .text-box .span-text {
+      width: 45px;
+      display: inline-block;
+      text-align: right;
+    }
+    .common-product-spec-box .title-box {
+      font-weight: 600;
+      font-size: 24px;
+    }
+    .common-product-spec-box .content-title-inner .see-text {
+      display: none;
+    }
+    .common-product-spec-box .content-title-inner.active .see-text {
+      display: inline-block;
+    }
+    .common-product-spec-box .content-title-inner.active .hide-text {
+      display: none;
+    }
+    .common-product-spec-box .content-title-inner.active .icon-box {
+      transform: rotate(90deg);
+    }
+      @media screen and (max-width: 1024px) {
+        
+      .common-product-spec-container .item .right-box li .li-label {
+        font-size: 22px;
+      }
+      .common-product-spec-container .item .right-box li .li-content {
+        font-size: 22px;
+        line-height: 2;
+      }
+   
+      .common-product-spec-container .item .right-box li {
+        flex:0 1 50%;
+            margin-bottom: 15px;
+      }
+      .common-product-operation-container .content-box .common-product-operation-item:nth-child(2) {
+        width: 60%;
+      }
+      .common-product-spec-box .content-title .content-title-left-box,
+       .common-product-spec-box .item .left-box {
+      cursor: pointer;
+pointer-events: all;
+      }
+      .common-product-spec-box .title-box {
+    font-weight: 500;
+    font-size: 22px;
+}
+          .common-product-spec-box .item .right-box {
+          display:none;
+          }
+          .common-product-spec-box .item {
+    padding-top: 20px!important;
+    padding-bottom: 20px;
+}
+.common-product-spec-box .item:first-child{
+border-top:1px solid var(--color-line);
+margin-top:48px;
+}
+.common-product-spec-box .item:last-child{
+border-bottom:1px solid var(--color-line);
+}
+ .common-product-spec-box .item .icon-box{
+width: 12px;
+    height: 12px;
+    line-height: 0;
+    transition: all 0.3s ease;
+    transform: rotate(90deg);
+}
+ .common-product-spec-box .item.active .icon-box{
+  transform: rotate(-90deg);
+}
+ 
+.common-product-spec-box .content-title{
+margin-bottom:0px;
+    align-items: normal;
+}
+.common-product-spec-box .content-image{
+padding-top:20px;
+}
+ .common-product-spec-box .item.item-image-box .content-title{
+    font-weight: 500;
+    font-size: 20px;
+    margin-top: 20px;
+}
+ 
+.common-product-spec-box .item.item-image-box,
+.common-product-spec-container .item.item-image-box .right-box .right-inner-box{
+    display: block;
+}
+.common-product-spec-box .item.item-image-box .right-box{
+  padding-top:0px;
+}
+ 
+  
+.common-product-spec-container .item .right-box{
+        margin-bottom: 0px;
+  
+        padding-top: 20px;
+}
+.common-product-spec-container .item .right-box li:last-child{
+margin-bottom:0px;
+}
+
+    }
+    @media screen and (max-width: 767px) {
+      .common-product-spec-box .item{
+      display: block;
+      }
+      .common-product-spec-container .item .right-box li .li-label {
+        font-size: 16px;
+      }
+      .common-product-spec-container .item .right-box li .li-content {
+        font-size: 14px;
+        line-height: 2;
+      }
+   
+      .common-product-spec-container .item .right-box li {
+            margin-bottom: 15px;
+      }
+      .common-product-operation-container .content-box .common-product-operation-item:nth-child(2) {
+        width: 60%;
+      }
+      .common-product-spec-box .content-title .content-title-left-box,
+       .common-product-spec-box .item .left-box {
+      cursor: pointer;
+pointer-events: all;
+      }
+      .common-product-spec-box .title-box {
+    font-weight: 500;
+    font-size: 20px;
+}
+          .common-product-spec-box .item .right-box {
+          display:none;
+          }
+          .common-product-spec-box .item {
+    padding-top: 20px!important;
+    padding-bottom: 20px;
+}
+.common-product-spec-box .item:first-child{
+border-top:1px solid var(--color-line);
+margin-top:8px;
+}
+.common-product-spec-box .item:last-child{
+border-bottom:1px solid var(--color-line);
+}
+ .common-product-spec-box .item .icon-box{
+width: 12px;
+    height: 12px;
+    line-height: 0;
+    transition: all 0.3s ease;
+    transform: rotate(90deg);
+}
+ .common-product-spec-box .item.active .icon-box{
+  transform: rotate(-90deg);
+}
+ 
+.common-product-spec-box .content-title{
+margin-bottom:0px;
+    align-items: normal;
+}
+.common-product-spec-box .content-image{
+padding-top:20px;
+}
+ .common-product-spec-box .item.item-image-box .content-title{
+    font-weight: 500;
+    font-size: 20px;
+    margin-top: 20px;
+}
+ 
+.common-product-spec-box .item.item-image-box,
+.common-product-spec-container .item.item-image-box .right-box .right-inner-box{
+    display: block;
+}
+.common-product-spec-box .item.item-image-box .right-box{
+  padding-top:0px;
+}
+.common-product-spec-container .item .right-box li{
+    flex: 0 1 100%;
+    max-width: 100%;
+}
+    .common-product-spec-container .item .right-box li .li-label {
+        font-size: 14px;
+        line-height: 2;
+    }
+.common-product-spec-container .item .right-box{
+        margin-bottom: 0px;
+  
+        padding-top: 20px;
+}
+.common-product-spec-container .item .right-box li:last-child{
+margin-bottom:0px;
+}
+
+    }
+  </style>
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.narrow%}narrow{%endif%}">
+      {%render "common-style",item:section,el:"common-section-container-",id:section.id%}
+      <div class="common-product-spec-container common-product-spec-container-{{section.id}}">
+        <div class="common-section-container-inner">
+          <div class="common-product-spec-outer">
+            {% render "common-header",class:"bg-common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+            <div class="common-product-spec-box">
+              <div class="item-box">
+                <div class="item item-image-box">
+                   <div class="left-box">
+                    <div class="title-box">
+                      {{section.settings.content_title}}
+                    </div>
+                    <div class="common-pc--hide common-pad--show">
+ <div class="icon-box">
+                {%- render 'icon' with 'btnArrow', width: 12, height: 12, stroke_width: 1 -%}
+            </div>
+                    </div>
+                  
+                  </div>
+                  {%if section.settings.content_image!= blank%}
+                   <div class="right-box">
+                  <div class="right-inner-box">
+                     {% render "image-element" ,pc_img:section.settings.content_image,m_img: section.settings.content_image_mb ,alt:section.settings.content_image.alt%}     
+                  </div>
+                     </div>
+                  {%endif%}
+                </div>
+                {%for block in section.blocks%}
+                <div class="item">
+                  <div class="left-box">
+                    <div class="title-box">
+                      {{block.settings.title}}
+                    </div>
+                    <div class="common-pc--hide common-pad--show">
+ <div class="icon-box">
+                {%- render 'icon' with 'btnArrow', width: 12, height: 12, stroke_width: 1 -%}
+            </div>
+                    </div>
+                  
+                  </div>
+                  <div class="right-box">
+                  <div class="right-inner-box">
+                      {%assign list=block.settings.content|split:"。"%}
+                    {%for i in list%}
+                    {%assign label=i |split:"，"|first%}
+                    {%assign content=i |split:"，"|last%}
+                    <li>
+                      <div class="cell li-label">
+                        {{label}}:
+                      </div>
+                      <div class="cell li-content">
+                        {{content}}
+                      </div>
+                    </li>
+                    {%endfor%}
+                  </div>
+                  </div>
+                </div>
+                {%endfor%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+$(document).ready(function() {
+  // 点击left-box时的处理
+  $('.common-product-spec-box .left-box').on('click', function() {
+    // 获取当前item元素
+    const $currentItem = $(this).closest('.item');
+    // 获取right-box元素
+    const $rightBox = $currentItem.find('.right-box');
+    console.log($rightBox);
+    // 如果当前item已经是active状态
+    if($currentItem.hasClass('active')) {
+      // 移除active并收起right-box
+      $currentItem.removeClass('active');
+      $rightBox.slideUp();
+    } else {
+      // 移除其他item的active状态并收起它们的right-box
+      $('.common-product-spec-box .item').not($currentItem).removeClass('active').find('.right-box').slideUp();
+      // 添加active并展开当前right-box
+      $currentItem.addClass('active');
+      $rightBox.slideDown();
+    }
+  });
+});
+
+  </script>
+</div>
+{% schema %}
+{
+  "name": "Common product spec",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large",
+      "label": "Large page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "css_name",
+      "label": "Css name"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "50;40;20",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "50;40;20",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "80",
+      "info": "unit:px"
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "36;30;24",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000"
+    },
+    {
+      "type": "header",
+      "content": "+ Content Options"
+    },
+    {
+      "type": "text",
+      "id": "content_title",
+      "label": "Content title"
+    },
+    {
+      "type": "image_picker",
+      "id": "content_image",
+      "label": "Content image"
+    },
+    {
+      "type": "image_picker",
+      "id": "content_image_mb",
+      "label": "Content image for mb"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "html",
+          "id": "content",
+          "label": "Content",
+          "info": "，Separate  。Line breaking"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Common product spec",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

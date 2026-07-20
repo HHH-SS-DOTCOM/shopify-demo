@@ -1,0 +1,1008 @@
+<div class="common-section-container   common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+{% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+<!-- sections/instagram_feed_api.liquid -->
+{{ 'section.css' | asset_url | stylesheet_tag }}
+{{ 'instagram.css' | asset_url | stylesheet_tag }}
+{%- liquid
+    assign image_fix = image_nt | image_tag
+    assign se_stts = section.settings
+    assign block = section.blocks.first
+    assign bk_stts = block.settings
+    assign b_type = block.type
+    assign limit   = se_stts.limit
+    assign stt_layout = se_stts.layout
+    assign stt_image_bg = se_stts.image_bg
+    if stt_layout == 't4s-se-container' 
+        assign html_layout = '<div class="t4s-container">__</div></div>' | split: '__'
+    elsif stt_layout == 't4s-container-wrap'
+        assign html_layout = '<div class="t4s-container">__</div>' | split: '__'
+    else
+        assign html_layout = '__' | split: '__'
+    endif 
+    if se_stts.btn_owl == "outline"
+      assign arrow_icon = 1
+    else
+      assign arrow_icon = 2
+    endif
+    if se_stts.mode == '1' 
+      assign acc = se_stts.acc | default: settings.global_acc
+    else
+      assign acc = 'ins_19041994'
+    endif 
+    assign t4s_se_class = 't4s_nt_se_' | append: sid
+    if se_stts.use_cus_css and se_stts.code_cus_css != blank
+        render 'se_cus_css', code_cus_css: se_stts.code_cus_css, t4s_se_class: t4s_se_class
+    endif 
+ -%}
+{%- if se_stts.layout_des == '2' -%}
+    {{ 'pre_flickityt4s.min.css' | asset_url | stylesheet_tag }}
+    {{ 'slider-settings.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+  <div class="t4s-section-inner {{ t4s_se_class }} t4s-pr t4s_nt_se_{{ sid }} t4s-instagrams {{ stt_layout }}{% if stt_image_bg != blank and stt_layout != 't4s-se-container' %} t4s-has-imgbg lazyloadt4s{% endif %}" {% if stt_image_bg != blank and stt_layout != 't4s-se-container' %} data-bgset="{{ stt_image_bg | image_url: width: 1 }}" data-sizes="auto"  data-optimumx="2"{% endif %} {% render 'section_style', se_stts: se_stts -%} >   
+          <div class="t4s-container-inner" >       
+              {% render "common-header",topsubtitle:section.settings.topsubtitle,title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+  
+  <div class="ins-feed-box">  
+ 
+    {%- for block in section.blocks -%}
+      <div class="image-text-item  ">
+        <div class="image-text-meta">
+          <div class="image-box">
+         
+            <a aria-label="{{shop.name}}" href="{{block.settings.btn_link }}" target="_blank">
+            <div class="icon-box">
+              {%- render 'icon' with 'instagram', width: 44, height: 44, stroke_width: 1 -%}
+            </div>
+              {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+            </a>
+          </div>
+        
+       
+        </div>
+      </div>
+    {%- endfor -%}
+ 
+  </div>
+            </div>
+      
+  </div>
+ 
+{%- style -%}
+  .t4s-instagrams .t4s-col-ins a {
+    border-radius: {{ se_stts.round }}%;
+  } 
+  .common-section-container-{{section.id}} .image-box{
+    position: relative;
+  }
+  .common-section-container-{{section.id}} .icon-box{
+    opacity: 1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity:0;
+    transition: all 0.3s ease;
+  }
+  .common-section-container-{{section.id}} a:hover{
+color:#fff;
+  }
+  .common-section-container-{{section.id}} a:hover .icon-box{
+opacity:1;
+  }
+  .common-section-container-{{section.id}} .ins-feed-box{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  @media screen and (max-width:767px){
+
+    .common-section-container-{{section.id}} .ins-feed-box{
+      padding: 0px 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap:8px;
+  }
+  .common-section-container-{{section.id}} .image-text-item  {
+border-radius:12px;
+overflow:hidden;
+  }
+  }
+{%- endstyle -%}
+
+</div>
+</div>
+{%- schema -%}
+{
+    "name": "Instagram feed image",
+    "tag": "section",
+    "class": "t4s-section t4s-section-all t4s_tp_flickity t4s_tp_ins",
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "link"
+        }
+        ]
+      }
+    ],
+    "settings": [ 
+      {
+        "type":"header",
+        "content":"Header settings"
+        },
+      {
+        "type": "select", 
+        "id": "header_text_align",
+        "label": "Header text alignment(pc)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "header_mb_text_align",
+        "label": "Header text alignment(mb)",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "header_margin_bottom",
+        "label": "Header margin bottom",
+        "default":"80",
+        "info":"unit:px"
+      }, 
+      {
+        "type": "html",
+        "id": "topsubtitle",
+        "label": "Topsubtitle"
+      },
+      {
+        "type": "text",
+        "id": "topsubtitle_size",
+        "label": "Topsubtitle size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      },
+
+      { 
+        "type": "color",
+        "id": "topsubtitle_color",
+        "label": "Topsubtitle color",
+        "default": "#000"
+      },
+      {
+        "type": "html",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "title_size",
+        "label": "Title size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      },
+
+      { 
+        "type": "color",
+        "id": "title_color",
+        "label": "Title color",
+        "default": "#000"
+      },
+      {
+        "type": "html",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_size",
+        "label": "Subtitle size",
+        "default":"36;30;24",
+       "info":"Unit:px    PC;Pad;Mb",
+      }, 
+      { 
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle color",
+        "default": "#000"
+      } ,
+      {
+        "type": "header",
+        "content": "Swiper settings"
+    },
+    {
+    "type":"header",
+    "content":"Section settings"
+    },
+        {
+          "type": "select",
+          "id": "mode",
+          "options": [
+            {
+              "value": "1",
+              "label": "Instagram access token"
+            },
+            {
+                "value": "2",
+                "label": "Instagram via app"
+            }
+          ],
+          "label": "Instagram image source",
+          "default": "1"
+        },
+        {
+          "type": "header",
+          "content": "+ Instagram access token"
+        },
+        {
+          "type": "paragraph",
+          "content": "NOTE: As of June 29th, 2020, the Instagram platform will be deprecating its Legacy API. The Pixel Union Instagram Access Token Generator is no longer available for use. If you are using Instagram Access Token generated by Pixel Union, please beware that all access tokens from the Pixel Union tool will be impacted."
+        },
+        {
+          "type": "paragraph",
+          "content": "NOTE: Via GraphQL API (new Instagram API) Long-lived tokens are valid for 60 days. You will have to manually regenerate your access token."
+        },
+        {
+          "type": "text",
+          "id": "acc",
+          "label": "Instagram Access Token via GraphQL API",
+          "info":"[How to get your Instagram Access Token via GraphQL API.](https://docs.the4.co/kalles-4/installation/how-to-get-instagram-access-token)"
+        },
+        {
+          "type": "header",
+          "content": "+ Instagram via app"
+        },
+        {
+          "type": "paragraph",
+          "content": "Firstly, you need to install [Section Feed App](https://apps.shopify.com/section-feed-by-maestrooo) to use this section"
+        },
+        {
+          "type": "paragraph",
+          "content": "[Document to use this section](https://kalles-docs.the4.co/sections/social-media/5.-instagram-api-via-app)"
+        },
+        {
+          "type": "header",
+          "content": "1. General options"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "min": 1,
+          "max": 25,
+          "step": 1,
+          "unit": "img",
+          "label": "Maximum photos to show",
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "open_link",
+          "options": [
+            {
+              "value": "_self",
+              "label": "Current window"
+            },
+           {
+              "value": "_blank",
+              "label": "New window"
+            }
+          ],
+          "label": "Open link in",
+          "default": "_blank"
+        },
+        {
+          "type": "select",
+          "id": "layout_des",
+          "options": [
+            {
+              "value": "1",
+              "label": "Grid"
+            },
+            {
+              "value": "2",
+              "label": "Carousel"
+            }
+          ],
+          "label": "Layout design",
+          "default": "2"
+        },
+        {
+          "type": "range",
+          "id": "round",
+          "label": "Rounded corners for images",
+          "default": 0,
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "select",
+          "id": "col_dk",
+          "label": "Photos per row",
+          "info": "How many photos you want to show per row",
+          "default": "6",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "5",
+              "label": "5"
+            },
+            {
+              "value": "6",
+              "label": "6"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "col_tb",
+          "label": "Photos per row Tablet",
+          "default": "4",
+          "options": [
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "col_mb",
+          "label": "Photos per row Mobile",
+          "default": "2",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "space_item",
+          "options": [
+            {
+                "value": "0", 
+                "label": "0"
+            },
+            {
+                "value": "2", 
+                "label": "2px"
+            },
+            {
+                "value": "4", 
+                "label": "4px"
+            },
+            {
+                "value": "6", 
+                "label": "6px"
+            },
+            {
+                "value": "8", 
+                "label": "8px"
+            },
+            {
+                "value": "10", 
+                "label": "10px"
+            },
+            {
+                "value": "20",
+                "label": "20px"
+            },
+            {
+                "value": "30",
+                "label": "30px"
+            }
+          ],
+          "label": "Spaces between photos",
+          "default": "0"
+        },
+        {
+          "type": "select",
+          "id": "space_item_mb",
+          "options": [
+            {
+                "value": "0", 
+                "label": "0"
+            },
+            {
+                "value": "2", 
+                "label": "2px"
+            },
+            {
+              "value": "3", 
+              "label": "3px"
+            },
+            {
+                "value": "4", 
+                "label": "4px"
+            },
+            {
+                "value": "6", 
+                "label": "6px"
+            },
+            {
+                "value": "8", 
+                "label": "8px"
+            },
+            {
+                "value": "10", 
+                "label": "10px"
+            },
+            {
+                "value": "20",
+                "label": "20px"
+            },
+            {
+                "value": "30",
+                "label": "30px"
+            }
+          ],
+          "label": "Spaces between photos (Mobile)",
+          "default": "0"
+        },
+        {
+          "type": "header",
+          "content": "+ Options image products"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "label": "Image ratio",
+          "default": "ratio1_1",
+          "info": "Aspect ratio custom will settings in general panel",
+          "options": [
+            {
+              "group": "Landscape",
+              "value": "ratio2_1",
+              "label": "2:1"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio16_9",
+              "label": "16:9"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio8_5",
+              "label": "8:5"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio3_2",
+              "label": "3:2"
+            },
+            {
+              "group": "Landscape",
+              "value": "ratio4_3",
+              "label": "4:3"
+            },
+            {
+              "group": "Landscape",
+              "value": "rationt",
+              "label": "Ratio ASOS"
+            },
+            {
+              "group": "Squared",
+              "value": "ratio1_1",
+              "label": "1:1"
+            },
+            {
+              "group": "Portrait",
+              "value": "ratio2_3",
+              "label": "2:3"
+            },
+            {
+              "group": "Portrait",
+              "value": "ratio1_2",
+              "label": "1:2"
+            },
+            {
+              "group": "Custom",
+              "value": "ratiocus1",
+              "label": "Ratio custom 1"
+            },
+            {
+              "group": "Custom",
+              "value": "ratiocus2",
+              "label": "Ratio custom 2"
+            },
+            {
+              "group": "Custom",
+              "value": "ratio_us3",
+              "label": "Ratio custom 3"
+            },
+            {
+              "group": "Custom",
+              "value": "ratiocus4",
+              "label": "Ratio custom 4"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "image_size",
+          "label": "Image size",
+          "default": "cover",
+          "info": "This settings apply only if the image ratio is not set to 'Adapt to image'",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Full"
+            },
+            {
+              "value": "contain",
+              "label": "Auto"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "info": "The first value is the horizontal position and the second value is the vertical. This settings apply only if the image ratio is not set to 'Adapt to image'. And 'Not works when use 'Focal point' on image'",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "1",
+              "label": "Left top"
+            },
+            {
+              "value": "2",
+              "label": "Left center"
+            },
+            {
+              "value": "3",
+              "label": "Left bottom"
+            },
+            {
+              "value": "4",
+              "label": "Right top"
+            },
+            {
+              "value": "5",
+              "label": "Right center"
+            },
+            {
+              "value": "6",
+              "label": "Right bottom"
+            },
+            {
+              "value": "7",
+              "label": "Center top"
+            },
+            {
+              "value": "8",
+              "label": "Center center"
+            },
+            {
+              "value": "9",
+              "label": "Center bottom"
+            }
+          ],
+          "label": "Image position",
+          "default": "8"
+        },
+        {
+            "type": "header",
+            "content": "+Options for carousel layout"
+        },
+        {
+            "type": "checkbox",
+            "id": "loop",
+            "label": "Enable loop",
+            "info": "At the end of cells, wrap-around to the other end for infinite scrolling",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "au_time",
+            "min": 0,
+            "max": 30,
+            "step": 0.5,
+            "label": "Autoplay speed in second.",
+            "info": "Set is '0' to disable autoplay",
+            "unit": "s",
+            "default": 0
+        },
+        {
+            "type": "checkbox",
+            "id": "au_hover",
+            "label": "Pause autoplay on hover",
+            "info": "Auto-playing will pause when the user hovers over the carousel",
+            "default": true
+        },
+        {
+            "type": "paragraph",
+            "content": "—————————————————"
+        },
+        {
+            "type": "paragraph",
+            "content": "Prev next button"
+        },
+        {
+            "type": "checkbox",
+            "id": "nav_btn",
+            "label": "Use prev next button",
+            "info": "Creates and show previous & next buttons",
+            "default": false
+        },
+        {
+            "type": "select",
+            "id": "btn_vi",
+            "label": "Visible",
+            "default": "hover",
+            "options": [
+                {
+                    "value": "always",
+                    "label": "Always"
+                },
+                {
+                    "value": "hover",
+                    "label": "Only hover"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "btn_owl",
+            "label": "Button style",
+            "default": "default",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Default"
+                },
+                {
+                    "value": "outline",
+                    "label": "Outline"
+                },
+                {
+                    "value": "simple",
+                    "label": "Simple"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "btn_shape",
+            "label": "Button shape",
+            "info": "Not working with button style 'Simple'",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "Default"
+                },
+                {
+                    "value": "round",
+                    "label": "Round"
+                },
+                {
+                    "value": "rotate",
+                    "label": "Rotate"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "btn_cl",
+            "label": "Button color",
+            "default": "dark",
+            "options": [
+                {
+                    "value": "light",
+                    "label": "Light"
+                },
+                {
+                    "value": "dark",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Primary"
+                },
+                {
+                    "value": "custom1",
+                    "label": "Custom color 1"
+                },
+                {
+                    "value": "custom2",
+                    "label": "Custom color 2"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "btn_size",
+            "label": "Buttons size",
+            "default": "small",
+            "options": [
+                {
+                    "value": "small",
+                    "label": "Small"
+                },
+                {
+                    "value": "medium",
+                    "label": "Medium"
+                },
+                {
+                    "value": "large",
+                    "label": "Large"
+                }
+            ]
+        },
+        {
+            "type":"checkbox",
+            "id":"btn_hidden_mobile",
+            "label":"Hidden buttons on mobile ",
+            "default": true
+        },
+        {
+            "type": "paragraph",
+            "content": "—————————————————"
+        },
+        {
+            "type": "paragraph",
+            "content": "Page dots"
+        },
+        {
+            "type": "checkbox",
+            "id": "nav_dot",
+            "label": "Use page dots",
+            "info": "Creates and show page dots",
+            "default": false
+        },
+        {
+            "type": "select",
+            "id": "dot_owl",
+            "label": "Dots style",
+            "default": "default",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Default"
+                },
+                {
+                    "value": "outline",
+                    "label": "Outline"
+                },
+                {
+                    "value": "elessi",
+                    "label": "Elessi"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "dots_cl",
+            "label": "Dots color",
+            "default": "dark",
+            "options": [
+                {
+                    "value": "light",
+                    "label": "Light (Best on dark background)"
+                },
+                {
+                    "value": "dark",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Primary"
+                },
+                {
+                    "value": "custom1",
+                    "label": "Custom color 1"
+                },
+                {
+                    "value": "custom2",
+                    "label": "Custom color 2"
+                }
+            ]
+        },
+        {
+            "type": "checkbox",
+            "id": "dots_round",
+            "label": "Enable dots round",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "dots_space",
+            "min": 2,
+            "max": 20,
+            "step": 1,
+            "label": "Dot between horizontal",
+            "unit": "px",
+            "default": 10
+        },
+        {
+            "type":"checkbox",
+            "id":"dots_hidden_mobile",
+            "label":"Hidden dots on mobile ",
+            "default": false
+        },
+        {
+          "type": "header",
+          "content": "2. Design options"
+        },
+        {
+          "type": "select","id": "layout","default": "t4s-container-wrap","label": "Layout",
+          "options": [
+              { "value": "t4s-se-container", "label": "Container"},
+              { "value": "t4s-container-wrap", "label": "Wrapped container"},
+              { "value": "t4s-container-fluid", "label": "Full width"}
+          ]
+        },
+        {
+          "type": "color",
+          "id": "cl_bg",
+          "label": "Background"
+        },
+        {
+          "type": "color_background",
+          "id": "cl_bg_gradient",
+          "label": "Background gradient"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_bg",
+          "label": "Background image"
+        },
+        {
+            "type": "text",
+            "id": "mg",
+            "label": "Margin",
+            "info":"Margin top, margin right, margin bottom, margin left. If you not use to blank",
+            "default": ",,50px,",
+            "placeholder": ",,50px,"
+        },
+        {
+            "type": "text",
+            "id": "pd",
+            "label": "Padding",
+            "info":"Padding top, padding right, padding bottom, padding left. If you not use to blank",
+            "placeholder": "50px,,50px,"
+        },
+        {
+          "type": "header",
+          "content": "+ Design Tablet Options"
+        },
+        {
+          "type": "text",
+          "id": "mg_tb",
+          "label": "Margin",
+          "placeholder": ",,50px,"
+        },
+        {
+          "type": "text",
+          "id": "pd_tb",
+          "label": "Padding",
+          "placeholder": ",,50px,"
+        }, 
+        {
+          "type": "header",
+          "content": "+ Design mobile options"
+        },
+        {
+            "type": "text",
+            "id": "mg_mb",
+            "label": "Margin",
+            "default": ",,30px,",
+            "placeholder": ",,50px,"
+        },
+        {
+            "type": "text",
+            "id": "pd_mb",
+            "label": "Padding",
+            "placeholder": ",,50px,"
+        },
+        {
+          "type": "header",
+          "content": "3. Custom css"
+      },
+      {
+          "id": "use_cus_css",
+          "type": "checkbox",
+          "label": "Use custom css",
+          "default":false,
+          "info": "If you want custom style for this section."
+      },
+      { 
+          "id": "code_cus_css",
+          "type": "textarea",
+          "label": "Code custom css",
+          "info": "Use selector .SectionID to style css"
+          
+      }
+    ],
+  
+    "presets": [
+      {
+        "name": "Instagram feed image",
+        "category": "homepage"
+      }
+    ]
+}
+{% endschema %}

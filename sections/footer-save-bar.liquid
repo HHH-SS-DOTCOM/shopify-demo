@@ -1,0 +1,64 @@
+{% schema %}
+{
+  "name": "Footer Save Bar",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Save Bar",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "30-DAY RETURN",
+            "description": "Within 30 days of delivery"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "SECURE CHECKOUT",
+            "description": "With Paypal & Credit Cards"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "FREE SHIPPING",
+            "description": "On All Orders In Us"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "LOCAL WAREHOUSE",
+            "description": "2-5 Business Days Delivery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

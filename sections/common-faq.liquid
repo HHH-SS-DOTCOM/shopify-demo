@@ -1,0 +1,475 @@
+<section class="common-section-container common-section-container-{{ section.id }} {% if section.settings.section_css contains "type-" %}lifestyle-type type-{{ section.settings.section_css | split: "type-" | last | handle }}{% else %}{{ section.settings.section_css }}{% endif %}">
+  {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+  <div class="common-faq-container common-faq-container-{{ section.id }}">
+    <div class="common-section-container-inner">
+      <div class="{% unless section.settings.full_width %}common-wrapper {% if section.settings.large %}large-common-wrapper{% endif %}{% endunless %} {% if section.settings.media_page_mb %}common-full-mb{% endif %}">
+        <div class="common-faq-outer paib-inner">
+          <div class="common-faq-heading">
+            {% if section.settings.title != blank %}
+              <h2 class="common-faq-heading__title common-title">{{ section.settings.title }}</h2>
+            {% endif %}
+
+            {% if section.settings.subtitle != blank %}
+              <div class="common-faq-heading__subtitle common-subtitle">{{ section.settings.subtitle }}</div>
+            {% endif %}
+          </div>
+
+          <div class="common-faq-box">
+            <div class="psct-inner">
+              {% for block in section.blocks %}
+                <div class="item{% if forloop.first %} active{% endif %}" {{ block.shopify_attributes }}>
+                  <div class="item-inner">
+                    <button class="col_faq_title" type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+                      <span class="name">{{ block.settings.title }}</span>
+                      <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="col_faq_content"{% if forloop.first %} style="display: block;"{% endif %}>
+                      {{ block.settings.content }}
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+
+         
+
+            <div class="loading-box">
+              <div class="icon-box">
+                {%- render 'icon' with 'customLoading', width: 33, height: 33, stroke_width: 1 -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .common-section-container-{{ section.id }} {
+      border-top: 1px solid #d8d8d8;
+      border-bottom: 1px solid #d8d8d8;
+    }
+
+    .common-section-container-{{ section.id }} .paib-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 576px) minmax(0, 576px);
+      gap: 64px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-inline: 32px;
+    }
+
+    .common-section-container-{{ section.id }} .common-faq-heading__title {
+      margin: 0;
+      color: var(--title-color);
+      font-family: "Exo 2", var(--font-heading-family);
+      font-size: var(--title-size);
+      font-weight: 600;
+      line-height: 44px;
+      letter-spacing: 0;
+    }
+
+    .common-section-container-{{ section.id }} .common-faq-heading__subtitle {
+      margin-top: 20px;
+      max-width: 576px;
+      color: var(--subtitle-color);
+      font-size: var(--subtitle-size);
+      font-weight: 400;
+      line-height: 28px;
+    }
+
+    .common-section-container-{{ section.id }} .psct-inner {
+      display: grid;
+      gap: 32px;
+    }
+ 
+
+    .common-section-container-{{ section.id }} .col_faq_title {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #181d27;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      font-family: inherit;
+    }
+
+    .common-section-container-{{ section.id }} .col_faq_title .name {
+      flex: 1;
+    }
+
+    .common-section-container-{{ section.id }} .faq-icon {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      border: 2px solid #a4a7ae;
+      border-radius: 50%;
+    }
+
+    .common-section-container-{{ section.id }} .faq-icon::before,
+    .common-section-container-{{ section.id }} .faq-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 2px;
+      background: #a4a7ae;
+      border-radius: 2px;
+      transform: translate(-50%, -50%);
+      transition: opacity .2s ease;
+    }
+
+    .common-section-container-{{ section.id }} .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .common-section-container-{{ section.id }} .item.active .faq-icon::after {
+      opacity: 0;
+    }
+
+    .common-section-container-{{ section.id }} .col_faq_content {
+      display: none;
+      margin-top: 4px;
+      max-width: 536px;
+      color: #535862;
+      font-size: 16px;
+  
+      line-height: 1.5;
+    }
+
+    .common-section-container-{{ section.id }} .col_faq_content p,
+    .common-section-container-{{ section.id }} .col_faq_content ol,
+    .common-section-container-{{ section.id }} .col_faq_content ul {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .common-section-container-{{ section.id }} .col_faq_content a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    .common-section-container-{{ section.id }} .loading-box {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .common-section-container-{{ section.id }} .loading-box .icon-box {
+      width: 33px;
+      height: 33px;
+      animation: t4s_rotator 1.4s linear infinite;
+    }
+
+    .common-section-container-{{ section.id }} .paib-inner.show-all .loading-box {
+      display: flex;
+    }
+
+    .common-section-container-{{ section.id }} .paib-inner.show-all.loaded .loading-box {
+      display: none;
+    }
+ 
+    .common-section-container-{{ section.id }} .paib-inner.show-all .number-box {
+      display: none;
+    }
+
+    .common-section-container-{{ section.id }} .number-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #535862;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .common-section-container-{{ section.id }} .number-box .all-text {
+      padding: 0;
+      margin-left: 7px;
+      border: 0;
+      background: transparent;
+      color: #000;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 7px;
+      font: inherit;
+    }
+
+    @keyframes t4s_rotator {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1280px) {
+      .common-section-container-{{ section.id }} .paib-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+        padding-inline: 24px;
+      }
+
+      .common-section-container-{{ section.id }} .common-faq-heading__title {
+        line-height: 1.1;
+      }
+
+      .common-section-container-{{ section.id }} .common-faq-heading__subtitle {
+        line-height: 1.45;
+      }
+
+      .common-section-container-{{ section.id }} .psct-inner {
+        gap: 28px;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .common-section-container-{{ section.id }} .paib-inner {
+        display: block;
+        padding-inline: 0;
+      }
+
+      .common-section-container-{{ section.id }} .common-faq-heading {
+        padding-top: 44px;
+      }
+
+      .common-section-container-{{ section.id }} .common-faq-heading__title {
+        font-size: var(--title-size, 32px);
+        line-height: 1.375;
+      }
+
+      .common-section-container-{{ section.id }} .common-faq-heading__subtitle {
+        margin-top: 16px;
+        
+        font-size: var(--subtitle-size, 18px);
+        line-height: 1.55;
+      }
+
+      .common-section-container-{{ section.id }} .common-faq-box {
+        margin-top: 48px;
+      }
+
+      .common-section-container-{{ section.id }} .psct-inner {
+        gap: 32px;
+      }
+
+      .common-section-container-{{ section.id }} .col_faq_title {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .common-section-container-{{ section.id }} .col_faq_content {
+        margin-top: 8px;
+ 
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .common-section-container-{{ section.id }} .faq-icon {
+        width: 22px;
+        height: 22px;
+        flex-basis: 22px;
+      }
+    }
+  </style>
+
+  <script>
+    $(function() {
+      $('.common-section-container-{{ section.id }} .col_faq_title').click(function() {
+        var $title = $(this);
+        var $item = $title.closest('.item');
+        var $content = $title.next('.col_faq_content');
+        var isHidden = $content.is(':hidden');
+
+        if (isHidden) {
+          $item.addClass('active').siblings('.item').removeClass('active');
+          $title.attr('aria-expanded', 'true');
+          $item.siblings('.item').find('.col_faq_title').attr('aria-expanded', 'false');
+        } else {
+          $item.removeClass('active');
+          $title.attr('aria-expanded', 'false');
+        }
+
+        $content.slideToggle();
+        $item.siblings('.item').find('.col_faq_content').slideUp();
+      });
+
+      $('.common-section-container-{{ section.id }} .number-box .all-text').click(function() {
+        var $container = $(this).closest('.paib-inner');
+        $container.addClass('show-all');
+        setTimeout(function() {
+          $container.addClass('loaded');
+        }, 1000);
+      });
+    });
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Common faq",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bg color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "auto;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "80;64;48",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "80;64;48",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "select",
+      "id": "header_text_align",
+      "label": "Header text alignment(pc)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "header_mb_text_align",
+      "label": "Header text alignment(mb)",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "header_margin_bottom",
+      "label": "Header margin bottom",
+      "default": "0",
+      "info": "unit:px"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "FAQs"
+    },
+    {
+      "type": "text",
+      "id": "title_size",
+      "label": "Title size",
+      "default": "48;42;36",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#181D27"
+    },
+    {
+      "type": "html",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Everything you need to know about the product and billing. Can’t find the answer you’re looking for?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_size",
+      "label": "Subtitle size",
+      "default": "18;18;16",
+      "info": "Unit:px PC;Pad;Mb"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#535862"
+    } 
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Common faq"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,446 @@
+{%- liquid
+  assign mobile_speed = section.settings.speed | times: 2
+-%}
+
+<section class="common-section-container image-unlimited-carousel image-unlimited-carousel-{{ section.id }} common-section-container-{{ section.id }} {{ section.settings.section_css }}">
+  {% render 'common-style', item: section, id: section.id %}
+
+  <style>
+    .image-unlimited-carousel-{{ section.id }} {
+      overflow: hidden;
+      background: {{ section.settings.bg_color }};
+      color: {{ section.settings.text_color }};
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__inner {
+      position: relative;
+      min-height: var(--section-height, 563px);
+    
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__track {
+      display: flex;
+      width: max-content;
+      margin-left: -230px;
+      animation: imageUnlimitedItemCarousel{{ section.id | replace: '-', '_' }} {{ section.settings.speed }}s linear infinite;
+      will-change: transform;
+    }
+
+    .image-unlimited-carousel-{{ section.id }}:hover .image-unlimited-carousel__track {
+      animation-play-state: paused;
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__item {
+      flex: 0 0 auto;
+      width: {{ section.settings.item_width }}px;
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__top-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      color: {{ section.settings.top_text_color }};
+      font-size: {{ section.settings.top_text_size }}px;
+      font-weight: {{ section.settings.top_text_weight }};
+      line-height: 1;
+      text-transform: uppercase;
+      font-family: var(--font-heading-family);
+      white-space: nowrap;
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__image-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: {{ section.settings.item_width }}px;
+      height: {{ section.settings.image_height }}px;
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__image-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__bottom-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      color: {{ section.settings.bottom_text_color }};
+      font-size: {{ section.settings.bottom_text_size }}px;
+      font-weight: {{ section.settings.bottom_text_weight }};
+      line-height: 1;
+      text-transform: uppercase;
+      font-family: var(--font-heading-family);
+      white-space: nowrap;
+    }
+
+    @keyframes imageUnlimitedItemCarousel{{ section.id | replace: '-', '_' }} {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(calc(-100% / 12), 0, 0);
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1280px) {
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__inner {
+        min-height: 376px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__track {
+        margin-left: -120px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__item,
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__image-item {
+        width: 280px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__image-item {
+        height: 280px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__top-text,
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__bottom-text {
+        font-size: {{ section.settings.bottom_text_size_mb }}px;
+        line-height: 1;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__inner {
+        min-height: 376px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__track {
+        margin-left: -200px;
+        animation-duration: {{ mobile_speed }}s;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__item,
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__image-item {
+        width: 280px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__image-item {
+        height: 280px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__top-text {
+        font-size: {{ section.settings.top_text_size_mb }}px;
+      }
+
+      .image-unlimited-carousel-{{ section.id }} .image-unlimited-carousel__bottom-text {
+        font-size: {{ section.settings.bottom_text_size_mb }}px;
+        line-height: 1;
+      }
+
+    }
+
+    {{ section.settings.custom_css }}
+  </style>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="image-unlimited-carousel__inner">
+      <div class="image-unlimited-carousel__viewport" aria-label="{{ section.settings.title | strip_html | escape }}">
+        <div class="image-unlimited-carousel__track">
+          {%- for repeat_index in (1..12) -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'block' and block.settings.image != blank -%}
+                <div class="image-unlimited-carousel__item" {% if repeat_index == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                  <div class="image-unlimited-carousel__top-text">{{ block.settings.top_text }}</div>
+                  <div class="image-unlimited-carousel__image-item">
+                    <img
+                      src="{{ block.settings.image | image_url: width: 900 }}"
+                      alt="{{ block.settings.top_text | default: block.settings.bottom_text | escape }}"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                      loading="lazy">
+                  </div>
+                  <div class="image-unlimited-carousel__bottom-text">{{ block.settings.bottom_text }}</div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Image unlimited carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_css",
+      "label": "Section css"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "563px;420px;320px",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "0;0;0",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "0;0;0",
+      "info": "Unit:px    PC;Pad;Mb"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Accessibility label",
+      "default": "Unlimited carousel"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Loop duration",
+      "min": 8,
+      "max": 80,
+      "step": 1,
+      "unit": "s",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "item_width",
+      "label": "Item width PC",
+      "min": 120,
+      "max": 520,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "item_width_mb",
+      "label": "Item width mobile",
+      "min": 100,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "Item gap PC",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "item_gap_mb",
+      "label": "Item gap mobile",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image height PC",
+      "min": 80,
+      "max": 420,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "image_height_mb",
+      "label": "Image height mobile",
+      "min": 60,
+      "max": 260,
+      "step": 10,
+      "unit": "px",
+      "default": 170
+    },
+    {
+      "type": "header",
+      "content": "Top text"
+    },
+    {
+      "type": "range",
+      "id": "top_text_size",
+      "label": "Top text size PC",
+      "min": 12,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "top_text_size_mb",
+      "label": "Top text size mobile",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "top_text_weight",
+      "label": "Top text weight",
+      "default": "600",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "top_text_color",
+      "label": "Top text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "top_text_gap",
+      "label": "Top text gap",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Bottom text"
+    },
+    {
+      "type": "range",
+      "id": "bottom_text_size",
+      "label": "Bottom text size PC",
+      "min": 12,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "bottom_text_size_mb",
+      "label": "Bottom text size mobile",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "bottom_text_weight",
+      "label": "Bottom text weight",
+      "default": "600",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bottom_text_color",
+      "label": "Bottom text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "bottom_text_gap",
+      "label": "Bottom text gap",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Carousel item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "top_text",
+          "label": "Top text",
+          "default": "JL86 Pro"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "bottom_text",
+          "label": "Bottom text",
+          "default": "JL86 Pro"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image unlimited carousel",
+      "blocks": [
+        { "type": "block" },
+        { "type": "block" },
+        { "type": "block" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,356 @@
+<div class="common-section-container product-categorise-swiper-container common-section-container-{{section.id}} {{section.settings.css_name}}">
+  <div class="common-section-container-inner">
+    <div class="{%unless section.settings.full_width %}common-wrapper{%endunless%} {%if section.settings.large%}large-common-wrapper{%endif%} ">
+      {% render 'common-style', item: section, el: 'common-section-container-', id: section.id %}
+
+      <div class="product-categorise-swiper-{{ section.id }} ">
+        {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+   
+
+        <div class="product-categorise-container-box">
+              {%- for block in section.blocks -%}
+                <div class="product-categorise-item ">
+                  <div class="product-categorise-meta">
+                    <div class="image-box">
+                      <a aria-label="{{shop.name}}" href="{{block.settings.btn_link}}">
+                        {% render "image-element" ,pc_img:block.settings.image,m_img:block.settings.image_mb ,alt:block.settings.image.alt%}     
+                      </a>
+                    </div>
+
+                    <div class="text-box">
+                       
+                        {% if block.settings.title != blank %}
+                          <div class="title-box">
+                            {{ block.settings.title }}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.subtitle != blank %}
+                          <div class="subtitle-box">
+                            {{ block.settings.subtitle }}
+                          </div>
+                        {% endif %}
+                   
+                        {% if block.settings.btn_link !=blank %}
+                        <a aria-label="{{shop.name}}" href="{{block.settings.btn_link}}" class="link-box btn">
+                          <span>
+                            {{ block.settings.btn_label }}
+                        </span>
+                        <div class="icon-box">
+                            {%- render 'icon' with 'btnArrow', width: 9, height: 15, stroke_width: 1 -%}
+                        </div>
+                        </a>
+                      {% endif %}
+                  
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+           
+          
+    </div>
+  </div>
+  <style>
+    .product-categorise-container-box{
+    }
+      .product-categorise-container-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .product-categorise-swiper-button-box-inner{
+        display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+      }
+      .product-categorise-swiper-button-box{
+      margin-bottom:50px;
+      }
+      .common-section-container-{{section.id}}{
+        --section-color:#541597;
+        }
+     
+      .product-categorise-swiper-container .product-categorise-item .text-box{
+        margin-top: 22px;
+      }
+  
+ 
+      .product-categorise-swiper-container .product-categorise-item .text-box .title-box{
+        font-size: 20px;
+        color:#000000;
+      }
+      .product-categorise-swiper-container .product-categorise-item .text-box .subtitle-box{
+        font-size: 14px;
+        color:var(--color-second);
+        margin-top:11px;
+      }
+      .product-categorise-swiper-container .product-categorise-item .text-box .btn{
+        font-size: 14px;
+        color:var(--color-second);
+        margin-top: 24px;
+ 
+      }
+      .product-categorise-swiper-container .product-categorise-item .text-box .btn:hover{
+      color:var(--color-active);
+      }
+      .product-categorise-swiper-container .swiper-wrapper{
+      padding-bottom:7px;
+      }
+      .product-categorise-swiper-container .swiper-pagination{
+      position: relative;
+      bottom: 0;
+      margin-top:80px;
+      justify-content: center;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      }
+     
+      @media (max-width: 767px) {
+        .product-categorise-swiper-container .product-categorise-item .text-box{
+          display: flex;
+              flex-direction: column;
+              align-items: center;
+              text-align: center;
+              margin-top: 0px;
+              padding: 20px 22px;
+        }
+        .product-categorise-swiper-container .product-categorise-item .text-box .title-box {
+          font-size: 16px;
+      }
+      .product-categorise-swiper-container .product-categorise-item .text-box .subtitle-box {
+        font-size: 14px;
+        margin-top: 5px;
+        min-height:38px;
+    }
+    .product-categorise-swiper-container .product-categorise-item .text-box .btn{
+      font-size: 14px;
+      padding: 6px 17px;
+    }
+    .product-categorise-swiper-container .product-categorise-item .image-box{
+    border-radius:0px;
+    }
+        .product-categorise-swiper-container .common-section-container-inner{
+          padding: 0px 18px;
+        }
+        .product-categorise-swiper-container .product-categorise-meta{
+        background-color: #ffff;
+        border-radius:6px;
+        }
+        important;
+    }
+    .product-categorise-swiper-button-box{
+      margin-bottom: 0px;
+      position: absolute;
+      transform: translateY(-50%);
+      top: 50%;
+      z-index: 2222;
+      width: 100%;
+    }
+ 
+    .product-categorise-swiper-button-box-inner{
+      justify-content: space-between;
+
+
+    }
+      }
+  </style>
+   
+</div>
+
+{% schema %}
+  {
+    "name": "Product categorise",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },{
+        "type": "checkbox",
+        "id": "large",
+        "label": "Large page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+ 
+   
+    {
+      "type": "text",  
+      "id": "btn_label",
+      "label": "Button label",
+      "default":"Learn More"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button link"
+    }
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Block",
+        "settings": [
+
+
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+       
+        {
+          "type": "image_picker",
+          "id": "image_mb",
+          "label": "Image(mb)"
+        },
+
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button link"
+        }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product categorise"
+      }
+    ]
+  }
+{% endschema %}

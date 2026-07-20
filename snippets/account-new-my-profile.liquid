@@ -1,0 +1,41 @@
+{%- comment -%}
+  Account My Profile Form
+  Based on Figma design: 个人中心-我的信息
+  Uses powerful-form-builder (globo-formbuilder) to render the form
+  
+  Parameters:
+  - form_code: The form code from Powerful Form Builder
+{%- endcomment -%}
+
+{%- liquid 
+  assign form_code_value = "MTE5Mjg5" | default: ''
+  if form_code_value == blank
+    assign form_code_value = 'default-profile-form'
+  endif
+-%} 
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr" async></script>
+<div class="pad-mb-content-header">
+    <a href="{{ routes.account_url }}" class="return-back-box">
+      {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+  </a >
+    
+  <h2 class="account-content-title">My Profile</h2>
+
+ <span></span>
+  </div>
+<div class="account-content">
+   
+      <div class="common-small--hide common-pad--hide">
+  <div class="account-content-header">
+    <h2 class="account-content-title">My Profile</h2>
+  </div>
+</div>
+  <div class="account-profile-container">
+    <div class="account-profile-form-wrapper">
+      <div class="globo-formbuilder account-profile-form" data-id="{{ form_code_value }}"></div>
+    </div>
+  </div>
+</div>
+

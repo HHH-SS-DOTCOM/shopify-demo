@@ -1,0 +1,133 @@
+{% comment %} 添加判断，如果没有则隐藏 {% endcomment %}
+{%- liquid
+  assign contact_title = settings.account_contact_us_title | default: section.settings.title | default: 'Contact Us'
+  assign contact_card_count = 0
+  assign card_data = ''
+  for i in (1..4)
+    assign title_key = 'account_contact_card_' | append: i | append: '_title'
+    assign card_title = settings[title_key]
+    if card_title != blank
+      assign contact_card_count = contact_card_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if contact_card_count > 0 -%}
+<div class="account-content-contact-us account-cell-box" id="account-content-contact-us-wrapper">
+    <div class="pad-mb-content-header">
+        <a href="{{ routes.account_url }}" class="return-back-box">
+          {%- render 'icon' with 'btnArrow', width: 20, height: 20, stroke_width: 1 -%}
+      </a >
+        
+      <h2 class="account-content-title">{{ contact_title }}</h2>
+   
+      <span></span>
+      </div>
+   
+    <div class="account-content">
+        <div class="common-small--hide common-pad--hide">
+      <div class="account-content-header">
+        <h2 class="account-content-title">{{ contact_title }}</h2>
+      </div>
+    </div>
+      
+      <div class="account-contact-us-container">
+        <div class="account-contact-cards">
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign icon_key = 'account_contact_card_' | append: i | append: '_icon'
+              assign title_key = 'account_contact_card_' | append: i | append: '_title'
+              assign desc_key = 'account_contact_card_' | append: i | append: '_description'
+              assign time_key = 'account_contact_card_' | append: i | append: '_time_info'
+              assign btn_text_key = 'account_contact_card_' | append: i | append: '_button_text'
+              assign btn_url_key = 'account_contact_card_' | append: i | append: '_button_url'
+              assign contact_info_key = 'account_contact_card_' | append: i | append: '_contact_info'
+              
+              assign card_icon = settings[icon_key]
+              assign card_title = settings[title_key]
+              assign card_description = settings[desc_key]
+              assign card_time_info = settings[time_key]
+              assign card_button_text = settings[btn_text_key]
+              assign card_button_url = settings[btn_url_key]
+              assign card_contact_info = settings[contact_info_key]
+            -%}
+            
+            {%- if card_title != blank -%}
+              <div class="account-contact-card">
+                <div class="account-contact-card-icon">
+                  {%- if card_icon != blank -%}
+                    <img 
+                      src="{{ card_icon | image_url: width: 96 }}"
+                      width="48"
+                      height="48"
+                      alt="{{ card_title | escape }}"
+                      loading="lazy"
+                      style="object-fit:contain;max-width:48px;max-height:48px;"
+                    >
+                  {%- endif -%}
+                </div>
+                
+                <h3 class="account-contact-card-title">{{ card_title }}</h3>
+                
+                {%- if card_description != blank -%}
+                  <p class="account-contact-card-description">{{ card_description }}</p>
+                {%- endif -%}
+                
+                {%- if card_time_info != blank -%}
+                  <p class="account-contact-card-time account-contact-card-description">{{ card_time_info }}</p>
+                {%- endif -%}
+                
+                <div class="account-contact-card-action">
+                  {%- if card_button_text != blank and card_button_url != blank -%}
+                     
+                      <a href="{{ card_button_url }}" class="account-contact-card-button">
+                        <span>{{ card_button_text }}</span>
+                        {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+                      </a>
+                    
+                  {%- elsif card_contact_info != blank -%}
+                    <div {% if i == 1 %}id="chat-trigger"{% endif %} class="account-contact-card-info {% if i == 1 %}chat-trigger{% endif %}">
+                      <span>{{ card_contact_info }}</span>
+                      {%- render 'icon' with 'btnArrow', width: 16, height: 16, stroke_width: 2 -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+  <script>
+$(document).ready(function() {
+      var $contactUsContent = $('#account-content-contact-us-wrapper');
+      if ($contactUsContent.length) {
+        $('.account-contact-us-container').append($contactUsContent);
+      }
+
+    });
+  </script>
+ 
+{%- schema -%}
+{
+  "name": "New account contact us",
+  "tag": "section",
+  "class": "t4s-section new-t4s-section-contact-us t4s-container",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title (Fallback)",
+      "default": "Contact Us",
+      "info": "This is a fallback. Main title is set in Theme Settings > Account > Contact Us Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New account contact us"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,861 @@
+
+<section class="common-section-container common-section-container-{{section.id}} {%if section.settings.section_css contains "type-"%}lifestyle-type type-{{section.settings.section_css|split:"type-"|last|handle}}{%else%}{{section.settings.section_css}}{% endif %} ">
+  {%render "common-style",item:section,id:section.id%}
+  <div class="common-box-container common-box-container-{{section.id}}">
+    <div class="common-section-container-inner">
+      <div class="common-wrapper">
+        <div class="common-box-outer"> 
+
+          <div class="common-box-box ">
+              <div class="contact-box contact-box-{{section.id}}">
+                <div class="contact-left-box">
+                  <div class="{%if section.settings.full_width%}common-wrapper{%endif%}">
+                  {% render "common-header",title:section.settings.title, subtitle:section.settings.subtitle,header_text_align:section.settings.header_text_align,header_mb_text_align:section.settings.header_mb_text_align,header_margin_bottom:section.settings.header_margin_bottom%}
+                  </div> 
+
+                  <ul class="contact-list-box"> 
+                    {% for block in section.blocks %}
+                    <li>
+                      <div class="contact-item">
+                        <div class="contact-item-icon">
+                          <img src="{{block.settings.icon | img_url: 'original'}}" alt="contact-icon">
+                        </div>
+                        <div class="contact-item-text">
+                          <h3>
+                          <img src="{{block.settings.icon | img_url: 'original'}}" alt="contact-icon">
+                          {{block.settings.label}}
+                          </h3>
+                          <p>{{block.settings.contact}}</p>
+                        </div>
+                      </div>
+                    </li>
+                    {% endfor %}
+                  </ul>
+
+                </div>
+
+                <div class="jingva-hr"></div>
+                <div class="contact-right-box">
+                  <div class="title-switch-box">
+                    <div class="title-switch-item active">
+                      <span>Customer Support</span>
+                    </div>
+                    <div class="title-switch-item">
+                      <span>Technical Support</span>
+                    </div>
+                  </div>
+
+                  <div class="globo-formbuilder customer-form active" data-id="{{ section.settings.code_customer }}"></div>
+                  <div class="globo-formbuilder technical-form" data-id="{{ section.settings.code_technical }}"></div>
+                </div>
+              </div>
+          </div>
+        </div>
+        <style>
+            
+        </style>
+        <script>
+
+          document.addEventListener('DOMContentLoaded', function() {
+            const titleSwitchItems = document.querySelectorAll('.contact-right-box .title-switch-box .title-switch-item');
+            const formBuilders = document.querySelectorAll('.globo-formbuilder');
+            
+            titleSwitchItems.forEach((item, index) => {
+              item.addEventListener('click', function() {
+                titleSwitchItems.forEach((item) => item.classList.remove('active'));
+                formBuilders.forEach((form) => form.classList.remove('active'));
+                
+                item.classList.add('active');
+                formBuilders[index].classList.add('active');
+              });
+            });
+          });
+          
+           
+        </script>
+      </div>
+    </div>
+  </div>
+  <style>
+    .globo-formbuilder{
+      display: none;
+    }
+    .globo-formbuilder.active{
+      display: block;
+    }
+
+    .contact-box-{{section.id}} .jingva-hr{
+      height: 12px;
+      background-color: #F8F8F8;
+      width: 100vw;
+      display:none;
+    }
+
+    .contact-right-box .title-switch-box{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      border-bottom: 1px solid #C5C8CA;
+    } 
+    .contact-right-box .title-switch-box .title-switch-item{
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+    }
+      .contact-right-box .title-switch-box .title-switch-item span{
+        display: inline-block;
+        padding: 30px 0px;
+        padding-top: 0px;
+        padding-right: 50px;
+        border-bottom: 3px solid transparent;
+      }
+    .contact-right-box .title-switch-box .title-switch-item span:hover{
+      color: var(--accent-color);
+      border-bottom: 3px solid var(--accent-color);
+    }
+    .contact-right-box .title-switch-box .title-switch-item.active span{
+      color: var(--accent-color);
+      border-bottom: 3px solid var(--accent-color);
+    }
+
+    .contact-box-{{section.id}}{
+      display: flex;
+      justify-content: space-between;
+      gap:105px;
+    }
+
+
+    .contact-box-{{section.id}} .contact-left-box{
+      max-width: 405px;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box{
+      padding-left:0;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item{
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 33px 0px;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-icon{
+      max-width:56px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+    }
+  .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text h3{
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text h3 img{
+    max-width: 32px;
+    display: none;
+  }
+  .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text p{
+    font-weight: 400;
+    margin-bottom:0;
+    margin-top:2px;
+    line-height: 1.4;
+  }
+  .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text p .time{
+    font-size: 14px;
+  }
+
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box li{
+      border-top: 1px solid #C5C8CA;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box li:last-child{
+      border-bottom: 1px solid #C5C8CA;
+    }
+    
+
+    .contact-box-{{section.id}} .contact-left-box .common-header{
+      margin-bottom: 48px;
+    }
+    .contact-box-{{section.id}} .contact-left-box  .common-header .common-title+.common-subtitle{
+      margin-top:24px;
+    }
+
+
+
+    .common-section-container-{{section.id}} .globo-form-app{
+      width: 100%;
+      max-width: 960px;
+    }
+   .common-section-container-{{section.id}} .globo-label{
+    margin-bottom:12px;
+    font-weight:600;
+    }
+    .common-section-container-{{section.id}}  .flat-input{
+      border: 1px solid var(--color-line);
+      width: 100%;
+      padding: 17px 16px;
+      color: #000 !important;
+      border-radius: 8px;
+      font-size: 14px;
+      background: transparent;
+      min-height: 54px;
+    }
+    .common-section-container-{{section.id}} .globo-form-control{
+      padding: 0px 10px;
+      margin-bottom: 30px;
+    }
+    .common-section-container-{{section.id}} .flat-button{
+      width: 180px;
+      height: 48px;
+      font-size: 16px;
+      border-radius: 50px;
+    
+      position: static;
+      text-align: center;
+      justify-content: center;
+      font-weight: 500;
+      --gfb-primary-color: var(--accent-color);
+    }
+    .prrsi-model-select {
+      position: relative;
+    
+    }
+    .prrsi-model-select input{
+      pointer-events: none;
+    }
+    .prrsi-model-select label{
+      display: flex;
+          width: 93%;
+          justify-content: space-between;
+          align-items: center;
+    }
+    .product-recommend-roll-size-box{
+    position:relative;
+    }
+    .prrsi-model-select .default-option {
+      cursor: pointer;
+      display: flex;
+      position:relative;
+    }
+    .prrsi-model-select.active .default-option svg{
+      transform: translateY(-50%) rotate(-180deg);
+    }
+    .prrsi-model-select .default-option svg{
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      transition: all 0.3s ease;
+    }
+    .prrsi-model-select .default-option .selected-model{
+    margin-right:4px;
+    }
+    .prrsi-model-select .default-option .icon-box{
+      width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+    .prrsi-model-select .options {
+      display: none;
+      position: absolute;
+      background: #fff;
+      width: 100%;
+      right: 0px;
+      left: unset;
+      z-index: 2;
+      margin-top: 20px;
+      box-shadow: -6px 2px 9.8px 0px #0000000D;
+      border-radius: 20px;
+      overflow: hidden;
+      padding:5px;
+      padding-bottom:33px;
+    }
+    
+    .prrsi-model-select.active .options {
+      display: block;
+    
+    }
+    .prrsi-model-select .option {
+      color:#808080;
+      cursor: pointer;
+      font-size:14px;
+      text-align:center;
+      margin-top:15px;
+      transition: all 0.3s ease;
+    }
+    .prrsi-model-select .option.active,
+    .prrsi-model-select .option:hover {
+     color:#000;
+    }
+    .common-section-container-{{section.id}} .other-form-wrapper{
+      margin-top:47px;
+      display:none;
+      }
+ 
+    .common-section-container-{{section.id}} .form-big-title{
+      font-size: 24px;
+ 
+    }
+    .common-section-container-{{section.id}} .form-item-input-box{
+      margin-top: 49px;
+    }
+   
+    .common-section-container-{{section.id}} .form-wrapper-two{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+    }
+    .common-section-container-{{section.id}} .form-item-cell{
+    position:relative;
+    }
+    .common-section-container-{{section.id}} .form-item-cell-input{
+      border: 1px solid var(--color-line);
+      width: 100%;
+     padding:17px 16px;
+      color:#000!important;
+    border-radius:8px;
+    font-size:14px;
+    }
+    .common-section-container-{{section.id}} .form-item-cell-input::placeholder{
+    color:#999;
+    }
+    .common-section-container-{{section.id}} .form-item-cell label{
+     
+      font-size: 14px;
+      left: 0px;
+      top: 0px;
+      color:var(--color-black);
+ 
+      margin-bottom: 12px;
+      display: block;
+    
+    }
+    .common-section-container-{{section.id}} .form-item-cell label sup{
+    color:var(--color-black);
+    }
+    .common-section-container-{{section.id}} .form-wrapper+.form-wrapper{
+    margin-top:30px;
+    }
+    .common-section-container-{{section.id}} .form-item-cell input.error-input,
+    .common-section-container-{{section.id}} .form-item-cell input:focus{
+    border-bottom:1px solid var(--color-black);
+    }
+    .common-section-container-{{section.id}} .form-item-cell input:focus+label{
+      color:#000;
+    }
+ 
+ 
+  .common-section-container-{{section.id}} .form-big-item+.form-big-item{
+margin-top:95px;
+}
+.common-section-container-{{section.id}} .form-big-subtitle{
+  font-size: 14px;
+  color: var(--color-text);
+  margin-top:13px;
+}
+sup,
+.common-section-container-{{section.id}} .form-big-subtitle sup{
+color:var(--color-black);
+}
+.common-section-container-{{section.id}} .form-checkbox-box{
+margin-top:53px;
+}
+.common-section-container-{{section.id}} .checkbox-cell{
+  cursor: pointer;
+display:flex;
+  color:var(--color-text);
+  line-height:1.435;
+}
+.common-section-container-{{section.id}} .checkbox-cell.checkbox-cell{
+margin-top:15px;
+
+}
+.common-section-container-{{section.id}} .checkbox-cell input{
+display:none;
+}
+.common-section-container-{{section.id}} .checkbox-cell i{
+  position:relative;
+  display:inline-block;
+  margin-right: 9px;
+  width: 17px;
+  height: 17px;
+  border:1px solid #CDCDCD;
+  transform: translateY(2px);
+  transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+  flex-shrink: 0;
+}
+
+.common-section-container-{{section.id}} .checkbox-cell i::after{
+  opacity:0;
+  pointer-events: none;
+  content:"";
+  position: absolute;
+  width: 9px;
+  height: 7px;
+  background-size: contain;
+  top: 50%;
+  transform: translateY(-50%);
+  transition:all 0.6s cubic-bezier(.49, .025, .685, 1);
+  left: 3px;
+  background-image:url("https://cdn.shopify.com/s/files/1/0705/9570/7048/files/1.svg?v=1748277616");
+}
+.common-section-container-{{section.id}} .checkbox-cell input:checked+i{
+border-color:#000;
+}
+.common-section-container-{{section.id}} .checkbox-cell input:checked+i::after{
+  opacity:1;
+  } 
+  .common-section-container-{{section.id}} .submit-option-box{
+    display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 30px;
+  }
+
+  .common-section-container-{{section.id}} .submit-btn{
+     font-size: 16px;
+    border-radius: 50px;
+    padding: 15px 50px;
+    position: static;
+    text-align: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+ 
+    
+.common-section-container-{{section.id}} textarea.form-item-cell-input{
+height:109px;
+}
+.common-section-container-{{section.id}} textarea.form-item-cell-input::placeholder{
+opacity:1;
+font-size:14px;
+visibility: visible;
+color:#999;
+  }
+    @media screen and (max-width:768px){
+      .common-section-container-{{section.id}} .globo-form-app .panel{
+        margin: 0px -10px!important;
+        width: auto!important;
+      }
+      .common-section-container-{{section.id}} .globo-form-control label {
+        font-size: 14px!important;
+    }
+      .common-section-container-{{section.id}} .common-box-outer{
+        display: block;
+      }
+
+      .common-section-container-{{section.id}} .common-box-box{
+        width: 100%;
+      }
+      .common-section-container-{{section.id}} .form-big-title {
+        font-size: 19.2px;
+    }
+    .common-section-container-{{section.id}} .form-item-input-box {
+      margin-top: 21.6px;
+  }
+  .common-section-container-{{section.id}}  .form-wrapper-two {
+    display: block;
+ 
+}
+
+.common-section-container-{{section.id}} .form-item-cell{
+margin-bottom:20px;
+}
+ 
+ 
+.common-section-container-{{section.id}} .form-item-cell input.error-input,
+.common-section-container-{{section.id}} .form-item-cell input:focus{
+border:1px solid var(--color-black);
+}
+.common-section-container-{{section.id}} .form-wrapper+.form-wrapper {
+  margin-top: 0;
+}
+.common-section-container-{{section.id}}  .form-big-item+.form-big-item {
+  margin-top: 33.2px;
+}
+.common-section-container-{{section.id}} .form-big-subtitle {
+  font-size: 12px;
+  margin-top: 13px;
+  line-height:1.456;
+}
+.common-section-container-{{section.id}} .form-checkbox-box {
+  margin-top: 28.452px;
+}
+.common-section-container-{{section.id}} .checkbox-cell{
+font-size:12px;
+}
+.common-section-container-{{section.id}} .checkbox-cell i {
+  margin-right: 4.4px;
+  width: 14.848px;
+  height: 14.848px;
+}
+
+.common-section-container-{{section.id}} .checkbox-cell i::after{
+  left: 2px;
+  background-image:url(https://cdn.shopify.com/s/files/1/0705/9570/7048/files/1_d04df195-bba3-43ee-b6c2-b0bc4f8e6c67.svg?v=1748364457);
+}
+.common-section-container-{{section.id}} .checkbox-cell input:checked+i {
+  border-color: var(--color-black);
+}
+.common-section-container-{{section.id}} .checkbox-cell i {
+  transform: translateY(0px);
+}
+.common-section-container-{{section.id}} .submit-btn{
+  margin-top: 0px;
+  width: 100%;
+  font-size: 16px;
+  /* line-height: 1.747; */
+  height: 44px;
+}
+.common-section-container-{{section.id}} .checkbox-form-big-item+.checkbox-form-big-item{
+  margin-top: 58px;
+}
+.common-section-container-{{section.id}} .common-box-outer{
+  padding-bottom: 0px;
+  border-bottom: unset;
+}
+    }
+
+  @media screen and (max-width:1024px){
+    .contact-box-{{section.id}}{
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap:0px;
+    }
+
+    .contact-box-{{section.id}} .jingva-hr{
+      display: block;
+ 
+      margin-top:58px;
+      margin-bottom:34px;
+    }
+
+    .contact-box-{{section.id}} .contact-left-box{
+      max-width:100%;
+    }
+
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box{
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item{
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .contact-box-{{section.id}} .contact-left-box .common-header{
+      text-align: center !important;
+      margin-bottom: 42px;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box li:first-child{
+      border-top: none;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box li:first-child .contact-item{
+      padding-top:0;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box li:last-child{
+      border-bottom: none;
+    }
+      .contact-box-{{section.id}} .contact-left-box .contact-list-box li:last-child .contact-item{
+        padding-bottom:0;
+      }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-icon{
+      display: none;
+    }
+      .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text h3{
+        font-size:24px;
+        font-weight:500;
+        justify-content: center;
+      }
+      .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text h3 img{
+        display: block;
+      }
+      .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text p{
+        font-size:24px;
+        margin-top: 6px;
+        text-align: center;
+      }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text p .time{
+      font-size: 20px;
+    }
+
+    .contact-right-box .title-switch-box{
+      border-color:#F2F4F9;
+    }
+    .contact-right-box .title-switch-box .title-switch-item{
+      text-align: center;
+      font-size:20px;
+      font-weight:500;
+    }
+    .contact-right-box .title-switch-box .title-switch-item span{
+      padding-right:0px;
+      padding-bottom:20px;
+    }
+
+    
+    {% comment %} 表单 {% endcomment %}
+    .common-section-container-{{section.id}} .globo-label{
+      font-size:20px;
+      font-weight:500;
+    }
+    .common-section-container-{{section.id}} .flat-button{
+      width: 100%;
+      font-size:20px;
+    }
+
+    .common-section-container-{{section.id}} .globo-form-row{
+      flex-direction: column;
+    }
+
+     .common-section-container-{{section.id}}  .flat-input{
+      min-height: 48px;
+      height: 48px;
+     }
+
+     .common-section-container-{{section.id}} .globo-form-control{
+      margin-bottom: 24px;
+     }
+    
+  }
+
+  @media screen and (max-width:450px){
+    .common-section-container-{{section.id}} .globo-form-control{
+      margin-bottom: 16px;
+     }
+    .common-section-container-{{section.id}}  .flat-input{
+      min-height: 39px;
+      height: 39px;
+      padding: 8px 16px;
+     }
+  .contact-box-{{section.id}} .contact-left-box  .common-header .common-title+.common-subtitle{
+      margin-top:12px;
+    }
+    .contact-box-{{section.id}} .jingva-hr{
+      margin-top:24px;
+      margin-bottom:20px;
+    }
+
+    .contact-right-box .title-switch-box .title-switch-item{
+      font-size:14px;
+    }
+  .contact-right-box .title-switch-box .title-switch-item span{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+    {% comment %} 表单 {% endcomment %}
+    .common-section-container-{{section.id}} .globo-label{
+      font-size:14px;
+    }
+    
+    .common-section-container-{{section.id}} .flat-button{
+      font-size:16px;
+      height: 40px;
+    }
+    .contact-box-{{section.id}} .contact-left-box .common-header{
+      margin-bottom: 26px;
+    }
+      .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text h3{
+        font-weight:600;
+        font-size:14px;
+        gap: 8px;
+      }
+      .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text p{
+        font-size:14px;
+      }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text p .time{
+      font-size: 12px;
+    }
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item-text h3 img{
+      max-width: 22px;
+    }
+
+    .contact-box-{{section.id}} .contact-left-box .contact-list-box .contact-item{
+      padding: 16px 0;
+    }
+  }
+
+
+
+
+</style>
+
+
+
+</section>
+{% schema %}
+  {
+   "name": "Contact us form",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full page width",
+        "default": false
+      },
+         {
+            "type": "text",
+            "id": "section_css",
+            "label": "Section css"
+          },
+{ 
+            "type": "color",
+            "id": "bg_color",
+            "label": "Bg color"
+          },
+          {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "785px;auto;auto",
+      "info": "Format: PC;Pad;Mb. e.g. 785px;auto;auto"
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+            "label": "Padding top",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "text",
+            "id": "padding_bottom",
+            "label": "Padding bottom",
+            "default":"50;40;20",
+            "info":"Unit:px    PC;Pad;Mb",
+          },
+          {
+            "type": "select",
+            "id": "header_text_align",
+            "label": "Header text alignment(pc)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "header_mb_text_align",
+            "label": "Header text alignment(mb)",
+            "default": "center",
+            "options": [
+              {
+                "value": "left",
+                "label": "left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "header_margin_bottom",
+            "label": "Header margin bottom",
+            "default":"80",
+            "info":"unit:px"
+          }, 
+         
+          {
+            "type": "html",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "title_size",
+            "label": "Title size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          },
+    
+          { 
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "html",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "subtitle_size",
+            "label": "Subtitle size",
+            "default":"36;30;24",
+           "info":"Unit:px    PC;Pad;Mb",
+          }, 
+          { 
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#000"
+          } ,
+          { 
+            "type": "text",
+            "id": "code_customer",
+            "label": "Customer support form code" 
+          },
+          { 
+            "type": "text",
+            "id": "code_technical",
+            "label": "Technical support form code" 
+          } 
+    ],
+
+    "blocks": [
+      {
+        "type": "block",
+        "name": "block",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+          },
+          {
+            "type": "text",
+            "id": "label",
+            "label": "Label"
+          },
+          {
+            "type": "html",
+            "id": "contact",
+            "label": "Contact"
+          }
+        ]
+      }
+    ],
+
+    "presets": [
+      {
+        "name": "Contact us form"
+      }
+    ]
+  }
+{% endschema %}

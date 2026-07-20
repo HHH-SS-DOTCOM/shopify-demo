@@ -1,0 +1,95 @@
+{% if product.metafields.custom.sell_point.value != blank %}
+{% if layout == 'spec-table' %}
+<div class="product-media-introduce product-media-introduce--spec-table">  
+  {% for text in product.metafields.custom.sell_point.value limit: 6 %}
+      {%- liquid
+        assign sell_point_title = text.title.value | default: text.title
+        assign sell_point_content = text.content.value | default: text.content
+        assign sell_point_icon = text.icon.value | default: text.icon
+      -%}
+      <div class="item">
+          {%- if sell_point_icon != blank -%}
+            {%- liquid
+              assign icon_url = sell_point_icon
+              if sell_point_icon.url != blank
+                assign icon_url = sell_point_icon.url
+              elsif sell_point_icon contains 'http' or sell_point_icon contains '//'
+                assign icon_url = sell_point_icon
+              else
+                assign icon_url = sell_point_icon | image_url: width: 56
+              endif
+            -%}
+            <img class="img_icon inline-block" src="{{ icon_url }}" alt="{{ sell_point_title | escape }}" width="28" height="28" loading="lazy">
+          {%- endif -%}
+          <div class="introduce-info">
+            <div class="introduce-info_title">{{ sell_point_title }}</div>
+            {%- if sell_point_content != blank -%}
+              <div class="introduce-info_remark">{{ sell_point_content }}</div>
+            {%- endif -%}
+          </div>
+      </div>
+ {% endfor %}
+</div>
+{% else %}
+<div class="product-media-introduce">  
+  {% for text in product.metafields.custom.sell_point.value %}
+      {%- liquid
+        assign sell_point_title = text.title.value | default: text.title
+        assign sell_point_icon = text.icon.value | default: text.icon
+      -%}
+      <div class="item">
+          {%- if sell_point_icon != blank -%}
+            {%- liquid
+              assign icon_url = sell_point_icon
+              if sell_point_icon.url != blank
+                assign icon_url = sell_point_icon.url
+              elsif sell_point_icon contains 'http' or sell_point_icon contains '//'
+                assign icon_url = sell_point_icon
+              else
+                assign icon_url = sell_point_icon | image_url: width: 40
+              endif
+            -%}
+            <img class="img_icon inline-block" src="{{ icon_url }}" alt="{{ sell_point_title | escape }}" width="24" height="25">
+          {%- endif -%}
+          <div class="introduce-info">
+            <div class="introduce-info_remark">{{ sell_point_title }}</div>
+        </div>
+      </div>
+ {% endfor %}
+ <style>
+  .ot-estimated-shipping{
+    display:none;
+  }
+  .product-media-introduce .ot-estimated-shipping{
+    display:block;
+  }
+  .product-media-introduce {
+    font-size: 13px;
+    color: #000000; 
+    margin-bottom: 30px!important;
+  }
+  .product-media-introduce .item{
+    display: flex; 
+    align-items: center;
+    gap: 10px;
+  }
+  .product-media-introduce .item+.item{
+  margin-top:11px;
+  }
+  .product-media-introduce .item .img_icon{
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+  @media screen and (max-width:767px){
+    .product-media-introduce{
+      margin-bottom: 48px !important;
+    }
+    .product-media-introduce .item+.item {
+      margin-top: 8px;
+  }
+  } 
+ </style>
+</div>
+{% endif %}
+{%endif %}

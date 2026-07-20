@@ -1,0 +1,516 @@
+{%- liquid
+  assign filter_style_color = style_color_filter | default: 'Color, color, Colour , colour'
+  assign filter_style_tag = style_tag_filter | default: ''
+  assign style_color = filter_style_color | replace: ' ,', ',' | replace: ', ', ',' | split: ','
+  assign style_tag = filter_style_tag | replace: ' ,', ',' | replace: ', ', ',' | split: ','
+  assign facets_id = facets_id | default: 't4s-filter-hidden'
+  assign facets_form_id = facets_form_id | default: 'FacetFiltersForm'
+  assign facets_class = facets_class | default: ''
+  assign results             = search | default: collection
+  assign sort_by             = results.sort_by | default: results.default_sort_by
+  assign total_active_values = 0
+  if results.url
+    assign results_url = results.url
+  else 
+    assign terms = results.terms | escape
+    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  endif
+  assign results_count = results.results_count | default: results.products_count
+%}
+
+
+
+
+<style>
+  .t4s-facets__form .t4s-facet .t4s-facet-title{
+    padding-bottom: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .flex-title_item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0 !important;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .t4s-drawer__main{
+  padding: 0px 0px;
+}
+.t4s-active-filters{
+  margin: 0;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+.t4s-drawer__main .t4s-drawer__scroll{
+  position: initial !important;
+}
+/* 筛选选中样式 */
+.select-filters-container{
+  display: flex;
+  flex-wrap: wrap;
+}
+.select-filters-container .t4s-active-filters__remove-filter{
+  border: 0.8px solid #FF801F;
+  border-radius: 48px;
+  padding-top: 6px;
+  padding-right: 16px;
+  padding-bottom: 6px;
+  padding-left: 25px;
+  margin: 10px;
+  margin-left: 0;
+  font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    padding-left: 32px;
+}
+
+.select-filters-container .t4s-active-filters__remove-filter:hover{
+  background-color: var(--bg-color);
+  color: var(--color-active);
+}
+.t4s-active-filters a:before, .t4s-active-filters a:after{
+  left: 13px;
+}
+
+.t4s-active-filters > *:not(:last-child){
+  margin-bottom:0;
+  border-right: none;
+}
+button.t4s-drawer__close{
+  width: 22px !important;
+}
+.t4s-drawer {
+    width: 600px !important;
+}
+
+.t4s-drawer__bottom_t{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.t4s-drawer__bottom_t a{
+  margin: 5px 10px;
+}
+
+/* 底部按钮 */
+.drawer_btn{
+  width: 250px;
+  height: 52px;
+  border-radius: 26px;
+  padding: 15px 40px;
+  border: 1px solid var(--color-primary);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.result-filter-btn:hover{
+background-color:transparent;
+color:var(--color-primary);
+}
+.drawer_btn.unselect{
+  width: 100% !important;
+}
+
+.is--open {
+  max-height: 1000px !important;
+}
+
+.feather-chevron-down{
+  transition:transform 0.3s;
+}
+.feather-chevron-down-active{
+  transform: rotate(180deg);
+}
+
+.t4s-drawer__bottom{
+  position: sticky;
+  bottom: 0;
+  background-color: #fff;
+}
+.t4s-drawer__bottom_t{
+  flex-wrap: nowrap;
+}
+.t4s-drawer__bottom_o{
+  width: 100% ;
+}
+.t4s-drawer__bottom_o .drawer_btn{
+  width: 100% !important;
+}
+
+
+/* filter弹框的宽度 */
+@media screen and (max-width: 767px) {
+    .t4s-drawer {
+        width: 100vw !important;
+        height: auto !important;
+        top: auto !important;
+        bottom: 0 !important;
+    }
+
+    .t4s-drawer__bottom_t{
+      flex-direction: column !important; 
+    }
+    .t4s-drawer__bottom_t a{
+      margin: 0 !important;
+      width: 100% !important;
+    }
+    .t4s-drawer__bottom_t a .drawer_btn{
+      width: 100% !important;
+      height: 44px;
+    }
+    .t4s-drawer__bottom_t a:nth-child(2){
+      margin-top: 15px !important;
+    }
+    .t4s-active-filters{
+      margin: 0 24px;
+      padding-top: 0px;
+    }
+    .t4s-active-filters .t4s-facet-title{
+      padding-top: 0px !important;
+      padding-bottom: 5px !important;
+    }
+    .select-filters-container .t4s-active-filters__remove-filter{
+      padding-left: 25px;
+    }
+    .t4s-active-filters a:before, .t4s-active-filters a:after {
+      left: 10px;
+  }
+}
+
+
+</style>
+
+
+{%- assign total_active_values = 0 -%}
+{%- capture filters__active -%}
+    <h5 class="t4s-facet-title flex-title_item">
+      {{ 'products.facets.results_wit_selected_filters' | t:count:collection.products_count }}
+    </h5>
+    <div class="select-filters-container">
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == "price_range" -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+          {%- assign total_active_values = total_active_values | plus: 1 -%}
+            <a class="t4s-active-filters__remove-filter" href="{{ filter.url_to_remove }}">
+              {%- assign min_value = filter.min_value.value | default: 0 -%}
+              {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
+              {{ min_value | money }} - {{ max_value | money }}
+            </a>
+          {%- endif -%}
+        {%- else -%}
+          {%- for filter_value in filter.active_values -%}
+            {%- assign total_active_values = total_active_values | plus: filter.active_values.size -%}
+            <a class="t4s-active-filters__remove-filter" href="{{ filter_value.url_to_remove }}">
+            
+              <span>
+                {{ filter_value.label }}
+              </span>
+            </a>
+          {%- endfor -%}
+        {%- endif- %}
+      {%- endfor -%}
+    </div>
+    {% comment %} 清楚所有 {% endcomment %}
+    {% comment %} {%- if total_active_values > 1 %}<a aria-label="{{shop.name}}" href="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by }}{% endif %}" class="t4s-active-filters__clear">{{ 'products.facets.clear_all' | t }}</a>{% endif -%} {% endcomment %}
+{%- endcapture -%}
+
+
+
+
+<div data-filter-links id="{{ facets_id }}" class="t4s-filter-hidden is--t4s-filter-native t4s-drawer t4s-drawer__right decktop_mobile {{ facets_class }}" aria-hidden="true">
+  {% if show_desktop_header %}
+    <div class="collection-facets-sidebar__header">
+      <span>{{ 'products.facets.filter_title' | t }}</span>
+      <a aria-label="Clear All" href="{{ results_url }}">
+        Clear All
+      </a>
+    </div>
+  {% endif %}
+
+  <div class="t4s-drawer__content">
+    <div class="t4s-drawer__main">
+
+      {%- if total_active_values > 0 %}<div class="t4s-active-filters">{{- filters__active -}}</div>{% endif -%}
+
+      <div data-t4s-scroll-me class="t4s-drawer__scroll t4s-current-scrollbar">
+        <form id="{{ facets_form_id }}" data-sidebar-links class="t4s-facets__form t4s-row t4s-g-0"  >
+
+          {%- if results.terms -%}
+            <input type="hidden" name="q" value="{{ search.terms | escape }}">
+            <input type="hidden" name="type" value="product">
+            <input type="hidden" name="options[unavailable_products]" value="{{ settings.unavailable_prs }}">            
+          {%- endif -%}
+
+          {%- if results.current_vendor or results.current_type -%}
+            <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+          {%- endif -%}
+
+          {%- for filter in results.filters -%}
+
+            {%- assign total_active_values = total_active_values | plus: filter.active_values.size -%}
+
+            {%- case filter.type -%}
+              {%- when 'boolean' or 'list' -%}
+                {%- if filter.values.size == 0 -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- assign ck_style = true -%}
+                  
+                {%- if style_color contains filter.label -%}
+
+                  <div id="blockid_{{ forloop.index }}" class="t4s-col-item t4s-col-12 t4s-facet is--blockidColor">
+                    
+                    <div class="t4s-facet-title flex-title_item">
+                      <div class="t4s-facet-title ">
+                        {{ filter.label | escape }}
+                      </div>
+                    {%- render 'icon' with 'btnArrow2', width: 12, height: 12, stroke_width: 1 -%}  
+                    </div>
+                    <div class="t4s-facet-content">
+                      <ul class="t4s-filter__values is--style-color t4s-current-scrollbar {%  if filter.active_values.size > 0 %} is--open {% endif %}">
+
+                        {%- for value in filter.values -%}
+
+                          {%- liquid
+                            assign value_label = value.label
+                            assign label = value_label | escape
+                            if value_label contains 't4_'
+                              continue
+                            endif
+                            assign swatch_focal_point = null
+                            if value.swatch.image
+                              assign image_url = value.swatch.image | image_url: width: 100, height: 100
+                              assign swatch_value = 'url(' | append: image_url | append: ')'
+                              assign swatch_focal_point = value.swatch.image.presentation.focal_point
+                            elsif value.swatch.color
+                              assign swatch_value = value.swatch.color
+                            else
+                              assign swatch_value = null
+                            endif
+                          -%}
+
+                          {%- if value.active -%}
+                            <li class="{% if value.count == 0 and value.active == false %}is--disabled {% endif %}is--selected">
+                              <a aria-label="{{shop.name}}" href="{{ value.url_to_remove }}">
+                                <div class="t4s-checkbox-wrapper t4s-pr t4s-oh">{%- render 'icon' with 'dui', width: 12, height: 12, stroke_width: 1 -%}  </div>
+                                {{ label }}
+                                {% comment %} <span class="t4s-value-count">({{ value.count }})</span> {% endcomment %}
+                                <div class="t4s-filter_color t4s-pr t4s-oh">
+                                  <span class="bg_color_{{ value_label | handle }} lazyloadt4s" {%- if swatch_value %} style="--swatch--background: {{ swatch_value }};{% if swatch_focal_point %} --swatch-focal-point: {{ swatch_focal_point }};{% endif %}"{% endif %}></span>
+                                  {% comment %} {%- render 'icon' with 'dui', width: 12, height: 12, stroke_width: 1 -%}   {% endcomment %}
+                                </div> 
+                                
+                              </a>
+                            </li>
+                          {%- else -%}
+                            <li {%- if value.count == 0 and value.active == false %} class="is--disabled"{% endif %}>
+                              <a aria-label="{{shop.name}}" href="{{ value.url_to_add }}">
+                                <div class="t4s-checkbox-wrapper t4s-pr t4s-oh">{%- render 'icon' with 'dui', width: 12, height: 12, stroke_width: 1 -%}  </div>
+                                {{ label }}
+                                {% comment %} <span class="t4s-value-count">({{ value.count }})</span> {% endcomment %}
+                                <div class="t4s-filter_color t4s-pr t4s-oh">
+                                  <span class="bg_color_{{ value_label | handle }} lazyloadt4s" {%- if swatch_value %} style="--swatch--background: {{ swatch_value }};{% if swatch_focal_point %} --swatch-focal-point: {{ swatch_focal_point }};{% endif %}"{% endif %}></span>
+                                  {%- render 'icon' with 'dui', width: 12, height: 12, stroke_width: 1 -%}  
+                                </div> 
+                              </a>
+                            </li>
+                          {%- endif -%}
+
+                        {%- endfor -%}
+
+                      </ul>
+                    </div>
+                  </div>
+
+                {%- elsif style_tag contains filter.label -%}
+
+                    <div id="blockid_{{ forloop.index }}" class="t4s-col-item t4s-col-12 t4s-facet is--blockid{{ filter.label | handle }}">
+                          <div class="t4s-facet-title flex-title_item">
+                            <div class="t4s-facet-title ">
+                              {{ filter.label | escape }}
+                            </div>
+                            {%- render 'icon' with 'btnArrow2', width: 12, height: 12, stroke_width: 1 -%}  
+                           </div>
+                          <div class="t4s-facet-content">
+                            <ul class="t4s-filter__values is--style-tag t4s-current-scrollbar {%  if filter.active_values.size > 0 %} is--open {% endif %}">
+                              
+                                {%- for value in filter.values -%}
+                                  
+                                  {%- liquid
+                                  if value.label contains 't4_'
+                                  continue
+                                  endif -%}
+
+                                  {%- if value.active -%}
+                                      <li class="{% if value.count == 0 and value.active == false %}is--disabled {% endif %}is--selected"><a aria-label="{{shop.name}}" href="{{ value.url_to_remove }}">{{ value.label | escape }}{% comment %} <span class="t4s-value-count">({{ value.count }})</span> {% endcomment %}</a></li>
+                                      
+                                  {%- else -%}
+                                      <li {% if value.count == 0 and value.active == false %}class="is--disabled"{% endif %}><a aria-label="{{shop.name}}" href="{{ value.url_to_add }}">{{ value.label | escape }}</a></li>
+                                  {%- endif -%}
+
+                                {%- endfor -%}
+
+                            </ul>
+                          </div>
+                    </div>
+
+                  {%- else -%}
+
+                    <div id="blockid_{{ forloop.index }}" class="t4s-col-item t4s-col-12 t4s-facet is--blockid{{ filter.label | handle }}">
+                          
+                          <div class="t4s-facet-title flex-title_item" >
+                            <div class="t4s-facet-title ">
+                              {{ filter.label | escape }}
+                            </div>
+                            {%- render 'icon' with 'btnArrow2', width: 12, height: 12, stroke_width: 1 -%}  
+                          </div>
+                          <div class="t4s-facet-content">
+                            <ul class="t4s-filter__values is--style-checkbox t4s-current-scrollbar {%  if filter.active_values.size > 0 %} is--open {% endif %}">
+                              
+                                {%- for value in filter.values -%}
+
+                                  {%- liquid
+                                    if value.label contains 't4_'
+                                    continue
+                                    endif -%}
+
+                                  {%- if value.active -%}
+                                      <li class="is--selected"><a aria-label="{{shop.name}}" href="{{ value.url_to_remove }}">
+                                        <div class="t4s-checkbox-wrapper t4s-pr t4s-oh">{%- render 'icon' with 'dui', width: 12, height: 12, stroke_width: 1 -%}  </div>{{ value.label | escape }}
+                                      </a></li>
+                                  {%- else -%}
+                                      <li {% if value.count == 0 and value.active == false %}class="is--disabled"{% endif %}><a aria-label="{{shop.name}}" href="{{ value.url_to_add }}"><div class="t4s-checkbox-wrapper t4s-pr t4s-oh">{%- render 'icon' with 'dui', width: 12, height: 12, stroke_width: 1 -%}  </div>{{ value.label | escape }}</a></li>
+                                  {%- endif -%}
+
+                                {%- endfor -%}
+
+                            </ul>
+                          </div>
+                    </div>
+
+                  {%- endif -%}
+
+              {%- when 'price_range' -%}
+                    {%- assign min_value_price = filter.min_value.value | default: 0 -%}
+                    {%- assign max_value_price = filter.max_value.value | default: filter.range_max | default: 0 -%}
+
+                    {%- if min_value_price == max_value_price %}{% continue %}{% endif %}{% assign ck_style = true -%}
+                      
+                      <div id="blockid_{{ forloop.index }}" class="t4s-col-item t4s-col-12 t4s-facet is--blockid_price">
+                        {% comment %} <h5 class="t4s-facet-title" style="padding-top: 16px;">{{ filter.label | escape }}</h5> {% endcomment %}
+                        <div class="t4s-facet-title flex-title_item" >
+                          <div class="t4s-facet-title ">
+                            {{ filter.label | escape }}
+                          </div>
+                          {%- render 'icon' with 'btnArrow2', width: 12, height: 12, stroke_width: 1 -%}   
+                        </div>
+                        <div class="t4s-price_slider_wrapper is--open" style="max-height: 0;">
+                          
+                          <div class="t4s-price_slider_amount" data-step="1" data-maxstr='{{ filter.max_value.param_name }}' data-minstr='{{ filter.min_value.param_name }}'>
+                            <input type="hidden" class="t4s-url_price" name="url_price" value="">
+                            <input type="hidden" class="t4s-min_price" name="min_price" value="{{ min_value_price }}" data-min="0" placeholder="Min price">
+                            <input type="hidden" class="t4s-max_price" name="max_price" value="{{ max_value_price }}" data-max="{{ filter.range_max }}" placeholder="Max price">
+                            <div class="t4s-price_label">
+                              <span class="t4s-from">{{ min_value_price | money }}</span> - <span class="t4s-to">{{ max_value_price | money }}</span>
+                            </div>
+                            <div class="t4s-price_steps_slider"></div>
+                            <div class="t4s-input-box">
+                              <div class="t4s-min-price-input-box t4s-price-input-box">
+                                <div class="t4s-price-input-label">
+                                  <span>Min</span>
+                                </div>
+                                <div class="t4s-price-input">
+                                  <input type="text" value="{%if min_value_price == 0%}{{ min_value_price }}{%else%}{{ min_value_price | divided_by: 100.0 }}{% endif %}" data-min="0" placeholder="Min price">
+                                </div>
+                              </div>
+                              <span class="t4s-price-input-separator">to</span>
+                              <div class="t4s-max-price-input-box t4s-price-input-box">
+                                <div class="t4s-price-input-label">
+                                  <span>Max</span>
+                                </div>
+                                <div class="t4s-price-input">
+                                  <input type="text" value="{{ max_value_price | divided_by: 100.0 }}" data-max="{{ filter.range_max }}" placeholder="Max price">
+                                </div>
+                              </div>
+                            </div>
+                            <button type="button" style="height: 0;visibility: hidden;" class="t4s-price_slider_btn t4s-dn">{{ 'products.facets.button_price' | t }}</button>
+                          </div>
+                          {% comment %} 价格滑动条 {% endcomment %}
+                          <div class="t4s-price_slider"></div>
+                        </div>
+                      </div>
+
+
+            {%- endcase -%}
+          {%- endfor -%}
+
+          </form>
+      </div>
+    </div>
+ 
+    
+    
+  </div>
+</div>
+
+{% unless disable_facets_script %}
+<script>
+
+  
+  // 动态绑定
+
+  $('body').off('click.glideFacetsToggle').on('click.glideFacetsToggle', '.t4s-facet-title.flex-title_item',(e) => {
+    // $(e).siblings('.t4s-facet-content').find('.t4s-current-scrollbar').toggleClass('is--open');
+    let facetTitle = $(e.currentTarget);
+    facetTitle.closest(".t4s-col-item").toggleClass('is--active');
+    // 获取兄弟元素
+    let facetContent = facetTitle.siblings('.t4s-facet-content');
+    facetContent.find('.t4s-current-scrollbar').toggleClass('is--open');
+    // 切换chevron
+    facetTitle.siblings('.t4s-price_slider_wrapper').toggleClass('is--open');
+    facetTitle.find('.feather-chevron-down').toggleClass('feather-chevron-down-active');
+  })  
+
+
+
+  // 初始化函数 监听窗口大小变化 控制filter弹出 right or bottom
+  function updateDrawerLayout() {
+    const drawer = document.querySelector('.t4s-drawer.decktop_mobile');
+    if (window.innerWidth <= 768) {
+      // 移除右侧抽屉类，添加底部抽屉类
+      drawer.classList.remove('t4s-drawer__right');
+      drawer.classList.add('t4s-drawer__bottom');
+    } else {
+      // 移除底部抽屉类，添加右侧抽屉类
+      drawer.classList.remove('t4s-drawer__bottom');
+      drawer.classList.add('t4s-drawer__right');
+    }
+  }
+  // 初始调用一次
+  updateDrawerLayout();
+  // 监听窗口大小变化（添加防抖处理）
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(updateDrawerLayout, 150);
+  });
+
+
+  // 非a标签点击事件 出发价格滑动条
+  $('body').on('click', '.nonJumpLink', (e) => {
+    e.preventDefault();
+    // 触发价格滑动条点击事件
+    $('.t4s-price_slider_btn').trigger('click');
+  })
+  
+</script>
+{% endunless %}
+
+
+ 

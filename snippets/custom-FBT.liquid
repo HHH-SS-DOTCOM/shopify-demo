@@ -1,0 +1,195 @@
+                   
+  
+  
+    {%- if product.metafields.shopify--discovery--product_recommendation.complementary_products.value == blank -%}{%- continue -%}{% endif -%}
+    <div class="t4s-complimentary">
+      <h2>{{ block.settings.text }}</h2>
+      <ul class="t4s-complimentary_products">
+      {%- for item in product.metafields.shopify--discovery--product_recommendation.complementary_products.value -%}
+        <li class="t4s-complimentary_product t4s_{{ image_ratio }}">
+         {% render "complementary-products" ,card_product:item%}
+        </li>
+      {%- endfor -%}
+      </ul>
+    </div>
+    <!-- Styles -->
+  <style>
+    
+    .t4s-complimentary .product-card {
+      display: flex;
+      justify-content: space-between;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      max-width: 700px;
+      font-family: sans-serif;
+      color:var(--text-color);
+      overflow: hidden;
+    }
+    .t4s-complimentary .product-image{
+      border-radius: 12px;
+    }
+    .t4s-complimentary .product-image img {
+      width: 100px;
+      height: auto;
+    }
+    .t4s-complimentary .product-info {
+      flex: 1;
+      padding: 15px 20px;
+    }
+    .t4s-complimentary .product-title {
+        font-size: 15px;
+        line-height: 1.2;
+        margin-bottom: 0px;
+      
+    }
+    .t4s-complimentary .product-title a{
+      color: #000;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      overflow: hidden;
+    }
+    .t4s-complimentary .product-colors {
+      display: flex;
+      gap: 4.63px;
+      margin-bottom: 20px;
+    }
+    .t4s-complimentary .color-swatch {
+        width: 18px;
+        height: 18px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      box-shadow: 0 0 0 1px #ddd;
+      cursor: pointer;
+    }
+    .t4s-complimentary .color-swatch.active {
+      box-shadow: 0 0 0 1px var(--color-primary);
+    } 
+    .t4s-complimentary .product-top-box{
+        display: flex; 
+    justify-content: space-between;
+        font-weight: 400;
+        margin-bottom: 10px;
+        align-items: flex-start;
+    }
+    .t4s-complimentary .product-quantity {
+      display: flex;
+      align-items: center;
+      gap: 0px;
+ 
+    }
+    .t4s-complimentary .qty-btn {
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      background: #fff;
+      padding: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:var(--text-color);333;
+    font-size: 18px;
+    line-height: 1;
+    }
+
+    .t4s-complimentary  .qty-value {
+      width: 20px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 400;
+ 
+    }
+    .t4s-complimentary .product-bottom {
+      display: flex;
+          justify-content: space-between;
+          align-items: center;
+    }
+    .t4s-complimentary .product-price {
+        font-size: 15px;
+        line-height: 1.2;
+        margin-bottom: 0px;
+        position: relative;
+    }
+    .t4s-complimentary .product-price del{ 
+      position: absolute;
+      top: 100%;
+      font-size: 11px;
+      right: 0px;
+      color: #999999;
+    }
+    .t4s-complimentary .add-to-cart {
+      border: none;
+      background: none;
+      border-bottom: 2px solid #222;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: bold;
+
+    }
+    .t4s-complimentary .product-price:not(.active){
+    display:none;
+    }
+    .t4s-complimentary .product-card button[data-action-atc]{
+      background: transparent;
+      text-transform: uppercase;
+      border-bottom: 1px solid currentColor;
+      padding: 0px;
+      padding-bottom: 5px;
+      transition: all 0.3s ease;
+      color:var(--text-color);
+    }
+    .t4s-complimentary .product-card button[data-action-atc].is--loading,
+    .t4s-complimentary .product-card button[data-action-atc]:hover{
+      color:var(--text-color);
+      opacity:0.5;
+    }
+    @media screen and (max-width:767px){
+      .t4s-complimentary .product-title {
+        font-size: 14px;
+      }
+      .t4s-complimentary .product-info {
+        padding: 16px 20px 16px 10px;
+    }
+    .t4s-complimentary .product-card button[data-action-atc]{
+      font-size: 12px;
+    }
+      }
+    </style>
+    
+    <!-- jQuery -->
+    <script>
+      $(document).ready(function () {
+        // Color swatch select
+        $('.t4s-complimentary .product-colors .color-swatch').on('click', function () {
+          let vid=$(this).data("vid");
+          let pid=$(this).data("pid");
+          $(this).siblings().removeClass('active');
+          $(this).addClass('active');
+$(`.t4s-complimentary .product-price-${vid}`).addClass("active").siblings().removeClass("active");
+      $(`.t4s-complimentary .product-card-${pid} button[data-action-atc]`).attr("data-variant-id",vid);
+});
+       
+        // Quantity change
+        $('.qty-btn.plus').on('click', function () {
+          let $qty = $(this).siblings('.qty-value');
+          let current = parseInt($qty.text());
+     
+          let pid=$(this).data("pid");
+          $(`.t4s-complimentary .product-card-${pid} button[data-action-atc]`).attr("data-qty",current + 1);
+        });
+    
+        $('.qty-btn.minus').on('click', function () {
+          let $qty = $(this).siblings('.qty-value');
+          let current = parseInt($qty.text());
+          if (current > 1) {
+           
+          }
+            let pid=$(this).data("pid");
+          $(`.t4s-complimentary .product-card-${pid} button[data-action-atc]`).attr("data-qty",current - 1);
+        });
+    
+        
+      });
+    </script>
